@@ -1,0 +1,84 @@
+"use client";
+
+import { useRef } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { useIsDesktop } from "@/hooks/useIsDesktop";
+
+export function SectionReveal({
+  children,
+  className = "",
+  id,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  id?: string;
+}) {
+  const isDesktop = useIsDesktop();
+  const reduce = useReducedMotion();
+
+  if (!isDesktop || reduce) {
+    return (
+      <div id={id} className={className}>
+        {children}
+      </div>
+    );
+  }
+
+  return (
+    <SectionRevealInner id={id} className={className}>
+      {children}
+    </SectionRevealInner>
+  );
+}
+
+function SectionRevealInner({
+  children,
+  className = "",
+  id,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  id?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "start 0.72"],
+  });
+  const p = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    mass: 0.35,
+  });
+  const y = useTransform(p, [0, 1], [88, 0]);
+  const scale = useTransform(p, [0, 1], [0.94, 1]);
+  const opacity = useTransform(p, [0, 0.55], [0.15, 1]);
+  const radius = useTransform(p, [0, 1], [42, 0]);
+  const filter = useTransform(p, [0, 1], ["blur(8px)", "blur(0px)"]);
+
+  return (
+    <motion.div
+      id={id}
+      ref={ref}
+      className={`overflow-clip ${className}`}
+      style={{
+        y,
+        scale,
+        opacity,
+        borderTopLeftRadius: radius,
+        borderTopRightRadius: radius,
+        filter,
+        transformOrigin: "50% 0%",
+        willChange: "transform, opacity, filter",
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}

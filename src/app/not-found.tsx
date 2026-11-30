@@ -1,0 +1,26 @@
+import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+
+export default function NotFound() {
+  return (
+    <section className="section-shell">
+      <Container className="max-w-xl text-center">
+        <p className="text-sm font-semibold uppercase tracking-[0.12em] text-primary">
+          404
+        </p>
+        <h1 className="heading-display mt-3 text-4xl font-bold text-navy">
+          Page not found
+        </h1>
+        <p className="mt-4 text-muted">
+          The page you are looking for does not exist or may have moved.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Button href="/">Go home</Button>
+          <Button href="/contact" variant="outline">
+            Contact us
+          </Button>
+        </div>
+      </Container>
+    </section>
+  );
+}

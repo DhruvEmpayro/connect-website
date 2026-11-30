@@ -1,26 +1,133 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Empayro logo gradient stops */
+  --brand-orange-deep: #e85a1c;
+  --brand-orange: #f28c28;
+  --brand-gold: #e8c547;
+  --brand-green: #3bb273;
+  --brand-blue: #3b9be8;
+  --brand-blue-deep: #1e5bb8;
+  --brand-gradient: linear-gradient(
+    90deg,
+    #e85a1c 0%,
+    #f28c28 18%,
+    #e8c547 38%,
+    #3bb273 58%,
+    #3b9be8 78%,
+    #1e5bb8 100%
+  );
+
+  /* White-base theme mapped from logo colors */
+  --color-primary: #1e5bb8;
+  --color-secondary: #fff4ec;
+  --color-navy: #0f2747;
+  --color-purple: #e85a1c;
+  --color-teal: #3bb273;
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-text: #14233a;
+  --color-muted: #5b6b86;
+  --color-border: #e6edf5;
+  --shadow-soft: 0 14px 44px rgba(15, 39, 71, 0.07);
+  --shadow-lift: 0 24px 60px rgba(30, 91, 184, 0.14);
+  --radius-card: 1.35rem;
+  --container: 74rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-navy: var(--color-navy);
+  --color-purple: var(--color-purple);
+  --color-teal: var(--color-teal);
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-text: var(--color-text);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --font-sans: var(--font-plus-jakarta);
+  --font-display: var(--font-manrope);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(ellipse 85% 50% at 12% -8%, rgba(232, 90, 28, 0.1), transparent 52%),
+    radial-gradient(ellipse 70% 45% at 50% -12%, rgba(232, 197, 71, 0.12), transparent 55%),
+    radial-gradient(ellipse 80% 48% at 88% -6%, rgba(59, 155, 232, 0.12), transparent 52%),
+    linear-gradient(180deg, #ffffff 0%, #fbfcfe 48%, #ffffff 100%);
+  color: var(--color-text);
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(59, 155, 232, 0.2);
+}
+
+a {
+  text-decoration: none;
+}
+
+.container-shell {
+  width: min(100% - 2rem, var(--container));
+  margin-inline: auto;
+}
+
+.section-shell {
+  padding-block: clamp(3.75rem, 7vw, 6.5rem);
+}
+
+.heading-display {
+  font-family: var(--font-manrope), var(--font-plus-jakarta), sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.brand-gradient-text {
+  background-image: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.soft-grid {
+  background-image:
+    linear-gradient(rgba(15, 39, 71, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 39, 71, 0.035) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse at center, black 32%, transparent 78%);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(230, 237, 245, 0.95);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-soft);
 }
