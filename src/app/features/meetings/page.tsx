@@ -5,7 +5,7 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Meetings",
   description:
-    "Schedule meetings in EMPAYRO Connect with in-app calendar tools, meeting links, RSVP management, and guest email invitations.",
+    "Schedule meetings in EMPAYRO Connect with calendar tools, RSVPs, guest email invites, and OTP lobby join.",
   path: "/features/meetings",
 });
 

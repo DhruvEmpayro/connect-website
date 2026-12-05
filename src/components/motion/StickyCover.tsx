@@ -89,7 +89,7 @@ function StickyCoverInner({
           {hero}
           <motion.div
             aria-hidden
-            className="pointer-events-none absolute inset-0 z-20 bg-[#0F2747]"
+            className="pointer-events-none absolute inset-0 z-20 bg-white"
             style={{ opacity: shade }}
           />
         </motion.div>

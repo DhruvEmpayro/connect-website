@@ -70,7 +70,7 @@ export function PricingPlans() {
                 : plan.yearlyPriceLabel}
             </p>
             <p className="mt-1 text-xs text-muted">
-              Configurable placeholder · {cycle} packaging
+              {cycle === "monthly" ? "Monthly" : "Yearly"} packaging
             </p>
             <ul className="mt-6 flex-1 space-y-2.5">
               {plan.features.map((feature) => (
@@ -96,18 +96,18 @@ export function PricingPlans() {
           <thead className="bg-slate-50 text-navy">
             <tr>
               <th className="px-4 py-3 font-semibold">Capability</th>
-              <th className="px-4 py-3 font-semibold">Professional</th>
-              <th className="px-4 py-3 font-semibold">Business</th>
-              <th className="px-4 py-3 font-semibold">Enterprise</th>
+              <th className="px-4 py-3 font-semibold">Connect</th>
+              <th className="px-4 py-3 font-semibold">Connect Pro</th>
+              <th className="px-4 py-3 font-semibold">Connect AI</th>
             </tr>
           </thead>
           <tbody>
             {pricingConfig.comparisonRows.map((row) => (
               <tr key={row.feature} className="border-t border-border">
                 <td className="px-4 py-3 text-navy">{row.feature}</td>
-                <td className="px-4 py-3">{row.professional ? "Yes" : "—"}</td>
-                <td className="px-4 py-3">{row.business ? "Yes" : "—"}</td>
-                <td className="px-4 py-3">{row.enterprise ? "Yes" : "—"}</td>
+                <td className="px-4 py-3">{row.connect ? "Yes" : "—"}</td>
+                <td className="px-4 py-3">{row.pro ? "Yes" : "—"}</td>
+                <td className="px-4 py-3">{row.ai ? "Yes" : "—"}</td>
               </tr>
             ))}
           </tbody>

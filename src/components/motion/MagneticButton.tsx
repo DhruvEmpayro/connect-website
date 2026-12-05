@@ -14,11 +14,11 @@ type Props = {
 
 const variants = {
   primary:
-    "!bg-primary !text-white shadow-[0_16px_40px_rgba(30,91,184,0.28)] hover:!bg-[#184a9a] hover:!text-white",
+    "!bg-primary !text-white shadow-[var(--shadow-lift)] hover:brightness-110 hover:!text-white",
   outline:
     "border border-white/50 !bg-white/10 !text-white backdrop-blur-md hover:!bg-white/20 hover:!text-white",
   light:
-    "border border-border !bg-white !text-navy shadow-[0_12px_30px_rgba(15,39,71,0.08)] hover:border-primary/35",
+    "border border-border !bg-white !text-navy shadow-[var(--shadow-soft)] hover:border-primary/35",
 };
 
 export function MagneticButton({

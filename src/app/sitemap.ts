@@ -13,7 +13,6 @@ const routes = [
   "/features/productivity",
   "/pricing",
   "/contact",
-  "/request-demo",
   "/security",
   "/faq",
   "/privacy-policy",

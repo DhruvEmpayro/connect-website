@@ -4,7 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Cookie Policy",
   description:
-    "Learn how EMPAYRO Connect may use essential, analytics, and preference cookies. Specific tracking technologies are disclosed only when implemented.",
+    "Learn how EMPAYRO Connect uses essential session storage and cookies for authentication, security, and workspace preferences.",
   path: "/cookie-policy",
 });
 
@@ -12,49 +12,42 @@ export default function CookiePolicyPage() {
   return (
     <LegalPage
       title="Cookie Policy"
-      intro="This cookie policy explains the categories of cookies a website like EMPAYRO Connect may use. It does not claim that specific analytics or advertising trackers are currently active unless they are actually implemented."
-      notice="Legal review required before publication. Do not claim specific cookies or tracking services unless they are implemented."
+      intro="This Cookie Policy explains how EMPAYRO Connect uses cookies and browser storage across our website and Connect web/desktop applications."
       sections={[
         {
-          title: "What cookies are",
+          title: "What cookies and browser storage are",
           paragraphs: [
-            "Cookies are small text files stored on a device to remember preferences, keep sessions secure, or understand how a website is used.",
+            "Cookies and browser storage (such as localStorage and sessionStorage) are small pieces of data stored on your device to maintain authenticated sessions, preserve interface preferences, and keep the application secure.",
           ],
         },
         {
-          title: "Essential cookies",
+          title: "Essential authentication & security",
           paragraphs: [
-            "Essential cookies support core site functionality such as navigation, security, and form workflows. These are typically required for the site to operate as expected.",
+            "When signing in to the EMPAYRO Connect application, essential tokens and tenant identifiers are stored to authenticate your session, bind requests to your organization’s tenant workspace, and protect against unauthorized access.",
           ],
         },
         {
-          title: "Analytics cookies",
+          title: "Workspace & UI preferences",
           paragraphs: [
-            "Analytics cookies, if enabled, help measure traffic and improve the website experience. No specific analytics vendor is claimed here unless configured.",
+            "Connect may store local interface preferences—such as selected chat themes, draft message state, sidebar state, and notification settings—so your workspace feels consistent across reloads.",
           ],
         },
         {
-          title: "Preference cookies",
+          title: "No third-party advertising trackers",
           paragraphs: [
-            "Preference cookies can remember choices such as language or interface settings when those features are available.",
+            "The EMPAYRO Connect marketing website does not load third-party advertising or cross-site tracking cookies.",
           ],
         },
         {
-          title: "Cookie management",
+          title: "Managing cookies in your browser",
           paragraphs: [
-            "You can control cookies through browser settings. Blocking some cookies may affect site functionality.",
+            "You can clear or block cookies and site storage anytime through your browser settings. Please note that disabling essential storage will prevent authenticated Connect sessions and local workspace preferences from functioning.",
           ],
         },
         {
-          title: "Third-party cookies",
+          title: "Contact",
           paragraphs: [
-            "Third-party cookies should only be listed if third-party services are actually embedded or loaded on the site.",
-          ],
-        },
-        {
-          title: "Cookie retention",
-          paragraphs: [
-            "Retention periods depend on cookie type and implementation. Exact durations should be documented after the final cookie inventory is confirmed.",
+            "If you have questions about how Connect handles cookies or session storage, contact us at sales@empayro.com or via our Contact Us page.",
           ],
         },
       ]}

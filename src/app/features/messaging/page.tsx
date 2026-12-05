@@ -5,7 +5,7 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Messaging Features",
   description:
-    "Direct and group messaging, threads, mentions, and rich message tools in EMPAYRO Connect for workplace collaboration.",
+    "Direct and group messaging, threads, broadcasts, activity, presence, and rich message tools in EMPAYRO Connect.",
   path: "/features/messaging",
 });
 

@@ -40,6 +40,10 @@ export function SmoothScroll() {
   return null;
 }
 
+/** Same Empayro Home Page scroll bar (orange → gold → green → blue). */
+const EMPAYRO_PROGRESS_GRADIENT =
+  "linear-gradient(90deg, #E85A1C 0%, #F28C28 16%, #E8C547 34%, #3BB273 52%, #3B9BE8 74%, #1E5BB8 100%)";
+
 export function ScrollProgress() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -54,11 +58,10 @@ export function ScrollProgress() {
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] origin-left"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[120] h-[2.5px] origin-left"
       style={{
         scaleX,
-        background:
-          "linear-gradient(90deg, #E85A1C 0%, #E8C547 28%, #3BB273 52%, #3B9BE8 76%, #1E5BB8 100%)",
+        background: EMPAYRO_PROGRESS_GRADIENT,
       }}
     />
   );

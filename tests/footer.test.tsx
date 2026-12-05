@@ -15,6 +15,6 @@ describe("Footer", () => {
     expect(screen.getByLabelText(/Connect home/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Features" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Privacy Policy" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Request Demo" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Contact" })).toBeInTheDocument();
   });
 });

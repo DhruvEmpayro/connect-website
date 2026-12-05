@@ -14,7 +14,6 @@ import { TextReveal } from "@/components/motion/TextReveal";
 import { EASE } from "@/components/motion/tokens";
 import { InteractiveConnectMockup } from "@/components/mockups/InteractiveConnectMockup";
 import { Container } from "@/components/ui/Container";
-import { siteConfig } from "@/config/site";
 
 const trustItems = [
   { label: "Direct & Group Messaging", icon: MessageSquare },
@@ -53,7 +52,7 @@ export function Hero() {
           </motion.div>
 
           <TextReveal
-            text="Bring Your Entire Team Together."
+            text="Unite your team."
             className="heading-display text-4xl font-bold leading-[1.05] text-navy sm:text-5xl lg:text-6xl"
             delay={0.08}
           />
@@ -63,20 +62,18 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.45, ease: EASE }}
           >
-            <span className="heading-display brand-gradient-text block text-4xl font-bold sm:text-5xl lg:text-6xl">
-              One Connected Workspace.
+            <span className="heading-display block bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-4xl font-bold text-transparent sm:text-5xl lg:text-6xl">
+              One connected workspace.
             </span>
           </motion.div>
 
           <motion.p
-            className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
+            className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
             initial={reduce ? false : { opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.55, ease: EASE }}
           >
-            Connect conversations, meetings, files, and teamwork in one powerful
-            workspace. Help your organization communicate faster, collaborate
-            smarter, and get more done.
+            Messaging, meetings, and files — in one secure workplace platform.
           </motion.p>
 
           <motion.div
@@ -85,10 +82,10 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.68, ease: EASE }}
           >
-            <MagneticButton href={siteConfig.signupUrl || "/request-demo"}>
-              Get Started
+            <MagneticButton href="/pricing">
+              View Pricing
             </MagneticButton>
-            <MagneticButton href="/request-demo" variant="light">
+            <MagneticButton href="/contact" variant="light">
               Book a Demo
             </MagneticButton>
           </motion.div>

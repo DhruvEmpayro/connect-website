@@ -128,8 +128,8 @@ export default function AboutPage() {
             <p className="mt-4 text-sm leading-relaxed text-muted">
               We prioritize practical collaboration over buzzwords. Capabilities are
               documented based on what Connect supports: messaging, voice and video,
-              group calls, meetings, file sharing, productivity tools, and a workspace
-              experience across desktop and mobile.
+              group calls, meetings, file sharing, and productivity tools across
+              desktop and mobile.
             </p>
           </Reveal>
         </Container>

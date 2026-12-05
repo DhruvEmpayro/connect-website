@@ -1,16 +1,18 @@
 export type FeatureId =
   | "messaging"
   | "threads"
-  | "groups"
+  | "broadcast"
+  | "activity"
+  | "availability"
+  | "rich-messages"
   | "voice-video"
   | "group-calls"
-  | "meetings"
-  | "drafts"
-  | "file-sharing"
-  | "rich-messages"
-  | "smart-inbox"
   | "call-controls"
-  | "workspace";
+  | "meetings"
+  | "file-sharing"
+  | "drafts"
+  | "todos"
+  | "smart-inbox";
 
 export type FeatureDetailSlug =
   | "messaging"
@@ -53,7 +55,7 @@ export const features: Feature[] = [
       "Group channels",
       "Typing indicators",
       "Live online/offline status",
-      "Cross-department communication",
+      "Mute, favorite, and archive chats",
     ],
     accent: "#F28C28",
     href: "/features/messaging",
@@ -75,11 +77,6 @@ export const features: Feature[] = [
         description:
           "Create focused group chats for launches, support queues, and daily standups.",
       },
-      {
-        title: "Quick decisions",
-        description:
-          "Use direct messages for private guidance without interrupting the wider team.",
-      },
     ],
     whyTeams:
       "Teams need a reliable place to talk in real time without switching between personal chat apps and fragmented inboxes.",
@@ -89,13 +86,8 @@ export const features: Feature[] = [
         answer:
           "Yes. EMPAYRO Connect supports one-to-one direct messages and multi-member group channels.",
       },
-      {
-        question: "Does Connect show when someone is typing or online?",
-        answer:
-          "Yes. Typing indicators and live online/offline status help teammates know when to engage.",
-      },
     ],
-    related: ["threads", "groups", "rich-messages"],
+    related: ["threads", "broadcast", "rich-messages"],
   },
   {
     id: "threads",
@@ -108,10 +100,10 @@ export const features: Feature[] = [
       "Discuss specific topics without cluttering the main conversation. Threads help teams organize replies, track unread activity, and mention the right people at the right time.",
     points: [
       "Inline message threads",
-      "Topic-based conversations",
-      "Unread message badges",
+      "Threads workspace",
+      "Unread reply badges",
       "@Mentions",
-      "Organized discussions",
+      "Topic-based conversations",
     ],
     accent: "#1E5BB8",
     href: "/features/messaging",
@@ -143,59 +135,205 @@ export const features: Feature[] = [
           "Yes. You can use @mentions inside threads so the right teammates are notified.",
       },
     ],
-    related: ["messaging", "smart-inbox", "rich-messages"],
+    related: ["messaging", "activity", "rich-messages"],
   },
   {
-    id: "groups",
+    id: "broadcast",
     number: "03",
-    title: "Instant Group Generation",
-    shortTitle: "Groups",
+    title: "Broadcast Lists",
+    shortTitle: "Broadcast",
     summary:
-      "Create groups in one click with role-based permissions, pins, and broadcast options.",
+      "Send one update to many people through WhatsApp-style broadcast fan-out.",
     description:
-      "Spin up project rooms and department groups quickly. Configure permissions, pin key messages, and collaborate with the right people from day one.",
+      "Create broadcast lists and deliver the same message across many direct chats at once—ideal for announcements that should land privately without creating a huge group.",
     points: [
-      "One-click group creation",
-      "Role-based permissions",
-      "Pinned messages",
-      "Broadcast groups",
-      "Easy team collaboration",
+      "Broadcast list management",
+      "One message to many recipients",
+      "Private DM fan-out delivery",
+      "Send history and recipients",
+      "Reactions on broadcast sends",
+    ],
+    accent: "#7C3AED",
+    href: "/features/messaging",
+    detailSlug: "messaging",
+    benefits: [
+      "Announce updates without flooding a single channel",
+      "Reach selected audiences with one compose action",
+      "Keep replies in private DMs",
+      "Track who received a broadcast send",
+    ],
+    useCases: [
+      {
+        title: "Company notices",
+        description:
+          "Send a policy update to a curated list while keeping replies private.",
+      },
+      {
+        title: "Launch day alerts",
+        description:
+          "Notify stakeholders across teams without creating another large group.",
+      },
+    ],
+    whyTeams:
+      "Some updates need broad reach without forcing everyone into the same noisy group conversation.",
+    faqs: [
+      {
+        question: "Do broadcasts create a group chat?",
+        answer:
+          "No. Broadcasts fan out as individual direct messages so replies stay private.",
+      },
+    ],
+    related: ["messaging", "activity", "drafts"],
+  },
+  {
+    id: "activity",
+    number: "04",
+    title: "Activity Feed",
+    shortTitle: "Activity",
+    summary:
+      "Mentions, reactions, threads, and group alerts in one activity inbox.",
+    description:
+      "Stay on top of what needs attention. Filter activity by DMs, mentions, threads, reactions, and groups—then mark items read or clear the feed when you are caught up.",
+    points: [
+      "Mentions inbox",
+      "Thread activity",
+      "Reaction alerts",
+      "Group join notifications",
+      "Bulk mark as read",
+    ],
+    accent: "#DB2777",
+    href: "/features/messaging",
+    detailSlug: "messaging",
+    benefits: [
+      "Never miss an @mention in a busy workspace",
+      "Catch thread replies without hunting through chats",
+      "Filter noise to the activity that matters",
+      "Clear catch-up work in bulk",
+    ],
+    useCases: [
+      {
+        title: "Morning catch-up",
+        description:
+          "Open Activity, filter Mentions + Threads, and clear overnight notifications.",
+      },
+      {
+        title: "Cross-team follow-ups",
+        description:
+          "Jump straight from a reaction or mention into the original conversation.",
+      },
+    ],
+    whyTeams:
+      "Important signals get lost in chat volume. A dedicated activity feed keeps attention on actionable items.",
+    faqs: [
+      {
+        question: "What shows up in Activity?",
+        answer:
+          "Mentions, thread replies, reactions, DM alerts, and group notifications—filterable by type.",
+      },
+    ],
+    related: ["threads", "messaging", "smart-inbox"],
+  },
+  {
+    id: "availability",
+    number: "05",
+    title: "Availability & Custom Status",
+    shortTitle: "Availability",
+    summary:
+      "Show online, away, or busy and set a custom status so teammates know when to reach you.",
+    description:
+      "Share your availability and a short custom status across Connect. Teammates can see when you are free, focused, or away before they start a chat or call.",
+    points: [
+      "Online / away / busy presence",
+      "Custom status text",
+      "Status presets",
+      "Last-seen awareness",
+      "Respectful interruption cues",
+    ],
+    accent: "#0F9F6E",
+    href: "/features/messaging",
+    detailSlug: "messaging",
+    benefits: [
+      "Reduce unnecessary pings during focus time",
+      "Signal when you are available for a quick call",
+      "Share context like “In a client review”",
+      "Help distributed teams coordinate across timezones",
+    ],
+    useCases: [
+      {
+        title: "Deep work blocks",
+        description:
+          "Set Busy with a custom status so urgent chats wait until you are free.",
+      },
+      {
+        title: "Hybrid days",
+        description:
+          "Show Away while commuting and Online once you are at the desk.",
+      },
+    ],
+    whyTeams:
+      "Availability cues make asynchronous work smoother and prevent interruptions at the wrong moment.",
+    faqs: [
+      {
+        question: "Can I set a custom status message?",
+        answer:
+          "Yes. Connect supports presence states plus custom status text so teammates understand your context.",
+      },
+    ],
+    related: ["messaging", "voice-video", "meetings"],
+  },
+  {
+    id: "rich-messages",
+    number: "06",
+    title: "Reactions, Voice Notes & Rich Messages",
+    shortTitle: "Rich Messages",
+    summary:
+      "Communicate with reactions, voice notes, polls, snippets, formatting, and link previews.",
+    description:
+      "Make everyday messaging expressive and clear. React quickly, send voice notes, run group polls, reuse snippets, quote or forward messages, format text, mention teammates, and preview shared links.",
+    points: [
+      "Emoji reactions",
+      "Voice notes",
+      "Group polls",
+      "Saved snippets",
+      "Quote and forward",
+      "Rich text formatting",
+      "Link previews",
     ],
     accent: "#E85A1C",
     href: "/features/messaging",
     detailSlug: "messaging",
     benefits: [
-      "Launch collaboration spaces without admin bottlenecks",
-      "Control who can manage members and content",
-      "Pin critical updates for lasting visibility",
-      "Reach wider audiences with broadcast groups",
+      "Acknowledge updates without adding noise",
+      "Speak when typing is slower",
+      "Collect quick decisions with polls",
+      "Reuse common replies with snippets",
     ],
     useCases: [
       {
-        title: "New project kickoff",
+        title: "Fast approvals",
         description:
-          "Create a group, invite stakeholders, and pin the project brief immediately.",
+          "React to a request to confirm receipt while a deeper reply comes later.",
       },
       {
-        title: "Company-wide notices",
+        title: "Team polls",
         description:
-          "Use broadcast groups for announcements that need broad reach.",
+          "Ask a group to vote on a meeting time or launch option without leaving chat.",
       },
     ],
     whyTeams:
-      "Teams move faster when collaboration spaces can be created and governed without friction.",
+      "Modern workplace chat should support tone, speed, and clarity—not only plain text.",
     faqs: [
       {
-        question: "Can group permissions be role-based?",
+        question: "Does Connect support polls and snippets?",
         answer:
-          "Yes. Groups support role-based permissions so admins can manage access appropriately.",
+          "Yes. Groups can run polls, and teammates can reuse saved text snippets in the composer.",
       },
     ],
-    related: ["messaging", "threads", "workspace"],
+    related: ["messaging", "threads", "broadcast"],
   },
   {
     id: "voice-video",
-    number: "04",
+    number: "07",
     title: "Direct Voice & Video Connect",
     shortTitle: "Voice & Video",
     summary:
@@ -221,14 +359,14 @@ export const features: Feature[] = [
     ],
     useCases: [
       {
-        title: "Pair programming walkthroughs",
-        description:
-          "Share a screen and talk through code or process changes in real time.",
-      },
-      {
         title: "Manager 1:1s",
         description:
           "Jump from a direct message into a private audio or video call.",
+      },
+      {
+        title: "Pair walkthroughs",
+        description:
+          "Share a screen and talk through process changes in real time.",
       },
     ],
     whyTeams:
@@ -244,7 +382,7 @@ export const features: Feature[] = [
   },
   {
     id: "group-calls",
-    number: "05",
+    number: "08",
     title: "Group Connect Calls",
     shortTitle: "Group Calls",
     summary:
@@ -256,7 +394,7 @@ export const features: Feature[] = [
       "Simultaneous screen sharing",
       "Live reactions",
       "Participant controls",
-      "Collaborative meetings",
+      "In-call thread chat",
     ],
     accent: "#F28C28",
     href: "/features/group-calls",
@@ -271,7 +409,7 @@ export const features: Feature[] = [
       {
         title: "Team standups",
         description:
-          "Gather the squad for quick updates without leaving the Connect workspace.",
+          "Gather the squad for quick updates without leaving Connect.",
       },
       {
         title: "Design reviews",
@@ -288,253 +426,11 @@ export const features: Feature[] = [
           "Yes. Group Connect calls include live reactions and participant controls.",
       },
     ],
-    related: ["voice-video", "meetings", "call-controls"],
-  },
-  {
-    id: "meetings",
-    number: "06",
-    title: "Schedule Meetings",
-    shortTitle: "Meetings",
-    summary:
-      "Plan meetings with in-app calendar tools, meeting links, RSVPs, and guest email invitations.",
-    description:
-      "Schedule syncs inside Connect with calendar support, shareable meeting links, RSVP tracking, and the ability to invite external guests by email.",
-    points: [
-      "In-app calendar",
-      "Meeting links",
-      "RSVP management",
-      "External guest invitations through email",
-      "Meeting scheduling",
-    ],
-    accent: "#0F2747",
-    href: "/features/meetings",
-    detailSlug: "meetings",
-    benefits: [
-      "Plan meetings without leaving your communication workspace",
-      "Share join links instantly",
-      "Track who accepted or declined",
-      "Include partners and clients via email invitation",
-    ],
-    useCases: [
-      {
-        title: "Client check-ins",
-        description:
-          "Schedule a meeting and invite external stakeholders by email.",
-      },
-      {
-        title: "Weekly planning",
-        description:
-          "Create recurring syncs and manage RSVPs from the Connect calendar.",
-      },
-    ],
-    whyTeams:
-      "Meetings should live next to the conversations that create them, with clear invites and attendance tracking.",
-    faqs: [
-      {
-        question: "Can I invite people outside my organization?",
-        answer:
-          "Yes. Meetings support external guest invitations through email.",
-      },
-    ],
-    related: ["group-calls", "voice-video", "drafts"],
-  },
-  {
-    id: "drafts",
-    number: "07",
-    title: "Drafts, Scheduled & Reminder Messages",
-    shortTitle: "Drafts & Reminders",
-    summary:
-      "Never lose progress—save drafts, schedule messages, and set reminders for important follow-ups.",
-    description:
-      "Write with confidence using automatic drafts, send messages when the timing is right, and set reminders so critical conversations are not forgotten.",
-    points: [
-      "Automatic drafts",
-      "Scheduled messages",
-      "Message reminders",
-      "Follow-up notifications",
-      "Never miss important conversations",
-    ],
-    accent: "#E8C547",
-    href: "/features/productivity",
-    detailSlug: "productivity",
-    benefits: [
-      "Protect unfinished thoughts with auto-saved drafts",
-      "Send updates at the right time for every timezone",
-      "Create reminders that keep follow-ups visible",
-      "Reduce missed commitments across busy days",
-    ],
-    useCases: [
-      {
-        title: "After-hours messages",
-        description:
-          "Schedule a message for morning delivery instead of interrupting the evening.",
-      },
-      {
-        title: "Follow-up discipline",
-        description:
-          "Set a reminder on a message that still needs a response.",
-      },
-    ],
-    whyTeams:
-      "Communication quality improves when people can draft carefully and follow up reliably.",
-    faqs: [
-      {
-        question: "Are drafts saved automatically?",
-        answer:
-          "Yes. Connect supports automatic drafts so unfinished messages are not lost.",
-      },
-    ],
-    related: ["smart-inbox", "messaging", "workspace"],
-  },
-  {
-    id: "file-sharing",
-    number: "08",
-    title: "Secure File Sharing & Smart Search",
-    shortTitle: "File Sharing",
-    summary:
-      "Share files with drag-and-drop ease, preview in-app, and find anything with filters and full-text search.",
-    description:
-      "Move documents through conversations securely. Search across messages and files, filter by people or media type, and preview content without leaving Connect.",
-    points: [
-      "Drag-and-drop file sharing",
-      "Full-text search",
-      "User/date/media filters",
-      "In-app file previews",
-      "File archive",
-    ],
-    accent: "#F28C28",
-    href: "/features/file-sharing",
-    detailSlug: "file-sharing",
-    benefits: [
-      "Share work assets where conversations already happen",
-      "Find past files without digging through email",
-      "Preview documents quickly",
-      "Keep shared media organized in an archive",
-    ],
-    useCases: [
-      {
-        title: "Proposal review",
-        description:
-          "Drop a deck into a channel, preview it in-app, and discuss feedback in thread.",
-      },
-      {
-        title: "Knowledge recovery",
-        description:
-          "Search by person, date, or media type to recover a shared asset fast.",
-      },
-    ],
-    whyTeams:
-      "Files lose value when they are scattered. Connected sharing and search keep work findable.",
-    faqs: [
-      {
-        question: "Can I preview files inside Connect?",
-        answer:
-          "Yes. Connect supports in-app file previews along with archive and smart search filters.",
-      },
-    ],
-    related: ["smart-inbox", "workspace", "messaging"],
-  },
-  {
-    id: "rich-messages",
-    number: "09",
-    title: "Reactions, Voice Notes & Rich Messages",
-    shortTitle: "Rich Messages",
-    summary:
-      "Communicate with reactions, voice notes, quotes, formatting, mentions, and link previews.",
-    description:
-      "Make everyday messaging expressive and clear. React quickly, send voice notes, quote or forward messages, format text, mention teammates, and preview shared links.",
-    points: [
-      "Emoji reactions",
-      "Voice notes",
-      "Quote and forward messages",
-      "Rich text formatting",
-      "Mentions",
-      "Link previews",
-    ],
-    accent: "#E85A1C",
-    href: "/features/messaging",
-    detailSlug: "messaging",
-    benefits: [
-      "Acknowledge updates without adding noise",
-      "Speak when typing is slower",
-      "Preserve context when forwarding or quoting",
-      "Make long messages easier to scan with formatting",
-    ],
-    useCases: [
-      {
-        title: "Fast approvals",
-        description:
-          "React to a request to confirm receipt while a deeper reply comes later.",
-      },
-      {
-        title: "On-the-go updates",
-        description:
-          "Send a voice note when walking between meetings.",
-      },
-    ],
-    whyTeams:
-      "Modern workplace chat should support tone, speed, and clarity—not only plain text.",
-    faqs: [
-      {
-        question: "Does Connect support voice notes?",
-        answer:
-          "Yes. You can record and send voice notes alongside reactions, quotes, and rich formatting.",
-      },
-    ],
-    related: ["messaging", "threads", "smart-inbox"],
-  },
-  {
-    id: "smart-inbox",
-    number: "10",
-    title: "Saved, Pins & Smart Inbox",
-    shortTitle: "Smart Inbox",
-    summary:
-      "Save, pin, favorite, and archive conversations with files, links, and an activity feed.",
-    description:
-      "Organize what matters. Save messages, pin channel highlights, browse files and links tabs, favorite chats, archive older conversations, and review activity in one place.",
-    points: [
-      "Saved messages",
-      "Pinned messages",
-      "Files & Links tabs",
-      "Favorites",
-      "Archived conversations",
-      "Activity feed",
-    ],
-    accent: "#3BB273",
-    href: "/features/productivity",
-    detailSlug: "productivity",
-    benefits: [
-      "Keep important messages one click away",
-      "Surface channel essentials with pins",
-      "Browse shared files and links without scrolling endlessly",
-      "Track mentions and replies in an activity feed",
-    ],
-    useCases: [
-      {
-        title: "Personal knowledge base",
-        description:
-          "Save decisions and instructions you need to revisit later.",
-      },
-      {
-        title: "Channel hygiene",
-        description:
-          "Archive quiet chats and favorite the ones you use every day.",
-      },
-    ],
-    whyTeams:
-      "Information overload is real. Smart organization tools help people focus on actionable work.",
-    faqs: [
-      {
-        question: "Can I archive conversations?",
-        answer:
-          "Yes. Connect supports archiving conversations along with favorites, pins, and saved messages.",
-      },
-    ],
-    related: ["drafts", "file-sharing", "workspace"],
+    related: ["voice-video", "call-controls", "meetings"],
   },
   {
     id: "call-controls",
-    number: "11",
+    number: "09",
     title: "Call History & Host Controls",
     shortTitle: "Call Controls",
     summary:
@@ -543,7 +439,7 @@ export const features: Feature[] = [
       "Stay in control of every Connect session. Review history, call people back, end a call for everyone, remove participants, raise hands, hand over hosting, and annotate shared screens on desktop.",
     points: [
       "Call history",
-      "Callback functionality",
+      "Missed-call recovery",
       "End call for everyone",
       "Remove participants",
       "Raise hand",
@@ -583,54 +479,245 @@ export const features: Feature[] = [
     related: ["voice-video", "group-calls", "meetings"],
   },
   {
-    id: "workspace",
-    number: "12",
-    title: "Connect Workspace Beyond Chat",
-    shortTitle: "Workspace",
+    id: "meetings",
+    number: "10",
+    title: "Schedule Meetings",
+    shortTitle: "Meetings",
     summary:
-      "Extend chat with a files hub, todos, custom status, themes, notifications, and desktop/mobile apps.",
+      "Plan meetings with calendar tools, RSVPs, and external guest join via email OTP.",
     description:
-      "Connect is more than messaging. Use a global files hub, todos with reminders, custom status, themes, notification preferences, and dedicated desktop and mobile applications.",
+      "Schedule syncs inside Connect with calendar support, shareable meeting links, RSVP tracking, and external guest invitations. Guests can join through email OTP verification and a waiting lobby.",
     points: [
-      "Global Files hub",
-      "Todos and reminders",
-      "Custom status",
-      "Themes",
-      "Notification preferences",
-      "Desktop application",
-      "Mobile application",
+      "In-app calendar",
+      "Meeting links",
+      "RSVP management",
+      "External guest email invites",
+      "OTP guest verification",
+      "Waiting lobby admission",
     ],
-    accent: "#F28C28",
-    href: "/features/productivity",
-    detailSlug: "productivity",
+    accent: "#0F2747",
+    href: "/features/meetings",
+    detailSlug: "meetings",
     benefits: [
-      "Centralize shared work assets",
-      "Turn conversations into follow-up todos",
-      "Personalize status, theme, and notifications",
-      "Stay connected on desktop and mobile",
+      "Plan meetings without leaving your communication workspace",
+      "Share join links instantly",
+      "Track who accepted or declined",
+      "Bring clients and partners in securely with OTP join",
     ],
     useCases: [
       {
-        title: "Daily work hub",
+        title: "Client check-ins",
         description:
-          "Check files, todos, and conversations from one Connect workspace.",
+          "Schedule a meeting and invite external stakeholders by email with OTP lobby access.",
       },
       {
-        title: "Mobile continuity",
+        title: "Weekly planning",
         description:
-          "Keep messaging and updates available when away from the desk.",
+          "Create syncs and manage RSVPs from the Connect calendar.",
       },
     ],
     whyTeams:
-      "Workplace communication is strongest when chat sits inside a broader productivity workspace.",
+      "Meetings should live next to the conversations that create them, with clear invites and attendance tracking.",
     faqs: [
       {
-        question: "Does Connect have desktop and mobile apps?",
+        question: "Can external guests join meetings?",
         answer:
-          "Yes. Connect provides dedicated desktop and mobile applications alongside the workspace experience.",
+          "Yes. Guests can be invited by email and join through OTP verification and a host-controlled waiting lobby.",
       },
     ],
-    related: ["file-sharing", "drafts", "smart-inbox"],
+    related: ["group-calls", "voice-video", "availability"],
+  },
+  {
+    id: "file-sharing",
+    number: "11",
+    title: "Secure File Sharing & Smart Search",
+    shortTitle: "File Sharing",
+    summary:
+      "Share files with drag-and-drop ease, preview in-app, and find anything with filters and full-text search.",
+    description:
+      "Move documents through conversations securely. Search across messages and files, filter by people or media type, and preview content without leaving Connect.",
+    points: [
+      "Drag-and-drop file sharing",
+      "Global Files hub",
+      "Full-text search",
+      "User/date/media filters",
+      "In-app file previews",
+    ],
+    accent: "#F28C28",
+    href: "/features/file-sharing",
+    detailSlug: "file-sharing",
+    benefits: [
+      "Share work assets where conversations already happen",
+      "Find past files without digging through email",
+      "Preview documents quickly",
+      "Keep shared media organized and searchable",
+    ],
+    useCases: [
+      {
+        title: "Proposal review",
+        description:
+          "Drop a deck into a channel, preview it in-app, and discuss feedback in thread.",
+      },
+      {
+        title: "Knowledge recovery",
+        description:
+          "Search by person, date, or media type to recover a shared asset fast.",
+      },
+    ],
+    whyTeams:
+      "Files lose value when they are scattered. Connected sharing and search keep work findable.",
+    faqs: [
+      {
+        question: "Can I preview files inside Connect?",
+        answer:
+          "Yes. Connect supports in-app file previews along with a Files hub and smart search filters.",
+      },
+    ],
+    related: ["smart-inbox", "messaging", "drafts"],
+  },
+  {
+    id: "drafts",
+    number: "12",
+    title: "Drafts & Scheduled Messages",
+    shortTitle: "Drafts & Scheduled",
+    summary:
+      "Never lose progress—save drafts and schedule messages for the right time.",
+    description:
+      "Write with confidence using automatic drafts, then send messages when the timing is right for every timezone and workday rhythm.",
+    points: [
+      "Automatic drafts",
+      "Scheduled send",
+      "Edit or send now",
+      "Per-conversation draft persistence",
+      "Timezone-friendly delivery",
+    ],
+    accent: "#E8C547",
+    href: "/features/productivity",
+    detailSlug: "productivity",
+    benefits: [
+      "Protect unfinished thoughts with auto-saved drafts",
+      "Send updates at the right time for every timezone",
+      "Review scheduled messages before they go out",
+      "Keep composer context per conversation",
+    ],
+    useCases: [
+      {
+        title: "After-hours messages",
+        description:
+          "Schedule a message for morning delivery instead of interrupting the evening.",
+      },
+      {
+        title: "Careful announcements",
+        description:
+          "Draft carefully, then schedule the send when the whole team is online.",
+      },
+    ],
+    whyTeams:
+      "Communication quality improves when people can draft carefully and deliver at the right moment.",
+    faqs: [
+      {
+        question: "Are drafts saved automatically?",
+        answer:
+          "Yes. Connect supports automatic drafts so unfinished messages are not lost.",
+      },
+    ],
+    related: ["todos", "messaging", "broadcast"],
+  },
+  {
+    id: "todos",
+    number: "13",
+    title: "Reminders & To-dos",
+    shortTitle: "Reminders & To-dos",
+    summary:
+      "Set message Later reminders and personal to-dos with task reminders.",
+    description:
+      "Turn conversations into follow-through. Remind yourself about important messages, create personal to-dos, track status, and attach reminders so nothing slips.",
+    points: [
+      "Message Later reminders",
+      "Personal to-do lists",
+      "Todo status tracking",
+      "Task reminders",
+      "Search and filter work items",
+    ],
+    accent: "#DB6B1A",
+    href: "/features/productivity",
+    detailSlug: "productivity",
+    benefits: [
+      "Follow up on messages without sticky notes",
+      "Track personal work next to the chats that created it",
+      "Set reminders so deadlines stay visible",
+      "Reduce missed commitments across busy days",
+    ],
+    useCases: [
+      {
+        title: "Message follow-ups",
+        description:
+          "Mark a message for Later and revisit it when you have time to reply.",
+      },
+      {
+        title: "Personal task lists",
+        description:
+          "Create to-dos from meeting outcomes and attach reminders for due work.",
+      },
+    ],
+    whyTeams:
+      "Chat creates work. Reminders and to-dos keep that work visible until it is done.",
+    faqs: [
+      {
+        question: "Can I remind myself about a specific message?",
+        answer:
+          "Yes. Connect supports Later reminders on messages plus personal to-dos with optional task reminders.",
+      },
+    ],
+    related: ["drafts", "smart-inbox", "meetings"],
+  },
+  {
+    id: "smart-inbox",
+    number: "14",
+    title: "Saved, Pins & Smart Inbox",
+    shortTitle: "Smart Inbox",
+    summary:
+      "Save, pin, favorite, and archive conversations with files and links tabs.",
+    description:
+      "Organize what matters. Save messages, pin channel highlights, browse files and links tabs, favorite chats, and archive older conversations so your inbox stays focused.",
+    points: [
+      "Saved messages",
+      "Pinned messages",
+      "Files & Links tabs",
+      "Favorites",
+      "Archived conversations",
+    ],
+    accent: "#3BB273",
+    href: "/features/productivity",
+    detailSlug: "productivity",
+    benefits: [
+      "Keep important messages one click away",
+      "Surface channel essentials with pins",
+      "Browse shared files and links without endless scrolling",
+      "Archive quiet chats while favoring daily ones",
+    ],
+    useCases: [
+      {
+        title: "Personal knowledge base",
+        description:
+          "Save decisions and instructions you need to revisit later.",
+      },
+      {
+        title: "Channel hygiene",
+        description:
+          "Archive quiet chats and favorite the ones you use every day.",
+      },
+    ],
+    whyTeams:
+      "Information overload is real. Smart organization tools help people focus on actionable work.",
+    faqs: [
+      {
+        question: "Can I archive conversations?",
+        answer:
+          "Yes. Connect supports archiving conversations along with favorites, pins, and saved messages.",
+      },
+    ],
+    related: ["todos", "file-sharing", "activity"],
   },
 ];
 
@@ -650,10 +737,17 @@ export const featureDetailPages: Record<
 > = {
   messaging: {
     title: "Messaging",
-    headline: "Direct messages, groups, and threads that stay organized",
+    headline: "Direct messages, groups, threads, and rich collaboration",
     description:
-      "Connect conversations across one-to-one chats, group channels, threads, mentions, and rich message tools built for professional teams.",
-    featureIds: ["messaging", "threads", "groups", "rich-messages"],
+      "Connect conversations across DMs, groups, threads, broadcasts, activity, presence, and rich message tools built for professional teams.",
+    featureIds: [
+      "messaging",
+      "threads",
+      "broadcast",
+      "activity",
+      "availability",
+      "rich-messages",
+    ],
     mockupVariant: "messaging",
   },
   "voice-video": {
@@ -674,9 +768,9 @@ export const featureDetailPages: Record<
   },
   meetings: {
     title: "Meetings",
-    headline: "Schedule, invite, and manage meetings in Connect",
+    headline: "Schedule, invite, and meet with guests securely",
     description:
-      "Plan syncs with an in-app calendar, shareable links, RSVP tracking, and email invitations for external guests.",
+      "Plan syncs with an in-app calendar, shareable links, RSVP tracking, and external guest OTP join.",
     featureIds: ["meetings"],
     mockupVariant: "meetings",
   },
@@ -684,43 +778,47 @@ export const featureDetailPages: Record<
     title: "File Sharing",
     headline: "Share securely and find anything fast",
     description:
-      "Drag and drop files into conversations, preview them in-app, archive shared assets, and search with smart filters.",
+      "Drag and drop files into conversations, preview them in-app, and search with smart filters across the Files hub.",
     featureIds: ["file-sharing"],
     mockupVariant: "file-sharing",
   },
   productivity: {
     title: "Productivity",
-    headline: "Drafts, reminders, inbox tools, and a workspace beyond chat",
+    headline: "Drafts, reminders, to-dos, and a smarter inbox",
     description:
-      "Stay organized with drafts, scheduled messages, saved items, activity feeds, todos, themes, and Connect apps.",
-    featureIds: ["drafts", "smart-inbox", "workspace"],
+      "Stay organized with drafts, scheduled messages, Later reminders, to-dos, saved items, and pins.",
+    featureIds: ["drafts", "todos", "smart-inbox"],
     mockupVariant: "productivity",
   },
 };
 
 export const trustHighlights = [
   {
-    title: "Unified Communication",
+    title: "Chat that keeps context",
     description:
-      "Bring messaging, meetings, and updates into one connected workplace experience.",
+      "DMs, groups, and threads stay tied to the work—so the next person never starts from zero.",
     icon: "messages",
+    tag: "Messages",
   },
   {
-    title: "Real-Time Collaboration",
+    title: "Talk & decide live",
     description:
-      "Talk, share screens, react, and decide together without switching tools mid-conversation.",
+      "Jump into voice, video, or screen share without leaving the conversation mid-decision.",
     icon: "users",
+    tag: "Collaboration",
   },
   {
-    title: "Secure File Sharing",
+    title: "Files where work happens",
     description:
-      "Share documents in context and retrieve them later with search, filters, and previews.",
+      "Share decks and docs inside the chat, then find them later with search, filters, and previews.",
     icon: "shield",
+    tag: "Files",
   },
   {
-    title: "Seamless Meetings",
+    title: "Meetings in the same flow",
     description:
-      "Schedule meetings, manage RSVPs, and join Connect sessions from the same workspace.",
+      "Schedule, manage RSVPs, and join Connect sessions from the workspace your team already uses.",
     icon: "video",
+    tag: "Meetings",
   },
 ] as const;

@@ -1,19 +1,95 @@
+import Image from "next/image";
 import Link from "next/link";
 import { footerColumns } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { Container } from "@/components/ui/Container";
 
+const CERT_LOGO_BASE =
+  "https://empayro-assets.s3.ap-south-1.amazonaws.com/assets/ISO+Certificate+Logo";
+
+const certificationLogos = [
+  {
+    src: `${CERT_LOGO_BASE}/DPIIT.png`,
+    alt: "DPIIT Startup India logo with the State Emblem of India",
+  },
+  {
+    src: `${CERT_LOGO_BASE}/9001.png`,
+    alt: "ISO 9001:2015 quality management certification",
+  },
+  {
+    src: `${CERT_LOGO_BASE}/27001.png`,
+    alt: "ISO 27001 information security certification",
+  },
+  {
+    src: `${CERT_LOGO_BASE}/MakeInIndia.png`,
+    alt: "Make in India initiative logo",
+  },
+];
+
+const socialLinks = [
+  {
+    label: "Instagram",
+    url: "https://www.instagram.com/empayro/",
+    icon: (
+      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5Zm8.88 2.25a1.13 1.13 0 1 1 0 2.26 1.13 1.13 0 0 1 0-2.26ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" />
+      </svg>
+    ),
+  },
+  {
+    label: "Facebook",
+    url: "https://www.facebook.com/people/Empayro/61590485139980/",
+    icon: (
+      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46h1.6V4.95c-.28-.04-1.23-.12-2.34-.12-2.31 0-3.9 1.41-3.9 4v2.17H7.7v3h2.66v8h3.14Z" />
+      </svg>
+    ),
+  },
+  {
+    label: "X (Twitter)",
+    url: "https://x.com/empayro",
+    icon: (
+      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" />
+      </svg>
+    ),
+  },
+  {
+    label: "LinkedIn",
+    url: "https://www.linkedin.com/company/empayro",
+    icon: (
+      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+      </svg>
+    ),
+  },
+];
+
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-navy text-white">
+    <footer className="border-t border-white/10 bg-[#09090b] text-white">
       <Container className="section-shell !py-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-6">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <BrandLogo inverted />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
               {siteConfig.description}
             </p>
+
+            {/* Certifications */}
+            <div className="mt-6 flex w-full max-w-md flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/95 px-5 py-3 shadow-sm">
+              {certificationLogos.map((cert) => (
+                <Image
+                  key={cert.src}
+                  src={cert.src}
+                  alt={cert.alt}
+                  width={120}
+                  height={44}
+                  className="h-8 w-auto max-w-[100px] object-contain sm:h-10 sm:max-w-[120px]"
+                />
+              ))}
+            </div>
           </div>
 
           {footerColumns.map((column) => (
@@ -26,7 +102,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="focus-ring rounded text-sm text-white/70 transition hover:text-white"
+                      className="focus-ring rounded text-sm text-zinc-400 transition hover:text-white"
                     >
                       {link.label}
                     </Link>
@@ -37,11 +113,25 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-sm text-zinc-400 sm:flex-row">
           <p>
             © {siteConfig.copyrightYear} {siteConfig.brand}. All rights reserved.
           </p>
-          <p>Business communication and team collaboration platform.</p>
+
+          <div className="flex items-center gap-2.5">
+            {socialLinks.map((item) => (
+              <a
+                key={item.label}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={item.label}
+                className="focus-ring flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-300 transition-all duration-200 hover:-translate-y-0.5 hover:border-purple/50 hover:bg-white/10 hover:text-white"
+              >
+                {item.icon}
+              </a>
+            ))}
+          </div>
         </div>
       </Container>
     </footer>

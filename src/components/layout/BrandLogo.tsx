@@ -1,5 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import {
+  connectLogoUrl,
+  connectLogoWhiteUrl,
+} from "@/config/brandLogos";
 import { cn } from "@/lib/utils";
 
 export function BrandLogo({
@@ -9,26 +13,23 @@ export function BrandLogo({
   className?: string;
   inverted?: boolean;
 }) {
+  const src = inverted ? connectLogoWhiteUrl : connectLogoUrl;
+
   return (
     <Link
       href="/"
-      className={cn("focus-ring inline-flex items-center rounded-lg", className)}
+      className={cn(
+        "focus-ring inline-flex min-w-0 items-center rounded-lg",
+        className,
+      )}
       aria-label="Connect home"
     >
       <Image
-        src="/images/connect-logo.png"
+        src={src}
         alt="Connect"
-        width={140}
-        height={36}
-        className={cn("hidden h-8 w-auto sm:block", inverted && "brightness-0 invert")}
-        priority
-      />
-      <Image
-        src="/images/connect-mark.png"
-        alt="Connect"
-        width={32}
-        height={24}
-        className={cn("h-7 w-auto sm:hidden", inverted && "brightness-0 invert")}
+        width={220}
+        height={56}
+        className="h-8 w-auto max-w-[10rem] object-contain object-left sm:h-10 sm:max-w-[12rem] md:h-12 md:max-w-none lg:h-14"
         priority
       />
     </Link>

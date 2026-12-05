@@ -60,7 +60,7 @@ export default function FeaturesPage() {
         <Container>
           <Reveal>
             <h2 className="heading-display text-3xl font-bold text-navy">
-              All 12 Connect capabilities
+              All 14 Connect capabilities
             </h2>
           </Reveal>
           <Stagger className="mt-8 grid gap-4 md:grid-cols-2">

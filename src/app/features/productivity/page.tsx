@@ -5,7 +5,7 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Productivity Features",
   description:
-    "Drafts, scheduled messages, reminders, smart inbox tools, and a Connect workspace beyond chat for workplace productivity.",
+    "Drafts, scheduled messages, Later reminders, to-dos, saved items, and smart inbox tools in EMPAYRO Connect.",
   path: "/features/productivity",
 });
 

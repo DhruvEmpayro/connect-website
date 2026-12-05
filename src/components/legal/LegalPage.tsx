@@ -14,16 +14,18 @@ export function LegalPage({
 }: {
   title: string;
   intro: string;
-  notice: string;
+  notice?: string;
   sections: LegalSection[];
 }) {
   return (
     <section className="section-shell">
       <Container className="max-w-3xl">
-        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          {notice}
-        </p>
-        <h1 className="heading-display mt-6 text-4xl font-bold text-navy">{title}</h1>
+        {notice ? (
+          <p className="mb-6 rounded-xl border border-orange-200 bg-orange-50/70 px-4 py-3 text-sm text-navy">
+            {notice}
+          </p>
+        ) : null}
+        <h1 className="heading-display text-4xl font-bold text-navy">{title}</h1>
         <p className="mt-4 text-base leading-relaxed text-muted">{intro}</p>
         <div className="mt-10 space-y-8">
           {sections.map((section) => (

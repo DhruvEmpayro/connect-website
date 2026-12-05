@@ -51,7 +51,7 @@ export function FeatureDetailView({ slug }: { slug: FeatureDetailSlug }) {
               {page.description}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <MagneticButton href="/request-demo">Request a Demo</MagneticButton>
+              <MagneticButton href="/contact">Request a Demo</MagneticButton>
               <MagneticButton href="/features" variant="light">
                 All features
               </MagneticButton>

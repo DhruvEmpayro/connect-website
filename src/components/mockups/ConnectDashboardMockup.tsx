@@ -24,7 +24,7 @@ type Variant =
 
 const conversations = [
   { name: "Product Launch", preview: "Deck looks ready for review", time: "2m", unread: 3, online: true },
-  { name: "Ava Chen", preview: "Can we hop on a quick call?", time: "8m", unread: 0, online: true },
+  { name: "Priya Sharma", preview: "Can we hop on a quick call?", time: "8m", unread: 0, online: true },
   { name: "Support Desk", preview: "Ticket #4821 updated", time: "21m", unread: 1, online: false },
   { name: "Design Crit", preview: "Pinned: brand guidelines", time: "1h", unread: 0, online: true },
 ];
@@ -32,7 +32,7 @@ const conversations = [
 const messages = [
   {
     from: "them",
-    name: "Jordan",
+    name: "Arjun",
     text: "Sharing the latest launch checklist in this channel.",
   },
   {
@@ -42,7 +42,7 @@ const messages = [
   },
   {
     from: "them",
-    name: "Jordan",
+    name: "Arjun",
     text: "Also dropped the updated media kit in Files.",
   },
 ];
@@ -159,19 +159,31 @@ export function ConnectDashboardMockup({
             </p>
             <div className="space-y-1">
               {["Home", "Messages", "Meetings", "Files", "Activity"].map(
-                (item, index) => (
-                  <div
-                    key={item}
-                    className={cn(
-                      "rounded-lg px-2.5 py-2 text-xs font-medium",
-                      index === 1
-                        ? "bg-primary text-white"
-                        : "text-navy/80 hover:bg-white",
-                    )}
-                  >
-                    {item}
-                  </div>
-                ),
+                (item) => {
+                  const activeNav =
+                    (variant === "messaging" && item === "Messages") ||
+                    ((variant === "voice-video" ||
+                      variant === "group-calls" ||
+                      variant === "meetings") &&
+                      item === "Meetings") ||
+                    ((variant === "file-sharing" ||
+                      variant === "productivity") &&
+                      item === "Files") ||
+                    (variant === "home" && item === "Messages");
+                  return (
+                    <div
+                      key={item}
+                      className={cn(
+                        "rounded-lg px-2.5 py-2 text-xs font-medium",
+                        activeNav
+                          ? "bg-primary text-white"
+                          : "text-navy/80 hover:bg-white",
+                      )}
+                    >
+                      {item}
+                    </div>
+                  );
+                },
               )}
             </div>
             <div className="mt-6 px-2">
@@ -179,7 +191,7 @@ export function ConnectDashboardMockup({
                 Online
               </p>
               <div className="mt-2 space-y-2">
-                {["Ava Chen", "Jordan Lee", "Sam Ortiz"].map((name) => (
+                {["Priya Sharma", "Arjun Patel", "Rohan Mehta"].map((name) => (
                   <div key={name} className="flex items-center gap-2 text-xs text-navy">
                     <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-secondary/40 text-[10px] font-bold">
                       {name

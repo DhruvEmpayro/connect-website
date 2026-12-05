@@ -4,7 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Terms & Conditions",
   description:
-    "Review the EMPAYRO Connect terms and conditions structure covering account responsibilities, acceptable use, intellectual property, and service terms.",
+    "Review the EMPAYRO Connect Terms & Conditions covering workspace accounts, acceptable use, plan tiers, intellectual property, and service terms.",
   path: "/terms-and-conditions",
 });
 
@@ -12,73 +12,60 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms & Conditions"
-      intro="These terms describe the intended structure for using EMPAYRO Connect websites and services. They are a professional draft outline and require legal review before publication."
-      notice="Legal review required before publication. This document is not final contractual language."
+      intro="These Terms & Conditions govern access to the EMPAYRO Connect website and workplace communication platform (operated by EMPAYRO - By Exalron)."
       sections={[
         {
           title: "Acceptance of terms",
           paragraphs: [
-            "By accessing the EMPAYRO Connect website or using Connect services, you agree to comply with applicable terms once they are formally published and accepted.",
+            "By accessing the EMPAYRO Connect website or using Connect across web, desktop, or mobile applications, you agree to these Terms & Conditions and your organization’s applicable workspace agreement.",
           ],
         },
         {
-          title: "Account responsibilities",
+          title: "Accounts & organization administration",
           paragraphs: [
-            "Users are responsible for maintaining accurate account information, safeguarding credentials, and using Connect in accordance with their organization’s policies.",
+            "Connect accounts are provisioned and governed by your organization. Users are responsible for safeguarding login credentials and complying with company-configured permissions, including platform access controls (web, desktop, mobile) and group participation rules.",
           ],
         },
         {
-          title: "User conduct",
+          title: "Acceptable use",
           paragraphs: [
-            "Users must not misuse the platform, attempt unauthorized access, disrupt services, or share unlawful or harmful content through Connect.",
+            "You must not misuse Connect, attempt unauthorized access to other tenant workspaces, disrupt real-time messaging or calling infrastructure, or transmit unlawful, abusive, or infringing content.",
           ],
         },
         {
-          title: "Platform usage",
+          title: "Plan tiers & feature availability",
           paragraphs: [
-            "Connect is provided for professional business communication and collaboration. Feature availability may vary by packaging and deployment.",
+            "Connect features are provided according to your organization’s active EMPAYRO Business plan tier (Connect, Connect Pro, or Connect AI) and any custom feature entitlements configured by your organization owner.",
           ],
         },
         {
           title: "Intellectual property",
           paragraphs: [
-            "EMPAYRO branding, product design, and site content remain the property of EMPAYRO or its licensors. Users retain rights to their own content subject to service agreements.",
+            "EMPAYRO Connect branding, software, interfaces, and website content remain the intellectual property of EMPAYRO - By Exalron. Customer organizations retain ownership of all messages, files, and content created within their workspace.",
           ],
         },
         {
-          title: "Subscription terms",
+          title: "External guests & meetings",
           paragraphs: [
-            "Commercial packaging, billing, renewals, and cancellations are governed by executed sales agreements or published subscription terms when available.",
+            "When an organization invites external guests to scheduled Connect meetings, guests must verify their identity via email OTP and comply with host controls and acceptable use requirements during the session.",
           ],
         },
         {
-          title: "Service availability",
+          title: "Service availability & updates",
           paragraphs: [
-            "We aim to keep Connect reliable, but uninterrupted availability is not guaranteed. Maintenance windows and incident handling should be described in formal service terms.",
+            "We work to keep Connect fast and reliable, though scheduled maintenance or upstream infrastructure events may occasionally affect availability. We may update platform features and these terms as Connect evolves.",
           ],
         },
         {
-          title: "Termination",
+          title: "Suspension & termination",
           paragraphs: [
-            "Access may be suspended or terminated for violations of terms, non-payment under commercial agreements, or other lawful reasons defined in the final contract.",
-          ],
-        },
-        {
-          title: "Limitation of liability",
-          paragraphs: [
-            "Liability limitations and disclaimers must be drafted by counsel. This outline does not create enforceable liability caps.",
-          ],
-        },
-        {
-          title: "Changes to terms",
-          paragraphs: [
-            "Updated terms may be published as Connect and related services evolve. Continued use after notice may constitute acceptance under the final published terms.",
+            "Organization administrators may restrict or revoke employee access at any time. EMPAYRO may suspend accounts that violate these terms or fail to maintain active commercial subscription standing.",
           ],
         },
         {
           title: "Contact information",
           paragraphs: [
-            "For questions about these terms, use the Contact Us form until an official legal contact channel is published.",
+            "For questions regarding these Terms & Conditions or commercial agreements, please email sales@empayro.com or reach out via our Contact Us page.",
           ],
         },
       ]}

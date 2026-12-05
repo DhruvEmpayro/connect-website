@@ -7,40 +7,40 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Security",
   description:
-    "Learn how EMPAYRO Connect approaches secure communication, access control, authentication, file security, and privacy-minded practices.",
+    "Learn how EMPAYRO Connect protects workplace communication with multi-tenant database isolation, tenant-bound authentication, platform access controls, and AWS S3 / LiveKit infrastructure.",
   path: "/security",
 });
 
 const topics = [
   {
-    title: "Secure communication",
+    title: "Multi-tenant database isolation",
     description:
-      "Connect is designed to keep workplace conversations inside a controlled business environment rather than scattered across consumer chat tools.",
+      "Every organization’s Connect messages, channels, call logs, meetings, and tasks are stored in its own isolated tenant database—preventing cross-company data access.",
   },
   {
-    title: "Access control",
+    title: "Tenant-bound authentication",
     description:
-      "Role-aware collaboration patterns help teams manage who can participate in groups and conversations as permissions are configured.",
+      "Access requires an authenticated Empayro Connect session bound to your organization tenant. External meeting guests verify their identity via email OTP before joining.",
   },
   {
-    title: "Data protection practices",
+    title: "Platform & employee access control",
     description:
-      "We prioritize careful handling of communication and file data. Specific certifications are listed only when independently verified.",
+      "Administrators can allow or restrict employee Connect access across web, desktop, and mobile platforms, as well as manage group membership and broadcast permissions.",
   },
   {
-    title: "Authentication",
+    title: "Org governance & retention controls",
     description:
-      "Account access is intended to protect workplace conversations and shared assets through authenticated product experiences.",
+      "Organizations can configure message edit/delete time windows (0.5 to 24 hours), read-receipt policies, view-once media expiration, and automated chat history retention.",
   },
   {
-    title: "File security",
+    title: "Encrypted media & file infrastructure",
     description:
-      "Shared files stay connected to conversation context with archive and search capabilities that help teams retrieve work responsibly.",
+      "Shared files and media attachments are stored using AWS S3, while live voice and video calls run over encrypted WebRTC media rooms powered by LiveKit.",
   },
   {
-    title: "Privacy principles",
+    title: "Mobile Chat Lock (Connect Pro & AI)",
     description:
-      "This page avoids unverified claims such as ISO 27001, SOC 2, or end-to-end encryption unless those statements are confirmed.",
+      "On iOS and Android apps, users on Connect Pro and Connect AI can lock sensitive conversations behind their device PIN or biometric authentication.",
   },
 ];
 
@@ -54,9 +54,9 @@ export default function SecurityPage() {
               Security-minded workplace communication
             </h1>
             <p className="mt-5 text-lg text-muted">
-              EMPAYRO Connect is built for professional collaboration. This page
-              describes our security principles without overstating unverified
-              certifications or technical guarantees.
+              EMPAYRO Connect is built to keep company conversations, calls, and
+              files inside a tenant-isolated, admin-governed workspace—not
+              scattered across personal messaging apps.
             </p>
           </Reveal>
         </Container>
@@ -77,15 +77,21 @@ export default function SecurityPage() {
             ))}
           </Stagger>
           <Reveal className="mt-10">
-            <Card className="border-amber-200 bg-amber-50 p-5">
-              <h2 className="text-base font-semibold text-amber-950">
-                Responsible security practices
+            <Card className="border-orange-200 bg-orange-50/70 p-5">
+              <h2 className="text-base font-semibold text-navy">
+                Enterprise security &amp; compliance inquiries
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-amber-900">
-                Claims about encryption standards, compliance frameworks, and
-                audit certifications require verification before publication.
-                Contact the team if you need a current security questionnaire or
-                commercial security discussion.
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                EMPAYRO operates under DPIIT recognition and ISO 9001:2015 / ISO
+                27001 standards. For security questionnaires or enterprise rollout
+                reviews, contact{" "}
+                <a
+                  href="mailto:sales@empayro.com"
+                  className="font-semibold text-orange-600 underline-offset-2 hover:underline"
+                >
+                  sales@empayro.com
+                </a>
+                .
               </p>
             </Card>
           </Reveal>
@@ -94,7 +100,7 @@ export default function SecurityPage() {
 
       <CTASection
         title="Have security questions for your rollout?"
-        description="Contact sales or request a demo to discuss how Connect fits your organization’s communication requirements."
+        description="Contact our team to discuss how EMPAYRO Connect fits your organization’s communication and governance requirements."
       />
     </>
   );

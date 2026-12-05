@@ -32,83 +32,83 @@ export const faqItems: FaqItem[] = [
     category: "General",
     question: "What is EMPAYRO Connect?",
     answer:
-      "EMPAYRO Connect is a professional business communication and team collaboration platform that brings messaging, voice and video meetings, file sharing, and workplace productivity tools into one connected workspace.",
+      "EMPAYRO Connect is a workplace communication and collaboration platform built for organizations—uniting direct and group messaging, threads, voice and video calls, scheduled meetings, shared files, drafts, tasks, and reminders in one workspace.",
   },
   {
     id: "who-is-it-for",
     category: "General",
     question: "Who is Connect designed for?",
     answer:
-      "Connect is built for organizations that need reliable workplace messaging, meetings, and collaboration without stitching together disconnected consumer chat tools.",
+      "Connect is built for companies and teams using EMPAYRO who want business conversations, calls, meetings, and shared files inside a company-controlled workspace across web, desktop, and mobile (iOS and Android).",
   },
   {
     id: "dm-groups",
     category: "Messaging",
-    question: "Does Connect support direct messages and group channels?",
+    question: "Does Connect support direct messages, groups, and polls?",
     answer:
-      "Yes. Teams can communicate through one-to-one messaging and group channels with typing indicators and live online/offline status.",
+      "Yes. Teams can message one-to-one or in group channels with live online/away status, typing indicators, emoji reactions, @mentions, polls, and organization broadcasts.",
   },
   {
     id: "threads",
     category: "Messaging",
-    question: "Can conversations stay organized with threads?",
+    question: "Can conversations stay organized with threads and scheduling?",
     answer:
-      "Yes. Inline message threads, unread badges, and @mentions help keep topic-based discussions organized.",
+      "Yes. Inline message threads keep replies organized, while drafts, scheduled messages, message reminders, and AI chat rephrase (Connect AI) help teams communicate clearly.",
   },
   {
     id: "voice-video",
     category: "Voice & Video",
     question: "Can I start voice or video calls from chat?",
     answer:
-      "Yes. Direct Voice & Video Connect supports one-to-one audio and video calls with screen sharing, in-call chat, file sharing during calls, and noise suppression.",
+      "Yes. 1-to-1 voice calls are included in Connect, while 1-to-1 video calls, screen sharing, and group voice calls are available in Connect Pro and Connect AI. Calls run over LiveKit real-time media rooms with in-call chat and file sharing.",
   },
   {
     id: "group-calls",
     category: "Voice & Video",
-    question: "Are multi-user group calls available?",
+    question: "Are multi-user group video calls available?",
     answer:
-      "Yes. Group Connect Calls support multi-user sessions, simultaneous screen sharing, live reactions, and participant controls.",
+      "Yes. Group video calls and group meetings are included in Connect AI, supporting multi-participant video sessions, screen sharing, and host controls.",
   },
   {
     id: "schedule-meetings",
     category: "Meetings",
-    question: "How does meeting scheduling work?",
+    question: "How does meeting scheduling and guest access work?",
     answer:
-      "Connect includes in-app calendar scheduling, meeting links, RSVP management, and external guest invitations through email.",
+      "Connect supports 1-to-1 meetings (Connect Pro+) and group meetings (Connect AI) with in-app scheduling, RSVP tracking, and external guest email invitations verified via one-time passcode (OTP).",
   },
   {
     id: "file-share",
     category: "File Sharing",
     question: "How do teams share and find files?",
     answer:
-      "Teams can drag and drop files into conversations, preview them in-app, archive shared assets, and search with full-text plus user, date, and media filters.",
+      "Teams can share documents, images, audio, and video files (Connect Pro+) directly inside conversations. Files are stored securely via AWS S3 and can be previewed in-app or found using search and filters.",
   },
   {
     id: "security-practices",
     category: "Security",
-    question: "How does Connect approach security?",
+    question: "How does Connect isolate and protect company data?",
     answer:
-      "Connect is designed around secure communication practices, access control, authentication, and careful handling of shared files. Specific certifications are only claimed when independently verified.",
+      "Each organization’s Connect data is stored in an isolated tenant database with tenant-bound authentication. Admins can manage platform access (web, desktop, mobile), message edit/delete windows (0.5–24 hours), read receipts, and view-once media expiry. Mobile Chat Lock (PIN/biometric) is also available on Connect Pro and Connect AI.",
   },
   {
     id: "pricing-placeholders",
     category: "Pricing",
-    question: "Where can I find current pricing?",
+    question: "What plans are available for EMPAYRO Connect?",
     answer:
-      "Plan structure is available on the Pricing page. Exact subscription amounts are configurable placeholders until official commercial packaging is published. Contact sales for current terms.",
+      "Connect is offered in three tiers—Connect, Connect Pro, and Connect AI—with full feature comparison on the Pricing page. Company owners can also customize plan access in Empayro Business, or contact sales@empayro.com for commercial terms.",
   },
   {
     id: "demo",
     category: "Account & Support",
-    question: "How can I request a demo?",
+    question: "How can I request a demo or walkthrough?",
     answer:
-      "Use the Request a Demo page to share your details and preferred timing. Our team can follow up to schedule a walkthrough.",
+      "Use the Contact Us page or email sales@empayro.com with your team details, and our team will schedule a personalized Connect walkthrough.",
   },
   {
     id: "support-contact",
     category: "Account & Support",
     question: "How do I contact the team?",
     answer:
-      "Use the Contact Us form for product questions, sales conversations, or general inquiries. Phone numbers and office addresses are published only when officially available.",
+      "You can reach us anytime through the Contact Us form or by emailing sales@empayro.com for product questions, onboarding, or enterprise inquiries.",
   },
 ];

@@ -3,86 +3,43 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  Bell,
   FileText,
   Hash,
-  MessageCircle,
   MoreHorizontal,
   Paperclip,
   Phone,
   Search,
   Send,
   Smile,
-  Users,
   Video,
 } from "lucide-react";
 import { EASE } from "@/components/motion/tokens";
+import { MockupSidebar } from "@/components/mockups/MockupSidebar";
+import {
+  DMS,
+  GROUPS,
+  initials,
+  type DemoMessage,
+} from "@/components/mockups/connectMockupData";
 import { cn } from "@/lib/utils";
-
-const DMS = [
-  { id: "ava", name: "Ava Chen", preview: "Can we hop on a quick call?", online: true, unread: 2 },
-  { id: "jordan", name: "Jordan Lee", preview: "Shared the launch checklist", online: true, unread: 0 },
-  { id: "support", name: "Support Desk", preview: "Ticket #4821 updated", online: false, unread: 1 },
-];
-
-const GROUPS = [
-  { id: "launch", name: "Product Launch", preview: "Meeting in 15 min", online: true, unread: 3 },
-  { id: "design", name: "Design Crit", preview: "Pinned: brand guidelines", online: true, unread: 0 },
-];
-
-const DEMO = [
-  { side: "left", name: "Ava Chen", text: "Morning! Ready for the launch sync?" },
-  { side: "right", name: "You", text: "Yes — I’ll share the updated messaging board." },
-  { side: "left", name: "Ava Chen", text: "Perfect. Dropping the media kit in Files now." },
-  { side: "right", name: "You", text: "Got it. Starting a Connect call in 2 minutes." },
-];
-
-function FloatingChip({
-  children,
-  className,
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      className={cn(
-        "absolute z-20 rounded-2xl border border-white/70 bg-white/95 px-3 py-2 text-xs font-semibold text-navy shadow-[var(--shadow-lift)] backdrop-blur",
-        className,
-      )}
-      initial={reduce ? false : { opacity: 0, y: 18, scale: 0.9 }}
-      animate={
-        reduce
-          ? { opacity: 1 }
-          : { opacity: 1, y: [0, -10, 0], scale: 1 }
-      }
-      transition={{
-        opacity: { duration: 0.6, delay },
-        y: { duration: 4.8, repeat: Infinity, ease: "easeInOut", delay },
-        scale: { duration: 0.6, delay },
-      }}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 export function InteractiveConnectMockup() {
   const reduce = useReducedMotion();
   const [tab, setTab] = useState<"DMs" | "Groups">("DMs");
-  const [selected, setSelected] = useState("ava");
-  const [messages, setMessages] = useState<typeof DEMO>([]);
+  const [selected, setSelected] = useState("priya");
+  const [messages, setMessages] = useState<DemoMessage[]>([]);
   const [typing, setTyping] = useState(false);
   const [draft, setDraft] = useState("");
   const timers = useRef<number[]>([]);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
+
   const list = tab === "DMs" ? DMS : GROUPS;
+  const active = list.find((item) => item.id === selected) ?? list[0];
 
   useEffect(() => {
+    const threadMessages = active.messages;
     if (reduce) {
-      setMessages(DEMO);
+      setMessages([...threadMessages]);
       return;
     }
 
@@ -96,9 +53,9 @@ export function InteractiveConnectMockup() {
       clear();
       setMessages([]);
       setTyping(false);
-      DEMO.forEach((message, index) => {
+      threadMessages.forEach((message, index) => {
         const showTyping = message.side === "left";
-        const base = 700 + index * 1400;
+        const base = 450 + index * 1150;
         if (showTyping) {
           timers.current.push(
             window.setTimeout(() => {
@@ -111,13 +68,13 @@ export function InteractiveConnectMockup() {
             if (cancelled) return;
             setTyping(false);
             setMessages((prev) => [...prev, message]);
-          }, base + (showTyping ? 700 : 0)),
+          }, base + (showTyping ? 550 : 0)),
         );
       });
       timers.current.push(
         window.setTimeout(() => {
           if (!cancelled) play();
-        }, 700 + DEMO.length * 1400 + 2600),
+        }, 450 + threadMessages.length * 1150 + 3400),
       );
     };
 
@@ -126,187 +83,214 @@ export function InteractiveConnectMockup() {
       cancelled = true;
       clear();
     };
-  }, [reduce]);
+  }, [active, reduce]);
+
+  useEffect(() => {
+    const el = messagesContainerRef.current;
+    if (!el) return;
+    el.scrollTop = el.scrollHeight;
+  }, [messages, typing]);
 
   const sendDraft = () => {
     const value = draft.trim();
     if (!value) return;
     setMessages((prev) => [
       ...prev,
-      { side: "right", name: "You", text: value },
+      { side: "right", name: "You", time: "Just now", text: value },
     ]);
     setDraft("");
   };
 
   return (
     <div className="relative mx-auto w-full max-w-5xl [perspective:1400px]">
-      <FloatingChip className="-left-1 top-10 sm:left-2" delay={0.2}>
-        <span className="inline-flex items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <Bell className="h-3.5 w-3.5" />
-          </span>
-          New message
-        </span>
-      </FloatingChip>
-      <FloatingChip className="right-0 top-20 sm:-right-1" delay={0.7}>
-        <span className="inline-flex items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal/15 text-teal">
-            <Video className="h-3.5 w-3.5" />
-          </span>
-          Incoming video call
-        </span>
-      </FloatingChip>
-      <FloatingChip className="bottom-16 left-2 sm:left-8" delay={1.1}>
-        <span className="inline-flex items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-purple/15 text-purple">
-            <Phone className="h-3.5 w-3.5" />
-          </span>
-          Meeting in 15 min
-        </span>
-      </FloatingChip>
-      <FloatingChip className="right-3 bottom-8 sm:right-8" delay={1.5}>
-        <span className="inline-flex items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-secondary/30 text-navy">
-            <FileText className="h-3.5 w-3.5" />
-          </span>
-          Shared document
-        </span>
-      </FloatingChip>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-8 -bottom-6 top-12 rounded-[2rem] bg-gradient-to-br from-orange-500/15 via-amber-400/10 to-transparent blur-3xl"
+      />
 
       <motion.div
-        className="relative overflow-hidden rounded-[1.6rem] border border-border bg-white shadow-[0_30px_80px_-28px_rgba(15,39,71,0.22)]"
-        whileHover={reduce ? undefined : { rotateX: 1.5, rotateY: -2 }}
-        transition={{ type: "spring", stiffness: 180, damping: 18 }}
+        className="relative overflow-hidden rounded-[1.75rem] border border-border/90 bg-surface shadow-[0_36px_90px_-30px_rgba(9,9,11,0.28)] ring-1 ring-black/[0.04]"
+        whileHover={reduce ? undefined : { rotateX: 1, rotateY: -1.5 }}
+        transition={{ type: "spring", stiffness: 180, damping: 20 }}
         style={{ transformStyle: "preserve-3d" }}
       >
-        <div className="flex items-center gap-2 border-b border-border bg-slate-50/90 px-4 py-3">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
-          <div className="ml-3 flex flex-1 items-center gap-2 rounded-lg border border-border bg-white px-3 py-1.5 text-xs text-muted">
-            <Search className="h-3.5 w-3.5" />
-            Search conversations, files, and people
+        {/* Top Window Bar */}
+        <div className="flex items-center gap-3 border-b border-border bg-gradient-to-b from-secondary/35 to-surface px-4 py-3">
+          <div className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
+          </div>
+
+          <div className="flex flex-1 items-center gap-2 rounded-full border border-border/80 bg-surface px-3.5 py-1.5 text-xs text-muted shadow-xs">
+            <Search className="h-3.5 w-3.5 text-orange-500" />
+            <span className="truncate">Search conversations, files, and teammates...</span>
+            <kbd className="ml-auto hidden rounded-md border border-border bg-secondary/50 px-1.5 py-0.5 text-[10px] font-medium text-muted sm:inline">
+              ⌘K
+            </kbd>
           </div>
         </div>
 
-        <div className="grid min-h-[24rem] grid-cols-1 md:grid-cols-[15rem_minmax(0,1fr)]">
-          <aside className="border-r border-border bg-[#FAFAFA] p-3">
-            <div className="mb-3 flex gap-1 rounded-xl bg-white p-1 shadow-sm">
-              {(["DMs", "Groups"] as const).map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  onClick={() => {
-                    setTab(item);
-                    setSelected(item === "DMs" ? "ava" : "launch");
-                  }}
-                  className={cn(
-                    "flex flex-1 items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold transition",
-                    tab === item
-                      ? "bg-primary text-white"
-                      : "text-navy hover:bg-primary/5",
-                  )}
-                >
-                  {item === "DMs" ? (
-                    <MessageCircle className="h-3.5 w-3.5" />
-                  ) : (
-                    <Users className="h-3.5 w-3.5" />
-                  )}
-                  {item}
-                </button>
-              ))}
-            </div>
-            <div className="space-y-1.5">
-              {list.map((chat) => (
-                <button
-                  key={chat.id}
-                  type="button"
-                  onClick={() => setSelected(chat.id)}
-                  className={cn(
-                    "flex w-full items-start gap-2 rounded-xl px-2.5 py-2 text-left transition",
-                    selected === chat.id ? "bg-primary/10" : "hover:bg-white",
-                  )}
-                >
-                  <span className="relative mt-0.5 flex h-8 w-8 items-center justify-center rounded-full bg-secondary/35 text-[10px] font-bold text-navy">
-                    {chat.name
-                      .split(" ")
-                      .map((part) => part[0])
-                      .join("")
-                      .slice(0, 2)}
-                    {chat.online ? (
-                      <span className="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
-                    ) : null}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-center justify-between gap-2">
-                      <span className="truncate text-xs font-semibold text-navy">
-                        {chat.name}
-                      </span>
-                      {chat.unread ? (
-                        <span className="rounded-full bg-primary px-1.5 text-[10px] font-bold text-white">
-                          {chat.unread}
-                        </span>
+        {/* Main Workspace Split */}
+        <div className="grid h-[29.5rem] grid-cols-1 overflow-hidden md:h-[30.5rem] md:grid-cols-[16.5rem_minmax(0,1fr)]">
+          <MockupSidebar
+            tab={tab}
+            list={list}
+            selected={selected}
+            onTabChange={(next) => {
+              setTab(next);
+              setSelected(next === "DMs" ? "priya" : "launch");
+            }}
+            onSelect={setSelected}
+          />
+
+          <div className="flex min-h-0 min-w-0 flex-col bg-surface">
+            {/* Active Chat Header */}
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-amber-500 text-xs font-bold text-white shadow-xs">
+                  {initials(active.name)}
+                  {active.online ? (
+                    <span className="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
+                  ) : null}
+                </span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="flex items-center gap-1 text-sm font-bold text-navy">
+                      {tab === "Groups" ? (
+                        <Hash className="h-3.5 w-3.5 text-orange-500" />
                       ) : null}
+                      {active.name}
+                    </p>
+                    <span className="hidden rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-semibold text-orange-600 sm:inline-block">
+                      {active.topic}
                     </span>
-                    <span className="mt-0.5 block truncate text-[11px] text-muted">
-                      {chat.preview}
-                    </span>
-                  </span>
-                </button>
-              ))}
-            </div>
-          </aside>
-
-          <div className="flex min-w-0 flex-col">
-            <div className="flex items-center justify-between border-b border-border px-4 py-3">
-              <div>
-                <p className="flex items-center gap-1.5 text-sm font-semibold text-navy">
-                  {tab === "Groups" ? <Hash className="h-3.5 w-3.5 text-primary" /> : null}
-                  {list.find((item) => item.id === selected)?.name}
-                </p>
-                <p className="text-[11px] text-muted">Live Connect conversation</p>
+                  </div>
+                  <p className="truncate text-[11px] text-muted">
+                    {active.role}
+                  </p>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-primary">
-                <Phone className="h-4 w-4" />
-                <Video className="h-4 w-4" />
-                <MoreHorizontal className="h-4 w-4 text-muted" />
-              </div>
-            </div>
 
-            <div className="flex-1 space-y-3 overflow-hidden px-4 py-4">
-              <AnimatePresence initial={false}>
-                {messages.map((message, index) => (
-                  <motion.div
-                    key={`${message.text}-${index}`}
-                    initial={reduce ? false : { opacity: 0, y: 16, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{ duration: 0.35, ease: EASE }}
-                    className={cn(
-                      "max-w-[85%] rounded-2xl px-3 py-2 text-xs leading-relaxed",
-                      message.side === "right"
-                        ? "ml-auto bg-primary text-white"
-                        : "bg-slate-100 text-navy",
-                    )}
+              <div className="flex shrink-0 items-center gap-1">
+                {[Phone, Video, MoreHorizontal].map((Icon, index) => (
+                  <button
+                    key={Icon.displayName ?? index}
+                    type="button"
+                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl text-navy/70 transition hover:bg-orange-50 hover:text-orange-600"
+                    tabIndex={-1}
+                    aria-hidden
                   >
-                    {message.side === "left" ? (
-                      <p className="mb-1 text-[10px] font-semibold opacity-70">
-                        {message.name}
-                      </p>
-                    ) : null}
-                    {message.text}
-                  </motion.div>
+                    <Icon className="h-4 w-4" />
+                  </button>
                 ))}
+              </div>
+            </div>
+
+            {/* Messages Thread */}
+            <div
+              ref={messagesContainerRef}
+              className="connect-mockup-scroll relative min-h-0 flex-1 space-y-2.5 overflow-y-auto overscroll-contain bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-secondary)_25%,transparent)_0%,transparent_45%)] px-4 py-3"
+            >
+              <div className="mb-1 flex justify-center">
+                <span className="rounded-full border border-border/60 bg-white px-3 py-0.5 text-[10px] font-semibold text-muted shadow-2xs">
+                  Today · {active.topic}
+                </span>
+              </div>
+
+              <AnimatePresence initial={false}>
+                {messages.map((message, index) => {
+                  const isRight = message.side === "right";
+                  return (
+                    <motion.div
+                      key={`${active.id}-${message.text}-${index}`}
+                      initial={reduce ? false : { opacity: 0, y: 12, scale: 0.97 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{ duration: 0.3, ease: EASE }}
+                      className={cn(
+                        "flex flex-col gap-1.5",
+                        isRight ? "items-end" : "items-start",
+                      )}
+                    >
+                      <div
+                        className={cn(
+                          "w-fit max-w-[78%] rounded-2xl px-4 py-2 text-xs leading-relaxed shadow-xs sm:max-w-[72%]",
+                          isRight
+                            ? "rounded-br-sm bg-zinc-900 text-white"
+                            : "rounded-bl-sm border border-border/80 bg-white text-navy",
+                        )}
+                      >
+                        {!isRight ? (
+                          <p className="mb-0.5 text-[10px] font-bold text-orange-600">
+                            {message.name}
+                          </p>
+                        ) : null}
+                        <p>{message.text}</p>
+                        <div
+                          className={cn(
+                            "mt-1 flex items-center justify-end gap-1.5 text-[9px] leading-none",
+                            isRight ? "text-zinc-400" : "text-muted",
+                          )}
+                        >
+                          <span>{message.time}</span>
+                          {isRight ? (
+                            <svg
+                              viewBox="0 0 18 12"
+                              fill="none"
+                              className="h-3 w-4 shrink-0 text-orange-400"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M1.5 6.5L4.5 9.5L10.5 2.5"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                              <path
+                                d="M6.5 6.5L9.5 9.5L16.5 2.5"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          ) : null}
+                        </div>
+                      </div>
+
+                      {message.file ? (
+                        <div className="w-fit max-w-[82%] rounded-2xl rounded-bl-sm border border-orange-200/80 bg-white p-2 shadow-xs">
+                          <div className="flex items-center gap-2.5 rounded-xl bg-orange-50/70 px-3 py-2">
+                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-500 text-white">
+                              <FileText className="h-4 w-4" />
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block truncate text-[11px] font-bold text-navy">
+                                {message.file.name}
+                              </span>
+                              <span className="text-[10px] text-muted">
+                                {message.file.meta}
+                              </span>
+                            </span>
+                          </div>
+                        </div>
+                      ) : null}
+                    </motion.div>
+                  );
+                })}
               </AnimatePresence>
+
               {typing ? (
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="inline-flex items-center gap-1 rounded-2xl bg-slate-100 px-3 py-2"
+                  className="inline-flex items-center gap-1 rounded-2xl rounded-bl-sm border border-border/80 bg-white px-3 py-2.5 shadow-xs"
                 >
                   {[0, 1, 2].map((dot) => (
                     <motion.span
                       key={dot}
-                      className="h-1.5 w-1.5 rounded-full bg-slate-400"
+                      className="h-1.5 w-1.5 rounded-full bg-orange-500/70"
                       animate={{ y: [0, -3, 0] }}
                       transition={{
                         duration: 0.6,
@@ -319,23 +303,24 @@ export function InteractiveConnectMockup() {
               ) : null}
             </div>
 
-            <div className="border-t border-border px-4 py-3">
-              <div className="flex items-center gap-2 rounded-xl border border-border bg-slate-50 px-3 py-2">
-                <Smile className="h-4 w-4 text-muted" />
+            {/* Bottom Message Input Bar */}
+            <div className="shrink-0 border-t border-border bg-surface px-4 py-3">
+              <div className="flex items-center gap-2 rounded-2xl border border-border bg-zinc-50/80 px-3 py-2 shadow-inner">
+                <Smile className="h-4 w-4 shrink-0 text-muted" />
                 <input
                   value={draft}
                   onChange={(event) => setDraft(event.target.value)}
                   onKeyDown={(event) => {
                     if (event.key === "Enter") sendDraft();
                   }}
-                  placeholder="Write a message…"
+                  placeholder={`Message ${active.name}…`}
                   className="flex-1 bg-transparent text-xs text-navy outline-none placeholder:text-muted"
                 />
-                <Paperclip className="h-4 w-4 text-muted" />
+                <Paperclip className="h-4 w-4 shrink-0 text-muted" />
                 <button
                   type="button"
                   onClick={sendDraft}
-                  className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-white"
+                  className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-zinc-900 text-white shadow-sm transition hover:bg-orange-500"
                   aria-label="Send message"
                 >
                   <Send className="h-3.5 w-3.5" />
