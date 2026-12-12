@@ -106,9 +106,7 @@ export function SpotlightFrame({
   );
 }
 
-type ViewProps = { accent: string; soft: string };
-
-export function ChatView(_props: ViewProps) {
+export function ChatView() {
   return (
     <SpotlightFrame title="Messages">
       <div className="grid h-full gap-4 md:grid-cols-[0.85fr_1.15fr]">
@@ -204,7 +202,7 @@ export function ChatView(_props: ViewProps) {
   );
 }
 
-export function GroupsView(_props: ViewProps) {
+export function GroupsView() {
   return (
     <SpotlightFrame title="Groups">
       <div className="space-y-4">
@@ -253,7 +251,7 @@ export function GroupsView(_props: ViewProps) {
   );
 }
 
-export function VcView(_props: ViewProps) {
+export function VcView() {
   return (
     <SpotlightFrame title="Calls">
       <div className="flex h-full flex-col justify-between gap-4">
@@ -318,7 +316,7 @@ export function VcView(_props: ViewProps) {
   );
 }
 
-export function MeetingsView(_props: ViewProps) {
+export function MeetingsView() {
   return (
     <SpotlightFrame title="Meetings">
       <div className="space-y-3">
@@ -378,7 +376,7 @@ export function MeetingsView(_props: ViewProps) {
   );
 }
 
-export function FilesView(_props: ViewProps) {
+export function FilesView() {
   return (
     <SpotlightFrame title="Files">
       <div className="space-y-3">
@@ -435,7 +433,7 @@ export function FilesView(_props: ViewProps) {
   );
 }
 
-export function TodosView(_props: ViewProps) {
+export function TodosView() {
   return (
     <SpotlightFrame title="Tasks">
       <div className="space-y-3">
@@ -497,7 +495,7 @@ export function TodosView(_props: ViewProps) {
   );
 }
 
-export function RemindersView(_props: ViewProps) {
+export function RemindersView() {
   return (
     <SpotlightFrame title="Reminders">
       <div className="space-y-3">

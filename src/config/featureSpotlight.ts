@@ -22,8 +22,6 @@ export type SpotlightFeature = {
   id: SpotlightId;
   label: string;
   icon: ComponentType<{ className?: string }>;
-  accent: string;
-  soft: string;
   eyebrow: string;
   title: string;
   description: string;
@@ -38,8 +36,6 @@ export const spotlightFeatures: SpotlightFeature[] = [
     id: "chat",
     label: "Messages",
     icon: MessageSquare,
-    accent: "#2563EB",
-    soft: "#DBEAFE",
     eyebrow: "Messaging",
     title: "Messages that keep every conversation clear",
     description:
@@ -57,8 +53,6 @@ export const spotlightFeatures: SpotlightFeature[] = [
     id: "groups",
     label: "Groups",
     icon: Users,
-    accent: "#4F46E5",
-    soft: "#E0E7FF",
     eyebrow: "Team spaces",
     title: "Groups built for every team and project",
     description:
@@ -76,8 +70,6 @@ export const spotlightFeatures: SpotlightFeature[] = [
     id: "vc",
     label: "Calls",
     icon: Video,
-    accent: "#7C3AED",
-    soft: "#EDE9FE",
     eyebrow: "Voice & video",
     title: "Jump from chat to a clear Connect call",
     description:
@@ -95,8 +87,6 @@ export const spotlightFeatures: SpotlightFeature[] = [
     id: "meetings",
     label: "Meetings",
     icon: Calendar,
-    accent: "#0891B2",
-    soft: "#CFFAFE",
     eyebrow: "Scheduling",
     title: "Plan meetings without leaving Connect",
     description:
@@ -114,8 +104,6 @@ export const spotlightFeatures: SpotlightFeature[] = [
     id: "files",
     label: "Files",
     icon: FolderOpen,
-    accent: "#DB2777",
-    soft: "#FCE7F3",
     eyebrow: "File sharing",
     title: "Share files securely and find them fast",
     description:
@@ -133,8 +121,6 @@ export const spotlightFeatures: SpotlightFeature[] = [
     id: "todos",
     label: "Tasks",
     icon: CheckSquare,
-    accent: "#059669",
-    soft: "#D1FAE5",
     eyebrow: "Productivity",
     title: "Turn conversations into clear next steps",
     description:
@@ -152,8 +138,6 @@ export const spotlightFeatures: SpotlightFeature[] = [
     id: "reminders",
     label: "Reminders",
     icon: BellRing,
-    accent: "#EA580C",
-    soft: "#FFEDD5",
     eyebrow: "Follow-ups",
     title: "Never miss a follow-up that matters",
     description:

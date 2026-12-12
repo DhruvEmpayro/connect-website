@@ -12,23 +12,22 @@ import {
 } from "@/components/mockups/spotlightViews";
 
 export function SpotlightMockup({ feature }: { feature: SpotlightFeature }) {
-  const props = { accent: feature.accent, soft: feature.soft };
   switch (feature.id) {
     case "chat":
-      return <ChatView {...props} />;
+      return <ChatView />;
     case "vc":
-      return <VcView {...props} />;
+      return <VcView />;
     case "meetings":
-      return <MeetingsView {...props} />;
+      return <MeetingsView />;
     case "todos":
-      return <TodosView {...props} />;
+      return <TodosView />;
     case "reminders":
-      return <RemindersView {...props} />;
+      return <RemindersView />;
     case "files":
-      return <FilesView {...props} />;
+      return <FilesView />;
     case "groups":
-      return <GroupsView {...props} />;
+      return <GroupsView />;
     default:
-      return <ChatView {...props} />;
+      return <ChatView />;
   }
 }

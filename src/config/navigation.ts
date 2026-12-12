@@ -99,6 +99,7 @@ export const mainNav: NavItem[] = [
     ],
   },
   { type: "link", label: "Pricing", href: "/pricing" },
+  { type: "link", label: "Partners", href: "/partner" },
   { type: "link", label: "About Us", href: "/about" },
 ];
 
@@ -120,6 +121,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     title: "Company",
     links: [
       { label: "About Us", href: "/about" },
+      { label: "Partner Program", href: "/partner" },
       { label: "Contact", href: "/contact" },
     ],
   },

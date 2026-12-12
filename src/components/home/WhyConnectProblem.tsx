@@ -140,8 +140,17 @@ export function WhyConnectProblem() {
                   : "bg-gradient-to-br from-rose-500/15 via-orange-400/10 to-transparent",
               )}
             />
-            <div className="relative">
-              <WhyConnectStory key={unified ? "connect" : "old"} unified={unified} reduce={Boolean(reduce)} onFix={() => selectState(true)} />
+            {/* Invisible finished copies of both stories hold the tallest height, so the
+                live card never grows while steps reveal or when the mode switches */}
+            <div className="relative grid">
+              {[false, true].map((mode) => (
+                <div key={String(mode)} aria-hidden inert className="invisible [grid-area:1/1]">
+                  <WhyConnectStory unified={mode} reduce onFix={() => {}} />
+                </div>
+              ))}
+              <div className="[grid-area:1/1]">
+                <WhyConnectStory key={unified ? "connect" : "old"} unified={unified} reduce={Boolean(reduce)} onFix={() => selectState(true)} />
+              </div>
             </div>
           </div>
         </div>

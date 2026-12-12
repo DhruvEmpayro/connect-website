@@ -166,10 +166,9 @@ a {
   background: #f4f4f5 !important;
 }
 
-/* ── Motion utilities (pricing borders, feature stages, marquees) ── */
+/* ── Motion utilities (pricing borders, feature stages) ── */
 @theme {
   --animate-gradient-pan: gradient-pan 5s ease infinite;
-  --animate-marquee: marquee 38s linear infinite;
   --animate-float-y: float-y 6s ease-in-out infinite;
   --animate-pulse-ring: pulse-ring 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
   --animate-shimmer: shimmer 2.4s linear infinite;
@@ -177,10 +176,6 @@ a {
   @keyframes gradient-pan {
     0%, 100% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
-  }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
   }
   @keyframes float-y {
     0%, 100% { transform: translateY(0); }

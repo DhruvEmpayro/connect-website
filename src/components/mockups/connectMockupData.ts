@@ -207,8 +207,6 @@ export const GROUPS: MockupThread[] = [
   },
 ];
 
-export const DEMO_MESSAGES = DMS[0].messages;
-
 export function initials(name: string) {
   return name
     .split(" ")

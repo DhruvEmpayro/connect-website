@@ -68,7 +68,7 @@ export function WhyConnectStory({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-[2rem] border p-5 transition-colors duration-500 sm:p-6",
+        "relative flex h-full flex-col overflow-hidden rounded-[2rem] border p-5 transition-colors duration-500 sm:p-6",
         unified
           ? "border-white/10 bg-zinc-950 text-white shadow-[0_36px_80px_-30px_rgba(9,9,11,0.55)]"
           : "border-rose-200/80 bg-white text-navy shadow-[0_30px_70px_-32px_rgba(244,63,94,0.2)]",
@@ -120,7 +120,7 @@ export function WhyConnectStory({
                 className={cn(
                   "relative z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-500",
                   unified
-                    ? visible ? "border-emerald-400/60 bg-emerald-500/15 text-emerald-300" : "border-white/10 bg-zinc-900 text-zinc-600"
+                    ? visible ? "border-emerald-400/60 bg-[#0a231d] text-emerald-300" : "border-white/10 bg-zinc-900 text-zinc-600"
                     : visible ? "border-rose-300 bg-rose-50 text-rose-600" : "border-rose-100 bg-white text-zinc-300",
                 )}
               >
@@ -153,7 +153,7 @@ export function WhyConnectStory({
       </ol>
 
       {/* Outcome */}
-      <div className="mt-4 min-h-[60px]">
+      <div className="mt-auto min-h-[60px] pt-4">
         <AnimatePresence mode="wait">
           {done ? (
             <motion.div

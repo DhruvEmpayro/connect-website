@@ -2,6 +2,7 @@
  * EMPAYRO website API (served by Empayro-Business-Backend under /api/v1/website).
  * Same endpoints the main empayro.com site uses:
  *  - POST /api/v1/website/contact → creates a Website lead in Sales + sends emails
+ *  - POST /api/v1/website/partner → saves a referral-partner application + sends emails
  *  - GET  /api/v1/website/plans   → price list the Owner manages (Connect = suite "Connect")
  */
 export const API_BASE = (
@@ -97,4 +98,17 @@ export type ContactPayload = {
 
 export function submitContact(payload: ContactPayload) {
   return postJson("/api/v1/website/contact", payload);
+}
+
+export type PartnerPayload = {
+  fullName: string;
+  companyName: string;
+  workEmail: string;
+  phone: string;
+  message: string;
+};
+
+/** Referral-partner application → partner_applications + confirmation emails. */
+export function submitPartner(payload: PartnerPayload) {
+  return postJson("/api/v1/website/partner", payload);
 }

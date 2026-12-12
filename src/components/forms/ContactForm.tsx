@@ -45,10 +45,10 @@ import { cn } from "@/lib/utils";
 
 type Key = keyof ContactFields;
 
-const fieldBase =
+export const fieldBase =
   "h-12 w-full rounded-xl border bg-white pl-10 pr-3.5 text-sm text-text outline-none transition-all duration-200 placeholder:text-zinc-400 hover:border-orange-300 focus:border-orange-500 focus:shadow-[0_0_0_4px_rgba(249,115,22,0.15)] focus-visible:outline-none aria-expanded:border-orange-500 aria-expanded:shadow-[0_0_0_4px_rgba(249,115,22,0.15)]";
 
-function Field({
+export function Field({
   label,
   icon,
   error,
@@ -177,7 +177,17 @@ function Select({
   );
 }
 
-function SuccessState({ message, onReset }: { message: string; onReset: () => void }) {
+export function SuccessState({
+  message,
+  onReset,
+  fallback = "Thank you! We received your enquiry and sent a confirmation to your email. Our team will get back to you within 1–2 business days.",
+  resetLabel = "Submit another request",
+}: {
+  message: string;
+  onReset: () => void;
+  fallback?: string;
+  resetLabel?: string;
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.96 }}
@@ -206,15 +216,14 @@ function SuccessState({ message, onReset }: { message: string; onReset: () => vo
       </div>
       <h2 className="heading-display mt-7 text-3xl font-bold text-navy">Request received!</h2>
       <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-        {message ||
-          "Thank you! We received your enquiry and sent a confirmation to your email. Our team will get back to you within 1–2 business days."}
+        {message || fallback}
       </p>
       <button
         type="button"
         onClick={onReset}
         className="focus-ring mt-8 inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl bg-zinc-900 px-6 text-sm font-semibold text-white transition hover:bg-zinc-800"
       >
-        Submit another request
+        {resetLabel}
       </button>
     </motion.div>
   );
