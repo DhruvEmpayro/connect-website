@@ -1,0 +1,241 @@
+import type { DemoKey } from "@/components/features/demos";
+import type { FeatureDetailSlug } from "@/config/features";
+
+export type Story = {
+  eyebrow: string;
+  /** Headline split so the second half gets the shimmer accent. */
+  headline: [string, string];
+  lead: string;
+  heroDemo: DemoKey;
+  /** Product facts only — counts of things Connect actually ships. */
+  facts: { value: string; label: string }[];
+  problems: { issue: string; impact: string; fix: string }[];
+  capabilities: { title: string; text: string; demo: DemoKey; bullets: string[] }[];
+  flow: { title: string; text: string }[];
+};
+
+export const featureStories: Record<FeatureDetailSlug, Story> = {
+  messaging: {
+    eyebrow: "Messaging",
+    headline: ["Conversations that move", "work forward."],
+    lead: "DMs, groups, threads, polls, broadcasts, and a full set of message tools — live, organized, and protected in one workspace.",
+    heroDemo: "chat",
+    facts: [
+      { value: "7", label: "inbox tabs: All, DMs, Groups, Threads, Saved, Scheduled, Broadcast" },
+      { value: "14+", label: "actions on every message" },
+      { value: "Live", label: "typing, presence & seen receipts" },
+      { value: "AES-256", label: "encrypted message content" },
+    ],
+    problems: [
+      { issue: "“Did anyone even read my message?”", impact: "People chase updates over calls and email.", fix: "Seen ticks, seen-by lists, and message info show exactly who read it." },
+      { issue: "Important replies drown in busy groups", impact: "Decisions get lost; context restarts every day.", fix: "Threads keep side-discussions nested, with unread reply badges." },
+      { issue: "Team chat lives on personal WhatsApp", impact: "Company data leaves the company with every resignation.", fix: "A company-owned, organization-isolated workspace with admin control." },
+      { issue: "Announcements spam everyone", impact: "Groups get muted — and the next critical update is missed.", fix: "Broadcast lists deliver privately to each person, replies come back 1:1." },
+    ],
+    capabilities: [
+      { title: "Live conversations", text: "Instant DMs and group chats with typing indicators, presence, @mentions, and reactions.", demo: "chat", bullets: ["Direct & group chats", "@user and @channel mentions", "Typing & seen receipts"] },
+      { title: "Threads that keep context", text: "Reply in a side panel, follow everything in the Threads feed, and share a reply back to the main chat.", demo: "thread", bullets: ["Thread side panel", "Threads workspace", "Unread reply badges"] },
+      { title: "Every message tool you need", text: "Edit, forward, pin, save, copy, remind, mark unread, multi-select, and view delivery info.", demo: "actions", bullets: ["Pins & saved messages", "Forward & multi-select", "Jump to date"] },
+      { title: "Polls & broadcasts", text: "Make group decisions in seconds and send one update privately to many people.", demo: "poll", bullets: ["See who voted", "Admin poll permissions", "Broadcast lists"] },
+      { title: "AI rephrase", text: "Turn a rushed note into a clear, professional message right inside the composer.", demo: "ai", bullets: ["One-click rewrite", "Tone options", "Stays in your composer"] },
+      { title: "Activity that never misses a beat", text: "Mentions, thread replies, reactions, and group adds in one filtered inbox.", demo: "activity", bullets: ["Filter by type", "Bulk mark as read", "Push & desktop notifications"] },
+      { title: "Presence & Do Not Disturb", text: "Custom status with expiry, away, last seen, and DND that syncs across devices.", demo: "presence", bullets: ["Custom status", "Synced DND", "Last-seen awareness"] },
+      { title: "Make it yours", text: "Dark mode, chat wallpapers, bubble colours, and hidden previews for privacy.", demo: "personalize", bullets: ["Light & dark mode", "Wallpapers & bubble colours", "Hide message previews"] },
+    ],
+    flow: [
+      { title: "Start a conversation", text: "Message a teammate or a group — rich text, code blocks, voice notes, files." },
+      { title: "Branch into a thread", text: "Keep detailed discussion out of the main flow without losing it." },
+      { title: "Decide with a poll", text: "Collect votes and close the loop in minutes." },
+      { title: "Pin, save, or remind", text: "Make sure the outcome is never lost." },
+    ],
+  },
+  "voice-video": {
+    eyebrow: "Voice & Video",
+    headline: ["From chat to face-to-face", "in one click."],
+    lead: "Crystal-clear 1:1 voice and video calls with screen sharing, annotation, noise suppression, background effects, and call history.",
+    heroDemo: "call",
+    facts: [
+      { value: "1-click", label: "call from any conversation" },
+      { value: "Always-on", label: "AI noise suppression" },
+      { value: "Blur", label: "+ virtual backgrounds" },
+      { value: "Live", label: "network quality indicator" },
+    ],
+    problems: [
+      { issue: "“Let me send you a Zoom link…”", impact: "Every quick question becomes a 5-minute setup.", fix: "Call straight from the chat — no links, no extra app." },
+      { issue: "Explaining a bug over text takes 20 messages", impact: "Hours of back-and-forth for a 2-minute fix.", fix: "Share your screen and draw on it live on desktop." },
+      { issue: "Background noise ruins important calls", impact: "Clients hear keyboards, traffic, and chatter.", fix: "Noise suppression runs on every call automatically." },
+      { issue: "Missed calls vanish", impact: "Urgent callbacks fall through the cracks.", fix: "Call history with missed-call alerts and one-tap call back." },
+    ],
+    capabilities: [
+      { title: "Pre-join preview", text: "Check your camera, mic and speaker before you walk in — switch devices in one click.", demo: "prejoin", bullets: ["Camera preview", "Mic & speaker picker", "Join muted or on camera"] },
+      { title: "HD voice & video", text: "Crisp 1:1 audio and video straight from any chat, with a live call timer.", demo: "call", bullets: ["1-click from chat", "Voice or video", "Live call timer"] },
+      { title: "Incoming call alerts", text: "Calls ring on desktop, web and phone. Answer anywhere — the rest stop ringing.", demo: "incoming", bullets: ["Rings on every device", "Accept / decline", "Missed-call notification"] },
+      { title: "Screen share + annotation", text: "Present any screen and draw on it to point at exactly what matters.", demo: "screenshare", bullets: ["Presenter rail", "Desktop annotation", "Share window or screen"] },
+      { title: "React, raise hand & chat", text: "Floating reactions, raise hand, an in-call chat drawer and a people list — without leaving the call.", demo: "incall", bullets: ["Floating reactions", "Raise hand", "In-call chat & people drawer"] },
+      { title: "Noise suppression", text: "Keyboards, fans and traffic are filtered out on every call — always on, nothing to set up.", demo: "noise", bullets: ["Always on", "Voice-only audio", "No plugin needed"] },
+      { title: "Background effects", text: "Blur your room or swap in a virtual background in a single tap.", demo: "background", bullets: ["Background blur", "Virtual backgrounds", "Works on video calls"] },
+      { title: "Call history", text: "Every call logged with duration and type — call back missed calls instantly.", demo: "history", bullets: ["Missed-call alerts", "Call back", "Delete history"] },
+      { title: "Built for real networks", text: "A live signal indicator adapts to weak networks, and if the line drops the call reconnects on its own.", demo: "reconnect", bullets: ["Live signal bars", "Auto reconnect", "No need to rejoin"] },
+    ],
+    flow: [
+      { title: "Open a chat", text: "The context is already there — messages, files, history." },
+      { title: "Tap call", text: "Pick voice or video and preview your camera and mic." },
+      { title: "Share & annotate", text: "Walk through the work together, live." },
+      { title: "Back to chat", text: "Follow up in the same conversation — nothing lost." },
+    ],
+  },
+  "group-calls": {
+    eyebrow: "Group Calls",
+    headline: ["The whole team,", "live in one room."],
+    lead: "Multi-person calls with active-speaker focus, raise hand, floating reactions, in-call threads, and host controls that keep sessions on track.",
+    heroDemo: "groupcall",
+    facts: [
+      { value: "Live", label: "active-speaker highlight" },
+      { value: "✋", label: "raise hand & reactions" },
+      { value: "Host", label: "approve, remove & hand over" },
+      { value: "Thread", label: "in-call chat drawer" },
+    ],
+    problems: [
+      { issue: "Everyone talks over each other", impact: "Quiet voices never get heard; meetings overrun.", fix: "Raise hand and active-speaker focus bring order." },
+      { issue: "Links shared in call chat disappear", impact: "“Can someone resend that doc?”", fix: "The in-call thread stays with the conversation afterwards." },
+      { issue: "The host has to leave early", impact: "The meeting collapses mid-discussion.", fix: "Hand host duties to anyone with one click." },
+      { issue: "Unwanted people join", impact: "Confidential discussions leak.", fix: "Hosts approve invites and can remove participants." },
+    ],
+    capabilities: [
+      { title: "Group voice & video", text: "Bring everyone in with a participant grid that follows who is speaking.", demo: "groupcall", bullets: ["Participant grid", "Active speaker", "Floating reactions"] },
+      { title: "React, raise hand & chat", text: "Raise a hand to speak, react without interrupting, and keep links in the in-call chat drawer.", demo: "incall", bullets: ["Raise hand", "Floating reactions", "People drawer"] },
+      { title: "Host controls", text: "Approve join requests, remove participants, end for all, and hand over host.", demo: "host", bullets: ["Invite approval", "Host handover", "End for everyone"] },
+      { title: "Present together", text: "Share screens and annotate while the whole team watches.", demo: "screenshare", bullets: ["Screen sharing", "Annotation", "Presenter rail"] },
+      { title: "Reliable on any network", text: "Reconnect automatically after a network drop and keep going.", demo: "reconnect", bullets: ["Network indicator", "Reconnect overlay", "Noise suppression"] },
+    ],
+    flow: [
+      { title: "Start from a group", text: "Launch a call right from the team's group chat." },
+      { title: "Everyone joins", text: "Members get an incoming call; the host approves extra invites." },
+      { title: "Collaborate live", text: "Share screens, react, raise hands, chat in the thread." },
+      { title: "Wrap up", text: "End for everyone or hand over — notes stay in the group." },
+    ],
+  },
+  meetings: {
+    eyebrow: "Meetings",
+    headline: ["Meetings scheduled,", "guests verified."],
+    lead: "A four-step scheduling wizard, calendar and list views, RSVP tracking, and secure guest join with email OTP and a host-controlled lobby.",
+    heroDemo: "wizard",
+    facts: [
+      { value: "4-step", label: "scheduling wizard" },
+      { value: "RSVP", label: "accept / decline tracking" },
+      { value: "OTP", label: "verified outside guests" },
+      { value: "Lobby", label: "host admits every guest" },
+    ],
+    problems: [
+      { issue: "Scheduling lives in a separate tool", impact: "Invites, links, and chat are scattered everywhere.", fix: "Schedule from Connect, right next to the conversation." },
+      { issue: "No idea who's actually coming", impact: "Meetings start late, waiting for no-shows.", fix: "Live RSVP counts on every meeting card." },
+      { issue: "Anyone with the link can walk in", impact: "Client meetings get uninvited guests.", fix: "Guests verify by email OTP, then wait in a lobby for the host." },
+      { issue: "The organizer is on leave", impact: "Recurring syncs get cancelled.", fix: "Transfer the meeting host to a teammate." },
+    ],
+    capabilities: [
+      { title: "Schedule in four steps", text: "Details → When → People → Review. Invite teammates and outside guests by email.", demo: "wizard", bullets: ["Guided wizard", "Outside guest invites", "Shareable link"] },
+      { title: "Calendar & RSVPs", text: "Calendar and list views with upcoming, past, and live RSVP tracking.", demo: "calendar", bullets: ["Calendar & list views", "Accept / decline", "Week-start setting"] },
+      { title: "Secure guest join", text: "Guests verify with a one-time code and wait in a lobby until the host admits them.", demo: "guest", bullets: ["Email OTP", "Waiting lobby", "Guest device preview"] },
+      { title: "Host the session", text: "Approve, remove, and hand over — plus edit, cancel, or transfer the meeting.", demo: "host", bullets: ["Edit & cancel", "Transfer host", "In-meeting thread"] },
+    ],
+    flow: [
+      { title: "Create", text: "Name it and add an agenda." },
+      { title: "Pick a time", text: "Choose date, time, and duration." },
+      { title: "Invite", text: "Teammates and outside guests by email." },
+      { title: "Meet", text: "Guests verify by OTP; the host admits them from the lobby." },
+    ],
+  },
+  "file-sharing": {
+    eyebrow: "Files",
+    headline: ["Every file,", "found in seconds."],
+    lead: "Share anything in the flow of chat, preview it in-app, edit images before sending, and find it later with powerful search filters.",
+    heroDemo: "upload",
+    facts: [
+      { value: "Background", label: "uploads with progress" },
+      { value: "In-app", label: "image, video & Office previews" },
+      { value: ".zip", label: "download all in one click" },
+      { value: "6", label: "smart search filters" },
+    ],
+    problems: [
+      { issue: "“Which version is the final one?”", impact: "Teams work off outdated files.", fix: "Files & links panel per chat plus a global Files hub." },
+      { issue: "Downloading just to peek", impact: "Desktops fill with duplicate files.", fix: "Preview images, video, and documents in-app." },
+      { issue: "Searching email for an attachment", impact: "15 minutes lost, every single time.", fix: "Search by from, with, in, has-file, and date range." },
+      { issue: "Big uploads block the conversation", impact: "People wait instead of working.", fix: "Uploads run in the background while you keep chatting." },
+    ],
+    capabilities: [
+      { title: "Drag, drop, done", text: "Upload many files at once with live progress, and download them all as a ZIP.", demo: "upload", bullets: ["Background uploads", "Multi-file", "Download all (.zip)"] },
+      { title: "Smart search", text: "Slack-style filters find the exact file or message across every chat.", demo: "search", bullets: ["from: / with: / in:", "has: file", "Date ranges"] },
+      { title: "Edit before you send", text: "Crop, rotate, and draw on images in the attachment review screen.", demo: "editor", bullets: ["Crop & rotate", "Draw & highlight", "View-once media"] },
+      { title: "Protected by default", text: "Files stay inside your organization's isolated, encrypted workspace.", demo: "encryption", bullets: ["Workspace isolation", "Encrypted storage", "Admin platform control"] },
+    ],
+    flow: [
+      { title: "Drop it in chat", text: "Files upload in the background with progress." },
+      { title: "Preview instantly", text: "Open images, video, and docs without downloading." },
+      { title: "Find it later", text: "Search with filters or browse the Files hub." },
+      { title: "Grab everything", text: "Download all attachments as one ZIP." },
+    ],
+  },
+  productivity: {
+    eyebrow: "Productivity",
+    headline: ["Never drop", "a follow-up again."],
+    lead: "Auto-saved drafts, scheduled messages, message reminders, and to-dos with due dates — the work that comes out of chat, handled in chat.",
+    heroDemo: "schedule",
+    facts: [
+      { value: "Auto", label: "drafts per conversation" },
+      { value: "Scheduled", label: "send for every timezone" },
+      { value: "Remind me", label: "on any message" },
+      { value: "To-dos", label: "with due dates & status" },
+    ],
+    problems: [
+      { issue: "“I'll reply later” — and never do", impact: "Requests silently expire in chat history.", fix: "Remind me on any message brings it back on time." },
+      { issue: "Messaging a team in another timezone at 2 AM", impact: "Pings at night, ignored in the morning.", fix: "Schedule the message for their 9 AM." },
+      { issue: "Half-written replies disappear", impact: "Rewriting thoughts wastes time.", fix: "Drafts save automatically for every conversation." },
+      { issue: "Tasks tracked on sticky notes", impact: "Commitments made in chat are forgotten.", fix: "Personal to-dos with due dates and reminders, next to your chats." },
+    ],
+    capabilities: [
+      { title: "Drafts & scheduled send", text: "Drafts save automatically; schedule any message and manage it from the Scheduled tab.", demo: "schedule", bullets: ["Auto-drafts", "Schedule send", "Edit, send now, cancel"] },
+      { title: "Message reminders", text: "Snooze any message to the right moment and get a notification when it's due.", demo: "reminder", bullets: ["Quick presets", "Custom time", "Reminder workspace"] },
+      { title: "To-dos", text: "Rich-text to-dos with due dates, status, reminders, and a detail drawer.", demo: "todo", bullets: ["Due dates", "Status tracking", "Reminders"] },
+      { title: "Saved, pinned, findable", text: "Save messages, pin decisions, and find anything with search.", demo: "search", bullets: ["Saved tab", "Pins per chat", "Global search"] },
+    ],
+    flow: [
+      { title: "Capture", text: "Turn a message into a reminder or a to-do." },
+      { title: "Plan", text: "Schedule the update for the right time." },
+      { title: "Get nudged", text: "Notifications on desktop, web, and mobile." },
+      { title: "Close the loop", text: "Check it off — done." },
+    ],
+  },
+  settings: {
+    eyebrow: "Settings & Admin",
+    headline: ["Your workspace,", "your rules."],
+    lead: "Every member sets their own status, appearance, and sign-in security. Admins set the company rules — permissions, message policies, platforms, and device limits — in one place.",
+    heroDemo: "permissions",
+    facts: [
+      { value: "6", label: "one-tap status presets with auto-expiry" },
+      { value: "0–80%", label: "wallpaper dimming with your own image" },
+      { value: "3", label: "platform policies: EMPAYRO & Connect, Connect only, EMPAYRO only" },
+      { value: "2FA + PIN", label: "6-digit sign-in PIN on top of your password" },
+    ],
+    problems: [
+      { issue: "“Are you free?” messages all day", impact: "Focus time gets broken by people checking in.", fix: "Status presets like “Focusing · 2 hrs” plus Do Not Disturb on every device." },
+      { issue: "Anyone can create groups and invite outsiders", impact: "Dozens of duplicate groups and guests who shouldn't be there.", fix: "Per-member permissions for creating and deleting groups and inviting guests." },
+      { issue: "Messages edited after the fact", impact: "Nobody trusts what was agreed in the chat.", fix: "Admins set edit and delete time windows for DMs and group chats." },
+      { issue: "Accounts used on unknown devices", impact: "Company chats stay open on old phones and shared PCs.", fix: "Platform policy, per-device login limits, trusted devices, and remote sign-out." },
+    ],
+    capabilities: [
+      { title: "Availability & status", text: "Active or Away, a custom status with expiry, and quick presets. Do Not Disturb pauses push on all devices.", demo: "status", bullets: ["In a meeting · Focusing · Out for lunch", "Custom status with expiry", "DND on every device"] },
+      { title: "Appearance & wallpaper", text: "Chat themes, colour, pattern or custom-image wallpapers, dimming, bubble and seen-tick colours.", demo: "appearance", bullets: ["Custom image wallpaper", "Dimming 0–80%", "Bubble & tick colours"] },
+      { title: "Account security", text: "Two-factor authentication, a 6-digit sign-in PIN, a strong password policy, and every signed-in device in one list.", demo: "securitySettings", bullets: ["Two-factor sign-in", "6-digit PIN", "Trusted devices & sign-out"] },
+      { title: "Member permissions", text: "A simple table to decide who can create or delete groups, invite guests, and manage employees and guests.", demo: "permissions", bullets: ["Per-member rights", "Employee, Guest, Workspace Member", "Access across group companies"] },
+      { title: "Message policies", text: "Separate edit and delete windows for direct messages and for group channels — from no limit to a few minutes.", demo: "policies", bullets: ["DM edit/delete window", "Group edit/delete window", "Trustworthy records"] },
+      { title: "Device & platform access", text: "Choose EMPAYRO & Connect, Connect only, or EMPAYRO only, and cap browser, desktop, and mobile logins.", demo: "platforms", bullets: ["Platform policy", "Login limits per device type", "Per-member access"] },
+      { title: "General & notifications", text: "Read receipts for direct and group chats, guest invites, week-start day, and notifications on or off per module.", demo: "general", bullets: ["Read-receipt rules", "Week-start day", "Per-module notifications"] },
+    ],
+    flow: [
+      { title: "Admin sets the rules", text: "Permissions, message policies, and platform access — once, for the whole company." },
+      { title: "Members personalise", text: "Status, wallpaper, bubble colours, and notifications to suit how they work." },
+      { title: "Accounts stay locked down", text: "2FA, a sign-in PIN, and device limits on every account." },
+      { title: "Adjust any time", text: "Change a policy and it applies across web, desktop, and mobile." },
+    ],
+  },
+};

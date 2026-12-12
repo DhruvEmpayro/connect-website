@@ -6,6 +6,7 @@ import {
   ListTodo,
   MessageSquare,
   Phone,
+  SlidersHorizontal,
   Video,
 } from "lucide-react";
 
@@ -87,6 +88,14 @@ export const mainNav: NavItem[] = [
         accent: "#DB2777",
         soft: "#FCE7F3",
       },
+      {
+        label: "Settings & Admin",
+        href: "/features/settings",
+        description: "Status, appearance, permissions & policies",
+        icon: SlidersHorizontal,
+        accent: "#0E7490",
+        soft: "#E0F2F7",
+      },
     ],
   },
   { type: "link", label: "Pricing", href: "/pricing" },
@@ -104,6 +113,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
       { label: "Meetings", href: "/features/meetings" },
       { label: "Files", href: "/features/file-sharing" },
       { label: "Tasks & Reminders", href: "/features/productivity" },
+      { label: "Settings & Admin", href: "/features/settings" },
     ],
   },
   {

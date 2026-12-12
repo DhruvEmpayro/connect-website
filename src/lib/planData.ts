@@ -1,0 +1,119 @@
+/**
+ * Connect pricing — 100% from the Empayro Business price list
+ * (GET /api/v1/website/plans, managed in Business → Plans & Pricing).
+ * Mirrors the main site (Empayro-Home-Page/frontend/src/hooks/usePlans.js
+ * `fromApi`): the "Connect" tab = add-ons with suite "Connect", and the
+ * Enterprise section = the base plan with customPricing.
+ * There is deliberately no built-in copy of plans or prices here.
+ */
+
+/** One row of GET /api/v1/website/plans. */
+export type ApiPlan = {
+  key: string;
+  kind: string;
+  suite?: string | null;
+  name: string;
+  monthly: number;
+  yearly: number;
+  minEmployees?: number | null;
+  maxEmployees?: number | null;
+  popular?: boolean;
+  customPricing?: boolean;
+  description?: string;
+  titlesec?: string;
+  empdes?: string;
+  note?: string;
+  featureGroups?: { title: string; items: string[] }[];
+  icons?: { icon: string; label: string }[];
+  badgeIcon?: string;
+};
+
+export type PlanView = {
+  key: string;
+  name: string;
+  monthly: number;
+  yearly: number;
+  popular: boolean;
+  description: string;
+  /** "Everything in Connect +" */
+  titlesec: string;
+  /** "(Minimum 10 Employees)" */
+  empdes: string;
+  note: string;
+  featureGroups: { title: string; items: string[] }[];
+  /** Icon names as stored in Business (FiMessageSquare …) + label. */
+  icons: { icon: string; label: string }[];
+};
+
+export type ComparisonRow = { group: string; feature: string; included: boolean[] };
+
+export type ConnectPricing =
+  | {
+      ok: true;
+      showPricing: boolean;
+      plans: PlanView[];
+      enterprise: PlanView | null;
+      /** Built from each Connect tier's own backend features + what it inherits. */
+      comparison: ComparisonRow[];
+    }
+  | { ok: false };
+
+const toView = (p: ApiPlan): PlanView => ({
+  key: p.key,
+  name: p.name,
+  monthly: Number(p.monthly) || 0,
+  yearly: Number(p.yearly) || 0,
+  popular: Boolean(p.popular),
+  description: p.description || "",
+  titlesec: p.titlesec || "",
+  empdes: p.empdes || "",
+  note: p.note || "",
+  featureGroups: (p.featureGroups || []).filter((g) => g.items?.length),
+  icons: (p.icons || []).filter((i) => i.icon && i.label),
+});
+
+/**
+ * Connect tiers are cumulative ("Everything in Connect +"): a feature first
+ * listed on tier i is included on every tier after it.
+ */
+export function buildComparison(plans: PlanView[]): ComparisonRow[] {
+  const seen = new Map<string, { group: string; from: number }>();
+  plans.forEach((plan, index) =>
+    plan.featureGroups.forEach((g) =>
+      g.items.forEach((item) => {
+        const k = item.trim();
+        if (k && !seen.has(k)) seen.set(k, { group: g.title, from: index });
+      }),
+    ),
+  );
+  return [...seen.entries()].map(([feature, { group, from }]) => ({
+    group,
+    feature,
+    included: plans.map((_, i) => i >= from),
+  }));
+}
+
+export function toConnectPricing(data: { showPricing?: boolean; plans?: ApiPlan[] } | null): ConnectPricing {
+  const rows = data?.plans || [];
+  const plans = rows.filter((p) => p.kind === "addon" && p.suite === "Connect").map(toView);
+  if (!plans.length) return { ok: false };
+  const enterpriseRow = rows.find((p) => p.kind === "plan" && p.customPricing);
+  return {
+    ok: true,
+    showPricing: Boolean(data?.showPricing),
+    plans,
+    enterprise: enterpriseRow ? toView(enterpriseRow) : null,
+    comparison: buildComparison(plans),
+  };
+}
+
+/** Same formatting as the main site: ₹ with Indian digit grouping. */
+export const rupees = (n: number) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
+
+/** Main site rule: when "Show prices on website" is off, every card shows "Free". */
+export const priceLabel = (p: PlanView, showPricing: boolean, cycle: "monthly" | "yearly") =>
+  showPricing ? rupees(cycle === "monthly" ? p.monthly : p.yearly) : "Free";
+
+/** Biggest yearly saving across the tiers, from live prices (main site shows it as "X% OFF"). */
+export const yearlySavingPct = (plans: PlanView[]) =>
+  Math.max(0, ...plans.map((p) => (p.monthly > 0 ? Math.round(((p.monthly - p.yearly) / p.monthly) * 100) : 0)));

@@ -165,3 +165,50 @@ a {
 .connect-mockup-scroll::-webkit-scrollbar-corner {
   background: #f4f4f5 !important;
 }
+
+/* ── Motion utilities (pricing borders, feature stages, marquees) ── */
+@theme {
+  --animate-gradient-pan: gradient-pan 5s ease infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float-y: float-y 6s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+
+  @keyframes gradient-pan {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float-y {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.85); opacity: 0.7; }
+    100% { transform: scale(1.9); opacity: 0; }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+}
+
+.stage-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+}
+
+.text-shimmer {
+  background-image: linear-gradient(90deg, #f97316 0%, #fbbf24 25%, #fb923c 50%, #f97316 75%, #fbbf24 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}

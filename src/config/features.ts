@@ -12,7 +12,9 @@ export type FeatureId =
   | "file-sharing"
   | "drafts"
   | "todos"
-  | "smart-inbox";
+  | "smart-inbox"
+  | "personal-settings"
+  | "admin-controls";
 
 export type FeatureDetailSlug =
   | "messaging"
@@ -20,7 +22,8 @@ export type FeatureDetailSlug =
   | "group-calls"
   | "meetings"
   | "file-sharing"
-  | "productivity";
+  | "productivity"
+  | "settings";
 
 export type Feature = {
   id: FeatureId;
@@ -719,6 +722,125 @@ export const features: Feature[] = [
     ],
     related: ["todos", "file-sharing", "activity"],
   },
+  {
+    id: "personal-settings",
+    number: "15",
+    title: "Personal Settings & Appearance",
+    shortTitle: "Personal Settings",
+    summary:
+      "Status presets, Do Not Disturb, profile, chat wallpapers, bubble colours, and account security — set by each person.",
+    description:
+      "Every member tunes Connect to how they work: availability and custom status with expiry, quick presets, Do Not Disturb across devices, chat themes and wallpapers, plus two-factor sign-in, a 6-digit PIN, and signed-in device management.",
+    points: [
+      "Active / Away with custom status & expiry",
+      "Quick presets: In a meeting, Focusing, Out for lunch…",
+      "Do Not Disturb on every device",
+      "Profile & cover photo, designation",
+      "Chat wallpaper: colour, pattern, or your own image",
+      "Wallpaper dimming 0–80% and bubble colours",
+      "Seen-tick colour & hide message previews",
+      "Two-factor authentication & 6-digit sign-in PIN",
+      "Trusted devices & where you're signed in",
+    ],
+    accent: "#F28C28",
+    href: "/features/settings",
+    detailSlug: "settings",
+    benefits: [
+      "Teammates know when you're free without asking",
+      "Focus time that is actually protected",
+      "A workspace that is comfortable to read all day",
+      "Accounts protected beyond a password",
+    ],
+    useCases: [
+      {
+        title: "Deep-work blocks",
+        description:
+          "Set “Focusing · 2 hrs” with Do Not Disturb — the status clears itself when the time is up.",
+      },
+      {
+        title: "Shared or public screens",
+        description:
+          "Hide message previews so notifications never reveal private content in a meeting room.",
+      },
+    ],
+    whyTeams:
+      "People work differently. Personal controls make the tool fit the person instead of the other way round.",
+    faqs: [
+      {
+        question: "Does Do Not Disturb work on my phone too?",
+        answer:
+          "Yes. Turning on Do Not Disturb pauses push notifications on all of your signed-in devices.",
+      },
+      {
+        question: "Can I set a custom chat wallpaper?",
+        answer:
+          "Yes. Pick a colour, a pattern, or upload your own image, then adjust dimming from 0% (clear) to 80% (high contrast).",
+      },
+    ],
+    related: ["availability", "messaging", "activity"],
+  },
+  {
+    id: "admin-controls",
+    number: "16",
+    title: "Admin Controls & Policies",
+    shortTitle: "Admin Controls",
+    summary:
+      "Member permissions, message edit/delete windows, read-receipt rules, platform access, device limits, and password policy for the whole organisation.",
+    description:
+      "Admins decide how Connect runs across the company: who can create or delete groups and invite guests, how long messages stay editable, whether read receipts show, which platforms and how many devices each member can use, and how strong passwords must be.",
+    points: [
+      "Per-member permissions table",
+      "Create / delete group and invite-guest rights",
+      "Manage employees & guests, user types",
+      "Access across group companies",
+      "Edit & delete time windows for DMs and groups",
+      "Read receipts on/off for direct & group chats",
+      "Platform policy: EMPAYRO & Connect / Connect only / EMPAYRO only",
+      "Browser, desktop & mobile login limits",
+      "Password policy & per-module notifications",
+    ],
+    accent: "#E85A1C",
+    href: "/features/settings",
+    detailSlug: "settings",
+    benefits: [
+      "Company rules enforced by the tool, not by reminders",
+      "Guests and contractors get only what they need",
+      "Message history stays trustworthy",
+      "Fewer shared or unknown devices on the account",
+    ],
+    useCases: [
+      {
+        title: "Compliance-minded teams",
+        description:
+          "Lock messages after a short edit window so conversations stay a reliable record.",
+      },
+      {
+        title: "Groups of companies",
+        description:
+          "Give selected admins access across sister companies while everyone else stays in their own workspace.",
+      },
+    ],
+    whyTeams:
+      "A company chat tool needs company controls. Admin policies keep Connect safe as the team grows.",
+    faqs: [
+      {
+        question: "Can admins limit who creates groups?",
+        answer:
+          "Yes. Group creation, group deletion, and inviting outside guests can be turned on or off per member.",
+      },
+      {
+        question: "Can we restrict the number of devices per person?",
+        answer:
+          "Yes. Admins set login limits for browser, desktop app, and mobile, and choose which platforms each member can use.",
+      },
+      {
+        question: "Can sent messages be edited forever?",
+        answer:
+          "Only if you allow it. Admins set separate edit and delete windows for direct messages and for group chats.",
+      },
+    ],
+    related: ["messaging", "meetings", "availability"],
+  },
 ];
 
 export const featureById = Object.fromEntries(
@@ -789,6 +911,14 @@ export const featureDetailPages: Record<
       "Stay organized with drafts, scheduled messages, Later reminders, to-dos, saved items, and pins.",
     featureIds: ["drafts", "todos", "smart-inbox"],
     mockupVariant: "productivity",
+  },
+  settings: {
+    title: "Settings & Admin",
+    headline: "Personal settings and admin controls",
+    description:
+      "Status presets, appearance, and account security for every member — plus permissions, message policies, platform access, and device limits for admins.",
+    featureIds: ["personal-settings", "admin-controls"],
+    mockupVariant: "settings",
   },
 };
 

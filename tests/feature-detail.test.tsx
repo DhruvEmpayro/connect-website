@@ -5,11 +5,9 @@ describe("FeatureDetailView", () => {
   it("renders messaging feature detail content", () => {
     render(<FeatureDetailView slug="messaging" />);
     expect(
-      screen.getByRole("heading", {
-        name: /Direct messages, groups, and threads that stay organized/i,
-      }),
+      screen.getByRole("heading", { level: 1, name: /Conversations that move work forward/i }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Feature overview/i)).toBeInTheDocument();
+    expect(screen.getByText(/Every capability, live/i)).toBeInTheDocument();
     expect(screen.getByText(/Real-world use cases/i)).toBeInTheDocument();
   });
 });

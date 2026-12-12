@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { StableSwap } from "@/components/motion/StableSwap";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { Reveal } from "@/components/motion/Reveal";
 import { SpotlightMockup } from "@/components/mockups/SpotlightMockup";
@@ -12,15 +12,12 @@ import {
   type SpotlightId,
 } from "@/config/featureSpotlight";
 import { cn } from "@/lib/utils";
-import { EASE } from "@/components/motion/tokens";
 
 export function ProductShowcase() {
-  const reduce = useReducedMotion();
   const [activeId, setActiveId] = useState<SpotlightId>("chat");
   const active =
     spotlightFeatures.find((item) => item.id === activeId) ??
     spotlightFeatures[0];
-  const Icon = active.icon;
 
   return (
     <section className="section-shell relative overflow-hidden bg-white">
@@ -87,62 +84,58 @@ export function ProductShowcase() {
 
         {/* Content + Big Workspace Screen */}
         <div className="mt-10 grid items-center gap-10 lg:mt-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active.id}
-              initial={reduce ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduce ? undefined : { opacity: 0, y: -10 }}
-              transition={{ duration: 0.3, ease: EASE }}
-              role="tabpanel"
-            >
+          {/* All panels share one cell — height stays constant while switching */}
+          <div role="tabpanel">
+            <StableSwap
+              activeKey={active.id}
+              transition={{ duration: 0.3 }}
+              items={spotlightFeatures.map((f) => ({
+                key: f.id,
+                node: (
+                  <>
               <p className="inline-flex items-center gap-2 rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold tracking-[0.1em] text-orange-600 uppercase">
-                <Icon className="h-3.5 w-3.5" />
-                {active.eyebrow}
+                <f.icon className="h-3.5 w-3.5" />
+                {f.eyebrow}
               </p>
               <h3 className="heading-display mt-4 text-2xl font-bold text-navy sm:text-3xl lg:text-4xl">
-                {active.title}
+                {f.title}
               </h3>
               <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-                {active.description}
+                {f.description}
               </p>
 
               <ul className="mt-6 space-y-3">
-                {active.highlights.map((item, index) => (
-                  <motion.li
+                {f.highlights.map((item) => (
+                  <li
                     key={item}
-                    initial={reduce ? false : { opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.05 * index, duration: 0.32 }}
                     className="flex items-start gap-2.5 text-sm font-medium text-navy"
                   >
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
                     <span>{item}</span>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <MagneticButton href={active.primaryCta.href}>
-                  {active.primaryCta.label}
+                <MagneticButton href={f.primaryCta.href}>
+                  {f.primaryCta.label}
                 </MagneticButton>
               </div>
-            </motion.div>
-          </AnimatePresence>
+                  </>
+                ),
+              }))}
+            />
+          </div>
 
           {/* Big Screen Mockup */}
           <div className="w-full">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`${active.id}-mockup`}
-                initial={reduce ? false : { opacity: 0, scale: 0.98, y: 10 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={reduce ? undefined : { opacity: 0, scale: 0.99, y: -6 }}
-                transition={{ duration: 0.3, ease: EASE }}
-              >
-                <SpotlightMockup feature={active} />
-              </motion.div>
-            </AnimatePresence>
+            <StableSwap
+              activeKey={active.id}
+              on={{ opacity: 1, scale: 1, y: 0 }}
+              off={{ opacity: 0, scale: 0.98, y: 10 }}
+              transition={{ duration: 0.3 }}
+              items={spotlightFeatures.map((f) => ({ key: f.id, node: <SpotlightMockup feature={f} /> }))}
+            />
           </div>
         </div>
       </Container>

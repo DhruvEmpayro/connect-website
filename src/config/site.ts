@@ -9,8 +9,6 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   loginUrl: process.env.NEXT_PUBLIC_APP_LOGIN_URL || "",
   signupUrl: process.env.NEXT_PUBLIC_APP_SIGNUP_URL || "",
-  contactApiUrl: process.env.NEXT_PUBLIC_CONTACT_API_URL || "",
-  demoApiUrl: process.env.NEXT_PUBLIC_DEMO_API_URL || "",
   keywords: [
     "business communication software",
     "team collaboration platform",

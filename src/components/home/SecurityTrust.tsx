@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import {
-  AnimatePresence,
   motion,
   useReducedMotion,
 } from "framer-motion";
@@ -19,11 +18,17 @@ import {
 } from "lucide-react";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { Reveal } from "@/components/motion/Reveal";
-import { EASE } from "@/components/motion/tokens";
+import { StableSwap } from "@/components/motion/StableSwap";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
 
 const CONTROLS = [
+  {
+    icon: ShieldCheck,
+    title: "Encrypted messages",
+    badge: "AES-256-GCM",
+    desc: "Messages travel over encrypted connections and message content is stored encrypted with AES-256-GCM, so conversations stay protected in transit and at rest.",
+  },
   {
     icon: Building2,
     title: "Tenant isolation",
@@ -63,6 +68,8 @@ const CONTROLS = [
 ] as const;
 
 const HIGHLIGHTS = [
+  "AES-256 encrypted message content",
+  "2FA, desktop sign-in PIN & device limits",
   "Multi-tenant workspace boundaries",
   "Permission-aware group controls",
   "Web, desktop & mobile governance",
@@ -86,8 +93,6 @@ export function SecurityTrust() {
     setActive(idx);
   };
 
-  const current = CONTROLS[active];
-  const CurrentIcon = current.icon;
 
   return (
     <section className="section-shell relative overflow-hidden bg-gradient-to-b from-white via-zinc-50/70 to-white">
@@ -202,33 +207,31 @@ export function SecurityTrust() {
 
               {/* Active Safeguard Spotlight */}
               <div className="relative mt-5 min-h-[118px] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={current.title}
-                    initial={reduce ? false : { opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={reduce ? undefined : { opacity: 0, y: -8 }}
-                    transition={{ duration: 0.25, ease: EASE }}
-                    className="flex items-start gap-4"
-                  >
+                <StableSwap
+                  activeKey={active}
+                  transition={{ duration: 0.25 }}
+                  items={CONTROLS.map((c, ci) => ({
+                    key: ci,
+                    node: <div className="flex items-start gap-4">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-500/15 text-orange-400 ring-1 ring-orange-500/30">
-                      <CurrentIcon className="h-5 w-5" />
+                      <c.icon className="h-5 w-5" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="text-base font-bold text-white sm:text-lg">
-                          {current.title}
+                          {c.title}
                         </h3>
                         <span className="rounded-full bg-orange-500/20 px-2.5 py-0.5 text-[10px] font-semibold text-orange-300">
-                          {current.badge}
+                          {c.badge}
                         </span>
                       </div>
                       <p className="mt-1.5 text-xs leading-relaxed text-zinc-300 sm:text-sm">
-                        {current.desc}
+                        {c.desc}
                       </p>
                     </div>
-                  </motion.div>
-                </AnimatePresence>
+</div>,
+                  }))}
+                />
               </div>
 
               {/* 6 Interactive Control Tiles */}

@@ -1,5 +1,8 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { siteConfig } from "@/config/site";
+import { useIsApplePlatform } from "@/hooks/useIsApplePlatform";
 import { cn } from "@/lib/utils";
 
 const storeBtnClass =
@@ -53,12 +56,15 @@ function StoreBadge({
   sublabel,
   icon,
   interactive = true,
+  disabledNote,
 }: {
   href?: string;
   label: string;
   sublabel: string;
   icon: ReactNode;
   interactive?: boolean;
+  /** When set, the badge renders greyed-out and unclickable with this tooltip. */
+  disabledNote?: string;
 }) {
   const inner = (
     <span className={storeBtnClass}>
@@ -77,6 +83,19 @@ function StoreBadge({
   );
 
   const wrapClass = "min-w-[160px] flex-1 sm:w-[180px] sm:flex-none sm:min-w-0";
+
+  if (disabledNote) {
+    return (
+      <span
+        className={cn(wrapClass, "cursor-not-allowed opacity-45 grayscale")}
+        aria-disabled="true"
+        title={disabledNote}
+        aria-label={`${label} — ${disabledNote}`}
+      >
+        <span className="pointer-events-none block">{inner}</span>
+      </span>
+    );
+  }
 
   if (interactive && href) {
     return (
@@ -105,6 +124,7 @@ export function StoreBadges({
   className?: string;
 }) {
   const { stores } = siteConfig;
+  const isApple = useIsApplePlatform();
 
   return (
     <div className={cn(className)}>
@@ -125,6 +145,7 @@ export function StoreBadges({
         href={stores.microsoft}
         sublabel="Get it from"
         label="Microsoft Store"
+        disabledNote={isApple ? "Windows only — not available on Mac" : undefined}
         icon={<MicrosoftIcon className="h-5 w-5 sm:h-6 sm:w-6" />}
       />
     </div>

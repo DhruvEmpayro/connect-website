@@ -7,9 +7,9 @@ describe("ContactForm", () => {
     const user = userEvent.setup();
     render(<ContactForm />);
 
-    await user.click(screen.getByRole("button", { name: /Send message/i }));
+    await user.click(screen.getByRole("button", { name: /Submit Request/i }));
 
-    expect(await screen.findByText(/Please enter your full name/i)).toBeInTheDocument();
-    expect(screen.getByText(/Please enter a valid work email/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Full name is required/i)).toBeInTheDocument();
+    expect(screen.getByText(/Work email is required/i)).toBeInTheDocument();
   });
 });

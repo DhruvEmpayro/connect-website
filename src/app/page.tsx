@@ -1,6 +1,8 @@
 import { ConnectPlatformVideo } from "@/components/home/ConnectPlatformVideo";
 import { CTASection } from "@/components/home/CTASection";
 import { Hero } from "@/components/home/Hero";
+import { PlatformsSection, PricingTeaser, RolloutSection } from "@/components/home/HomeExtras";
+import { LiveWorkspace } from "@/components/home/LiveWorkspace";
 import { ProductShowcase } from "@/components/home/ProductShowcase";
 import { SecurityTrust } from "@/components/home/SecurityTrust";
 import { TrustSection } from "@/components/home/TrustSection";
@@ -19,7 +21,8 @@ export const metadata = buildMetadata({
 /**
  * Landing order follows buyer mindset:
  * 1. Hook → 2. Problem → 3. Solution pillars → 4. Feature proof
- * → 5. Product experience + apps → 6. Security trust → 7. Convert
+ * → 5. Live product tour → 6. Apps + platforms → 7. Security trust
+ * → 8. Rollout → 9. Live pricing teaser → 10. Convert
  */
 export default function HomePage() {
   return (
@@ -34,11 +37,21 @@ export default function HomePage() {
         <ProductShowcase />
       </SectionReveal>
       <SectionReveal>
+        <LiveWorkspace />
+      </SectionReveal>
+      <SectionReveal>
         <ConnectPlatformVideo />
+      </SectionReveal>
+      <SectionReveal>
+        <PlatformsSection />
       </SectionReveal>
       <SectionReveal>
         <SecurityTrust />
       </SectionReveal>
+      <SectionReveal>
+        <RolloutSection />
+      </SectionReveal>
+      <PricingTeaser />
       <SectionReveal>
         <CTASection />
       </SectionReveal>

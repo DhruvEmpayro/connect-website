@@ -4,6 +4,9 @@ import { useEffect } from "react";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import Lenis from "lenis";
 
+/** Space kept above a section when jumping to it (floating navbar + breathing room). */
+export const ANCHOR_OFFSET = 110;
+
 let lenisSingleton: { lenis: Lenis; raf: number } | null = null;
 let lenisRefCount = 0;
 
@@ -17,6 +20,8 @@ export function SmoothScroll() {
         duration: 1.2,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
+        // Smoothly glide to any in-page "#section" link instead of jumping
+        anchors: { offset: -ANCHOR_OFFSET },
       });
       const state = { lenis, raf: 0 };
       const loop = (time: number) => {
@@ -38,6 +43,22 @@ export function SmoothScroll() {
   }, []);
 
   return null;
+}
+
+/**
+ * Smooth-scroll to an element or a Y position. Uses Lenis when it is running so
+ * the motion matches wheel scrolling; falls back to native (instant when the
+ * visitor prefers reduced motion).
+ */
+export function smoothScrollTo(target: HTMLElement | number) {
+  if (lenisSingleton) {
+    lenisSingleton.lenis.scrollTo(target, { offset: typeof target === "number" ? 0 : -ANCHOR_OFFSET });
+    return;
+  }
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const top =
+    typeof target === "number" ? target : window.scrollY + target.getBoundingClientRect().top - ANCHOR_OFFSET;
+  window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: reduce ? "auto" : "smooth" });
 }
 
 /** Same Empayro Home Page scroll bar (orange → gold → green → blue). */

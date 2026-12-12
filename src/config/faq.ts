@@ -53,49 +53,49 @@ export const faqItems: FaqItem[] = [
     category: "Messaging",
     question: "Can conversations stay organized with threads and scheduling?",
     answer:
-      "Yes. Inline message threads keep replies organized, while drafts, scheduled messages, message reminders, and AI chat rephrase (Connect AI) help teams communicate clearly.",
+      "Yes. Inline message threads keep replies organized, while drafts, scheduled messages, message reminders, and AI chat rephrase help teams communicate clearly.",
   },
   {
     id: "voice-video",
     category: "Voice & Video",
     question: "Can I start voice or video calls from chat?",
     answer:
-      "Yes. 1-to-1 voice calls are included in Connect, while 1-to-1 video calls, screen sharing, and group voice calls are available in Connect Pro and Connect AI. Calls run over LiveKit real-time media rooms with in-call chat and file sharing.",
+      "Yes. Start 1-to-1 voice or video calls, share your screen, or bring a group into a call straight from the conversation. Calls run over LiveKit real-time media rooms with in-call chat and file sharing.",
   },
   {
     id: "group-calls",
     category: "Voice & Video",
     question: "Are multi-user group video calls available?",
     answer:
-      "Yes. Group video calls and group meetings are included in Connect AI, supporting multi-participant video sessions, screen sharing, and host controls.",
+      "Yes. Group calls and group meetings support multi-participant video sessions, screen sharing, and host controls.",
   },
   {
     id: "schedule-meetings",
     category: "Meetings",
     question: "How does meeting scheduling and guest access work?",
     answer:
-      "Connect supports 1-to-1 meetings (Connect Pro+) and group meetings (Connect AI) with in-app scheduling, RSVP tracking, and external guest email invitations verified via one-time passcode (OTP).",
+      "Connect supports 1-to-1 and group meetings with in-app scheduling, RSVP tracking, and external guest email invitations verified via one-time passcode (OTP).",
   },
   {
     id: "file-share",
     category: "File Sharing",
     question: "How do teams share and find files?",
     answer:
-      "Teams can share documents, images, audio, and video files (Connect Pro+) directly inside conversations. Files are stored securely via AWS S3 and can be previewed in-app or found using search and filters.",
+      "Teams can share documents, images, audio, and video files directly inside conversations. Files are stored securely via AWS S3 and can be previewed in-app or found using search and filters.",
   },
   {
     id: "security-practices",
     category: "Security",
     question: "How does Connect isolate and protect company data?",
     answer:
-      "Each organization’s Connect data is stored in an isolated tenant database with tenant-bound authentication. Admins can manage platform access (web, desktop, mobile), message edit/delete windows (0.5–24 hours), read receipts, and view-once media expiry. Mobile Chat Lock (PIN/biometric) is also available on Connect Pro and Connect AI.",
+      "Each organization’s Connect data is stored in an isolated tenant database with tenant-bound authentication. Admins can manage platform access (web, desktop, mobile), message edit/delete windows (0.5–24 hours), read receipts, and view-once media expiry. Mobile Chat Lock (PIN/biometric) is also available on iOS and Android.",
   },
   {
     id: "pricing-placeholders",
     category: "Pricing",
     question: "What plans are available for EMPAYRO Connect?",
     answer:
-      "Connect is offered in three tiers—Connect, Connect Pro, and Connect AI—with full feature comparison on the Pricing page. Company owners can also customize plan access in Empayro Business, or contact sales@empayro.com for commercial terms.",
+      "See the Pricing page for every current Connect plan, its features, and a full plan comparison — always up to date. Company owners can also customize plan access in Empayro Business, or contact sales@empayro.com for commercial terms.",
   },
   {
     id: "demo",

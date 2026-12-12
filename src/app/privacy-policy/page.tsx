@@ -1,81 +1,72 @@
-import { LegalPage } from "@/components/legal/LegalPage";
+import { CalendarDays } from "lucide-react";
+import { Aurora } from "@/components/motion/Aurora";
+import { PolicyToc, type TocSection } from "@/components/legal/PolicyToc";
+import { PrivacyPolicyBody } from "@/components/legal/PrivacyPolicyBody";
+import { Container } from "@/components/ui/Container";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Privacy Policy",
   description:
-    "Read the EMPAYRO Connect privacy policy covering information collection, multi-tenant data isolation, AWS S3 & LiveKit infrastructure, retention, and user rights.",
+    "How Exalron LLP collects and protects information submitted through EMPAYRO's public website, online forms and business inquiry channels.",
   path: "/privacy-policy",
 });
 
+/** Same sections as the EMPAYRO website privacy policy. */
+const PRIVACY_SECTIONS: TocSection[] = [
+  { id: "intro", num: "01", title: "Introduction & Scope" },
+  { id: "roles", num: "02", title: "Data Roles: Website & Inquiries" },
+  { id: "forms-collection", num: "03", title: "Website Forms & Data We Collect" },
+  { id: "forms-purposes", num: "04", title: "Purposes & Legal Bases of Form Processing" },
+  { id: "cookies-tracking", num: "05", title: "Cookies & Local Storage" },
+  { id: "subprocessors", num: "06", title: "Third-Party Services & Infrastructure" },
+  { id: "security-encryption", num: "07", title: "Data Security & Protection Controls" },
+  { id: "retention", num: "08", title: "Data Retention & Lifecycle" },
+  { id: "privacy-rights", num: "09", title: "Your Privacy Rights & Choices" },
+  { id: "transfers", num: "10", title: "International Data Transfers" },
+  { id: "children-business", num: "11", title: "Children’s Privacy & Business Transfers" },
+  { id: "contact-grievance", num: "12", title: "Contact Us & Grievance Redressal" },
+];
+
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage
-      title="Privacy Policy"
-      intro="This Privacy Policy explains how EMPAYRO Connect (by Exalron) collects, uses, stores, and protects information across our marketing website and the Connect workplace communication platform."
-      sections={[
-        {
-          title: "Information we collect",
-          paragraphs: [
-            "Depending on how you interact with EMPAYRO Connect, we collect only the information needed to respond to your requests and operate your organization’s workspace:",
-          ],
-          bullets: [
-            "Website inquiry details submitted via our Contact Us form (name, work email, company name, phone number, subject, and message)",
-            "Organization and employee account identifiers, role permissions, and platform access settings within Connect",
-            "Workplace communication content created in Connect (messages, threads, drafts, polls, scheduled messages, tasks, reminders, and shared files)",
-            "Call and meeting metadata (call participants, timestamps, meeting schedules, RSVPs, and external guest email OTP verification records)",
-            "Push notification device tokens (Firebase Cloud Messaging) and technical logs required for real-time delivery and reliability",
-          ],
-        },
-        {
-          title: "How information is used",
-          paragraphs: [
-            "We use collected information to deliver real-time messaging, voice/video calls, meetings, and file sharing; respond to sales and support inquiries; enforce organization-level access controls; and maintain platform security and uptime.",
-          ],
-        },
-        {
-          title: "Data isolation & storage infrastructure",
-          paragraphs: [
-            "Each customer organization’s Connect data is stored in an isolated MongoDB tenant database—preventing cross-organization data mixing. Shared files and media attachments are stored using AWS S3, while real-time voice/video calls and screen sharing run over LiveKit media rooms.",
-          ],
-        },
-        {
-          title: "Data protection & workspace controls",
-          paragraphs: [
-            "Connect enforces tenant-bound authenticated sessions, organization-level platform access rules (web, desktop, and mobile), configurable message edit/delete time windows (0.5 to 24 hours), read-receipt controls, and mobile Chat Lock (Connect Pro and Connect AI).",
-          ],
-        },
-        {
-          title: "Workplace communication ownership",
-          paragraphs: [
-            "Messages, files, and meeting records inside Connect belong to the customer organization’s workspace and are governed by your organization’s administrators and internal workplace policies.",
-          ],
-        },
-        {
-          title: "Infrastructure & subprocessors",
-          paragraphs: [
-            "Connect relies on established cloud and real-time infrastructure providers to operate the service, including AWS S3 for file storage, LiveKit for WebRTC audio/video media, Firebase Cloud Messaging (FCM) for push notifications, and Redis for real-time coordination.",
-          ],
-        },
-        {
-          title: "Data retention & expiry",
-          paragraphs: [
-            "Workspace data is retained according to your organization’s active subscription and configured retention policies. View-once media automatically expires after viewing, and organizations with automated retention enabled maintain rolling 90-day chat history cleanup.",
-          ],
-        },
-        {
-          title: "Your rights",
-          paragraphs: [
-            "Depending on applicable law and your organization’s administration, you may request access, correction, or deletion of personal information. Employees should contact their organization administrator for workspace-managed data, or reach our team directly.",
-          ],
-        },
-        {
-          title: "Contact us",
-          paragraphs: [
-            "For privacy or data protection questions, contact us at sales@empayro.com or through our Contact Us page.",
-          ],
-        },
-      ]}
-    />
+    <>
+      <section className="relative overflow-hidden section-shell !pb-10">
+        <Aurora />
+        <Container className="relative max-w-3xl text-center">
+          <span className="inline-flex items-center rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">
+            Legal
+          </span>
+          <h1 className="heading-display mt-5 text-4xl font-extrabold text-navy sm:text-5xl">
+            Privacy <span className="text-orange-500">Policy</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted">
+            Website Visitors, Online Forms &amp; Commercial Inquiries — how Exalron LLP collects and protects
+            information submitted through EMPAYRO&apos;s public website and business inquiry channels.
+          </p>
+          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-2 text-[13px] text-muted">
+            <CalendarDays className="h-4 w-4 text-orange-500" aria-hidden />
+            <span>
+              Effective Date: <strong className="font-semibold text-navy">4 September 2026</strong>
+            </span>
+          </p>
+        </Container>
+      </section>
+
+      <section aria-label="Privacy policy" className="section-shell !pt-0">
+        <Container>
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[270px_minmax(0,1fr)] lg:gap-14">
+            <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start">
+              <PolicyToc sections={PRIVACY_SECTIONS} label="Privacy policy sections" />
+            </aside>
+            <article className="min-w-0 rounded-[28px] border border-border bg-white px-5 py-10 shadow-sm sm:px-10 sm:py-14 lg:px-14 print:border-0 print:shadow-none">
+              <div className="max-w-[74ch] space-y-14 text-zinc-700 [&_a]:underline-offset-4 [&_li]:pl-1 [&_ul]:marker:text-orange-400">
+                <PrivacyPolicyBody />
+              </div>
+            </article>
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }

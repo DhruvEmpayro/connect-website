@@ -2,6 +2,7 @@
 
 import { ArrowUp } from "lucide-react";
 import { useScrolled } from "@/hooks/useScrolled";
+import { smoothScrollTo } from "@/components/motion/ScrollChrome";
 import { cn } from "@/lib/utils";
 
 export function BackToTop() {
@@ -17,7 +18,7 @@ export function BackToTop() {
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-3 opacity-0",
       )}
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => smoothScrollTo(0)}
     >
       <ArrowUp className="h-5 w-5" />
     </button>

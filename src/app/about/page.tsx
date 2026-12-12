@@ -1,158 +1,248 @@
+import {
+  Award,
+  BadgeCheck,
+  Boxes,
+  Compass,
+  Eye,
+  HeartHandshake,
+  Layers,
+  Lightbulb,
+  ShieldCheck,
+  Target,
+  Users,
+  Wallet,
+  Briefcase,
+  FileText,
+  Receipt,
+  MessagesSquare,
+} from "lucide-react";
 import { CTASection } from "@/components/home/CTASection";
+import { Demo } from "@/components/features/demos";
+import { Aurora } from "@/components/motion/Aurora";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "About Us",
   description:
-    "Learn about EMPAYRO Connect and our approach to building better ways for teams to communicate and collaborate at work.",
+    "Why we built EMPAYRO Connect: one secure, company-owned workspace for messaging, calls, meetings, and files — part of the EMPAYRO business platform.",
   path: "/about",
 });
 
-const values = [
-  {
-    title: "Clarity",
-    description:
-      "Workplace communication should reduce friction, not add another disconnected tool.",
-  },
-  {
-    title: "Connection",
-    description:
-      "Teams collaborate best when conversations, meetings, and files stay in one shared context.",
-  },
-  {
-    title: "Responsibility",
-    description:
-      "We design with privacy-minded practices and avoid unverified security or growth claims.",
-  },
-  {
-    title: "Usefulness",
-    description:
-      "Every feature should help people communicate faster, collaborate smarter, and follow through.",
-  },
+const PROBLEMS = [
+  { before: "Work chat on personal apps", after: "A company-owned workspace" },
+  { before: "Five tools for one conversation", after: "Chat, calls, meetings & files together" },
+  { before: "Decisions lost in scroll", after: "Threads, pins, reminders & search" },
+  { before: "No control when people leave", after: "Admin-governed access on every device" },
+];
+
+const VALUES = [
+  { icon: Lightbulb, title: "Clarity", text: "Communication should reduce friction, not add another disconnected tool." },
+  { icon: Users, title: "Connection", text: "Teams do their best work when conversations, meetings, and files share one context." },
+  { icon: ShieldCheck, title: "Responsibility", text: "Company data belongs to the company — encrypted, isolated, and governed by admins." },
+  { icon: Target, title: "Usefulness", text: "Every feature must help people communicate faster and follow through." },
+  { icon: HeartHandshake, title: "Partnership", text: "We onboard alongside our customers and build from their feedback." },
+  { icon: Compass, title: "Craft", text: "Fast, polished, delightful apps on every platform your team uses." },
+];
+
+const FAMILY = [
+  { icon: Users, name: "HRMS", text: "Employees, attendance, leave" },
+  { icon: Wallet, name: "Payroll", text: "Salaries, compliance, payslips" },
+  { icon: Briefcase, name: "Projects (PMS)", text: "Projects, tasks, timesheets" },
+  { icon: Boxes, name: "Assets", text: "Track company assets" },
+  { icon: Receipt, name: "Expenses", text: "Claims and approvals" },
+  { icon: FileText, name: "Documents", text: "Secure document management" },
+];
+
+const JOURNEY = [
+  { title: "The problem", text: "Growing teams were running work on personal chat apps, email threads, and separate meeting tools — with no ownership of company conversations." },
+  { title: "The idea", text: "Build communication into the EMPAYRO platform so the same workspace that manages people also connects them." },
+  { title: "The product", text: "Connect launched with messaging, threads, polls, broadcasts, calls, meetings, files, reminders, and to-dos across web, desktop, and mobile." },
+  { title: "What's next", text: "Deeper AI assistance, smarter workflows, and tighter integration with every EMPAYRO module." },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <section className="section-shell">
-        <Container className="max-w-3xl text-center">
+      <section className="relative overflow-hidden section-shell">
+        <Aurora />
+        <Container className="relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <Reveal>
-            <p className="text-sm font-semibold uppercase tracking-[0.12em] text-primary">
+            <span className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">
               About EMPAYRO Connect
-            </p>
-            <h1 className="heading-display mt-4 text-4xl font-bold text-navy sm:text-5xl">
-              Building Better Ways to Work Together
+            </span>
+            <h1 className="heading-display mt-5 text-4xl font-extrabold text-navy sm:text-6xl">
+              Building better ways to <span className="text-shimmer">work together.</span>
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-muted">
-              EMPAYRO Connect is a professional business communication and team
-              collaboration platform created to help organizations keep messaging,
-              meetings, files, and everyday teamwork in one connected workspace.
+              EMPAYRO Connect is a professional communication and collaboration platform that keeps messaging,
+              calls, meetings, files, and everyday follow-ups in one secure, company-owned workspace.
             </p>
+            <div className="mt-8 flex flex-wrap gap-2">
+              {["DPIIT recognised", "ISO 9001:2015", "ISO 27001"].map((b) => (
+                <span key={b} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-1.5 text-xs font-semibold text-navy">
+                  <BadgeCheck className="h-3.5 w-3.5 text-orange-500" /> {b}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+          <Reveal direction="scale" delay={0.1}>
+            <Demo id="chat" />
           </Reveal>
         </Container>
       </section>
 
-      <section className="section-shell bg-white/70">
-        <Container className="grid gap-8 lg:grid-cols-2">
-          <Reveal>
-            <h2 className="heading-display text-3xl font-bold text-navy">
-              Company introduction
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
-              EMPAYRO Connect focuses on workplace conversations that stay useful:
-              direct and group messaging, voice and video Connect calls, scheduled
-              meetings, secure file sharing, drafts and reminders, and productivity
-              tools that extend beyond chat. We do not invent customer counts,
-              founding myths, or unverified achievements on this page.
-            </p>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <Card className="p-6">
-              <h3 className="text-lg font-semibold text-navy">Our mission</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                Help organizations communicate with clarity by unifying conversations,
-                collaboration, and shared work in one professional platform.
-              </p>
-              <h3 className="mt-6 text-lg font-semibold text-navy">Our vision</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                A workplace where teams can move from message to meeting to decision
-                without losing context or switching between fragmented tools.
-              </p>
-            </Card>
-          </Reveal>
-        </Container>
-      </section>
-
-      <section className="section-shell">
+      {/* Mission & vision */}
+      <section className="section-shell !pt-0">
         <Container>
-          <Reveal>
-            <h2 className="heading-display text-center text-3xl font-bold text-navy">
-              Our values
-            </h2>
+          <div className="grid gap-5 md:grid-cols-2">
+            <Reveal>
+              <div className="relative h-full overflow-hidden rounded-[2rem] bg-zinc-950 p-8 text-white sm:p-10">
+                <div aria-hidden className="absolute -top-16 -right-10 h-52 w-52 rounded-full bg-orange-500/30 blur-3xl" />
+                <Target className="relative h-8 w-8 text-orange-400" />
+                <h2 className="heading-display relative mt-5 text-2xl font-bold">Our mission</h2>
+                <p className="relative mt-3 leading-relaxed text-zinc-300">
+                  Help organizations communicate with clarity by unifying conversations, collaboration, and shared work
+                  in one professional, secure platform.
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <div className="relative h-full overflow-hidden rounded-[2rem] bg-gradient-to-br from-orange-500 to-amber-400 p-8 text-white sm:p-10">
+                <div aria-hidden className="absolute -bottom-16 -left-10 h-52 w-52 rounded-full bg-white/25 blur-3xl" />
+                <Eye className="relative h-8 w-8" />
+                <h2 className="heading-display relative mt-5 text-2xl font-bold">Our vision</h2>
+                <p className="relative mt-3 leading-relaxed text-white/90">
+                  A workplace where every team moves from message to meeting to decision without losing context — or
+                  switching between fragmented tools.
+                </p>
+              </div>
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      {/* Why we built it */}
+      <section className="section-shell bg-white/70">
+        <Container>
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <span className="text-xs font-bold tracking-[0.14em] text-orange-500 uppercase">Why Connect exists</span>
+            <h2 className="heading-display mt-3 text-3xl font-bold text-navy sm:text-5xl">We built the workspace we wanted to use.</h2>
           </Reveal>
-          <Stagger className="mt-8 grid gap-4 sm:grid-cols-2">
-            {values.map((value) => (
-              <StaggerItem key={value.title}>
-                <Card className="h-full p-5">
-                  <h3 className="text-lg font-semibold text-navy">{value.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    {value.description}
-                  </p>
-                </Card>
+          <Stagger className="mt-12 grid gap-4 md:grid-cols-2">
+            {PROBLEMS.map((p) => (
+              <StaggerItem key={p.before}>
+                <div className="group flex items-center gap-4 rounded-3xl border border-border bg-white p-5 transition-all duration-300 hover:border-orange-300 hover:shadow-[var(--shadow-soft)]">
+                  <span className="flex-1 text-sm text-zinc-400 line-through decoration-red-400/60">{p.before}</span>
+                  <span className="text-orange-500 transition-transform duration-300 group-hover:translate-x-1">→</span>
+                  <span className="flex-1 font-semibold text-navy">{p.after}</span>
+                </div>
               </StaggerItem>
             ))}
           </Stagger>
         </Container>
       </section>
 
-      <section className="section-shell bg-white/70">
-        <Container className="grid gap-8 lg:grid-cols-2">
-          <Reveal>
-            <h2 className="heading-display text-3xl font-bold text-navy">
-              Why EMPAYRO Connect
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
-              Teams need more than chat. They need threads that stay organized,
-              calls that start from conversation context, meetings with clear RSVPs,
-              files that remain searchable, and reminders that keep follow-ups alive.
-              Connect is designed around those everyday workplace realities.
-            </p>
+      {/* Journey */}
+      <section className="section-shell">
+        <Container className="max-w-4xl">
+          <Reveal className="text-center">
+            <span className="text-xs font-bold tracking-[0.14em] text-orange-500 uppercase">Our journey</span>
+            <h2 className="heading-display mt-3 text-3xl font-bold text-navy sm:text-4xl">From a problem to a platform.</h2>
           </Reveal>
-          <Reveal delay={0.08}>
-            <h2 className="heading-display text-3xl font-bold text-navy">
-              Our approach to workplace communication
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
-              We prioritize practical collaboration over buzzwords. Capabilities are
-              documented based on what Connect supports: messaging, voice and video,
-              group calls, meetings, file sharing, and productivity tools across
-              desktop and mobile.
-            </p>
-          </Reveal>
+          <div className="relative mt-12">
+            <div aria-hidden className="absolute top-2 bottom-2 left-[19px] w-0.5 bg-gradient-to-b from-orange-500 via-amber-400 to-transparent sm:left-1/2" />
+            <Stagger className="space-y-10">
+              {JOURNEY.map((j, i) => (
+                <StaggerItem key={j.title}>
+                  <div className={`relative flex gap-6 sm:w-1/2 ${i % 2 ? "sm:ml-auto sm:pl-10" : "sm:flex-row-reverse sm:pr-10 sm:text-right"}`}>
+                    <span
+                      className={`relative z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-amber-400 text-sm font-bold text-white shadow-[0_10px_25px_-10px_rgba(249,115,22,0.8)] sm:absolute sm:top-0 ${i % 2 ? "sm:-left-5" : "sm:-right-5"}`}
+                    >
+                      {i + 1}
+                    </span>
+                    <div className="rounded-3xl border border-border bg-white p-6">
+                      <h3 className="font-semibold text-navy">{j.title}</h3>
+                      <p className="mt-2 text-sm text-muted">{j.text}</p>
+                    </div>
+                  </div>
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </div>
         </Container>
       </section>
 
+      {/* Values */}
+      <section className="section-shell relative bg-zinc-950 text-white">
+        <div aria-hidden className="stage-grid pointer-events-none absolute inset-0" />
+        <Container className="relative">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <span className="text-xs font-bold tracking-[0.14em] text-orange-300 uppercase">What we believe</span>
+            <h2 className="heading-display mt-3 text-3xl font-bold sm:text-5xl">Values we ship with.</h2>
+          </Reveal>
+          <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {VALUES.map(({ icon: Icon, title, text }) => (
+              <StaggerItem key={title}>
+                <div className="group h-full rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/50">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-orange-300 transition-colors group-hover:bg-orange-500 group-hover:text-white">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-4 text-lg font-semibold">{title}</h3>
+                  <p className="mt-1.5 text-sm text-zinc-400">{text}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </Container>
+      </section>
+
+      {/* EMPAYRO family */}
       <section className="section-shell">
         <Container>
-          <Reveal>
-            <h2 className="heading-display text-3xl font-bold text-navy">
-              Product ecosystem
-            </h2>
-            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
-              EMPAYRO Connect sits within the broader EMPAYRO product family as the
-              communication and collaboration layer for workplace messaging, meetings,
-              and shared work. This marketing site focuses specifically on Connect.
-            </p>
-          </Reveal>
+          <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+            <Reveal>
+              <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-orange-500 uppercase">
+                <Layers className="h-4 w-4" /> The EMPAYRO platform
+              </span>
+              <h2 className="heading-display mt-3 text-3xl font-bold text-navy sm:text-4xl">
+                Connect is the communication layer of EMPAYRO.
+              </h2>
+              <p className="mt-4 text-muted">
+                EMPAYRO is a complete business platform. Connect plugs into it, so the workspace that manages your people,
+                payroll, and projects also keeps them talking. Organization owners manage Connect plans, feature access,
+                and platforms from Empayro Business.
+              </p>
+              <p className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-navy">
+                <Award className="h-4 w-4 text-orange-500" /> Use Connect on its own, or alongside any EMPAYRO module.
+              </p>
+            </Reveal>
+            <Stagger className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <StaggerItem direction="scale">
+                <div className="flex h-full flex-col justify-center rounded-3xl bg-gradient-to-br from-orange-500 to-amber-400 p-5 text-white">
+                  <MessagesSquare className="h-6 w-6" />
+                  <p className="mt-3 font-bold">Connect</p>
+                  <p className="text-xs text-white/85">Chat, calls, meetings</p>
+                </div>
+              </StaggerItem>
+              {FAMILY.map(({ icon: Icon, name, text }) => (
+                <StaggerItem key={name} direction="scale">
+                  <div className="h-full rounded-3xl border border-border bg-white p-5 transition-all hover:border-orange-300">
+                    <Icon className="h-6 w-6 text-zinc-600" />
+                    <p className="mt-3 font-semibold text-navy">{name}</p>
+                    <p className="text-xs text-muted">{text}</p>
+                  </div>
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </div>
         </Container>
       </section>
 
       <CTASection
         title="Build clearer communication with Connect"
-        description="Request a demo to see how EMPAYRO Connect can support your team’s messaging, meetings, and collaboration workflows."
+        description="Book a demo to see how EMPAYRO Connect supports your team's messaging, meetings, and collaboration."
       />
     </>
   );

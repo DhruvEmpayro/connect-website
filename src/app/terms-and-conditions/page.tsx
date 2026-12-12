@@ -35,7 +35,7 @@ export default function TermsPage() {
         {
           title: "Plan tiers & feature availability",
           paragraphs: [
-            "Connect features are provided according to your organization’s active EMPAYRO Business plan tier (Connect, Connect Pro, or Connect AI) and any custom feature entitlements configured by your organization owner.",
+            "Connect features are provided according to your organization’s active EMPAYRO Business plan tier and any custom feature entitlements configured by your organization owner.",
           ],
         },
         {
