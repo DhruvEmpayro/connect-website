@@ -1,7 +1,7 @@
 import {
   Award,
   BadgeCheck,
-  Boxes,
+  ClipboardList,
   Compass,
   Eye,
   HeartHandshake,
@@ -11,9 +11,9 @@ import {
   Target,
   Users,
   Wallet,
-  Briefcase,
-  FileText,
-  Receipt,
+  Package,
+  TrendingUp,
+  UserSearch,
   MessagesSquare,
 } from "lucide-react";
 import { CTASection } from "@/components/home/CTASection";
@@ -47,12 +47,12 @@ const VALUES = [
 ];
 
 const FAMILY = [
-  { icon: Users, name: "HRMS", text: "Employees, attendance, leave" },
-  { icon: Wallet, name: "Payroll", text: "Salaries, compliance, payslips" },
-  { icon: Briefcase, name: "Projects (PMS)", text: "Projects, tasks, timesheets" },
-  { icon: Boxes, name: "Assets", text: "Track company assets" },
-  { icon: Receipt, name: "Expenses", text: "Claims and approvals" },
-  { icon: FileText, name: "Documents", text: "Secure document management" },
+  { icon: Users, name: "HRMS", text: "Employees, attendance, leave, onboarding" },
+  { icon: Wallet, name: "Payroll", text: "Compliant, automated salary processing" },
+  { icon: ClipboardList, name: "Projects", text: "Plan projects, assign and track tasks" },
+  { icon: TrendingUp, name: "Performance", text: "Goals, reviews, team performance" },
+  { icon: Package, name: "Assets", text: "Ownership, maintenance, lifecycle" },
+  { icon: UserSearch, name: "Hiring", text: "Tracking, scheduling, workflows" },
 ];
 
 const JOURNEY = [

@@ -10,6 +10,11 @@ export const ANCHOR_OFFSET = 110;
 let lenisSingleton: { lenis: Lenis; raf: number } | null = null;
 let lenisRefCount = 0;
 
+/** The shared Lenis instance, if smooth scrolling is running. */
+export function getLenis(): Lenis | null {
+  return lenisSingleton?.lenis ?? null;
+}
+
 export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

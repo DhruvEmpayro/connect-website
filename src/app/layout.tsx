@@ -29,11 +29,20 @@ const manrope = Manrope({
   display: "swap",
 });
 
-export const metadata: Metadata = buildMetadata({
-  title: siteConfig.name,
-  description: siteConfig.description,
-  path: "/",
-});
+const CONNECT_ICON =
+  "https://empayro-assets.s3.ap-south-1.amazonaws.com/assets/CONNECT/512-by-512.png";
+
+export const metadata: Metadata = {
+  ...buildMetadata({
+    title: siteConfig.name,
+    description: siteConfig.description,
+    path: "/",
+  }),
+  icons: {
+    icon: [{ url: CONNECT_ICON, type: "image/png" }],
+    apple: [{ url: CONNECT_ICON }],
+  },
+};
 
 export default function RootLayout({
   children,

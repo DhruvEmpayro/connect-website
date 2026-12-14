@@ -99,7 +99,7 @@ export function Navbar() {
                     className={cn(
                       "focus-ring inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-all xl:px-3 xl:text-base",
                       active
-                        ? "text-primary"
+                        ? "font-semibold text-orange-600"
                         : "text-slate-600 hover:text-primary",
                     )}
                   >
@@ -124,7 +124,9 @@ export function Navbar() {
                     type="button"
                     className={cn(
                       "focus-ring flex items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-medium xl:px-3 xl:text-base",
-                      isOpen || groupActive
+                      groupActive
+                        ? "font-semibold text-orange-600"
+                        : isOpen
                         ? "text-primary"
                         : "text-slate-600 hover:bg-slate-50 hover:text-primary",
                     )}

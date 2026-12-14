@@ -8,6 +8,7 @@ import type { BillingCycle } from "@/config/pricing";
 import { PLAN_ICONS } from "@/lib/planIcons";
 import { priceLabel, yearlySavingPct, type ConnectPricing, type PlanView } from "@/lib/planData";
 import { cn } from "@/lib/utils";
+import { PricingTerms } from "@/components/pricing/PricingTerms";
 
 type Pricing = Extract<ConnectPricing, { ok: true }>;
 
@@ -163,13 +164,13 @@ function PlanCard({
 
 function Status({ value }: { value: boolean }) {
   return value ? (
-    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/12 text-emerald-600">
-      <Check className="h-3.5 w-3.5" strokeWidth={2.8} />
+    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500/12 text-emerald-600">
+      <Check className="h-4 w-4" strokeWidth={2.8} />
       <span className="sr-only">Included</span>
     </span>
   ) : (
-    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-rose-500/10 text-rose-600">
-      <X className="h-3.5 w-3.5" strokeWidth={2.8} />
+    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-rose-500/10 text-rose-600">
+      <X className="h-4 w-4" strokeWidth={2.8} />
       <span className="sr-only">Not included</span>
     </span>
   );
@@ -186,7 +187,8 @@ export function PricingPlans({ pricing }: { pricing: Pricing }) {
     <div>
       {/* Monthly / Yearly — only when real pricing is switched on in Business */}
       {showPricing ? (
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        <div className="mx-auto grid w-full max-w-xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-x-1.5 sm:gap-x-3">
+          <div aria-hidden="true" />
           <div role="group" aria-label="Billing cycle" className="relative inline-flex rounded-xl border border-zinc-200 bg-white p-1 shadow-sm">
             {(["monthly", "yearly"] as BillingCycle[]).map((value) => (
               <button
@@ -207,16 +209,28 @@ export function PricingPlans({ pricing }: { pricing: Pricing }) {
             ))}
           </div>
           {off > 0 ? (
-            <motion.span
+            <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="inline-flex items-center rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-3 py-1 text-xs font-bold tracking-wide text-white uppercase shadow-[0_8px_20px_-8px_rgba(249,115,22,0.7)]"
+              className="flex min-w-0 items-start justify-start gap-1 sm:gap-1.5"
             >
-              {off}% OFF
-            </motion.span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/offer-arrow.svg"
+                alt=""
+                aria-hidden="true"
+                className="mt-3 h-2.5 w-auto shrink-0 sm:h-5"
+              />
+              <span className="inline-flex shrink-0 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-2 py-0.5 text-[9px] font-bold tracking-wide whitespace-nowrap text-white uppercase shadow-[0_8px_20px_-8px_rgba(249,115,22,0.7)] sm:px-2.5 sm:py-1 sm:text-[10px] md:text-sm">
+                {off}% OFF
+              </span>
+            </motion.div>
           ) : null}
         </div>
       ) : null}
+
+      {/* GST note + full pricing terms */}
+      <PricingTerms className={showPricing ? "mt-6" : undefined} />
 
       {/* Connect tiers */}
       <div
@@ -295,7 +309,7 @@ export function PricingPlans({ pricing }: { pricing: Pricing }) {
 
       {/* Compare plans */}
       {comparison.length ? (
-        <section aria-labelledby="compare-title" className="mx-auto mt-24 max-w-6xl">
+        <section aria-labelledby="compare-title" className="mx-auto mt-24 max-w-[1400px]">
           <div className="text-center">
             <span className="text-xs font-bold tracking-[0.14em] text-orange-500 uppercase">Compare</span>
             <h2 id="compare-title" className="heading-display mt-3 text-3xl font-bold text-navy sm:text-5xl">
@@ -305,14 +319,14 @@ export function PricingPlans({ pricing }: { pricing: Pricing }) {
           </div>
           <div className="mt-10 overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-[var(--shadow-soft)]">
             <div className="max-h-[75vh] overflow-auto overscroll-contain" data-lenis-prevent>
-              <table className="w-full min-w-max border-separate border-spacing-0 text-[14px]">
+              <table className="w-full min-w-max border-separate border-spacing-0 text-[15px]">
                 <thead>
                   <tr>
-                    <th scope="col" className="sticky top-0 left-0 z-30 min-w-[180px] border-r border-b border-zinc-200 bg-white px-4 py-4 text-left text-[13px] font-medium text-muted sm:min-w-[260px] lg:px-6">
-                      Feature
+                    <th scope="col" className="sticky top-0 left-0 z-30 min-w-[200px] border-r border-b border-zinc-200 bg-zinc-50 px-4 py-5 text-left text-[13px] font-bold tracking-[0.12em] text-zinc-500 uppercase sm:min-w-[340px] lg:px-8">
+                      Features
                     </th>
                     {plans.map((p) => (
-                      <th key={p.key} scope="col" className={cn("sticky top-0 z-20 min-w-[110px] border-b border-zinc-200 bg-white px-3 py-4 text-center text-[13.5px] font-semibold lg:min-w-[160px]", p.popular ? "text-orange-600" : "text-navy")}>
+                      <th key={p.key} scope="col" className={cn("sticky top-0 z-20 min-w-[130px] border-b border-zinc-200 bg-zinc-50 px-4 py-5 text-center text-base font-bold tracking-tight lg:min-w-[200px] lg:text-[17px]", p.popular ? "text-orange-600" : "text-navy")}>
                         {p.name}
                       </th>
                     ))}
@@ -323,17 +337,20 @@ export function PricingPlans({ pricing }: { pricing: Pricing }) {
                     <Fragment key={row.feature}>
                       {r === 0 || comparison[r - 1].group !== row.group ? (
                         <tr>
-                          <th scope="colgroup" colSpan={plans.length + 1} className="border-b border-zinc-100 bg-orange-50/60 px-4 py-3 text-left text-[12px] font-semibold tracking-[0.12em] text-zinc-700 uppercase lg:px-6">
-                            {row.group}
+                          <th scope="colgroup" colSpan={plans.length + 1} className="border-y border-orange-100 bg-gradient-to-r from-orange-100/80 via-orange-50/70 to-orange-50/30 px-4 py-3.5 text-left lg:px-8">
+                            <span className="inline-flex items-center gap-2.5 text-[13px] font-extrabold tracking-[0.14em] text-orange-700 uppercase">
+                              <span className="h-4 w-1 rounded-full bg-gradient-to-b from-orange-500 to-amber-500" aria-hidden="true" />
+                              {row.group}
+                            </span>
                           </th>
                         </tr>
                       ) : null}
                       <tr className="group">
-                        <th scope="row" className="sticky left-0 z-10 border-r border-b border-zinc-100 bg-white px-4 py-3 text-left text-[13.5px] font-normal text-zinc-700 transition-colors group-hover:bg-orange-50/60 lg:px-6">
+                        <th scope="row" className="sticky left-0 z-10 border-r border-b border-zinc-100 bg-white px-4 py-3.5 text-left text-[15px] font-medium text-zinc-800 transition-colors group-hover:bg-orange-50/60 lg:px-8">
                           {row.feature}
                         </th>
                         {row.included.map((v, i) => (
-                          <td key={plans[i].key} className="border-b border-zinc-100 px-3 py-3 text-center transition-colors group-hover:bg-orange-50/60">
+                          <td key={plans[i].key} className="border-b border-zinc-100 px-4 py-3.5 text-center transition-colors group-hover:bg-orange-50/60">
                             <Status value={v} />
                           </td>
                         ))}
