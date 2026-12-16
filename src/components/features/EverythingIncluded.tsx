@@ -289,7 +289,7 @@ export function EverythingIncluded({ features }: { features: IncludedFeature[] }
                 <span>
                   Module <strong className="text-navy">{active + 1}</strong> of {features.length}
                 </span>
-                <span className="hidden xl:inline">Use ↑ ↓ to switch</span>
+                <span className="hidden xl:inline"></span>
               </div>
             </div>
           </div>

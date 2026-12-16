@@ -178,7 +178,7 @@ export function CapabilityShowcase({ story }: { story: Story }) {
                 );
               })}
             </div>
-            <p className="mt-auto px-3 pt-4 text-[11px] text-zinc-400">Use ↑ ↓ to switch · hover to pause</p>
+            {/* <p className="mt-auto px-3 pt-4 text-[11px] text-zinc-400">Use ↑ ↓ to switch · hover to pause</p> */}
           </div>
 
           {/* ── Live preview stage ── */}
