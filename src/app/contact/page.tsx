@@ -3,13 +3,15 @@ import { ContactForm } from "@/components/forms/ContactForm";
 import { Aurora } from "@/components/motion/Aurora";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
-import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Contact Us",
+  title: "Contact Sales & Book a Free Demo",
   description:
-    "Talk to the EMPAYRO Connect team — book a demo, ask about pricing, or plan a rollout for your organization.",
+    "Talk to the EMPAYRO Connect team: book a free personalised demo, ask about pricing, or plan a secure business chat and video meeting rollout for your organization.",
   path: "/contact",
+  keywords: ["EMPAYRO Connect demo", "business chat demo", "contact EMPAYRO"],
 });
 
 const STEPS = [
@@ -21,6 +23,8 @@ const STEPS = [
 
 export default function ContactPage() {
   return (
+    <>
+    <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Contact Us", path: "/contact" }])} />
     <section className="relative overflow-hidden section-shell">
       <Aurora />
       <Container className="relative">
@@ -82,5 +86,6 @@ export default function ContactPage() {
         </div>
       </Container>
     </section>
+    </>
   );
 }

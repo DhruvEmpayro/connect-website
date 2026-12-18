@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Heart } from "lucide-react";
 import { footerColumns } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { Container } from "@/components/ui/Container";
+import { FooterFx } from "@/components/layout/FooterFx";
 
 const CERT_LOGO_BASE =
   "https://empayro-assets.s3.ap-south-1.amazonaws.com/assets/ISO+Certificate+Logo";
@@ -68,72 +70,109 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#09090b] text-white">
-      <Container className="section-shell !py-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
-          <div className="lg:col-span-2">
-            <BrandLogo inverted />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
-              {siteConfig.description}
-            </p>
+    <footer className="relative overflow-hidden bg-[#07070a] text-white">
+      <FooterFx className="group/footer relative">
+        {/* ── Background: grid, drifting glows, pointer spotlight ── */}
+        <div aria-hidden className="stage-grid pointer-events-none absolute inset-0 opacity-70" />
+        <div aria-hidden className="pointer-events-none absolute -top-40 left-[8%] h-[28rem] w-[28rem] animate-float-y rounded-full bg-orange-600/25 blur-[120px] [animation-duration:11s]" />
+        <div aria-hidden className="pointer-events-none absolute top-1/3 right-[4%] h-[24rem] w-[24rem] animate-float-y rounded-full bg-amber-400/15 blur-[120px] [animation-delay:2s] [animation-duration:13s]" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+          style={{
+            opacity: "var(--fo, 0)",
+            background: "radial-gradient(520px circle at var(--fx, 50%) var(--fy, 50%), rgba(249,115,22,0.16), transparent 65%)",
+          }}
+        />
+        <div aria-hidden className="animate-gradient-pan absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#f97316,#fbbf24,#f97316,transparent)] bg-[length:200%_100%]" />
 
-            {/* Certifications */}
-            <div className="mt-6 flex w-full max-w-md flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/95 px-5 py-3 shadow-sm">
-              {certificationLogos.map((cert) => (
-                <Image
-                  key={cert.src}
-                  src={cert.src}
-                  alt={cert.alt}
-                  width={120}
-                  height={44}
-                  className="h-8 w-auto max-w-[100px] object-contain sm:h-10 sm:max-w-[120px]"
-                />
-              ))}
-            </div>
-          </div>
+        {/* ── Links ── */}
+        <Container className="relative py-14">
+          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+            <div className="lg:col-span-2">
+              <BrandLogo inverted />
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">{siteConfig.description}</p>
 
-          {footerColumns.map((column) => (
-            <div key={column.title}>
-              <h3 className="text-sm font-semibold tracking-wide text-white">
-                {column.title}
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                {column.links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="focus-ring rounded text-sm text-zinc-400 transition hover:text-white"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
+              {/* Certifications */}
+              <div className="mt-6 flex w-full max-w-md flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/95 px-5 py-3 shadow-[0_20px_40px_-20px_rgba(249,115,22,0.5)]">
+                {certificationLogos.map((cert) => (
+                  <Image
+                    key={cert.src}
+                    src={cert.src}
+                    alt={cert.alt}
+                    width={120}
+                    height={44}
+                    className="h-8 w-auto max-w-[100px] object-contain sm:h-10 sm:max-w-[120px]"
+                  />
                 ))}
-              </ul>
+              </div>
             </div>
-          ))}
-        </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-sm text-zinc-400 sm:flex-row">
-          <p>
-            © {siteConfig.copyrightYear} {siteConfig.brand}. All rights reserved.
-          </p>
-
-          <div className="flex items-center gap-2.5">
-            {socialLinks.map((item) => (
-              <a
-                key={item.label}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={item.label}
-                className="focus-ring flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-300 transition-all duration-200 hover:-translate-y-0.5 hover:border-purple/50 hover:bg-white/10 hover:text-white"
-              >
-                {item.icon}
-              </a>
+            {footerColumns.map((column) => (
+              <div key={column.title}>
+                <h3 className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-orange-300 uppercase">
+                  <span className="h-px w-5 bg-gradient-to-r from-orange-500 to-transparent" aria-hidden />
+                  {column.title}
+                </h3>
+                <ul className="mt-5 space-y-3">
+                  {column.links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="focus-ring group inline-flex items-center rounded text-sm text-zinc-400 transition-colors duration-300 hover:text-white"
+                      >
+                        <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
+                          {link.label}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
+        </Container>
+
+        {/* ── Giant wordmark: outline + a gradient fill that follows the pointer ── */}
+        <div aria-hidden data-fx className="relative flex justify-center overflow-hidden select-none">
+          <span className="footer-wordmark footer-wordmark-stroke">CONNECT</span>
+          <span
+            className="footer-wordmark footer-wordmark-fill absolute inset-x-0 top-0 text-center opacity-25 transition-opacity duration-500 group-hover/footer:opacity-100"
+            style={{
+              maskImage: "radial-gradient(340px circle at var(--fx, 50%) var(--fy, 60%), black 0%, rgba(0,0,0,0.25) 55%, transparent 80%)",
+              WebkitMaskImage: "radial-gradient(340px circle at var(--fx, 50%) var(--fy, 60%), black 0%, rgba(0,0,0,0.25) 55%, transparent 80%)",
+            }}
+          >
+            CONNECT
+          </span>
         </div>
-      </Container>
+
+        {/* ── Bottom bar ── */}
+        <div className="relative border-t border-white/10 bg-black/40 backdrop-blur">
+          <Container className="flex flex-col items-center justify-between gap-4 py-5 text-sm text-zinc-400 sm:flex-row">
+            <p>
+              © {siteConfig.copyrightYear} {siteConfig.brand}. All rights reserved.
+            </p>
+            <p className="inline-flex items-center gap-1.5 text-xs">
+              Made with <Heart className="h-3.5 w-3.5 fill-orange-500 text-orange-500" aria-label="love" /> in India
+            </p>
+            <div className="flex items-center gap-2.5">
+              {socialLinks.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  className="focus-ring flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-300 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:bg-gradient-to-br hover:from-orange-500 hover:to-amber-400 hover:text-white hover:shadow-[0_12px_24px_-10px_rgba(249,115,22,0.9)]"
+                >
+                  {item.icon}
+                </a>
+              ))}
+            </div>
+          </Container>
+        </div>
+      </FooterFx>
     </footer>
   );
 }

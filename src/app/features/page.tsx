@@ -8,14 +8,16 @@ import { Container } from "@/components/ui/Container";
 import { featureById, featureDetailPages, type FeatureDetailSlug } from "@/config/features";
 import { featureStories } from "@/config/featureStories";
 import { moreFeatures } from "@/config/moreFeatures";
-import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const metadata = buildMetadata({
-  title: "Features",
+  title: "Features – Team Chat, Video Calls, Meetings & File Sharing",
   description:
-    "Explore every EMPAYRO Connect feature — messaging, threads, polls, voice & video calls, group calls, meetings with guest OTP, file sharing, smart search, reminders, to-dos, and security.",
+    "Explore every EMPAYRO Connect feature: team messaging, threads, polls, HD voice and video calls, group calls, meetings with guest OTP, file sharing, reminders, to-dos, and admin security.",
   path: "/features",
+  keywords: ["team chat features", "video calling features", "collaboration software features"],
 });
 
 export default function FeaturesPage() {
@@ -24,6 +26,7 @@ export default function FeaturesPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Features", path: "/features" }])} />
       <section className="relative overflow-hidden section-shell">
         <Aurora />
         <Container className="relative max-w-4xl text-center">

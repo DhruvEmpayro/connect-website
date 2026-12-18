@@ -266,7 +266,7 @@ export function TrustSection() {
 
               <span className="inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white">
                 <Video className="h-3.5 w-3.5 text-orange-400" />
-                Join Room
+                Join Meeting
               </span>
             </div>
           </motion.div>

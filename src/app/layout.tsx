@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Manrope, Plus_Jakarta_Sans } from "next/font/google";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { SplashGate } from "@/components/layout/SplashGate";
 import {
   ScrollProgress,
+  ScrollToTopOnNavigate,
   SmoothScroll,
 } from "@/components/motion/ScrollChrome";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -29,19 +31,46 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const CONNECT_ICON =
-  "https://empayro-assets.s3.ap-south-1.amazonaws.com/assets/CONNECT/512-by-512.png";
+const CONNECT_ICON = siteConfig.logo;
+const SPLASH_LOGO = "https://empayro-assets.s3.ap-south-1.amazonaws.com/assets/EMPAYRO/1500-BY-260.png";
+
+/** Search-console ownership tags, set per deployment (empty values are skipped). */
+const verification: Metadata["verification"] = {
+  google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+  other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+    ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+    : undefined,
+};
 
 export const metadata: Metadata = {
   ...buildMetadata({
-    title: siteConfig.name,
+    title: siteConfig.homeTitle,
     description: siteConfig.description,
     path: "/",
+    absoluteTitle: true,
   }),
+  metadataBase: new URL(siteConfig.url),
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.company.legalName, url: siteConfig.company.url }],
+  creator: siteConfig.company.legalName,
+  publisher: siteConfig.company.legalName,
+  category: "Business Software",
+  referrer: "origin-when-cross-origin",
+  formatDetection: { telephone: false, email: false, address: false },
+  verification,
+  appleWebApp: { capable: true, title: siteConfig.shortName, statusBarStyle: "default" },
   icons: {
-    icon: [{ url: CONNECT_ICON, type: "image/png" }],
-    apple: [{ url: CONNECT_ICON }],
+    icon: [{ url: CONNECT_ICON, type: "image/png", sizes: "512x512" }],
+    shortcut: [{ url: CONNECT_ICON }],
+    apple: [{ url: CONNECT_ICON, sizes: "512x512" }],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: siteConfig.themeColor,
+  colorScheme: "light",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -50,14 +79,36 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <body
         className={`${plusJakarta.variable} ${manrope.variable} flex min-h-full flex-col antialiased`}
       >
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
         <JsonLd data={softwareApplicationJsonLd()} />
+        {/* First-load splash: EMPAYRO logo + "Loading..." until the page is ready; removed by <SplashGate> */}
+        <div id="app-splash" role="status" aria-label="Loading">
+          <div className="splash-mark">
+            {/* eslint-disable-next-line @next/next/no-img-element -- plain img so it starts loading before hydration */}
+            <img
+              src={SPLASH_LOGO}
+              alt="EMPAYRO"
+              width={1500}
+              height={260}
+              fetchPriority="high"
+              decoding="async"
+              className="splash-logo"
+            />
+            <span className="splash-loading">
+              Loading<i>.</i>
+              <i>.</i>
+              <i>.</i>
+            </span>
+          </div>
+        </div>
+        <SplashGate />
         <SmoothScroll />
+        <ScrollToTopOnNavigate />
         <ScrollProgress />
         <Navbar />
         <main className="flex-1">{children}</main>

@@ -10,10 +10,11 @@ import { PARTNER_FAQS, PARTNER_HIGHLIGHTS } from "@/config/partner";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Partner Program",
+  title: "Partner Program – Refer & Resell EMPAYRO",
   description:
-    "Join the EMPAYRO Partner Program — refer businesses, earn commission on collected revenue, and let our team handle demos, onboarding, and support.",
+    "Join the EMPAYRO Partner Program: refer businesses, earn commission on collected revenue, and let our team handle demos, onboarding, and support.",
   path: "/partner",
+  keywords: ["EMPAYRO partner program", "SaaS reseller program India", "HR software referral"],
 });
 
 const BENEFITS = [

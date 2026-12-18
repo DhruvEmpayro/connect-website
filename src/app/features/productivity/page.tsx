@@ -1,12 +1,14 @@
 import { FeatureDetailView } from "@/components/features/FeatureDetailView";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { featureFaqs } from "@/config/featureFaqs";
+import { breadcrumbJsonLd, buildMetadata, faqPageJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Productivity Features",
+  title: "Productivity Tools – Drafts, Scheduled Messages & To-Dos",
   description:
-    "Drafts, scheduled messages, Later reminders, to-dos, saved items, and smart inbox tools in EMPAYRO Connect.",
+    "Stay on top of work with auto-saved drafts, scheduled messages, message reminders, to-dos, saved items, pins, and a smart inbox inside EMPAYRO Connect.",
   path: "/features/productivity",
+  keywords: ["schedule messages", "team to-do list", "message reminders"],
 });
 
 export default function ProductivityFeaturePage() {
@@ -19,6 +21,7 @@ export default function ProductivityFeaturePage() {
           { name: "Productivity", path: "/features/productivity" },
         ])}
       />
+      <JsonLd data={faqPageJsonLd(featureFaqs["productivity"])} />
       <FeatureDetailView slug="productivity" />
     </>
   );

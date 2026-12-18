@@ -1,72 +1,65 @@
 import { CalendarDays } from "lucide-react";
-import { Aurora } from "@/components/motion/Aurora";
-import { PolicyToc, type TocSection } from "@/components/legal/PolicyToc";
 import { PrivacyPolicyBody } from "@/components/legal/PrivacyPolicyBody";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
-import { buildMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Privacy Policy",
   description:
-    "How Exalron LLP collects and protects information submitted through EMPAYRO's public website, online forms and business inquiry channels.",
+    "How Exalron LLP, provider of EMPAYRO, collects, uses, and protects personal information on the EMPAYRO Connect website and in the Connect web, desktop, and mobile apps.",
   path: "/privacy-policy",
+  keywords: ["EMPAYRO Connect privacy policy", "Exalron LLP privacy", "business chat data protection", "DPDP Act"],
 });
 
-/** Same sections as the EMPAYRO website privacy policy. */
-const PRIVACY_SECTIONS: TocSection[] = [
-  { id: "intro", num: "01", title: "Introduction & Scope" },
-  { id: "roles", num: "02", title: "Data Roles: Website & Inquiries" },
-  { id: "forms-collection", num: "03", title: "Website Forms & Data We Collect" },
-  { id: "forms-purposes", num: "04", title: "Purposes & Legal Bases of Form Processing" },
-  { id: "cookies-tracking", num: "05", title: "Cookies & Local Storage" },
-  { id: "subprocessors", num: "06", title: "Third-Party Services & Infrastructure" },
-  { id: "security-encryption", num: "07", title: "Data Security & Protection Controls" },
-  { id: "retention", num: "08", title: "Data Retention & Lifecycle" },
-  { id: "privacy-rights", num: "09", title: "Your Privacy Rights & Choices" },
-  { id: "transfers", num: "10", title: "International Data Transfers" },
-  { id: "children-business", num: "11", title: "Children’s Privacy & Business Transfers" },
-  { id: "contact-grievance", num: "12", title: "Contact Us & Grievance Redressal" },
-];
+const EFFECTIVE_DATE = "18 December 2026";
 
+/** Same layout as the EMPAYRO website privacy policy (empayro.com/privacy-policy), in Connect colours. */
 export default function PrivacyPolicyPage() {
   return (
-    <>
-      <section className="relative overflow-hidden section-shell !pb-10">
-        <Aurora />
-        <Container className="relative max-w-3xl text-center">
-          <span className="inline-flex items-center rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">
-            Legal
-          </span>
-          <h1 className="heading-display mt-5 text-4xl font-extrabold text-navy sm:text-5xl">
-            Privacy <span className="text-orange-500">Policy</span>
+    <div className="min-h-screen text-zinc-700">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy-policy" },
+        ])}
+      />
+
+      {/* Centred hero */}
+      <header className="relative overflow-hidden border-b border-zinc-100/80 pt-16 pb-12 sm:pt-20 sm:pb-16">
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="absolute -top-6 -right-10 h-56 w-56 rounded-full bg-orange-400/15 blur-3xl" />
+          <div className="absolute bottom-0 -left-16 h-48 w-48 rounded-full bg-amber-300/20 blur-3xl" />
+        </div>
+        <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <h1 className="heading-display text-3xl font-bold tracking-tight text-navy sm:text-4xl md:text-[2.75rem]">
+            Privacy Policy
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted">
-            Website Visitors, Online Forms &amp; Commercial Inquiries — how Exalron LLP collects and protects
-            information submitted through EMPAYRO&apos;s public website and business inquiry channels.
-          </p>
-          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-2 text-[13px] text-muted">
-            <CalendarDays className="h-4 w-4 text-orange-500" aria-hidden />
+          <p className="mt-4 inline-flex items-center justify-center gap-2 text-sm text-zinc-600 sm:text-[15px]">
+            <CalendarDays className="h-4 w-4 shrink-0 text-orange-500" aria-hidden />
             <span>
-              Effective Date: <strong className="font-semibold text-navy">4 September 2026</strong>
+              Effective Date: <strong className="font-semibold text-navy">{EFFECTIVE_DATE}</strong>
             </span>
           </p>
-        </Container>
-      </section>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+            Website Visitors, Connect App Users &amp; Meeting Guests — how Exalron LLP collects and protects
+            information on the EMPAYRO Connect website and in the Connect web, desktop, and mobile apps.
+          </p>
+          <p className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-2 rounded-full border border-orange-200/80 bg-white/80 px-4 py-1.5 text-xs">
+            <span className="font-extrabold tracking-wide text-orange-600">EXALRON LLP</span>
+            <span className="text-zinc-400">| Provider of EMPAYRO</span>
+          </p>
+        </div>
+      </header>
 
-      <section aria-label="Privacy policy" className="section-shell !pt-0">
+      {/* Body */}
+      <section aria-label="Privacy policy" className="relative bg-white/80">
         <Container>
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[270px_minmax(0,1fr)] lg:gap-14">
-            <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start">
-              <PolicyToc sections={PRIVACY_SECTIONS} label="Privacy policy sections" />
-            </aside>
-            <article className="min-w-0 rounded-[28px] border border-border bg-white px-5 py-10 shadow-sm sm:px-10 sm:py-14 lg:px-14 print:border-0 print:shadow-none">
-              <div className="max-w-[74ch] space-y-14 text-zinc-700 [&_a]:underline-offset-4 [&_li]:pl-1 [&_ul]:marker:text-orange-400">
-                <PrivacyPolicyBody />
-              </div>
-            </article>
-          </div>
+          <article className="mx-auto max-w-6xl space-y-14 py-12 sm:py-16">
+            <PrivacyPolicyBody />
+          </article>
         </Container>
       </section>
-    </>
+    </div>
   );
 }

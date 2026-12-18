@@ -367,7 +367,7 @@ export function MeetingsView() {
                   : "border border-border bg-white text-navy",
               )}
             >
-              {meeting.live ? "Join Room" : "RSVP"}
+              {meeting.live ? "Join Meeting" : "RSVP"}
             </span>
           </motion.div>
         ))}

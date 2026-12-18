@@ -5,13 +5,15 @@ import { Aurora } from "@/components/motion/Aurora";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
-import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Security",
+  title: "Security – Encrypted, Tenant-Isolated Business Chat",
   description:
-    "Learn how EMPAYRO Connect protects workplace communication with AES-256-GCM message encryption, 2FA, multi-tenant database isolation, tenant-bound authentication, platform access controls, and AWS S3 / LiveKit infrastructure.",
+    "How EMPAYRO Connect protects your conversations: AES-256-GCM encryption, encrypted calls, tenant-isolated databases, 2FA, device limits, and admin controls.",
   path: "/security",
+  keywords: ["secure business chat", "encrypted team messaging", "enterprise chat security"],
 });
 
 const pillars = [
@@ -72,6 +74,7 @@ const topics = [
 export default function SecurityPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Security", path: "/security" }])} />
       <section className="relative overflow-hidden section-shell">
         <Aurora />
         <Container className="relative grid items-center gap-12 lg:grid-cols-2">

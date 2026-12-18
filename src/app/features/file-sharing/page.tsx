@@ -1,12 +1,14 @@
 import { FeatureDetailView } from "@/components/features/FeatureDetailView";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { featureFaqs } from "@/config/featureFaqs";
+import { breadcrumbJsonLd, buildMetadata, faqPageJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "File Sharing",
+  title: "Secure File Sharing for Teams",
   description:
-    "Secure file sharing with drag-and-drop transfers, in-app previews, archives, and smart search filters in EMPAYRO Connect.",
+    "Share documents, images, audio, and video securely: drag-and-drop uploads, in-app previews, image editing, ZIP downloads, and smart search filters in EMPAYRO Connect.",
   path: "/features/file-sharing",
+  keywords: ["secure file sharing", "file sharing for teams", "share documents in chat"],
 });
 
 export default function FileSharingFeaturePage() {
@@ -19,6 +21,7 @@ export default function FileSharingFeaturePage() {
           { name: "File Sharing", path: "/features/file-sharing" },
         ])}
       />
+      <JsonLd data={faqPageJsonLd(featureFaqs["file-sharing"])} />
       <FeatureDetailView slug="file-sharing" />
     </>
   );

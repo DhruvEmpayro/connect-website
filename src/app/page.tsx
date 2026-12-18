@@ -9,13 +9,15 @@ import { TrustSection } from "@/components/home/TrustSection";
 import { WhyConnectProblem } from "@/components/home/WhyConnectProblem";
 import { SectionReveal } from "@/components/motion/SectionReveal";
 import { StickyCover } from "@/components/motion/StickyCover";
+import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "EMPAYRO Connect",
-  description:
-    "Unite your team in one connected workspace — messaging, meetings, and files for modern workplaces.",
+  title: siteConfig.homeTitle,
+  description: siteConfig.description,
   path: "/",
+  keywords: ["business chat app", "team communication app", "secure workplace chat", "video meeting app for business", "Slack alternative", "Microsoft Teams alternative"],
+  absoluteTitle: true,
 });
 
 /**

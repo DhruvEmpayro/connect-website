@@ -1,12 +1,14 @@
 import { FeatureDetailView } from "@/components/features/FeatureDetailView";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { featureFaqs } from "@/config/featureFaqs";
+import { breadcrumbJsonLd, buildMetadata, faqPageJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Messaging Features",
+  title: "Team Messaging App – Direct, Group Chat & Threads",
   description:
-    "Direct and group messaging, threads, broadcasts, activity, presence, and rich message tools in EMPAYRO Connect.",
+    "Business messaging for teams: one-to-one and group chat, threads, @mentions, broadcasts, polls, presence, and an activity feed — all encrypted in EMPAYRO Connect.",
   path: "/features/messaging",
+  keywords: ["team messaging app", "group chat for business", "workplace chat threads", "broadcast messages"],
 });
 
 export default function MessagingFeaturePage() {
@@ -19,6 +21,7 @@ export default function MessagingFeaturePage() {
           { name: "Messaging", path: "/features/messaging" },
         ])}
       />
+      <JsonLd data={faqPageJsonLd(featureFaqs["messaging"])} />
       <FeatureDetailView slug="messaging" />
     </>
   );

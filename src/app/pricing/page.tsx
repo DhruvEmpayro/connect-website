@@ -5,13 +5,15 @@ import { Reveal } from "@/components/motion/Reveal";
 import { PricingPlans } from "@/components/pricing/PricingPlans";
 import { Container } from "@/components/ui/Container";
 import { getConnectPricing } from "@/lib/plans";
-import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Pricing",
+  title: "Pricing & Plans – Business Chat and Video Meetings",
   description:
-    "EMPAYRO Connect plans and pricing — compare every plan, see Enterprise options, and start a free trial.",
+    "Compare EMPAYRO Connect plans for team chat, video calls, and meetings. See monthly and yearly pricing, Enterprise options, and start a free trial.",
   path: "/pricing",
+  keywords: ["business chat pricing", "team chat app price", "video meeting software pricing"],
 });
 
 export default async function PricingPage() {
@@ -19,6 +21,7 @@ export default async function PricingPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }])} />
       <section className="relative overflow-hidden section-shell !pb-6">
         <Aurora />
         <Container className="relative max-w-3xl text-center">

@@ -1,12 +1,14 @@
 import { FeatureDetailView } from "@/components/features/FeatureDetailView";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { featureFaqs } from "@/config/featureFaqs";
+import { breadcrumbJsonLd, buildMetadata, faqPageJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Settings & Admin Controls",
+  title: "Settings & Admin Controls for Business Chat",
   description:
-    "Connect settings for every member — status presets, Do Not Disturb, chat wallpapers, 2FA and PIN — plus admin controls for permissions, message policies, platform access, and device limits.",
+    "Personal settings like status, Do Not Disturb, wallpapers, 2FA and PIN, plus admin controls for permissions, message policies, platform access, and device limits.",
   path: "/features/settings",
+  keywords: ["chat admin controls", "device limits", "message retention policy"],
 });
 
 export default function SettingsFeaturePage() {
@@ -19,6 +21,7 @@ export default function SettingsFeaturePage() {
           { name: "Settings & Admin", path: "/features/settings" },
         ])}
       />
+      <JsonLd data={faqPageJsonLd(featureFaqs["settings"])} />
       <FeatureDetailView slug="settings" />
     </>
   );

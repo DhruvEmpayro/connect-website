@@ -52,6 +52,61 @@ html {
   scroll-behavior: auto;
 }
 
+/* Page scroll bar — same build as empayro.com, in Connect's orange → amber.
+   Chrome 121+ ignores ::-webkit-scrollbar once scrollbar-color/width are set, so the
+   standard properties are given only to browsers without the WebKit pseudo-elements. */
+html::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+html::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fbbf24, #f97316) padding-box;
+}
+html::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+  background: linear-gradient(180deg, #f59e0b, #ea580c) padding-box;
+}
+html::-webkit-scrollbar-corner {
+  background: transparent;
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #f97316 transparent;
+  }
+}
+
+/* Thin themed scroll bar for inner scroll areas (lists, menus, tables). */
+.theme-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #fdba74 transparent;
+}
+.theme-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.theme-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.theme-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #fdba74;
+}
+.theme-scroll::-webkit-scrollbar-thumb:hover {
+  background: #f97316;
+}
+@supports selector(::-webkit-scrollbar) {
+  .theme-scroll {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -206,4 +261,197 @@ a {
   background-clip: text;
   color: transparent;
   animation: shimmer 4s linear infinite;
+}
+
+/* ── First-load splash (hard refresh) ──
+   Pure CSS + inline SVG so it paints instantly, before hydration and without any
+   network request. <SplashGate> adds .splash-done to <html> as soon as the page is
+   ready and the overlay wipes away. A failsafe hides it even if JavaScript never runs. */
+#app-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse 55% 40% at 50% 42%, rgba(249, 115, 22, 0.12), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 62% 62%, rgba(14, 165, 233, 0.08), transparent 70%),
+    #ffffff;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.7s cubic-bezier(0.76, 0, 0.24, 1);
+  animation: splash-failsafe 0.4s ease 5s forwards;
+}
+html.splash-done #app-splash {
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+}
+html.splash-gone #app-splash {
+  display: none;
+}
+@keyframes splash-failsafe {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+.splash-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.35s ease;
+}
+html.splash-done .splash-mark {
+  transform: translateY(-36px) scale(0.94);
+  opacity: 0;
+}
+
+/* Infinity mark */
+.splash-infinity {
+  width: 9.5rem;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 14px 22px rgba(249, 115, 22, 0.28));
+  animation: splash-pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.splash-infinity path {
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.splash-track {
+  stroke: #f4f4f5;
+}
+.splash-draw {
+  stroke: url(#splash-grad);
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: splash-draw 0.9s 0.1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.splash-comet {
+  stroke: #ffffff;
+  stroke-width: 3.5 !important;
+  stroke-dasharray: 9 91;
+  opacity: 0.85;
+  animation: splash-comet 1.3s 0.9s linear infinite;
+  mix-blend-mode: soft-light;
+}
+.splash-dot {
+  fill: #0ea5e9;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: splash-dot-in 0.3s 0.75s ease-out forwards, splash-dot-bounce 0.9s 1.05s ease-in-out infinite;
+}
+.splash-dot:nth-of-type(2) { animation-delay: 0.82s, 1.2s; }
+.splash-dot:nth-of-type(3) { animation-delay: 0.89s, 1.35s; }
+
+/* Wordmark letters + tagline */
+.splash-word {
+  margin-top: 1rem;
+  display: flex;
+  font: 800 2.1rem/1 var(--font-manrope), system-ui, sans-serif;
+  letter-spacing: -0.04em;
+  color: #231f20;
+}
+.splash-word span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: splash-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.splash-tag {
+  margin-top: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font: 500 0.8rem/1 var(--font-plus-jakarta), system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  color: #52525b;
+  opacity: 0;
+  animation: splash-rise 0.5s 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.splash-tag i {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #f97316;
+}
+
+@keyframes splash-pop {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes splash-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes splash-comet {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -100; }
+}
+@keyframes splash-dot-in {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes splash-dot-bounce {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-3px); }
+}
+@keyframes splash-rise {
+  to { transform: translateY(0); opacity: 1; }
+}
+/* Also used by the route-level loading bar (app/loading.tsx) */
+@keyframes splash-slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+
+/* Footer giant wordmark: outline + gradient fill revealed around the pointer (see Footer.tsx) */
+.footer-wordmark {
+  font-family: var(--font-manrope), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.78;
+  font-size: clamp(5rem, 21vw, 22rem);
+  white-space: nowrap;
+}
+.footer-wordmark-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+}
+.footer-wordmark-fill {
+  color: transparent;
+  background-image: linear-gradient(90deg, #f97316, #fbbf24, #fb923c, #f97316);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: footer-wordmark-pan 6s linear infinite;
+}
+@keyframes footer-wordmark-pan {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+
+/* Splash: EMPAYRO logo + "Loading..." */
+.splash-logo {
+  width: min(15rem, 62vw);
+  height: auto;
+  animation: splash-pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both, splash-breathe 2.2s 0.6s ease-in-out infinite;
+}
+.splash-loading {
+  margin-top: 1.1rem;
+  font: 600 0.95rem/1 var(--font-plus-jakarta), system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  color: #52525b;
+}
+.splash-loading i {
+  font-style: normal;
+  display: inline-block;
+  animation: splash-dots 1.2s ease-in-out infinite;
+}
+.splash-loading i:nth-child(2) { animation-delay: 0.15s; }
+.splash-loading i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes splash-breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.03); opacity: 0.85; }
+}
+@keyframes splash-dots {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
 }

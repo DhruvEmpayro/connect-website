@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import Lenis from "lenis";
 
@@ -46,6 +47,34 @@ export function SmoothScroll() {
       }
     };
   }, []);
+
+  return null;
+}
+
+/**
+ * Every route change starts at the top of the new page. Next.js keeps the
+ * previous scroll position when the new page is still in view, and Lenis keeps
+ * its own copy of it, so both are reset here. Links to "#section" anchors are
+ * left alone so in-page jumps still work.
+ */
+export function ScrollToTopOnNavigate() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+  }, []);
+
+  useEffect(() => {
+    if (window.location.hash) return;
+    const toTop = () => {
+      lenisSingleton?.lenis.scrollTo(0, { immediate: true, force: true });
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    };
+    toTop();
+    // Run again after the new page has painted, in case Next restored a position.
+    const raf = requestAnimationFrame(toTop);
+    return () => cancelAnimationFrame(raf);
+  }, [pathname]);
 
   return null;
 }

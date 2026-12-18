@@ -1,12 +1,14 @@
 import { FeatureDetailView } from "@/components/features/FeatureDetailView";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { featureFaqs } from "@/config/featureFaqs";
+import { breadcrumbJsonLd, buildMetadata, faqPageJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Voice & Video Features",
+  title: "Voice & Video Calls with Screen Sharing",
   description:
-    "One-to-one voice and video Connect calls with screen sharing, in-call chat, call history, and host controls.",
+    "Make one-to-one voice and video calls from any chat with screen sharing, annotation, noise suppression, auto-reconnect, and call history in EMPAYRO Connect.",
   path: "/features/voice-video",
+  keywords: ["business video calls", "voice calls for teams", "screen sharing app"],
 });
 
 export default function VoiceVideoFeaturePage() {
@@ -19,6 +21,7 @@ export default function VoiceVideoFeaturePage() {
           { name: "Voice & Video", path: "/features/voice-video" },
         ])}
       />
+      <JsonLd data={faqPageJsonLd(featureFaqs["voice-video"])} />
       <FeatureDetailView slug="voice-video" />
     </>
   );

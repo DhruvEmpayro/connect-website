@@ -21,13 +21,15 @@ import { Demo } from "@/components/features/demos";
 import { Aurora } from "@/components/motion/Aurora";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
-import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "About Us",
+  title: "About Us – Secure Workplace Communication by EMPAYRO",
   description:
-    "Why we built EMPAYRO Connect: one secure, company-owned workspace for messaging, calls, meetings, and files — part of the EMPAYRO business platform.",
+    "Why we built EMPAYRO Connect: one secure, company-owned workspace for team chat, calls, meetings, and files — made in India by Exalron LLP, provider of EMPAYRO.",
   path: "/about",
+  keywords: ["about EMPAYRO Connect", "Exalron LLP", "made in India business chat"],
 });
 
 const PROBLEMS = [
@@ -65,6 +67,7 @@ const JOURNEY = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }])} />
       <section className="relative overflow-hidden section-shell">
         <Aurora />
         <Container className="relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">

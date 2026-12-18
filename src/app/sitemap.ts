@@ -1,33 +1,41 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 
-const routes = [
-  "/",
-  "/about",
-  "/features",
-  "/features/messaging",
-  "/features/voice-video",
-  "/features/group-calls",
-  "/features/meetings",
-  "/features/file-sharing",
-  "/features/productivity",
-  "/features/settings",
-  "/pricing",
-  "/contact",
-  "/partner",
-  "/security",
-  "/faq",
-  "/privacy-policy",
-  "/terms-and-conditions",
-  "/cookie-policy",
+type Entry = {
+  path: string;
+  priority: number;
+  changeFrequency: NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
+};
+
+/** Every public page, most important first. Update CONTENT_UPDATED when pages change. */
+const routes: Entry[] = [
+  { path: "/", priority: 1, changeFrequency: "weekly" },
+  { path: "/features", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/pricing", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/features/messaging", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/features/voice-video", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/features/group-calls", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/features/meetings", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/features/file-sharing", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/features/productivity", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/features/settings", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/security", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/about", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/partner", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/privacy-policy", priority: 0.4, changeFrequency: "yearly" },
+  { path: "/terms-and-conditions", priority: 0.4, changeFrequency: "yearly" },
+  { path: "/cookie-policy", priority: 0.3, changeFrequency: "yearly" },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const base = siteConfig.url.replace(/\/$/, "");
+const CONTENT_UPDATED = new Date("2026-12-18");
 
-  return routes.map((route) => ({
-    url: `${base}${route}`,
-    changeFrequency: route === "/" ? "weekly" : "monthly",
-    priority: route === "/" ? 1 : route.startsWith("/features") ? 0.8 : 0.7,
+export default function sitemap(): MetadataRoute.Sitemap {
+  return routes.map(({ path, priority, changeFrequency }) => ({
+    url: `${siteConfig.url}${path === "/" ? "" : path}`,
+    lastModified: CONTENT_UPDATED,
+    changeFrequency,
+    priority,
   }));
 }
