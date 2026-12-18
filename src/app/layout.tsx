@@ -32,7 +32,7 @@ const manrope = Manrope({
 });
 
 const CONNECT_ICON = siteConfig.logo;
-const SPLASH_LOGO = "https://empayro-assets.s3.ap-south-1.amazonaws.com/assets/EMPAYRO/1500-BY-260.png";
+const SPLASH_LOGO = "https://empayro-assets.s3.ap-south-1.amazonaws.com/assets/CONNECT/1500x390.png";
 
 /** Search-console ownership tags, set per deployment (empty values are skipped). */
 const verification: Metadata["verification"] = {
@@ -86,15 +86,15 @@ export default function RootLayout({
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
         <JsonLd data={softwareApplicationJsonLd()} />
-        {/* First-load splash: EMPAYRO logo + "Loading..." until the page is ready; removed by <SplashGate> */}
+        {/* First-load splash: Connect logo + "Loading..." until the page is ready; removed by <SplashGate> */}
         <div id="app-splash" role="status" aria-label="Loading">
           <div className="splash-mark">
             {/* eslint-disable-next-line @next/next/no-img-element -- plain img so it starts loading before hydration */}
             <img
               src={SPLASH_LOGO}
-              alt="EMPAYRO"
+              alt="EMPAYRO Connect"
               width={1500}
-              height={260}
+              height={390}
               fetchPriority="high"
               decoding="async"
               className="splash-logo"
