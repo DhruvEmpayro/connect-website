@@ -140,7 +140,7 @@ export function EverythingIncluded({ features }: { features: IncludedFeature[] }
         };
 
   return (
-    <section className="section-shell relative overflow-hidden" aria-labelledby={`${baseId}-heading`}>
+    <section className="section-shell relative overflow-hidden !pt-10 sm:!pt-14" aria-labelledby={`${baseId}-heading`}>
       {/* Quiet dotted backdrop + warm glows, fills the empty whitespace */}
       <div
         aria-hidden

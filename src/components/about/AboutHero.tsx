@@ -181,9 +181,10 @@ export function AboutHero() {
 
 function HeadWord({ children, delay, reduce, accent = false }: { children: ReactNode; delay: number; reduce: boolean; accent?: boolean }) {
   return (
-    <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+    // Bottom padding keeps descenders (g, y) inside both the reveal mask and the gradient-clipped text box.
+    <span className="-mb-[0.16em] inline-block overflow-hidden align-bottom">
       <motion.span
-        className={`mr-[0.22em] inline-block ${accent ? "text-shimmer" : ""}`}
+        className={`mr-[0.22em] inline-block pb-[0.16em] ${accent ? "text-shimmer" : ""}`}
         initial={reduce ? false : { y: "110%", rotate: 6, opacity: 0, filter: "blur(8px)" }}
         animate={{ y: "0%", rotate: 0, opacity: 1, filter: "blur(0px)" }}
         transition={{ duration: 0.9, delay, ease: EASE }}

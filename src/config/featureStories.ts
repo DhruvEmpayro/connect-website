@@ -43,10 +43,10 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
       { title: "Make it yours", text: "Dark mode, chat wallpapers, bubble colours, and hidden previews for privacy.", demo: "personalize", bullets: ["Light & dark mode", "Wallpapers & bubble colours", "Hide message previews"] },
     ],
     flow: [
-      { title: "Start a conversation", text: "Message a teammate or a group — rich text, code blocks, voice notes, files." },
-      { title: "Branch into a thread", text: "Keep detailed discussion out of the main flow without losing it." },
-      { title: "Decide with a poll", text: "Collect votes and close the loop in minutes." },
-      { title: "Pin, save, or remind", text: "Make sure the outcome is never lost." },
+      { title: "Start a chat", text: "Message a teammate or create a group. Attach files, record a voice note, or polish with AI." },
+      { title: "Branch into a thread", text: "Reply in a thread to keep side talk out of the main chat, then follow it in the Threads tab." },
+      { title: "Decide with a poll", text: "In groups, add up to 10 options and an optional auto-close time. Everyone sees who voted." },
+      { title: "Pin, save, or remind", text: "Pin the decision, save it, or use Remind me so the outcome is never lost." },
     ],
   },
   "voice-video": {
@@ -78,10 +78,10 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
       { title: "Built for real networks", text: "A live signal indicator adapts to weak networks, and if the line drops the call reconnects on its own.", demo: "reconnect", bullets: ["Live signal bars", "Auto reconnect", "No need to rejoin"] },
     ],
     flow: [
-      { title: "Open a chat", text: "The context is already there — messages, files, history." },
-      { title: "Tap call", text: "Pick voice or video and preview your camera and mic." },
-      { title: "Share & annotate", text: "Walk through the work together, live." },
-      { title: "Back to chat", text: "Follow up in the same conversation — nothing lost." },
+      { title: "Tap Connect", text: "Start a voice or video call from the chat header, right where the conversation already is." },
+      { title: "Check your devices", text: "Preview your camera and mic, then connect. They get an incoming call to join or decline." },
+      { title: "Work together live", text: "Share your screen, draw on it, raise a hand, react, and chat in the call thread." },
+      { title: "Back in the chat", text: "A call card with the duration stays in the chat. Missed calls are in the Calls tab." },
     ],
   },
   "group-calls": {
@@ -109,10 +109,10 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
       { title: "Reliable on any network", text: "Reconnect automatically after a network drop and keep going.", demo: "reconnect", bullets: ["Network indicator", "Reconnect overlay", "Noise suppression"] },
     ],
     flow: [
-      { title: "Start from a group", text: "Launch a call right from the team's group chat." },
-      { title: "Everyone joins", text: "Members get an incoming call; the host approves extra invites." },
-      { title: "Collaborate live", text: "Share screens, react, raise hands, chat in the thread." },
-      { title: "Wrap up", text: "End for everyone or hand over — notes stay in the group." },
+      { title: "Start from the group", text: "Tap Connect in the group chat header. Once it is running, members see Join instead." },
+      { title: "Add and approve", text: "Invite more people from the People panel. The host approves every request." },
+      { title: "Collaborate live", text: "Share one screen at a time, raise hands, react, and chat in the call thread." },
+      { title: "Wrap up", text: "The host ends it for everyone or hands over. A call card stays in the group." },
     ],
   },
   meetings: {
@@ -139,10 +139,10 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
       { title: "Host the session", text: "Approve, remove, and hand over — plus edit, cancel, or transfer the meeting.", demo: "host", bullets: ["Edit & cancel", "Transfer host", "In-meeting thread"] },
     ],
     flow: [
-      { title: "Create", text: "Name it and add an agenda." },
-      { title: "Pick a time", text: "Choose date, time, and duration." },
-      { title: "Invite", text: "Teammates and outside guests by email." },
-      { title: "Meet", text: "Guests verify by OTP; the host admits them from the lobby." },
+      { title: "Add the details", text: "Give it a title and agenda, then choose the date, time, and duration." },
+      { title: "Invite people", text: "Pick teammates and add outside guests by email, up to 100 people in all." },
+      { title: "Accept the invite", text: "Invitees see a pending invite on the meeting card and tap Accept or Decline." },
+      { title: "Join and host", text: "Guests verify with an email code and wait in the lobby until the host starts." },
     ],
   },
   "file-sharing": {
@@ -169,10 +169,10 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
       { title: "Protected by default", text: "Files stay inside your organization's isolated, encrypted workspace.", demo: "encryption", bullets: ["Workspace isolation", "Encrypted storage", "Admin platform control"] },
     ],
     flow: [
-      { title: "Drop it in chat", text: "Files upload in the background with progress." },
-      { title: "Preview instantly", text: "Open images, video, and docs without downloading." },
-      { title: "Find it later", text: "Search with filters or browse the Files hub." },
-      { title: "Grab everything", text: "Download all attachments as one ZIP." },
+      { title: "Attach in chat", text: "Drag, paste, or pick up to 5 files (1 GB in total) and review them before sending." },
+      { title: "Send with progress", text: "Large files upload in the background with a live progress ring on the message." },
+      { title: "Preview in place", text: "Open images, video, PDFs, audio, spreadsheets, and Word files without downloading." },
+      { title: "Find and download", text: "Search the Files hub with filters, or download a message's attachments as one ZIP." },
     ],
   },
   productivity: {
@@ -199,10 +199,10 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
       { title: "Saved, pinned, findable", text: "Save messages, pin decisions, and find anything with search.", demo: "search", bullets: ["Saved tab", "Pins per chat", "Global search"] },
     ],
     flow: [
-      { title: "Capture", text: "Turn a message into a reminder or a to-do." },
-      { title: "Plan", text: "Schedule the update for the right time." },
-      { title: "Get nudged", text: "Notifications on desktop, web, and mobile." },
-      { title: "Close the loop", text: "Check it off — done." },
+      { title: "Capture", text: "Use Remind me on any message, or create a reminder or to-do from scratch." },
+      { title: "Schedule", text: "Use the arrow beside Send to pick Tomorrow at 9:00 AM or a custom time." },
+      { title: "Get nudged", text: "A push and bell notification opens the message or to-do when it is due." },
+      { title: "Close the loop", text: "Mark it complete in Reminders or To-dos, or reopen it any time." },
     ],
   },
   settings: {
@@ -232,10 +232,10 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
       { title: "General & notifications", text: "Read receipts for direct and group chats, guest invites, week-start day, and notifications on or off per module.", demo: "general", bullets: ["Read-receipt rules", "Week-start day", "Per-module notifications"] },
     ],
     flow: [
-      { title: "Admin sets the rules", text: "Permissions, message policies, and platform access — once, for the whole company." },
-      { title: "Members personalise", text: "Status, wallpaper, bubble colours, and notifications to suit how they work." },
-      { title: "Accounts stay locked down", text: "2FA, a sign-in PIN, and device limits on every account." },
-      { title: "Adjust any time", text: "Change a policy and it applies across web, desktop, and mobile." },
+      { title: "Admin sets the rules", text: "Super Admins set member permissions, edit and delete limits, read receipts, and platform access." },
+      { title: "Members personalise", text: "Everyone sets a status, Do Not Disturb, wallpaper, bubble colours, and hidden previews." },
+      { title: "Accounts stay locked down", text: "Require authenticator 2FA, cap devices per member, and add a PIN on desktop." },
+      { title: "Changes take effect", text: "Platform and device limits sign out sessions live. Other policies apply on next open." },
     ],
   },
 };

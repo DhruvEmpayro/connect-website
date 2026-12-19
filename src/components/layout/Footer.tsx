@@ -72,10 +72,8 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-[#07070a] text-white">
       <FooterFx className="group/footer relative">
-        {/* ── Background: grid, drifting glows, pointer spotlight ── */}
+        {/* ── Background: grid, pointer spotlight (hover only) ── */}
         <div aria-hidden className="stage-grid pointer-events-none absolute inset-0 opacity-70" />
-        <div aria-hidden className="pointer-events-none absolute -top-40 left-[8%] h-[28rem] w-[28rem] animate-float-y rounded-full bg-orange-600/25 blur-[120px] [animation-duration:11s]" />
-        <div aria-hidden className="pointer-events-none absolute top-1/3 right-[4%] h-[24rem] w-[24rem] animate-float-y rounded-full bg-amber-400/15 blur-[120px] [animation-delay:2s] [animation-duration:13s]" />
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 transition-opacity duration-500"
@@ -94,7 +92,7 @@ export function Footer() {
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">{siteConfig.description}</p>
 
               {/* Certifications */}
-              <div className="mt-6 flex w-full max-w-md flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/95 px-5 py-3 shadow-[0_20px_40px_-20px_rgba(249,115,22,0.5)]">
+              <div className="mt-6 flex w-full max-w-md flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/95 px-5 py-3">
                 {certificationLogos.map((cert) => (
                   <Image
                     key={cert.src}

@@ -7,19 +7,19 @@ import {
   useInView,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
 } from "framer-motion";
 import { AlertTriangle, ArrowRight, CheckCircle2, Lock, Sparkles, XCircle } from "lucide-react";
 import { CTASection } from "@/components/home/CTASection";
 import { Aurora } from "@/components/motion/Aurora";
 import { MagneticButton } from "@/components/motion/MagneticButton";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { Demo } from "@/components/features/demos";
 import { CapabilityShowcase } from "@/components/features/CapabilityShowcase";
 import { StableSwap } from "@/components/motion/StableSwap";
 import { EverythingIncluded } from "@/components/features/EverythingIncluded";
+import { HowItWorks } from "@/components/features/HowItWorks";
 import { featureById, featureDetailPages, type FeatureDetailSlug } from "@/config/features";
 import { featureFaqs } from "@/config/featureFaqs";
 import { featureStories, type Story } from "@/config/featureStories";
@@ -44,7 +44,7 @@ function Hero({ story, title }: { story: Story; title: string }) {
   return (
     <section ref={ref} className="relative overflow-hidden section-shell !pb-16">
       <Aurora />
-      <Container className="relative grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
+      <Container className="relative grid items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
         <Reveal>
           <Eyebrow>{title}</Eyebrow>
           <h1 className="heading-display mt-5 text-4xl font-extrabold text-navy sm:text-6xl">
@@ -73,23 +73,11 @@ function Hero({ story, title }: { story: Story; title: string }) {
           </div>
         </Reveal>
 
-        <motion.div style={reduce ? undefined : { y, rotate }} className="relative">
+        <motion.div style={reduce ? undefined : { y, rotate }} className="relative mx-auto w-full max-w-[600px] lg:ml-auto">
           <div aria-hidden className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-orange-500/30 via-amber-300/20 to-transparent blur-3xl" />
           <Reveal direction="scale" delay={0.1} className="relative">
             <Demo id={story.heroDemo} />
           </Reveal>
-          <motion.div
-            aria-hidden
-            className="absolute -top-5 -left-5 hidden animate-float-y items-center gap-2 rounded-2xl border border-border bg-white px-3.5 py-2 text-xs font-semibold text-navy shadow-[var(--shadow-lift)] sm:flex"
-          >
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" /> Live product preview
-          </motion.div>
-          <motion.div
-            aria-hidden
-            className="absolute -right-4 -bottom-5 hidden items-center gap-2 rounded-2xl bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white shadow-[var(--shadow-lift)] [animation-delay:1.5s] sm:flex animate-float-y"
-          >
-            <Lock className="h-3.5 w-3.5 text-orange-400" /> AES-256 encrypted
-          </motion.div>
         </motion.div>
       </Container>
     </section>
@@ -207,51 +195,10 @@ function Problems({ story }: { story: Story }) {
 }
 
 
-function Flow({ story }: { story: Story }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 60%"] });
-  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
-
-  return (
-    <section className="section-shell bg-white/70">
-      <Container>
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow>How it works</Eyebrow>
-          <h2 className="heading-display mt-5 text-3xl font-bold text-navy sm:text-4xl">From first message to done.</h2>
-        </Reveal>
-        <div ref={ref} className="relative mt-14">
-          <div aria-hidden className="absolute top-6 right-[12%] left-[12%] hidden h-0.5 bg-zinc-200 md:block">
-            <motion.div style={{ scaleX }} className="h-full origin-left bg-gradient-to-r from-orange-500 to-amber-400" />
-          </div>
-          <Stagger className="grid gap-8 md:grid-cols-4">
-            {story.flow.map((f, i) => (
-              <StaggerItem key={f.title}>
-                <div className="relative text-center">
-                  <span className="relative z-10 mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full border-4 border-white bg-gradient-to-br from-orange-500 to-amber-400 font-bold text-white shadow-[0_10px_25px_-10px_rgba(249,115,22,0.8)]">
-                    {i + 1}
-                  </span>
-                  <h3 className="mt-4 font-semibold text-navy">{f.title}</h3>
-                  <p className="mt-1.5 text-sm text-muted">{f.text}</p>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
 export function FeatureDetailView({ slug }: { slug: FeatureDetailSlug }) {
   const page = featureDetailPages[slug];
   const story = featureStories[slug];
   const pageFeatures = page.featureIds.map((id) => featureById[id]);
-  const related = Array.from(new Set(pageFeatures.flatMap((f) => f.related)))
-    .filter((id) => !page.featureIds.includes(id))
-    .map((id) => featureById[id])
-    .filter((f) => f.href !== `/features/${slug}`)
-    .slice(0, 3);
-  const useCases = pageFeatures.flatMap((f) => f.useCases).slice(0, 3);
   // Exactly five curated questions per page
   const faqs = featureFaqs[slug].map((faq, index) => ({ id: `${slug}-faq-${index}`, ...faq }));
 
@@ -260,7 +207,7 @@ export function FeatureDetailView({ slug }: { slug: FeatureDetailSlug }) {
       <Hero story={story} title={page.title} />
       <Problems story={story} />
       <CapabilityShowcase story={story} />
-      <Flow story={story} />
+      <HowItWorks story={story} />
 
       <EverythingIncluded features={pageFeatures} />
 
@@ -288,52 +235,6 @@ export function FeatureDetailView({ slug }: { slug: FeatureDetailSlug }) {
           </div>
         </Container>
       </section>
-
-      {useCases.length ? (
-        <section className="section-shell bg-white/70">
-          <Container>
-            <Reveal>
-              <h2 className="heading-display text-3xl font-bold text-navy sm:text-4xl">Real-world use cases</h2>
-            </Reveal>
-            <Stagger className="mt-8 grid gap-4 md:grid-cols-3">
-              {useCases.map((u, i) => (
-                <StaggerItem key={u.title}>
-                  <div className="relative h-full overflow-hidden rounded-3xl bg-zinc-950 p-6 text-white">
-                    <span aria-hidden className="heading-display absolute -top-4 -right-2 text-8xl font-extrabold text-white/5">{i + 1}</span>
-                    <h3 className="relative text-lg font-semibold">{u.title}</h3>
-                    <p className="relative mt-2 text-sm leading-relaxed text-zinc-400">{u.description}</p>
-                  </div>
-                </StaggerItem>
-              ))}
-            </Stagger>
-          </Container>
-        </section>
-      ) : null}
-
-      {related.length ? (
-        <section className="section-shell">
-          <Container>
-            <Reveal>
-              <h2 className="heading-display text-3xl font-bold text-navy">Explore related features</h2>
-            </Reveal>
-            <div className="mt-6 grid gap-4 md:grid-cols-3">
-              {related.map((feature) => (
-                <Link
-                  key={feature.id}
-                  href={feature.href}
-                  className="group focus-ring rounded-3xl border border-border bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-300"
-                >
-                  <h3 className="font-semibold text-navy">{feature.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{feature.summary}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-orange-600">
-                    Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </Container>
-        </section>
-      ) : null}
 
       {faqs.length ? (
         <section className="section-shell relative overflow-hidden bg-white/70">

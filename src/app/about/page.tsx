@@ -18,6 +18,7 @@ import Image from "next/image";
 import { connectMarkUrl, hiringMarkUrl } from "@/config/brandLogos";
 import { AboutHero } from "@/components/about/AboutHero";
 import { CTASection } from "@/components/home/CTASection";
+import { WhyConnectExists } from "@/components/about/WhyConnectExists";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -48,13 +49,15 @@ const VALUES = [
 ];
 
 /** Product colours match the empayro.com Products menu. */
+const EMPAYRO_URL = "https://empayro.com";
+
 const FAMILY = [
-  { icon: Users, from: "#0078D4", to: "#4DA2E8", name: "HRMS", text: "Employees, attendance, leave, onboarding" },
-  { icon: Wallet, from: "#059669", to: "#34D399", name: "Payroll", text: "Compliant, automated salary processing" },
-  { icon: ClipboardCheck, from: "#EA580C", to: "#FB923C", name: "Projects", text: "Plan projects, assign and track tasks" },
-  { icon: ChartLine, from: "#4F46E5", to: "#818CF8", name: "Performance", text: "Goals, reviews, team performance" },
-  { icon: Package, from: "#7C3AED", to: "#A78BFA", name: "Assets", text: "Ownership, maintenance, lifecycle" },
-  { logo: hiringMarkUrl, name: "Hiring", text: "Tracking, scheduling, workflows" },
+  { icon: Users, from: "#0078D4", to: "#4DA2E8", name: "EMPAYRO HRMS", href: "/hrms", text: "Employees, attendance, leave, onboarding" },
+  { icon: Wallet, from: "#059669", to: "#34D399", name: "EMPAYRO Payroll", href: "/payroll", text: "Compliant, automated salary processing" },
+  { icon: ClipboardCheck, from: "#EA580C", to: "#FB923C", name: "EMPAYRO Projects", href: "/pms", text: "Plan projects, assign and track tasks" },
+  { icon: ChartLine, from: "#4F46E5", to: "#818CF8", name: "EMPAYRO Performance", href: "/performance", text: "Goals, reviews, team performance" },
+  { icon: Package, from: "#7C3AED", to: "#A78BFA", name: "EMPAYRO Assets", href: "/asset", text: "Ownership, maintenance, lifecycle" },
+  { logo: hiringMarkUrl, name: "EMPAYRO Hiring", href: "/hiring", text: "Tracking, scheduling, workflows" },
 ];
 
 function ProductMark({ logo, icon: Icon, from, to }: { logo?: string; icon?: LucideIcon; from?: string; to?: string }) {
@@ -122,26 +125,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Why we built it */}
-      <section className="section-shell bg-white/70">
-        <Container>
-          <Reveal className="mx-auto max-w-3xl text-center">
-            <span className="text-xs font-bold tracking-[0.14em] text-orange-500 uppercase">Why Connect exists</span>
-            <h2 className="heading-display mt-3 text-3xl font-bold text-navy sm:text-5xl">We built the workspace we wanted to use.</h2>
-          </Reveal>
-          <Stagger className="mt-12 grid gap-4 md:grid-cols-2">
-            {PROBLEMS.map((p) => (
-              <StaggerItem key={p.before}>
-                <div className="group flex items-center gap-4 rounded-3xl border border-border bg-white p-5 transition-all duration-300 hover:border-orange-300 hover:shadow-[var(--shadow-soft)]">
-                  <span className="flex-1 text-sm text-zinc-400 line-through decoration-red-400/60">{p.before}</span>
-                  <span className="text-orange-500 transition-transform duration-300 group-hover:translate-x-1">→</span>
-                  <span className="flex-1 font-semibold text-navy">{p.after}</span>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </Container>
-      </section>
+      <WhyConnectExists problems={PROBLEMS} />
 
       {/* Journey */}
       <section className="section-shell">
@@ -219,21 +203,31 @@ export default function AboutPage() {
             </Reveal>
             <Stagger className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <StaggerItem direction="scale">
-                <div className="flex h-full flex-col justify-center rounded-3xl bg-gradient-to-br from-orange-500 to-amber-400 p-5 text-white">
+                <a
+                  href={`${EMPAYRO_URL}/chat`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-ring flex h-full flex-col justify-center rounded-3xl bg-gradient-to-br from-orange-500 to-amber-400 p-5 text-white transition-transform duration-300 hover:-translate-y-1"
+                >
                   <span className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 shadow-sm">
                     <Image src={connectMarkUrl} alt="" width={40} height={40} className="h-full w-full object-contain" />
                   </span>
-                  <p className="mt-3 font-bold">Connect</p>
+                  <p className="mt-3 font-bold">EMPAYRO Connect</p>
                   <p className="text-xs text-white/85">Chat, calls, meetings</p>
-                </div>
+                </a>
               </StaggerItem>
-              {FAMILY.map(({ name, text, ...mark }) => (
+              {FAMILY.map(({ name, text, href, ...mark }) => (
                 <StaggerItem key={name} direction="scale">
-                  <div className="h-full rounded-3xl border border-border bg-white p-5 transition-all hover:border-orange-300">
+                  <a
+                    href={`${EMPAYRO_URL}${href}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-ring block h-full rounded-3xl border border-border bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-orange-300 hover:shadow-[var(--shadow-soft)]"
+                  >
                     <ProductMark {...mark} />
                     <p className="mt-3 font-semibold text-navy">{name}</p>
                     <p className="text-xs text-muted">{text}</p>
-                  </div>
+                  </a>
                 </StaggerItem>
               ))}
             </Stagger>
