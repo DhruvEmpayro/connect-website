@@ -4,7 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Cookie Policy",
   description:
-    "Learn how EMPAYRO Connect uses essential session storage and cookies for authentication, security, and workspace preferences.",
+    "Learn how Empayro Connect uses essential session storage and cookies for authentication, security, and workspace preferences.",
   path: "/cookie-policy",
 });
 
@@ -12,7 +12,7 @@ export default function CookiePolicyPage() {
   return (
     <LegalPage
       title="Cookie Policy"
-      intro="This Cookie Policy explains how EMPAYRO Connect uses cookies and browser storage across our website and Connect web/desktop applications."
+      intro="This Cookie Policy explains how Empayro Connect uses cookies and browser storage across our website and Connect web/desktop applications."
       sections={[
         {
           title: "What cookies and browser storage are",
@@ -23,7 +23,7 @@ export default function CookiePolicyPage() {
         {
           title: "Essential authentication & security",
           paragraphs: [
-            "When signing in to the EMPAYRO Connect application, essential tokens and tenant identifiers are stored to authenticate your session, bind requests to your organization’s tenant workspace, and protect against unauthorized access.",
+            "When signing in to the Empayro Connect application, essential tokens and tenant identifiers are stored to authenticate your session, bind requests to your organization’s tenant workspace, and protect against unauthorized access.",
           ],
         },
         {
@@ -35,7 +35,7 @@ export default function CookiePolicyPage() {
         {
           title: "No third-party advertising trackers",
           paragraphs: [
-            "The EMPAYRO Connect marketing website does not load third-party advertising or cross-site tracking cookies.",
+            "The Empayro Connect marketing website does not load third-party advertising or cross-site tracking cookies.",
           ],
         },
         {

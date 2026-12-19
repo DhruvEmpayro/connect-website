@@ -151,84 +151,118 @@ export function Navbar() {
 
           <AnimatePresence>
             {activeDropdown && activeDropdown.type === "dropdown" ? (
-              <motion.div
-                key={activeDropdown.label}
-                initial={reduceMotion ? false : { opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.18, ease: "easeOut" }}
-                onMouseEnter={() => openMenu(activeDropdown.label)}
-                onMouseLeave={scheduleClose}
-                className="absolute inset-x-0 top-full z-50 mt-1 hidden w-full lg:block"
-              >
-                <div className="overflow-hidden rounded-2xl border border-border/80 bg-white p-6 shadow-[0_20px_50px_rgba(15,23,42,0.18),0_4px_12px_rgba(15,23,42,0.06)] backdrop-blur-xl">
-                  <div className="mb-4 flex items-center justify-between border-b border-slate-100/80 pb-3">
-                    <span className="text-xs font-semibold tracking-[0.14em] text-slate-400 uppercase">
-                      {activeDropdown.label}
-                    </span>
-                  </div>
-                  <div
-                    className={cn(
-                      "grid gap-3",
-                      activeDropdown.items.length > 4
-                        ? "grid-cols-3 xl:grid-cols-4"
-                        : "grid-cols-2 xl:grid-cols-3",
-                    )}
-                  >
-                    {activeDropdown.items.map((sub) => {
-                      const active = isNavItemActive(pathname, sub.href);
-                      const Icon = sub.icon;
-                      return (
+              <div className="pointer-events-none absolute inset-x-0 top-full z-50 hidden justify-center pt-2 lg:flex">
+                <motion.div
+                  key={activeDropdown.label}
+                  initial={reduceMotion ? false : { opacity: 0, y: -10, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.98, transition: { duration: 0.12 } }}
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  style={{ transformOrigin: "top center" }}
+                  onMouseEnter={() => openMenu(activeDropdown.label)}
+                  onMouseLeave={scheduleClose}
+                  className="pointer-events-auto w-[min(880px,calc(100vw-3rem))]"
+                >
+                  {(() => {
+                    const [lead, ...rest] = activeDropdown.items;
+                    const LeadIcon = lead.icon;
+                    const close = () => requestAnimationFrame(() => setOpenDropdown(null));
+                    return (
+                      <div className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_30px_70px_-20px_rgba(15,23,42,0.4),0_4px_12px_rgba(15,23,42,0.08)] ring-1 ring-black/[0.03]">
+                        {/* Lead tile: the overview page */}
                         <Link
-                          key={sub.href}
-                          href={sub.href}
+                          href={lead.href}
                           prefetch
-                          className={cn(
-                            "focus-ring group flex items-start gap-3 rounded-xl border px-3 py-3 transition-all duration-200",
-                            active
-                              ? "border-orange-200 bg-orange-50/50"
-                              : "border-transparent hover:border-orange-200/80 hover:bg-orange-50/35",
-                          )}
-                          onClick={() => {
-                            // Close after Link starts navigation — immediate unmount can cancel it.
-                            requestAnimationFrame(() => setOpenDropdown(null));
-                          }}
+                          onClick={close}
+                          className="focus-ring group relative flex w-[210px] shrink-0 flex-col justify-between overflow-hidden rounded-xl bg-zinc-950 p-4 text-white"
                         >
-                          {Icon ? (
-                            <span
-                              className={cn(
-                                "mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all duration-200",
-                                active
-                                  ? "bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-sm"
-                                  : "bg-orange-50 text-orange-600 group-hover:scale-105 group-hover:bg-gradient-to-br group-hover:from-orange-500 group-hover:to-amber-500 group-hover:text-white group-hover:shadow-md",
-                              )}
-                            >
-                              <Icon className="h-4 w-4" />
+                          <span
+                            aria-hidden
+                            className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-orange-500/40 blur-2xl transition-transform duration-500 group-hover:scale-125"
+                          />
+                          <span
+                            aria-hidden
+                            className="pointer-events-none absolute inset-0 opacity-30"
+                            style={{
+                              backgroundImage: "radial-gradient(rgba(255,255,255,0.35) 1px, transparent 1.3px)",
+                              backgroundSize: "14px 14px",
+                            }}
+                          />
+                          {LeadIcon ? (
+                            <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 shadow-[0_8px_20px_-8px_rgba(249,115,22,0.9)]">
+                              <LeadIcon className="h-4 w-4" />
                             </span>
                           ) : null}
-                          <span className="min-w-0">
-                            <span
-                              className={cn(
-                                "block text-sm font-semibold transition-colors duration-200",
-                                active
-                                  ? "text-orange-600"
-                                  : "text-navy group-hover:text-orange-600",
-                              )}
-                            >
-                              {sub.label}
-                            </span>
-                            {sub.description ? (
-                              <span className="mt-0.5 block text-xs leading-relaxed text-muted transition-colors duration-200 group-hover:text-navy/75">
-                                {sub.description}
-                              </span>
+                          <span className="relative mt-8 block">
+                            <span className="block text-sm font-semibold">{lead.label}</span>
+                            {lead.description ? (
+                              <span className="mt-1 block text-xs leading-relaxed text-white/60">{lead.description}</span>
                             ) : null}
+                            <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-orange-400">
+                              Explore
+                              <ChevronDown className="h-3 w-3 -rotate-90 transition-transform group-hover:translate-x-0.5" />
+                            </span>
                           </span>
                         </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              </motion.div>
+
+                        {/* The rest: compact two-column list */}
+                        <div className="grid flex-1 grid-cols-2 content-start gap-1">
+                          {rest.map((sub, i) => {
+                            const active = isNavItemActive(pathname, sub.href);
+                            const Icon = sub.icon;
+                            return (
+                              <motion.div
+                                key={sub.href}
+                                initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.25, delay: 0.03 + i * 0.025, ease: "easeOut" }}
+                              >
+                                <Link
+                                  href={sub.href}
+                                  prefetch
+                                  onClick={close}
+                                  className={cn(
+                                    "focus-ring group flex h-full items-start gap-3 rounded-xl border px-3 py-2.5 transition-colors duration-150",
+                                    active
+                                      ? "border-orange-200 bg-orange-50"
+                                      : "border-transparent hover:border-slate-200 hover:bg-slate-50",
+                                  )}
+                                >
+                                  {Icon ? (
+                                    <span
+                                      className={cn(
+                                        "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-150",
+                                        active
+                                          ? "bg-orange-500 text-white"
+                                          : "bg-orange-50 text-orange-600 group-hover:bg-orange-500 group-hover:text-white",
+                                      )}
+                                    >
+                                      <Icon className="h-4 w-4" />
+                                    </span>
+                                  ) : null}
+                                  <span className="min-w-0">
+                                    <span
+                                      className={cn(
+                                        "block text-[13px] leading-tight font-semibold",
+                                        active ? "text-orange-600" : "text-navy",
+                                      )}
+                                    >
+                                      {sub.label}
+                                    </span>
+                                    {sub.description ? (
+                                      <span className="mt-0.5 line-clamp-2 block text-[11.5px] leading-snug text-muted">{sub.description}</span>
+                                    ) : null}
+                                  </span>
+                                </Link>
+                              </motion.div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })()}
+                </motion.div>
+              </div>
             ) : null}
           </AnimatePresence>
 

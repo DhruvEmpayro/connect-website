@@ -2,6 +2,7 @@
 
 import { useContext, useEffect, useRef, useState, type ComponentType } from "react";
 import { DemoStill } from "./primitives";
+import { REAL_DEMOS } from "./real";
 import {
   ActivityDemo,
   AiRephraseDemo,
@@ -44,7 +45,7 @@ import {
   UploadDemo,
 } from "./work";
 
-export const DEMOS = {
+const DARK_DEMOS = {
   chat: ChatDemo,
   thread: ThreadDemo,
   poll: PollDemo,
@@ -83,6 +84,9 @@ export const DEMOS = {
   securitySettings: SecuritySettingsDemo,
   general: GeneralSettingsDemo,
 } satisfies Record<string, ComponentType>;
+
+/** Real Connect replicas take over where one exists; the rest use the light Connect theme. */
+export const DEMOS = { ...DARK_DEMOS, ...REAL_DEMOS } satisfies Record<string, ComponentType>;
 
 export type DemoKey = keyof typeof DEMOS;
 

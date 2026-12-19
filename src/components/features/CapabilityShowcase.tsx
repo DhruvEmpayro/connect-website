@@ -225,11 +225,11 @@ export function CapabilityShowcase({ story }: { story: Story }) {
             {/* Demo stage. Frozen invisible copies of every demo share one grid cell
                 with the live one, so the stage is always as tall as the tallest demo
                 and switching never moves the sections below. */}
-            <div className="relative grid flex-1 place-items-center px-4 py-8 sm:px-10 lg:px-12">
+            <div className="relative grid flex-1 place-items-center px-4 py-5 sm:px-8 lg:px-10">
               <div aria-hidden className="absolute top-1/2 left-1/2 h-64 w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-orange-400/30 via-amber-300/20 to-transparent blur-3xl" />
               <DemoStill.Provider value={true}>
                 {demoIds.map((id) => (
-                  <div key={id} aria-hidden inert className="invisible w-full max-w-[720px] [grid-area:1/1] xl:[zoom:1.1]">
+                  <div key={id} aria-hidden inert className="invisible w-full max-w-[520px] [grid-area:1/1]">
                     <Demo id={id} />
                   </div>
                 ))}
@@ -241,7 +241,7 @@ export function CapabilityShowcase({ story }: { story: Story }) {
                   animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
                   exit={reduce ? undefined : { opacity: 0, y: -16, scale: 0.98, filter: "blur(6px)" }}
                   transition={{ duration: 0.45, ease: EASE }}
-                  className="relative w-full max-w-[720px] [grid-area:1/1] xl:[zoom:1.1]"
+                  className="relative w-full max-w-[520px] [grid-area:1/1]"
                 >
                   <Demo id={cap.demo} />
                 </motion.div>

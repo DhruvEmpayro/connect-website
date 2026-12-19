@@ -87,7 +87,7 @@ export const features: Feature[] = [
       {
         question: "Can I create private and group conversations?",
         answer:
-          "Yes. EMPAYRO Connect supports one-to-one direct messages and multi-member group channels.",
+          "Yes. Empayro Connect supports one-to-one direct messages and multi-member group channels.",
       },
     ],
     related: ["threads", "broadcast", "rich-messages"],

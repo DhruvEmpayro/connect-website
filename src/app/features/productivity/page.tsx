@@ -6,7 +6,7 @@ import { breadcrumbJsonLd, buildMetadata, faqPageJsonLd } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Productivity Tools – Drafts, Scheduled Messages & To-Dos",
   description:
-    "Stay on top of work with auto-saved drafts, scheduled messages, message reminders, to-dos, saved items, pins, and a smart inbox inside EMPAYRO Connect.",
+    "Stay on top of work with auto-saved drafts, scheduled messages, message reminders, to-dos, saved items, pins, and a smart inbox inside Empayro Connect.",
   path: "/features/productivity",
   keywords: ["schedule messages", "team to-do list", "message reminders"],
 });

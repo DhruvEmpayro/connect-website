@@ -22,7 +22,7 @@ import {
   WifiOff,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Avatar, DemoFrame, Waveform, mmss, useLoop, useTicker } from "./primitives";
+import { Avatar, DemoFrame, Waveform, mmss, useLoop, useTicker, WebcamPerson, WebcamRoom } from "./primitives";
 
 /* ── Signal bars used by the network demo ── */
 function SignalBars({ level }: { level: 0 | 1 | 2 | 3 | 4 }) {
@@ -32,7 +32,7 @@ function SignalBars({ level }: { level: 0 | 1 | 2 | 3 | 4 }) {
       {[1, 2, 3, 4].map((b) => (
         <span
           key={b}
-          className={cn("w-[3px] rounded-sm transition-colors duration-500", b <= level ? tone : "bg-white/15")}
+          className={cn("w-[3px] rounded-sm transition-colors duration-500", b <= level ? tone : "bg-slate-200/70")}
           style={{ height: `${b * 25}%` }}
         />
       ))}
@@ -46,7 +46,7 @@ export function ReconnectDemo() {
   const { ref: tRef, n } = useTicker(754);
   const level = ([4, 2, 0, 4] as const)[step];
   const label = ["Excellent connection", "Weak network — adjusting quality", "Connection lost", "Back online — call resumed"][step];
-  const tone = ["text-emerald-300", "text-amber-300", "text-red-300", "text-emerald-300"][step];
+  const tone = ["text-emerald-600", "text-amber-600", "text-red-600", "text-emerald-600"][step];
 
   return (
     <div ref={ref}>
@@ -54,7 +54,7 @@ export function ReconnectDemo() {
         <DemoFrame
           title="Network resilience"
           right={
-            <span className="flex items-center gap-2 text-[11px] text-zinc-400">
+            <span className="flex items-center gap-2 text-[11px] text-slate-500">
               <SignalBars level={level} /> {mmss(n)}
             </span>
           }
@@ -71,7 +71,7 @@ export function ReconnectDemo() {
                 )}
               >
                 <Avatar name={p} i={i + 1} size="lg" />
-                <span className="absolute bottom-1.5 left-2 rounded bg-black/50 px-1.5 py-0.5 text-[10px]">{p}</span>
+                <span className="absolute bottom-1.5 left-2 rounded bg-black/50 px-1.5 py-0.5 text-[10px] text-white">{p}</span>
               </div>
             ))}
 
@@ -83,9 +83,9 @@ export function ReconnectDemo() {
                   exit={{ opacity: 0 }}
                   className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-xl bg-zinc-950/75 backdrop-blur-sm"
                 >
-                  <WifiOff className="h-7 w-7 text-red-300" />
+                  <WifiOff className="h-7 w-7 text-red-600" />
                   <p className="text-sm font-bold">Reconnecting…</p>
-                  <p className="flex items-center gap-1.5 text-[11px] text-zinc-400">
+                  <p className="flex items-center gap-1.5 text-[11px] text-slate-500">
                     <Loader2 className="h-3 w-3 animate-spin" /> Your call is kept open — no need to rejoin
                   </p>
                 </motion.div>
@@ -93,7 +93,7 @@ export function ReconnectDemo() {
             </AnimatePresence>
           </div>
 
-          <div className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-white/5 px-3 py-2.5">
+          <div className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2.5">
             <AnimatePresence mode="wait">
               <motion.span
                 key={step}
@@ -114,7 +114,7 @@ export function ReconnectDemo() {
                 key={s}
                 className={cn(
                   "rounded-full py-1 text-center text-[10px] font-semibold transition-colors",
-                  i === step ? "bg-orange-500 text-white" : i < step ? "bg-white/10 text-zinc-300" : "bg-white/5 text-zinc-500",
+                  i === step ? "bg-[#0078d4] text-white" : i < step ? "bg-slate-100 text-slate-600" : "bg-slate-50 text-slate-400",
                 )}
               >
                 {s}
@@ -138,20 +138,20 @@ export function PreJoinDemo() {
         <div className="grid gap-3 sm:grid-cols-[1.3fr_1fr]">
           <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-zinc-800 to-zinc-900">
             {camOn ? (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,#57534e,#292524_70%)]">
-                <div className="absolute bottom-0 left-1/2 h-3/5 w-2/5 -translate-x-1/2 rounded-t-full bg-zinc-700" />
-                <div className="absolute bottom-[48%] left-1/2 h-10 w-10 -translate-x-1/2 rounded-full bg-amber-200" />
+              <motion.div initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="absolute inset-0">
+                <WebcamRoom />
+                <WebcamPerson />
               </motion.div>
             ) : (
-              <span className="flex flex-col items-center gap-1 text-[11px] text-zinc-500">
+              <span className="flex flex-col items-center gap-1 text-[11px] text-slate-400">
                 <Camera className="h-5 w-5" /> Camera is off
               </span>
             )}
             <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1.5">
-              <span className={cn("inline-flex h-7 w-7 items-center justify-center rounded-full", micOn ? "bg-white/15" : "bg-red-500/80")}>
+              <span className={cn("inline-flex h-7 w-7 items-center justify-center rounded-full", micOn ? "bg-slate-200/70 text-slate-700" : "bg-red-500 text-white")}>
                 {micOn ? <Mic className="h-3.5 w-3.5" /> : <MicOff className="h-3.5 w-3.5" />}
               </span>
-              <span className={cn("inline-flex h-7 w-7 items-center justify-center rounded-full", camOn ? "bg-white/15" : "bg-red-500/80")}>
+              <span className={cn("inline-flex h-7 w-7 items-center justify-center rounded-full", camOn ? "bg-slate-200/70 text-slate-700" : "bg-red-500 text-white")}>
                 <Video className="h-3.5 w-3.5" />
               </span>
             </div>
@@ -162,14 +162,14 @@ export function PreJoinDemo() {
               { icon: Mic, label: "Headset mic", on: micOn },
               { icon: Headphones, label: "Headset speaker", on: true },
             ].map((d) => (
-              <div key={d.label} className="flex items-center gap-2 rounded-lg bg-white/5 px-2.5 py-2">
-                <d.icon className="h-3.5 w-3.5 text-orange-300" />
+              <div key={d.label} className="flex items-center gap-2 rounded-lg bg-slate-50 px-2.5 py-2">
+                <d.icon className="h-3.5 w-3.5 text-[#0078d4]" />
                 <span className="flex-1 truncate">{d.label}</span>
                 {d.on ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : null}
               </div>
             ))}
-            <div className="flex items-center gap-2 rounded-lg bg-white/5 px-2.5 py-2">
-              <Volume2 className="h-3.5 w-3.5 text-zinc-400" />
+            <div className="flex items-center gap-2 rounded-lg bg-slate-50 px-2.5 py-2">
+              <Volume2 className="h-3.5 w-3.5 text-slate-500" />
               <Waveform bars={14} active={micOn} className="h-3" />
             </div>
           </div>
@@ -179,7 +179,7 @@ export function PreJoinDemo() {
           transition={{ duration: 0.6 }}
           className={cn(
             "mt-3 rounded-xl py-2.5 text-center text-sm font-bold transition-colors",
-            step === 3 ? "bg-emerald-500 text-white" : "bg-orange-500 text-white",
+            step === 3 ? "bg-emerald-500 text-white" : "bg-[#0078d4] text-white",
           )}
         >
           {step === 3 ? "Joined — 4 people in the call" : "Join now"}
@@ -199,33 +199,33 @@ export function IncomingCallDemo() {
           {step < 2 ? (
             <motion.div key="ring" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center">
               <span className="relative">
-                <span className="absolute inset-0 animate-ping rounded-full bg-orange-500/30" />
+                <span className="absolute inset-0 animate-ping rounded-full bg-sky-500/30" />
                 <Avatar name="Neha Rao" i={2} size="lg" />
               </span>
               <p className="mt-3 text-sm font-bold">Neha Rao</p>
-              <p className="text-[11px] text-zinc-400">Video call · ringing on desktop, web & phone</p>
+              <p className="text-[11px] text-slate-500">Video call · ringing on desktop, web & phone</p>
               <div className="mt-4 flex gap-6">
-                <span className="flex flex-col items-center gap-1 text-[10px] text-zinc-400">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-red-500"><PhoneOff className="h-5 w-5" /></span>
+                <span className="flex flex-col items-center gap-1 text-[10px] text-slate-500">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-red-500 text-white shadow-[0_10px_22px_-10px_rgba(239,68,68,0.8)]"><PhoneOff className="h-5 w-5" /></span>
                   Decline
                 </span>
                 <motion.span
                   animate={step === 1 ? { scale: [1, 1.15, 1] } : {}}
                   transition={{ repeat: Infinity, duration: 0.9 }}
-                  className="flex flex-col items-center gap-1 text-[10px] text-zinc-400"
+                  className="flex flex-col items-center gap-1 text-[10px] text-slate-500"
                 >
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500"><Phone className="h-5 w-5" /></span>
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500 text-white shadow-[0_10px_22px_-10px_rgba(16,185,129,0.8)]"><Phone className="h-5 w-5" /></span>
                   Accept
                 </motion.span>
               </div>
             </motion.div>
           ) : (
             <motion.div key="on" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="w-full space-y-2">
-              <div className="flex items-center gap-2 rounded-xl bg-emerald-500/15 px-3 py-2.5 text-[12px] text-emerald-300">
+              <div className="flex items-center gap-2 rounded-xl bg-emerald-500/15 px-3 py-2.5 text-[12px] text-emerald-600">
                 <Check className="h-4 w-4" /> Answered on desktop — other devices stop ringing
               </div>
-              <div className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 text-[12px] text-zinc-300">
-                <Phone className="h-4 w-4 text-orange-300" /> Missed it? You get a missed-call notification + call back
+              <div className="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-[12px] text-slate-600">
+                <Phone className="h-4 w-4 text-[#0078d4]" /> Missed it? You get a missed-call notification + call back
               </div>
             </motion.div>
           )}
@@ -262,7 +262,7 @@ export function InCallToolsDemo() {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: [0, 1, 0], y: -50 }}
                       transition={{ duration: 1.4, delay: k * 0.2 }}
-                      className="absolute bottom-2 text-orange-300"
+                      className="absolute bottom-2 text-[#0078d4]"
                       style={{ left: `${25 + k * 20}%` }}
                     >
                       <I className="h-5 w-5" />
@@ -279,22 +279,22 @@ export function InCallToolsDemo() {
                 initial={{ opacity: 0, x: 12 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 12 }}
-                className="w-[118px] space-y-1.5 rounded-lg bg-white/5 p-2 text-[10px]"
+                className="w-[118px] space-y-1.5 rounded-lg bg-slate-50 p-2 text-[10px]"
               >
                 {step === 2 ? (
                   <>
-                    <p className="font-bold text-zinc-300">Call chat</p>
-                    <p className="rounded-md bg-white/10 px-1.5 py-1">Dev: sharing the deck link</p>
-                    <p className="rounded-md bg-orange-500/30 px-1.5 py-1">You: got it 👍</p>
-                    <p className="text-zinc-500">Saved to the chat after the call</p>
+                    <p className="font-bold text-slate-600">Call chat</p>
+                    <p className="rounded-md bg-slate-100 px-1.5 py-1">Dev: sharing the deck link</p>
+                    <p className="rounded-md bg-sky-500/30 px-1.5 py-1">You: got it 👍</p>
+                    <p className="text-slate-400">Saved to the chat after the call</p>
                   </>
                 ) : (
                   <>
-                    <p className="font-bold text-zinc-300">People (4)</p>
+                    <p className="font-bold text-slate-600">People (4)</p>
                     {people.map((p, i) => (
                       <p key={p} className="flex items-center justify-between">
                         <span className="truncate">{p.split(" ")[0]}</span>
-                        {i === 1 ? <Hand className="h-3 w-3 text-amber-400" /> : <Mic className="h-3 w-3 text-zinc-500" />}
+                        {i === 1 ? <Hand className="h-3 w-3 text-amber-500" /> : <Mic className="h-3 w-3 text-slate-400" />}
                       </p>
                     ))}
                   </>
@@ -315,7 +315,7 @@ export function InCallToolsDemo() {
               key={b.label}
               className={cn(
                 "flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-semibold transition-colors",
-                b.on ? "bg-orange-500 text-white" : "bg-white/10 text-zinc-400",
+                b.on ? "bg-[#0078d4] text-white" : "bg-slate-100 text-slate-500",
               )}
             >
               <b.icon className="h-3.5 w-3.5" /> {b.label}
@@ -338,10 +338,10 @@ export function NoiseSuppressionDemo() {
           { label: "What your mic hears", sub: "Voice + fan + keyboard + traffic", noisy: true },
           { label: "What your team hears", sub: clean ? "Just your voice" : "Filtering…", noisy: false },
         ].map((row) => (
-          <div key={row.label} className="rounded-xl bg-white/5 p-3">
+          <div key={row.label} className="rounded-xl bg-slate-50 p-3">
             <div className="mb-2 flex items-center justify-between text-[11px]">
               <span className="font-semibold">{row.label}</span>
-              <span className={cn(row.noisy ? "text-red-300" : clean ? "text-emerald-300" : "text-amber-300")}>{row.sub}</span>
+              <span className={cn(row.noisy ? "text-red-600" : clean ? "text-emerald-600" : "text-amber-600")}>{row.sub}</span>
             </div>
             <span className="flex h-10 items-center gap-[2px]">
               {Array.from({ length: 40 }, (_, i) => {
@@ -352,7 +352,7 @@ export function NoiseSuppressionDemo() {
                     key={i}
                     className={cn(
                       "w-[3px] rounded-full transition-all duration-700",
-                      row.noisy ? (voice ? "bg-orange-400" : "bg-red-400/70") : clean ? (voice ? "bg-emerald-400" : "bg-white/15") : "bg-amber-400/70",
+                      row.noisy ? (voice ? "bg-sky-500" : "bg-red-400/70") : clean ? (voice ? "bg-emerald-400" : "bg-slate-200/70") : "bg-amber-400/70",
                     )}
                     style={{ height: `${h}%` }}
                   />
@@ -361,8 +361,8 @@ export function NoiseSuppressionDemo() {
             </span>
           </div>
         ))}
-        <p className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-400">
-          <AudioLines className="h-3.5 w-3.5 text-orange-300" /> Always on — nothing to switch on before a call
+        <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
+          <AudioLines className="h-3.5 w-3.5 text-[#0078d4]" /> Always on — nothing to switch on before a call
         </p>
       </DemoFrame>
     </div>

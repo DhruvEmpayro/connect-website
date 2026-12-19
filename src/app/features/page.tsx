@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 export const metadata = buildMetadata({
   title: "Features – Team Chat, Video Calls, Meetings & File Sharing",
   description:
-    "Explore every EMPAYRO Connect feature: team messaging, threads, polls, HD voice and video calls, group calls, meetings with guest OTP, file sharing, reminders, to-dos, and admin security.",
+    "Explore every Empayro Connect feature: team messaging, threads, polls, HD voice and video calls, group calls, meetings with guest OTP, file sharing, reminders, to-dos, and admin security.",
   path: "/features",
   keywords: ["team chat features", "video calling features", "collaboration software features"],
 });

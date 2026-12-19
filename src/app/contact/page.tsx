@@ -9,9 +9,9 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Contact Sales & Book a Free Demo",
   description:
-    "Talk to the EMPAYRO Connect team: book a free personalised demo, ask about pricing, or plan a secure business chat and video meeting rollout for your organization.",
+    "Talk to the Empayro Connect team: book a free personalised demo, ask about pricing, or plan a secure business chat and video meeting rollout for your organization.",
   path: "/contact",
-  keywords: ["EMPAYRO Connect demo", "business chat demo", "contact EMPAYRO"],
+  keywords: ["Empayro Connect demo", "business chat demo", "contact EMPAYRO"],
 });
 
 const STEPS = [

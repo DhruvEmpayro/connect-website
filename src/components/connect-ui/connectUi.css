@@ -1,0 +1,279 @@
+/* Connect: "Try Connect right here." (the live mini Connect) and the Connect bento. */
+
+/* Message actions: shown on hover or keyboard focus; always on for touch screens. */
+.cl-act {
+  opacity: 0;
+  transition: opacity 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.cl-row:hover .cl-act,
+.cl-row:focus-within .cl-act,
+.cl-row[data-open="true"] .cl-act,
+.cl-act[aria-expanded="true"] {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .cl-act {
+    opacity: 0.85;
+  }
+}
+
+/* One solid border on keyboard focus (no glow). */
+.cl-focus:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #0078d4;
+}
+
+/* Inside scroll areas the border sits inside the item so it is never clipped. */
+.cl-item:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #0078d4;
+}
+
+/* Blue buttons: the border stands off the button so it reads on blue. */
+.cl-focus-blue:focus-visible {
+  outline: 2px solid #0078d4;
+  outline-offset: 2px;
+}
+
+/* Composer: the box carries the single focus border; the text area inside stays bare. */
+.cl-composer {
+  transition: border-color 0.15s ease;
+}
+
+.cl-composer:focus-within {
+  border-color: #0078d4;
+}
+
+.cl-composer textarea.cl-bare,
+.cl-composer textarea.cl-bare:focus,
+.cl-composer textarea.cl-bare:focus-visible {
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Workspace tabs: the app's browser-style tab bar. */
+.cl-chrome {
+  background: linear-gradient(180deg, #bfdbfe 0%, #dbeafe 100%);
+  border-bottom: 1px solid #bfdbfe;
+  scrollbar-width: none;
+}
+
+.cl-chrome::-webkit-scrollbar {
+  display: none;
+}
+
+.cl-ctab:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #0078d4;
+  border-radius: 12px 12px 0 0;
+}
+
+.cl-ear {
+  position: absolute;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.cl-ear-l {
+  left: -12px;
+  background: radial-gradient(circle at top left, transparent 70%, #fff 71%);
+}
+
+.cl-ear-r {
+  right: -12px;
+  background: radial-gradient(circle at top right, transparent 70%, #fff 71%);
+}
+
+/* Search matches inside bubbles. */
+.cl-mark {
+  border-radius: 3px;
+  background: #fde68a;
+  color: inherit;
+  padding: 0 1px;
+}
+
+.cl-mark-mine {
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.32);
+  color: #fff;
+  padding: 0 1px;
+}
+
+/* "… is typing" dots: a slow opacity wave, nothing bounces. */
+.cl-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: cl-dot 1.3s ease-in-out infinite;
+}
+
+.cl-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.cl-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes cl-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+/* Thin scrollbars inside the mini app. */
+.cl-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.cl-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cl-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #cbd5e1;
+}
+
+/* Bento: the call's live speaking ring breathes slowly. */
+.cb-speak {
+  animation: cb-speak 2.2s ease-in-out infinite;
+}
+
+@keyframes cb-speak {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(64, 179, 92, 0.85);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(64, 179, 92, 0.45);
+  }
+}
+
+/* Bento: one solid border on keyboard focus for the tile controls. */
+.cb-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #0078d4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-dot,
+  .cb-speak {
+    animation: none;
+  }
+
+  .cl-dot {
+    opacity: 0.7;
+  }
+
+  .cl-act,
+  .cl-composer {
+    transition: none;
+  }
+}
+
+/* ── Shared helpers from the empayro.com page system ── */
+.hf-caret {
+  display: inline-block;
+  width: 1px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: hf-caret 1s steps(1) infinite;
+}
+
+@keyframes hf-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Thin gradient border (beam) around the live app card. */
+.hf-rim {
+  position: relative;
+  isolation: isolate;
+}
+
+.hf-rim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(14, 165, 233, 0.55), rgba(226, 232, 240, 0.9) 40%, rgba(226, 232, 240, 0.9) 60%, rgba(124, 58, 237, 0.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.hf-bento-visual {
+  background-color: #f8fbfe;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(0, 120, 212, 0.09) 1px, transparent 0),
+    linear-gradient(180deg, #f4f8fd 0%, #ffffff 100%);
+  background-size: 18px 18px, 100% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hf-caret {
+    animation: none !important;
+  }
+}
+
+/* ── Fidelity with the Connect app ──
+   The replicas were written for Tailwind 3 and the app's Poppins type. Inside .connect-ui:
+   bare `border` gets Tailwind 3's default gray (Tailwind 4 uses currentColor), and text is Poppins. */
+@layer base {
+  .connect-ui *,
+  .connect-ui ::before,
+  .connect-ui ::after {
+    border-color: #e5e7eb;
+  }
+}
+
+.connect-ui {
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Home "Live product tour" bento: warm orange depth and a clearer dot matrix. */
+.lw-grid > article {
+  border-color: rgba(253, 186, 116, 0.55);
+  box-shadow:
+    0 30px 60px -38px rgba(249, 115, 22, 0.55),
+    0 12px 24px -18px rgba(234, 88, 12, 0.25),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.lw-grid > article:hover {
+  border-color: rgba(251, 146, 60, 0.75);
+  box-shadow:
+    0 40px 80px -36px rgba(249, 115, 22, 0.7),
+    0 16px 30px -18px rgba(234, 88, 12, 0.35),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.lw-grid .hf-bento-visual {
+  background-color: #fffaf5;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(234, 88, 12, 0.2) 1px, transparent 0),
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 237, 213, 0.75) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+  background-size: 18px 18px, 100% 100%, 100% 100%;
+  border-bottom-color: rgba(254, 215, 170, 0.7);
+}

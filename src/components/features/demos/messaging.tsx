@@ -49,7 +49,7 @@ export function ChatDemo() {
       <DemoFrame
         title="# product-launch"
         right={
-          <span className="flex items-center gap-1.5 text-[11px] text-zinc-400">
+          <span className="flex items-center gap-1.5 text-[11px] text-slate-500">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" /> 12 online
           </span>
         }
@@ -60,16 +60,16 @@ export function ChatDemo() {
             <motion.div key={idx} {...pop} className={cn("flex items-end gap-2", m.me && "flex-row-reverse")}>
               {!m.me ? <Avatar name={m.who} i={m.i} size="sm" /> : null}
               <div className={cn("max-w-[78%]", m.me && "text-right")}>
-                {!m.me ? <p className="mb-0.5 text-[10px] font-semibold text-zinc-400">{m.who}</p> : null}
+                {!m.me ? <p className="mb-0.5 text-[10px] font-semibold text-slate-500">{m.who}</p> : null}
                 <div
                   className={cn(
                     "relative inline-block rounded-2xl px-3.5 py-2 text-left text-[13px] leading-snug",
-                    m.me ? "rounded-br-md bg-gradient-to-br from-orange-500 to-amber-500 text-white" : "rounded-bl-md bg-white/10 text-zinc-100",
+                    m.me ? "rounded-br-md bg-gradient-to-br from-[#0078d4] to-sky-500 text-white" : "rounded-bl-md bg-slate-100 text-slate-800",
                   )}
                 >
                   {m.text.split(/(@\w+)/).map((part, k) =>
                     part.startsWith("@") ? (
-                      <span key={k} className="rounded bg-white/25 px-1 font-semibold">{part}</span>
+                      <span key={k} className="rounded bg-slate-200 px-1 font-semibold">{part}</span>
                     ) : (
                       <span key={k}>{part}</span>
                     ),
@@ -79,14 +79,14 @@ export function ChatDemo() {
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       transition={{ type: "spring", stiffness: 500, damping: 14 }}
-                      className="absolute -right-2 -bottom-3 rounded-full border border-white/10 bg-zinc-800 px-1.5 py-0.5 text-[11px]"
+                      className="absolute -right-2 -bottom-3 rounded-full border border-slate-200 bg-white px-1.5 py-0.5 text-[11px] shadow-xs"
                     >
                       🔥 3
                     </motion.span>
                   ) : null}
                 </div>
                 {m.me ? (
-                  <p className="mt-0.5 flex items-center justify-end gap-1 text-[10px] text-zinc-500">
+                  <p className="mt-0.5 flex items-center justify-end gap-1 text-[10px] text-slate-400">
                     Seen <CheckCheck className="h-3 w-3 text-sky-400" />
                   </p>
                 ) : null}
@@ -112,23 +112,23 @@ export function ThreadDemo() {
   return (
     <div ref={ref}>
       <DemoFrame title="Thread · Pricing proposal" bodyClassName="space-y-3 min-h-[260px]">
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3">
           <div className="flex items-center gap-2">
             <Avatar name="Neha Rao" i={3} size="sm" />
             <span className="text-xs font-semibold">Neha Rao</span>
           </div>
-          <p className="mt-1.5 text-[13px] text-zinc-200">Sharing v2 of the pricing proposal — thoughts in thread 👇</p>
-          <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-orange-500/15 px-2.5 py-1 text-[11px] font-semibold text-orange-300">
+          <p className="mt-1.5 text-[13px] text-slate-700">Sharing v2 of the pricing proposal — thoughts in thread 👇</p>
+          <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-sky-500/15 px-2.5 py-1 text-[11px] font-semibold text-[#0078d4]">
             <MessageSquareReply className="h-3.5 w-3.5" /> {step} {step === 1 ? "reply" : "replies"}
-            {step > 0 ? <span className="ml-1 rounded-full bg-orange-500 px-1.5 text-[9px] text-white">NEW</span> : null}
+            {step > 0 ? <span className="ml-1 rounded-full bg-[#0078d4] px-1.5 text-[9px] text-white">NEW</span> : null}
           </p>
         </div>
-        <div className="ml-5 space-y-2 border-l border-orange-500/40 pl-4">
+        <div className="ml-5 space-y-2 border-l border-sky-500/40 pl-4">
           <AnimatePresence>
             {replies.slice(0, step).map((r, i) => (
               <motion.div key={r} {...pop} className="flex items-center gap-2">
                 <Avatar name={["Aarav M", "Priya S", "Neha R"][i]} i={i + 1} size="sm" />
-                <span className="rounded-xl bg-white/10 px-3 py-1.5 text-xs">{r}</span>
+                <span className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs">{r}</span>
               </motion.div>
             ))}
           </AnimatePresence>
@@ -154,20 +154,20 @@ export function PollDemo() {
         {opts.map((o, i) => {
           const pct = Math.round((o.votes[step] / total) * 100);
           return (
-            <div key={o.label} className="relative overflow-hidden rounded-xl border border-white/10 bg-white/5 px-3 py-2.5">
+            <div key={o.label} className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
               <motion.div
-                className={cn("absolute inset-y-0 left-0", i === 0 ? "bg-orange-500/35" : "bg-white/10")}
+                className={cn("absolute inset-y-0 left-0", i === 0 ? "bg-sky-500/35" : "bg-slate-100")}
                 animate={{ width: `${pct}%` }}
                 transition={{ type: "spring", stiffness: 120, damping: 20 }}
               />
               <div className="relative flex justify-between text-xs">
                 <span className="font-medium">{o.label}</span>
-                <span className="font-bold text-orange-300">{pct}%</span>
+                <span className="font-bold text-[#0078d4]">{pct}%</span>
               </div>
             </div>
           );
         })}
-        <p className="text-[11px] text-zinc-500">{total} votes · see who voted · admins control who can create polls</p>
+        <p className="text-[11px] text-slate-400">{total} votes · see who voted · admins control who can create polls</p>
       </DemoFrame>
     </div>
   );
@@ -181,7 +181,7 @@ export function BroadcastDemo() {
     <div ref={ref}>
       <DemoFrame title="Broadcast list · Regional leads" bodyClassName="min-h-[260px]">
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-          <div className="rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 p-3 text-[12px] font-medium">
+          <div className="rounded-2xl bg-gradient-to-br from-[#0078d4] to-sky-500 p-3 text-[12px] font-medium">
             <Radio className="mb-1.5 h-4 w-4" />
             New price list is live from Monday. Please brief your teams.
           </div>
@@ -189,7 +189,7 @@ export function BroadcastDemo() {
             {people.map((_, i) => (
               <motion.span
                 key={i}
-                className="block h-0.5 w-10 origin-left rounded-full bg-orange-400"
+                className="block h-0.5 w-10 origin-left rounded-full bg-sky-500"
                 animate={{ scaleX: step > i ? 1 : 0, opacity: step > i ? 1 : 0.2 }}
               />
             ))}
@@ -199,7 +199,7 @@ export function BroadcastDemo() {
               <motion.div
                 key={p}
                 animate={{ opacity: step > i ? 1 : 0.35, x: step > i ? 0 : -6 }}
-                className="flex items-center justify-between rounded-lg bg-white/5 px-2.5 py-1.5 text-[11px]"
+                className="flex items-center justify-between rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px]"
               >
                 {p}
                 {step > i ? <CheckCheck className="h-3.5 w-3.5 text-sky-400" /> : null}
@@ -207,7 +207,7 @@ export function BroadcastDemo() {
             ))}
           </div>
         </div>
-        <p className="mt-4 text-[11px] text-zinc-500">Replies come back privately — no noisy group thread.</p>
+        <p className="mt-4 text-[11px] text-slate-400">Replies come back privately — no noisy group thread.</p>
       </DemoFrame>
     </div>
   );
@@ -233,11 +233,11 @@ export function PresenceDemo() {
         {people.map((p, i) => {
           const st = STATUSES[step][i];
           return (
-            <div key={p.n} className="flex items-center gap-3 rounded-xl bg-white/5 px-3 py-2">
+            <div key={p.n} className="flex items-center gap-3 rounded-xl bg-slate-50 px-3 py-2">
               <Avatar name={p.n} i={i + 1} status={st} />
               <div className="min-w-0 flex-1">
                 <p className="text-[13px] font-semibold">{p.n}</p>
-                <p className="truncate text-[11px] text-zinc-400">{p.s}</p>
+                <p className="truncate text-[11px] text-slate-500">{p.s}</p>
               </div>
               <motion.span
                 key={st}
@@ -245,9 +245,9 @@ export function PresenceDemo() {
                 animate={{ opacity: 1, y: 0 }}
                 className={cn(
                   "rounded-full px-2 py-0.5 text-[10px] font-bold uppercase",
-                  st === "online" && "bg-emerald-500/15 text-emerald-300",
-                  st === "away" && "bg-amber-500/15 text-amber-300",
-                  st === "busy" && "bg-red-500/15 text-red-300",
+                  st === "online" && "bg-emerald-500/15 text-emerald-600",
+                  st === "away" && "bg-amber-500/15 text-amber-600",
+                  st === "busy" && "bg-red-500/15 text-red-600",
                 )}
               >
                 {st === "busy" ? "DND" : st}
@@ -279,7 +279,7 @@ export function MessageActionsDemo() {
       <DemoFrame title="Every message, fully in your control" bodyClassName="min-h-[280px]">
         <div className="flex items-start gap-3">
           <div className="flex-1">
-            <div className="rounded-2xl rounded-bl-md bg-white/10 px-3.5 py-2.5 text-[13px]">
+            <div className="rounded-2xl rounded-bl-md bg-slate-100 px-3.5 py-2.5 text-[13px]">
               Release notes for v4.2 are ready for review 📄
             </div>
             <AnimatePresence mode="wait">
@@ -288,7 +288,7 @@ export function MessageActionsDemo() {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-orange-500/15 px-3 py-1 text-[11px] font-semibold text-orange-300"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-sky-500/15 px-3 py-1 text-[11px] font-semibold text-[#0078d4]"
               >
                 {(() => {
                   const A = ACTIONS[step];
@@ -298,13 +298,13 @@ export function MessageActionsDemo() {
               </motion.p>
           </AnimatePresence>
           </div>
-          <div className="w-44 rounded-xl border border-white/10 bg-zinc-900 p-1.5">
+          <div className="w-44 rounded-xl border border-slate-200 bg-white p-1.5 shadow-[0_18px_40px_-18px_rgba(15,42,92,0.45)]">
             {ACTIONS.map((a, i) => (
               <div
                 key={a.label}
                 className={cn(
                   "flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[11px] transition-colors duration-300",
-                  i === step ? "bg-orange-500 text-white" : "text-zinc-400",
+                  i === step ? "bg-[#0078d4] text-white" : "text-slate-600",
                 )}
               >
                 <a.icon className="h-3.5 w-3.5" /> {a.label}
@@ -325,14 +325,14 @@ export function AiRephraseDemo() {
   return (
     <div ref={ref}>
       <DemoFrame title="Composer · AI rephrase" bodyClassName="min-h-[220px] space-y-3">
-        <div className="relative rounded-2xl border border-white/10 bg-white/5 p-3.5 text-[13px]">
+        <div className="relative rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-[13px]">
           <AnimatePresence mode="wait">
             <motion.p
               key={step === 2 ? "a" : "b"}
               initial={{ opacity: 0, filter: "blur(6px)" }}
               animate={{ opacity: 1, filter: "blur(0px)" }}
               exit={{ opacity: 0, filter: "blur(6px)" }}
-              className={step === 2 ? "text-white" : "text-zinc-400"}
+              className={step === 2 ? "text-slate-900" : "text-slate-500"}
             >
               {step === 2 ? after : before}
             </motion.p>
@@ -351,7 +351,7 @@ export function AiRephraseDemo() {
               key={t}
               className={cn(
                 "inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold",
-                i === 0 && step >= 1 ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white" : "bg-white/10 text-zinc-300",
+                i === 0 && step >= 1 ? "bg-gradient-to-r from-[#0078d4] to-sky-500 text-white" : "bg-slate-100 text-slate-600",
               )}
             >
               {i === 0 ? <Wand2 className="h-3 w-3" /> : null} {t}
@@ -365,10 +365,10 @@ export function AiRephraseDemo() {
 
 /* ── Activity feed ── */
 const ACTIVITY = [
-  { icon: AtSign, text: "Priya mentioned you in # design-review", tone: "text-orange-300" },
-  { icon: MessageSquareReply, text: "3 new replies on “Q4 roadmap”", tone: "text-sky-300" },
-  { icon: Smile, text: "Aarav reacted 👍 to your message", tone: "text-amber-300" },
-  { icon: Hash, text: "You were added to # launch-war-room", tone: "text-emerald-300" },
+  { icon: AtSign, text: "Priya mentioned you in # design-review", tone: "text-[#0078d4]" },
+  { icon: MessageSquareReply, text: "3 new replies on “Q4 roadmap”", tone: "text-sky-600" },
+  { icon: Smile, text: "Aarav reacted 👍 to your message", tone: "text-amber-600" },
+  { icon: Hash, text: "You were added to # launch-war-room", tone: "text-emerald-600" },
 ];
 export function ActivityDemo() {
   const { ref, step } = useLoop(ACTIVITY.length + 1, 900);
@@ -376,19 +376,19 @@ export function ActivityDemo() {
     <div ref={ref}>
       <DemoFrame
         title="Activity"
-        right={<span className="rounded-full bg-orange-500 px-2 text-[10px] font-bold">{Math.min(step, ACTIVITY.length)}</span>}
+        right={<span className="rounded-full bg-[#0078d4] px-2 text-[10px] font-bold text-white">{Math.min(step, ACTIVITY.length)}</span>}
         bodyClassName="space-y-2 min-h-[240px]"
       >
         <div className="mb-2 flex gap-1.5 text-[10px] font-semibold">
           {["All", "Mentions", "Threads", "Reactions", "Groups"].map((f, i) => (
-            <span key={f} className={cn("rounded-full px-2.5 py-1", i === 0 ? "bg-white text-zinc-900" : "bg-white/10 text-zinc-400")}>
+            <span key={f} className={cn("rounded-full px-2.5 py-1", i === 0 ? "bg-white text-zinc-900" : "bg-slate-100 text-slate-500")}>
               {f}
             </span>
           ))}
         </div>
         <AnimatePresence>
           {ACTIVITY.slice(0, step).map((a) => (
-            <motion.div key={a.text} {...pop} className="flex items-center gap-2.5 rounded-xl bg-white/5 px-3 py-2 text-[12px]">
+            <motion.div key={a.text} {...pop} className="flex items-center gap-2.5 rounded-xl bg-slate-50 px-3 py-2 text-[12px]">
               <a.icon className={cn("h-4 w-4", a.tone)} /> {a.text}
             </motion.div>
           ))}
@@ -409,6 +409,7 @@ export function EncryptionDemo() {
   return (
     <div ref={ref}>
       <DemoFrame
+        dark
         title="Message protection"
         right={
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">

@@ -4,7 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Terms & Conditions",
   description:
-    "Review the EMPAYRO Connect Terms & Conditions covering workspace accounts, acceptable use, plan tiers, intellectual property, and service terms.",
+    "Review the Empayro Connect Terms & Conditions covering workspace accounts, acceptable use, plan tiers, intellectual property, and service terms.",
   path: "/terms-and-conditions",
 });
 
@@ -12,12 +12,12 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms & Conditions"
-      intro="These Terms & Conditions govern access to the EMPAYRO Connect website and workplace communication platform (operated by EMPAYRO - By Exalron)."
+      intro="These Terms & Conditions govern access to the Empayro Connect website and workplace communication platform (operated by EMPAYRO - By Exalron)."
       sections={[
         {
           title: "Acceptance of terms",
           paragraphs: [
-            "By accessing the EMPAYRO Connect website or using Connect across web, desktop, or mobile applications, you agree to these Terms & Conditions and your organization’s applicable workspace agreement.",
+            "By accessing the Empayro Connect website or using Connect across web, desktop, or mobile applications, you agree to these Terms & Conditions and your organization’s applicable workspace agreement.",
           ],
         },
         {
@@ -41,7 +41,7 @@ export default function TermsPage() {
         {
           title: "Intellectual property",
           paragraphs: [
-            "EMPAYRO Connect branding, software, interfaces, and website content remain the intellectual property of EMPAYRO - By Exalron. Customer organizations retain ownership of all messages, files, and content created within their workspace.",
+            "Empayro Connect branding, software, interfaces, and website content remain the intellectual property of EMPAYRO - By Exalron. Customer organizations retain ownership of all messages, files, and content created within their workspace.",
           ],
         },
         {

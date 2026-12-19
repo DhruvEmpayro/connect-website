@@ -8,7 +8,7 @@ export default function Loading() {
       {/* eslint-disable-next-line @next/next/no-img-element -- same S3 logo as the first-load splash */}
       <img
         src="https://empayro-assets.s3.ap-south-1.amazonaws.com/assets/CONNECT/1500x390.png"
-        alt="EMPAYRO Connect"
+        alt="Empayro Connect"
         width={1500}
         height={390}
         className="splash-logo"

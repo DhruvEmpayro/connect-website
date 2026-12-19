@@ -11,7 +11,7 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Security – Encrypted, Tenant-Isolated Business Chat",
   description:
-    "How EMPAYRO Connect protects your conversations: AES-256-GCM encryption, encrypted calls, tenant-isolated databases, 2FA, device limits, and admin controls.",
+    "How Empayro Connect protects your conversations: AES-256-GCM encryption, encrypted calls, tenant-isolated databases, 2FA, device limits, and admin controls.",
   path: "/security",
   keywords: ["secure business chat", "encrypted team messaging", "enterprise chat security"],
 });
@@ -86,7 +86,7 @@ export default function SecurityPage() {
               Your conversations, <span className="text-shimmer">encrypted and under your control.</span>
             </h1>
             <p className="mt-5 text-lg text-muted">
-              EMPAYRO Connect keeps company conversations, calls, and files encrypted in transit and at rest, inside a
+              Empayro Connect keeps company conversations, calls, and files encrypted in transit and at rest, inside a
               tenant-isolated, admin-governed workspace — not scattered across personal messaging apps.
             </p>
           </Reveal>
@@ -152,7 +152,7 @@ export default function SecurityPage() {
 
       <CTASection
         title="Have security questions for your rollout?"
-        description="Contact our team to discuss how EMPAYRO Connect fits your organization’s communication and governance requirements."
+        description="Contact our team to discuss how Empayro Connect fits your organization’s communication and governance requirements."
       />
     </>
   );

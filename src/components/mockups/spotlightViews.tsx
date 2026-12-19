@@ -57,7 +57,7 @@ export function SpotlightFrame({
             <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
             <span className="ml-2 text-xs font-bold text-navy">
-              EMPAYRO Connect
+              Empayro Connect
             </span>
           </div>
 

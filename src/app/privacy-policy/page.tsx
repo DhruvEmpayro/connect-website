@@ -7,9 +7,9 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Privacy Policy",
   description:
-    "How Exalron LLP, provider of EMPAYRO, collects, uses, and protects personal information on the EMPAYRO Connect website and in the Connect web, desktop, and mobile apps.",
+    "How Exalron LLP, provider of EMPAYRO, collects, uses, and protects personal information on the Empayro Connect website and in the Connect web, desktop, and mobile apps.",
   path: "/privacy-policy",
-  keywords: ["EMPAYRO Connect privacy policy", "Exalron LLP privacy", "business chat data protection", "DPDP Act"],
+  keywords: ["Empayro Connect privacy policy", "Exalron LLP privacy", "business chat data protection", "DPDP Act"],
 });
 
 const EFFECTIVE_DATE = "18 December 2026";
@@ -43,7 +43,7 @@ export default function PrivacyPolicyPage() {
           </p>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted">
             Website Visitors, Connect App Users &amp; Meeting Guests — how Exalron LLP collects and protects
-            information on the EMPAYRO Connect website and in the Connect web, desktop, and mobile apps.
+            information on the Empayro Connect website and in the Connect web, desktop, and mobile apps.
           </p>
           <p className="mt-5 inline-flex flex-wrap items-center justify-center gap-x-2 rounded-full border border-orange-200/80 bg-white/80 px-4 py-1.5 text-xs">
             <span className="font-extrabold tracking-wide text-orange-600">EXALRON LLP</span>

@@ -12,7 +12,7 @@ import { Aurora } from "@/components/motion/Aurora";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { EASE } from "@/components/motion/tokens";
-import { InteractiveConnectMockup } from "@/components/mockups/InteractiveConnectMockup";
+import { ConnectLive } from "@/components/connect-ui/ConnectLive";
 import { Container } from "@/components/ui/Container";
 
 const trustItems = [
@@ -128,9 +128,15 @@ export function Hero() {
           animate={{ opacity: 1, y: 0, rotateX: 0 }}
           transition={{ duration: 1.1, delay: 0.35, ease: EASE }}
         >
-          <InteractiveConnectMockup />
+          <div className="mx-auto max-w-[1100px]">
+            {/* The whole app UI at 86%: smaller type, avatars and spacing, same width */}
+            <div style={{ zoom: 0.86 }}>
+              <ConnectLive reveal={false} frame="app" />
+            </div>
+          </div>
         </motion.div>
       </Container>
     </section>
   );
 }
+

@@ -30,9 +30,9 @@ export const faqItems: FaqItem[] = [
   {
     id: "what-is-connect",
     category: "General",
-    question: "What is EMPAYRO Connect?",
+    question: "What is Empayro Connect?",
     answer:
-      "EMPAYRO Connect is a workplace communication and collaboration platform built for organizations—uniting direct and group messaging, threads, voice and video calls, scheduled meetings, shared files, drafts, tasks, and reminders in one workspace.",
+      "Empayro Connect is a workplace communication and collaboration platform built for organizations—uniting direct and group messaging, threads, voice and video calls, scheduled meetings, shared files, drafts, tasks, and reminders in one workspace.",
   },
   {
     id: "who-is-it-for",
@@ -93,7 +93,7 @@ export const faqItems: FaqItem[] = [
   {
     id: "pricing-placeholders",
     category: "Pricing",
-    question: "What plans are available for EMPAYRO Connect?",
+    question: "What plans are available for Empayro Connect?",
     answer:
       "See the Pricing page for every current Connect plan, its features, and a full plan comparison — always up to date. Company owners can also customize plan access in Empayro Business, or contact sales@empayro.com for commercial terms.",
   },

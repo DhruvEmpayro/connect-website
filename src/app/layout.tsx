@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Plus_Jakarta_Sans } from "next/font/google";
+import { Manrope, Plus_Jakarta_Sans, Poppins } from "next/font/google";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -18,6 +18,7 @@ import {
 } from "@/lib/seo";
 import { buildMetadata } from "@/lib/seo";
 import "./globals.css";
+import "../components/connect-ui/connectUi.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -28,6 +29,14 @@ const plusJakarta = Plus_Jakarta_Sans({
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
+  display: "swap",
+});
+
+/** The Connect app's own typeface, used by the product UI replicas (.connect-ui). */
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -81,7 +90,7 @@ export default function RootLayout({
   return (
     <html lang="en-IN">
       <body
-        className={`${plusJakarta.variable} ${manrope.variable} flex min-h-full flex-col antialiased`}
+        className={`${plusJakarta.variable} ${manrope.variable} ${poppins.variable} flex min-h-full flex-col antialiased`}
       >
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
@@ -92,7 +101,7 @@ export default function RootLayout({
             {/* eslint-disable-next-line @next/next/no-img-element -- plain img so it starts loading before hydration */}
             <img
               src={SPLASH_LOGO}
-              alt="EMPAYRO Connect"
+              alt="Empayro Connect"
               width={1500}
               height={390}
               fetchPriority="high"

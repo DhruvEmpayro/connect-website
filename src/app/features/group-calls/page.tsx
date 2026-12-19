@@ -6,7 +6,7 @@ import { breadcrumbJsonLd, buildMetadata, faqPageJsonLd } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Group Video Calls for Teams",
   description:
-    "Host group video calls with screen sharing, live reactions, raise hand, in-call chat, and host controls — started straight from a group chat in EMPAYRO Connect.",
+    "Host group video calls with screen sharing, live reactions, raise hand, in-call chat, and host controls — started straight from a group chat in Empayro Connect.",
   path: "/features/group-calls",
   keywords: ["group video calls", "team video conferencing", "multi-user video call"],
 });

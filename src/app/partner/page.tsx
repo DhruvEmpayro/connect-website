@@ -4,9 +4,9 @@ import { PartnerSuiteVisual } from "@/components/partner/PartnerSuiteVisual";
 import { PartnerTypes } from "@/components/partner/PartnerTypes";
 import { Aurora } from "@/components/motion/Aurora";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { Accordion } from "@/components/ui/Accordion";
 import { Container } from "@/components/ui/Container";
 import { PARTNER_FAQS, PARTNER_HIGHLIGHTS } from "@/config/partner";
+import { FaqChat } from "@/components/ui/FaqChat";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -140,14 +140,10 @@ export default function PartnerPage() {
       </section>
 
       {/* FAQs */}
-      <section className="section-shell bg-white/70">
-        <Container className="max-w-3xl">
-          <Reveal>
-            <h2 className="heading-display text-center text-3xl font-bold text-navy">Frequently asked questions</h2>
-          </Reveal>
-          <div className="mt-8">
-            <Accordion items={faqs} />
-          </div>
+      <section className="section-shell relative overflow-hidden bg-white/70">
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: "radial-gradient(ellipse 40% 35% at 85% 45%, rgba(249,115,22,0.1), transparent 65%), radial-gradient(ellipse 35% 30% at 10% 60%, rgba(0,120,212,0.06), transparent 65%)" }} />
+        <Container className="relative max-w-6xl">
+          <FaqChat items={faqs} />
         </Container>
       </section>
 

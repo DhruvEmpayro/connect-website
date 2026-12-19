@@ -23,7 +23,7 @@ export async function GET() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={siteConfig.logo} width={84} height={84} alt="" style={{ borderRadius: 20 }} />
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: 40, fontWeight: 800, letterSpacing: -1 }}>EMPAYRO Connect</span>
+            <span style={{ fontSize: 40, fontWeight: 800, letterSpacing: -1 }}>Empayro Connect</span>
             <span style={{ fontSize: 22, color: "#a1a1aa" }}>by Exalron LLP | Provider of EMPAYRO</span>
           </div>
         </div>

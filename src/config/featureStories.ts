@@ -53,7 +53,7 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
     eyebrow: "Voice & Video",
     headline: ["From chat to face-to-face", "in one click."],
     lead: "Crystal-clear 1:1 voice and video calls with screen sharing, annotation, noise suppression, background effects, and call history.",
-    heroDemo: "call",
+    heroDemo: "screenshare",
     facts: [
       { value: "1-click", label: "call from any conversation" },
       { value: "Always-on", label: "AI noise suppression" },

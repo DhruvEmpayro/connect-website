@@ -11,7 +11,7 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Pricing & Plans – Business Chat and Video Meetings",
   description:
-    "Compare EMPAYRO Connect plans for team chat, video calls, and meetings. See monthly and yearly pricing, Enterprise options, and start a free trial.",
+    "Compare Empayro Connect plans for team chat, video calls, and meetings. See monthly and yearly pricing, Enterprise options, and start a free trial.",
   path: "/pricing",
   keywords: ["business chat pricing", "team chat app price", "video meeting software pricing"],
 });

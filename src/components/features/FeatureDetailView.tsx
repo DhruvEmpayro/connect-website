@@ -15,7 +15,6 @@ import { CTASection } from "@/components/home/CTASection";
 import { Aurora } from "@/components/motion/Aurora";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { Accordion } from "@/components/ui/Accordion";
 import { Container } from "@/components/ui/Container";
 import { Demo } from "@/components/features/demos";
 import { CapabilityShowcase } from "@/components/features/CapabilityShowcase";
@@ -24,6 +23,7 @@ import { EverythingIncluded } from "@/components/features/EverythingIncluded";
 import { featureById, featureDetailPages, type FeatureDetailSlug } from "@/config/features";
 import { featureFaqs } from "@/config/featureFaqs";
 import { featureStories, type Story } from "@/config/featureStories";
+import { FaqChat } from "@/components/ui/FaqChat";
 import { cn } from "@/lib/utils";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -75,7 +75,7 @@ function Hero({ story, title }: { story: Story; title: string }) {
 
         <motion.div style={reduce ? undefined : { y, rotate }} className="relative">
           <div aria-hidden className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-orange-500/30 via-amber-300/20 to-transparent blur-3xl" />
-          <Reveal direction="scale" delay={0.1}>
+          <Reveal direction="scale" delay={0.1} className="relative">
             <Demo id={story.heroDemo} />
           </Reveal>
           <motion.div
@@ -336,20 +336,16 @@ export function FeatureDetailView({ slug }: { slug: FeatureDetailSlug }) {
       ) : null}
 
       {faqs.length ? (
-        <section className="section-shell bg-white/70">
-          <Container className="max-w-3xl">
-            <Reveal>
-              <h2 className="heading-display text-center text-3xl font-bold text-navy">Frequently asked questions</h2>
-            </Reveal>
-            <div className="mt-8">
-              <Accordion items={faqs} />
-            </div>
+        <section className="section-shell relative overflow-hidden bg-white/70">
+          <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: "radial-gradient(ellipse 40% 35% at 85% 45%, rgba(249,115,22,0.1), transparent 65%), radial-gradient(ellipse 35% 30% at 10% 60%, rgba(0,120,212,0.06), transparent 65%)" }} />
+          <Container className="relative max-w-6xl">
+            <FaqChat items={faqs} />
           </Container>
         </section>
       ) : null}
 
       <CTASection
-        title={`See ${page.title} live in EMPAYRO Connect`}
+        title={`See ${page.title} live in Empayro Connect`}
         description="Book a demo and we'll walk your team through it on a real workspace."
       />
     </>

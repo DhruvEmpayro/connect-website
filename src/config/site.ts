@@ -5,15 +5,15 @@ const PRODUCTION_URL = "https://connect.empayro.com";
 const envUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 
 export const siteConfig = {
-  name: "EMPAYRO Connect",
+  name: "Empayro Connect",
   shortName: "Connect",
   brand: "EMPAYRO",
   copyrightYear: 2026,
   /** Home page <title>: brand first, then the main search phrases. */
-  homeTitle: "EMPAYRO Connect – Secure Business Chat, Video Calls & Team Collaboration",
+  homeTitle: "Empayro Connect – Secure Business Chat, Video Calls & Team Collaboration",
   tagline: "Secure business chat, calls & meetings for your team",
   description:
-    "EMPAYRO Connect is a secure business communication app for teams: workplace chat, group messaging, HD voice and video calls, online meetings, and file sharing on web, Windows, Android, and iOS.",
+    "Empayro Connect is a secure business communication app for teams: workplace chat, group messaging, HD voice and video calls, online meetings, and file sharing on web, Windows, Android, and iOS.",
   url: (envUrl || (process.env.NODE_ENV === "production" ? PRODUCTION_URL : "http://localhost:3000")).replace(/\/$/, ""),
   locale: "en_IN",
   language: "en-IN",
@@ -22,7 +22,7 @@ export const siteConfig = {
   twitterHandle: "@empayro",
   email: "sales@empayro.com",
   keywords: [
-    "EMPAYRO Connect",
+    "Empayro Connect",
     "business communication software",
     "business chat app",
     "team chat app",

@@ -19,7 +19,7 @@ type Product = {
 
 /** The EMPAYRO product line — same names, copy and colours as the empayro.com Products menu. */
 const CONNECT: Product = {
-  title: "EMPAYRO Connect",
+  title: "Empayro Connect",
   description: "Keep every conversation connected to your workplace.",
   accent: "#F97316",
   logo: "https://empayro-assets.s3.ap-south-1.amazonaws.com/assets/CONNECT/512-by-512.png",

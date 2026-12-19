@@ -1,5 +1,5 @@
 /*
- * EMPAYRO Connect Privacy Policy. Layout follows the EMPAYRO website policy
+ * Empayro Connect Privacy Policy. Layout follows the EMPAYRO website policy
  * (empayro.com/privacy-policy); the text covers Connect: its website, its web,
  * desktop and mobile apps, workspace content, calls, meetings and guests.
  */
@@ -135,7 +135,7 @@ export function PrivacyPolicyBody() {
 
       <Section id="intro">
         <p>
-          Welcome to <strong className={strong}>EMPAYRO Connect</strong>, the workplace communication and
+          Welcome to <strong className={strong}>Empayro Connect</strong>, the workplace communication and
           collaboration platform of EMPAYRO, operated by <strong className={strong}>Exalron LLP</strong> (“we”, “us”,
           “our”). Connect brings messaging, voice and video calls, meetings, file sharing, and productivity tools
           together in one company-controlled workspace.

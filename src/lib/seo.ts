@@ -9,7 +9,7 @@ type BuildMetadataInput = {
   /** Page-specific search phrases; the site-wide ones are added after them. */
   keywords?: string[];
   noIndex?: boolean;
-  /** Use the title exactly as given, without the " | EMPAYRO Connect" suffix. */
+  /** Use the title exactly as given, without the " | Empayro Connect" suffix. */
   absoluteTitle?: boolean;
 };
 

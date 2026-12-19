@@ -6,7 +6,7 @@ import { breadcrumbJsonLd, buildMetadata, faqPageJsonLd } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Voice & Video Calls with Screen Sharing",
   description:
-    "Make one-to-one voice and video calls from any chat with screen sharing, annotation, noise suppression, auto-reconnect, and call history in EMPAYRO Connect.",
+    "Make one-to-one voice and video calls from any chat with screen sharing, annotation, noise suppression, auto-reconnect, and call history in Empayro Connect.",
   path: "/features/voice-video",
   keywords: ["business video calls", "voice calls for teams", "screen sharing app"],
 });

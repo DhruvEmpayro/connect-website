@@ -1,7 +1,7 @@
 import {
   Award,
-  BadgeCheck,
-  ClipboardList,
+  ChartLine,
+  ClipboardCheck,
   Compass,
   Eye,
   HeartHandshake,
@@ -12,13 +12,12 @@ import {
   Users,
   Wallet,
   Package,
-  TrendingUp,
-  UserSearch,
-  MessagesSquare,
+  type LucideIcon,
 } from "lucide-react";
+import Image from "next/image";
+import { connectMarkUrl, hiringMarkUrl } from "@/config/brandLogos";
+import { AboutHero } from "@/components/about/AboutHero";
 import { CTASection } from "@/components/home/CTASection";
-import { Demo } from "@/components/features/demos";
-import { Aurora } from "@/components/motion/Aurora";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -27,9 +26,9 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "About Us – Secure Workplace Communication by EMPAYRO",
   description:
-    "Why we built EMPAYRO Connect: one secure, company-owned workspace for team chat, calls, meetings, and files — made in India by Exalron LLP, provider of EMPAYRO.",
+    "Why we built Empayro Connect: one secure, company-owned workspace for team chat, calls, meetings, and files — made in India by Exalron LLP, provider of EMPAYRO.",
   path: "/about",
-  keywords: ["about EMPAYRO Connect", "Exalron LLP", "made in India business chat"],
+  keywords: ["about Empayro Connect", "Exalron LLP", "made in India business chat"],
 });
 
 const PROBLEMS = [
@@ -48,14 +47,33 @@ const VALUES = [
   { icon: Compass, title: "Craft", text: "Fast, polished, delightful apps on every platform your team uses." },
 ];
 
+/** Product colours match the empayro.com Products menu. */
 const FAMILY = [
-  { icon: Users, name: "HRMS", text: "Employees, attendance, leave, onboarding" },
-  { icon: Wallet, name: "Payroll", text: "Compliant, automated salary processing" },
-  { icon: ClipboardList, name: "Projects", text: "Plan projects, assign and track tasks" },
-  { icon: TrendingUp, name: "Performance", text: "Goals, reviews, team performance" },
-  { icon: Package, name: "Assets", text: "Ownership, maintenance, lifecycle" },
-  { icon: UserSearch, name: "Hiring", text: "Tracking, scheduling, workflows" },
+  { icon: Users, from: "#0078D4", to: "#4DA2E8", name: "HRMS", text: "Employees, attendance, leave, onboarding" },
+  { icon: Wallet, from: "#059669", to: "#34D399", name: "Payroll", text: "Compliant, automated salary processing" },
+  { icon: ClipboardCheck, from: "#EA580C", to: "#FB923C", name: "Projects", text: "Plan projects, assign and track tasks" },
+  { icon: ChartLine, from: "#4F46E5", to: "#818CF8", name: "Performance", text: "Goals, reviews, team performance" },
+  { icon: Package, from: "#7C3AED", to: "#A78BFA", name: "Assets", text: "Ownership, maintenance, lifecycle" },
+  { logo: hiringMarkUrl, name: "Hiring", text: "Tracking, scheduling, workflows" },
 ];
+
+function ProductMark({ logo, icon: Icon, from, to }: { logo?: string; icon?: LucideIcon; from?: string; to?: string }) {
+  if (logo) {
+    return (
+      <span className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-white p-1.5 shadow-xs">
+        <Image src={logo} alt="" width={40} height={40} className="h-full w-full object-contain" />
+      </span>
+    );
+  }
+  return (
+    <span
+      className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-white"
+      style={{ background: `linear-gradient(145deg, ${from} 0%, ${to} 100%)` }}
+    >
+      {Icon ? <Icon className="h-5 w-5" /> : null}
+    </span>
+  );
+}
 
 const JOURNEY = [
   { title: "The problem", text: "Growing teams were running work on personal chat apps, email threads, and separate meeting tools — with no ownership of company conversations." },
@@ -68,55 +86,33 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }])} />
-      <section className="relative overflow-hidden section-shell">
-        <Aurora />
-        <Container className="relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-          <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">
-              About EMPAYRO Connect
-            </span>
-            <h1 className="heading-display mt-5 text-4xl font-extrabold text-navy sm:text-6xl">
-              Building better ways to <span className="text-shimmer">work together.</span>
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-muted">
-              EMPAYRO Connect is a professional communication and collaboration platform that keeps messaging,
-              calls, meetings, files, and everyday follow-ups in one secure, company-owned workspace.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-2">
-              {["DPIIT recognised", "ISO 9001:2015", "ISO 27001"].map((b) => (
-                <span key={b} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-1.5 text-xs font-semibold text-navy">
-                  <BadgeCheck className="h-3.5 w-3.5 text-orange-500" /> {b}
-                </span>
-              ))}
-            </div>
-          </Reveal>
-          <Reveal direction="scale" delay={0.1}>
-            <Demo id="chat" />
-          </Reveal>
-        </Container>
-      </section>
+      <AboutHero />
 
       {/* Mission & vision */}
       <section className="section-shell !pt-0">
         <Container>
           <div className="grid gap-5 md:grid-cols-2">
             <Reveal>
-              <div className="relative h-full overflow-hidden rounded-[2rem] bg-zinc-950 p-8 text-white sm:p-10">
-                <div aria-hidden className="absolute -top-16 -right-10 h-52 w-52 rounded-full bg-orange-500/30 blur-3xl" />
-                <Target className="relative h-8 w-8 text-orange-400" />
-                <h2 className="heading-display relative mt-5 text-2xl font-bold">Our mission</h2>
-                <p className="relative mt-3 leading-relaxed text-zinc-300">
+              <div className="group relative h-full overflow-hidden rounded-[2rem] border border-orange-200 bg-white p-8 shadow-[0_10px_30px_-18px_rgba(249,115,22,0.45)] transition-all duration-300 hover:border-orange-400 hover:shadow-[0_18px_40px_-18px_rgba(249,115,22,0.5)] sm:p-10">
+                <div aria-hidden className="absolute -top-16 -right-10 h-52 w-52 rounded-full bg-orange-100/70 blur-3xl" />
+                <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-600 ring-1 ring-orange-100">
+                  <Target className="h-6 w-6" />
+                </span>
+                <h2 className="heading-display relative mt-5 text-2xl font-bold text-navy">Our mission</h2>
+                <p className="relative mt-3 leading-relaxed text-slate-600">
                   Help organizations communicate with clarity by unifying conversations, collaboration, and shared work
                   in one professional, secure platform.
                 </p>
               </div>
             </Reveal>
             <Reveal delay={0.08}>
-              <div className="relative h-full overflow-hidden rounded-[2rem] bg-gradient-to-br from-orange-500 to-amber-400 p-8 text-white sm:p-10">
-                <div aria-hidden className="absolute -bottom-16 -left-10 h-52 w-52 rounded-full bg-white/25 blur-3xl" />
-                <Eye className="relative h-8 w-8" />
-                <h2 className="heading-display relative mt-5 text-2xl font-bold">Our vision</h2>
-                <p className="relative mt-3 leading-relaxed text-white/90">
+              <div className="group relative h-full overflow-hidden rounded-[2rem] border border-orange-200 bg-white p-8 shadow-[0_10px_30px_-18px_rgba(249,115,22,0.45)] transition-all duration-300 hover:border-orange-400 hover:shadow-[0_18px_40px_-18px_rgba(249,115,22,0.5)] sm:p-10">
+                <div aria-hidden className="absolute -bottom-16 -left-10 h-52 w-52 rounded-full bg-amber-100/70 blur-3xl" />
+                <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-600 ring-1 ring-orange-100">
+                  <Eye className="h-6 w-6" />
+                </span>
+                <h2 className="heading-display relative mt-5 text-2xl font-bold text-navy">Our vision</h2>
+                <p className="relative mt-3 leading-relaxed text-slate-600">
                   A workplace where every team moves from message to meeting to decision without losing context — or
                   switching between fragmented tools.
                 </p>
@@ -224,15 +220,17 @@ export default function AboutPage() {
             <Stagger className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <StaggerItem direction="scale">
                 <div className="flex h-full flex-col justify-center rounded-3xl bg-gradient-to-br from-orange-500 to-amber-400 p-5 text-white">
-                  <MessagesSquare className="h-6 w-6" />
+                  <span className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 shadow-sm">
+                    <Image src={connectMarkUrl} alt="" width={40} height={40} className="h-full w-full object-contain" />
+                  </span>
                   <p className="mt-3 font-bold">Connect</p>
                   <p className="text-xs text-white/85">Chat, calls, meetings</p>
                 </div>
               </StaggerItem>
-              {FAMILY.map(({ icon: Icon, name, text }) => (
+              {FAMILY.map(({ name, text, ...mark }) => (
                 <StaggerItem key={name} direction="scale">
                   <div className="h-full rounded-3xl border border-border bg-white p-5 transition-all hover:border-orange-300">
-                    <Icon className="h-6 w-6 text-zinc-600" />
+                    <ProductMark {...mark} />
                     <p className="mt-3 font-semibold text-navy">{name}</p>
                     <p className="text-xs text-muted">{text}</p>
                   </div>
@@ -245,7 +243,7 @@ export default function AboutPage() {
 
       <CTASection
         title="Build clearer communication with Connect"
-        description="Book a demo to see how EMPAYRO Connect supports your team's messaging, meetings, and collaboration."
+        description="Book a demo to see how Empayro Connect supports your team's messaging, meetings, and collaboration."
       />
     </>
   );

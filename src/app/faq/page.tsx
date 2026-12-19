@@ -8,7 +8,7 @@ import { buildMetadata, faqPageJsonLd } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "FAQ",
   description:
-    "Find answers about EMPAYRO Connect messaging, voice and video, meetings, file sharing, security, pricing, and support.",
+    "Find answers about Empayro Connect messaging, voice and video, meetings, file sharing, security, pricing, and support.",
   path: "/faq",
 });
 
@@ -31,7 +31,7 @@ export default function FaqPage() {
                 Frequently asked questions
               </h1>
               <p className="mt-5 text-lg text-muted">
-                Search by topic or keyword to learn how EMPAYRO Connect supports
+                Search by topic or keyword to learn how Empayro Connect supports
                 workplace communication and collaboration.
               </p>
             </div>
