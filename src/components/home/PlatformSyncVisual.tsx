@@ -32,6 +32,7 @@ import {
 import { EASE } from "@/components/motion/tokens";
 import { useLoop } from "@/components/features/demos/primitives";
 import { cn } from "@/lib/utils";
+import { avatarInitial } from "@/lib/avatar";
 
 const PLATFORMS = [
   { icon: Globe, name: "Web", note: "Any modern browser" },
@@ -87,7 +88,7 @@ function Av({ name, size = 18, online = false }: { name: string; size?: number; 
         className="flex h-full w-full items-center justify-center rounded-full font-semibold text-white"
         style={{ background: colorOf(name), fontSize: size * 0.45 }}
       >
-        {name[0]}
+        {avatarInitial(name)}
       </span>
       {online ? (
         <span className="absolute -right-px -bottom-px rounded-full border border-white bg-emerald-500" style={{ width: size * 0.34, height: size * 0.34 }} />

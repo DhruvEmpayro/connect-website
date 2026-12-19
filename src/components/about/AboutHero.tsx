@@ -10,6 +10,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { Icon } from "@iconify/react";
+import { avatarInitial } from "@/lib/avatar";
 import { BadgeCheck } from "lucide-react";
 import { StageScaler } from "@/components/connect-ui/ConnectStoryScenes";
 import { EASE } from "@/components/motion/tokens";
@@ -391,13 +392,13 @@ function OrbitPiece({
 const CARD =
   "rounded-2xl border border-slate-200/90 bg-white/95 shadow-[0_24px_50px_-28px_rgba(15,42,92,0.45),0_2px_6px_-2px_rgba(15,23,42,0.06)] backdrop-blur";
 
-function Av({ l, bg, size = 26 }: { l: string; bg: string; size?: number }) {
+function Av({ name, bg, size = 26 }: { name: string; bg: string; size?: number }) {
   return (
     <span
       className="flex shrink-0 items-center justify-center rounded-full font-semibold text-white"
       style={{ width: size, height: size, background: bg, fontSize: size * 0.4 }}
     >
-      {l}
+      {avatarInitial(name)}
     </span>
   );
 }
@@ -442,9 +443,9 @@ function PieceBody({ id, reduce }: { id: string; reduce: boolean }) {
           <p className="text-[10.5px] text-slate-500">4:30 PM · 30 min · Host Rohan Desai</p>
           <div className="mt-2.5 flex items-center justify-between">
             <div className="flex -space-x-1.5">
-              <Av l="S" bg="#be185d" size={22} />
-              <Av l="P" bg="#047857" size={22} />
-              <Av l="V" bg="#334155" size={22} />
+              <Av name="Sneha Pillai" bg="#be185d" size={22} />
+              <Av name="Priya Shah" bg="#047857" size={22} />
+              <Av name="Vivek Kulkarni" bg="#334155" size={22} />
               <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-slate-100 text-[9px] font-semibold text-slate-600 ring-2 ring-white">
                 +2
               </span>
@@ -458,7 +459,7 @@ function PieceBody({ id, reduce }: { id: string; reduce: boolean }) {
     case "typing":
       return (
         <div className={`${CARD} flex items-center gap-2 rounded-full px-2.5 py-2`}>
-          <Av l="NP" bg="#16a34a" size={24} />
+          <Av name="Neha Patel" bg="#16a34a" size={24} />
           <span className="text-[11px] font-medium text-slate-600">Neha is typing</span>
           <span className="flex items-center gap-[3px] text-slate-400">
             <span className="cl-dot" />
@@ -512,7 +513,7 @@ function ChatPiece({ reduce }: { reduce: boolean }) {
     <div className={`${CARD} p-3`}>
       <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
         <span className="relative">
-          <Av l="P" bg="#047857" />
+          <Av name="Priya Shah" bg="#047857" />
           <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
         </span>
         <div className="min-w-0">
@@ -620,7 +621,7 @@ function CallPiece({ reduce }: { reduce: boolean }) {
   return (
     <div className={`${CARD} flex w-max items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-1.5`}>
       <span className="cb-speak shrink-0 rounded-full">
-        <Av l="SP" bg="#be185d" size={30} />
+        <Av name="Sneha Pillai" bg="#be185d" size={30} />
       </span>
       <div className="shrink-0 pr-1">
         <p className="whitespace-nowrap text-[11.5px] leading-tight font-semibold text-slate-900">Web platform</p>

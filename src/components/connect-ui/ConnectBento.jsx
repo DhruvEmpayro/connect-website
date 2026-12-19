@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { HF_EASE } from "./tokens";
+import { avatarInitial } from "@/lib/avatar";
 
 /*
  * Connect bento (03): what comes with every chat. Each tile is a feature of the Empayro Connect
@@ -31,20 +32,20 @@ const COLORS = {
   Ankit: "#5B6B7F",
 };
 
-function Av({ name, size = "h-6 w-6 text-[10px]" }) {
+export function Av({ name, size = "h-6 w-6 text-[10px]" }) {
   return (
     <span
       className={`flex shrink-0 select-none items-center justify-center rounded-full font-semibold text-white ${size}`}
       style={{ backgroundColor: COLORS[name.split(" ")[0]] || "#334155" }}
       aria-hidden
     >
-      {name[0]}
+      {avatarInitial(name)}
     </span>
   );
 }
 
 /** True once the element has been on screen (or at once under reduced motion). */
-function useShown(amount = 0.5) {
+export function useShown(amount = 0.5) {
   const reduce = useReducedMotion();
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount });
@@ -52,7 +53,7 @@ function useShown(amount = 0.5) {
 }
 
 /** Flips to true `delay` ms after `on` (immediately under reduced motion). */
-function useAfter(on, delay, reduce) {
+export function useAfter(on, delay, reduce) {
   const [done, setDone] = useState(Boolean(reduce));
   useEffect(() => {
     if (!on || reduce) return undefined;
@@ -96,7 +97,7 @@ export function Tile({ className = "", index, icon, title, desc, children, visua
 }
 
 /** Fades a piece in once its tile is shown. */
-function Rise({ show, reduce, delay = 0, x = 0, y = 8, className = "", children }) {
+export function Rise({ show, reduce, delay = 0, x = 0, y = 8, className = "", children }) {
   return (
     <motion.div
       initial={reduce ? false : { opacity: 0, x, y }}
@@ -109,7 +110,7 @@ function Rise({ show, reduce, delay = 0, x = 0, y = 8, className = "", children 
   );
 }
 
-function Swap({ k, className = "", children }) {
+export function Swap({ k, className = "", children }) {
   return (
     <AnimatePresence mode="wait" initial={false}>
       <motion.span
@@ -128,225 +129,33 @@ function Swap({ k, className = "", children }) {
 
 /* ------------------------------- Calls ------------------------------- */
 
-const CALLERS = [
-  { name: "Sneha Pillai", speaking: true },
-  { name: "Rohan Desai" },
-  { name: "Priya Shah", hand: true },
-  { name: "Rahul Mehta", muted: true, cheer: true },
-];
-
-const CONTROLS = [
-  { icon: "mdi:microphone", label: "Mute" },
-  { icon: "mdi:video-outline", label: "Camera" },
-  { icon: "mdi:monitor-share", label: "Present now", on: true },
-  { icon: "mdi:draw", label: "Draw on shared screen", on: true },
-  { icon: "mdi:hand-back-right-outline", label: "Raise hand", wide: true },
-  { icon: "mdi:emoticon-outline", label: "React", wide: true },
-  { icon: "mdi:message-reply-text-outline", label: "Thread", wide: true },
-];
-
-const BARS = [62, 70, 66, 78, 84, 81, 92];
-
-function CallTile({ p, hand, cheer, reduce }) {
-  return (
-    <div
-      className={`relative flex min-h-[64px] flex-1 items-center justify-center overflow-hidden rounded-lg bg-[#2d3440] ${
-        p.speaking && !reduce ? "cb-speak" : p.speaking ? "shadow-[0_0_0_2px_rgba(64,179,92,0.85)]" : ""
-      }`}
-    >
-      <Av name={p.name} size="h-9 w-9 text-[13px]" />
-      <span className="absolute bottom-1 left-1.5 right-1.5 flex items-center gap-1 truncate text-[9.5px] font-medium text-[rgba(255,255,255,0.85)]">
-        {p.muted ? <Icon icon="mdi:microphone-off" className="shrink-0 text-[11px] text-rose-300" aria-hidden /> : null}
-        <span className="truncate">{p.name.split(" ")[0]}</span>
-      </span>
-      <AnimatePresence>
-        {p.hand && hand ? (
-          <motion.span
-            initial={reduce ? false : { opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: HF_EASE }}
-            className="absolute right-1 top-1 rounded-full bg-amber-300 px-1.5 py-0.5 text-[10px] leading-none"
-            title="Hand raised"
-          >
-            ✋
-          </motion.span>
-        ) : null}
-      </AnimatePresence>
-      {p.cheer && cheer && !reduce ? (
-        <motion.span
-          className="pointer-events-none absolute bottom-2 left-1/2 -ml-2 text-[16px]"
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: [0, 1, 1, 0], y: [8, -6, -20, -34] }}
-          transition={{ duration: 2.6, ease: "easeOut", times: [0, 0.2, 0.7, 1] }}
-          aria-hidden
-        >
-          👍
-        </motion.span>
-      ) : null}
-    </div>
-  );
-}
-
 const CALL_LOG = [
-  { icon: "mdi:phone-outgoing", text: "Outgoing · 18:24", who: "Web platform", tone: "text-slate-500" },
+  { icon: "mdi:phone-outgoing", text: "Outgoing · 18:24", who: "Sneha Pillai", tone: "text-slate-500" },
   { icon: "mdi:phone-missed", text: "Missed call", who: "Meera Iyer", tone: "text-rose-500" },
   { icon: "mdi:phone-incoming", text: "Incoming · 4:10", who: "Aarav Sharma", tone: "text-slate-500" },
 ];
 
-export function CallsVisual() {
-  const [ref, show, reduce] = useShown(0.3);
-  const onScreen = useInView(ref, { amount: 0.2 });
-  const drawn = useAfter(show, 900, reduce);
-  const hand = useAfter(show, 2000, reduce);
-  const cheer = useAfter(show, 2900, reduce);
-  const [secs, setSecs] = useState(12 * 60 + 48);
-  useEffect(() => {
-    if (!onScreen || reduce) return undefined;
-    const t = setInterval(() => setSecs((s) => s + 1), 1000);
-    return () => clearInterval(t);
-  }, [onScreen, reduce]);
-  const timer = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
-
+export function CallHistory({ show, reduce }) {
   return (
-    <div ref={ref} className="flex h-full flex-col gap-3">
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: 14 }}
-        animate={show ? { opacity: 1, y: 0 } : undefined}
-        transition={{ duration: 0.6, ease: HF_EASE }}
-        className="flex flex-1 flex-col rounded-2xl bg-[#202124] p-2.5 shadow-[0_30px_60px_-36px_rgba(15,23,42,0.7)] sm:p-3"
-      >
-        {/* Call bar */}
-        <div className="flex items-center justify-between gap-2 px-1 pb-2.5 text-[11px] text-[rgba(255,255,255,0.7)]">
-          <p className="flex min-w-0 items-center gap-2">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" aria-hidden />
-            <span className="truncate font-semibold text-[rgba(255,255,255,0.9)]">Connect · Web platform</span>
-          </p>
-          <p className="flex shrink-0 items-center gap-2.5">
-            <span className="tabular-nums">{timer}</span>
-            <span className="flex items-center gap-1">
-              <Icon icon="mdi:account-multiple-outline" className="text-[13px]" aria-hidden />4
-            </span>
-          </p>
-        </div>
-
-        <div className="grid flex-1 gap-2 lg:grid-cols-[minmax(0,1fr)_112px]">
-          {/* The shared screen */}
-          <div className="relative flex min-h-[220px] flex-col overflow-hidden rounded-xl bg-[#2d3440] p-2 sm:min-h-[250px]">
-            <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-[rgba(0,0,0,0.45)] px-2 py-0.5 text-[10px] font-medium text-[rgba(255,255,255,0.9)]">
-              <Icon icon="mdi:monitor-share" className="text-[12px]" aria-hidden />
-              Sneha Pillai is presenting
-            </span>
-            <div className="flex flex-1 flex-col rounded-lg bg-white p-3 pt-9">
-              <p className="text-[12px] font-semibold text-slate-900">Release 2.8 · QA summary</p>
-              <div className="mt-2.5 grid grid-cols-3 gap-2">
-                <div className="relative rounded-lg border border-slate-200 px-2 py-1.5">
-                  <p className="text-[9.5px] text-slate-500">Crash-free sessions</p>
-                  <p className="text-[16px] font-semibold tabular-nums text-slate-900">99.2%</p>
-                  {/* Rohan draws on the shared screen */}
-                  <svg className="pointer-events-none absolute -inset-1.5 h-[calc(100%+12px)] w-[calc(100%+12px)] overflow-visible" viewBox="0 0 140 60" preserveAspectRatio="none" aria-hidden>
-                    <motion.path
-                      d="M18 12 C 52 -2, 128 2, 134 24 C 140 46, 70 60, 26 54 C 2 50, 2 26, 22 14"
-                      fill="none"
-                      stroke="#ED6D19"
-                      strokeWidth="2.4"
-                      strokeLinecap="round"
-                      vectorEffect="non-scaling-stroke"
-                      initial={reduce ? false : { pathLength: 0, opacity: 0 }}
-                      animate={drawn ? { pathLength: 1, opacity: 1 } : undefined}
-                      transition={{ duration: 1.1, ease: "easeInOut" }}
-                    />
-                  </svg>
-                  <AnimatePresence>
-                    {drawn ? (
-                      <motion.span
-                        initial={reduce ? false : { opacity: 0, y: 4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.35, delay: reduce ? 0 : 0.9 }}
-                        className="absolute -bottom-6 right-0 z-10 inline-flex items-center gap-1 rounded-md bg-[#ED6D19] px-1.5 py-0.5 text-[9.5px] font-semibold text-white"
-                      >
-                        <Icon icon="mdi:cursor-default" className="text-[11px]" aria-hidden />
-                        Rohan
-                      </motion.span>
-                    ) : null}
-                  </AnimatePresence>
-                </div>
-                <div className="rounded-lg border border-slate-200 px-2 py-1.5">
-                  <p className="text-[9.5px] text-slate-500">Open bugs</p>
-                  <p className="text-[16px] font-semibold tabular-nums text-slate-900">2</p>
-                </div>
-                <div className="rounded-lg border border-slate-200 px-2 py-1.5">
-                  <p className="text-[9.5px] text-slate-500">Test runs</p>
-                  <p className="text-[16px] font-semibold tabular-nums text-slate-900">412</p>
-                </div>
-              </div>
-              <div className="mt-auto flex h-20 items-end gap-1.5 pt-6">
-                {BARS.map((h, i) => (
-                  <motion.span
-                    key={i}
-                    className={`block flex-1 origin-bottom rounded-t-[4px] ${i === BARS.length - 1 ? "bg-[#0078d4]" : "bg-sky-200"}`}
-                    style={{ height: `${h}%` }}
-                    initial={reduce ? false : { scaleY: 0 }}
-                    animate={show ? { scaleY: 1 } : undefined}
-                    transition={{ duration: 0.7, delay: 0.2 + i * 0.06, ease: HF_EASE }}
-                    aria-hidden
-                  />
-                ))}
-              </div>
-              <p className="mt-1.5 flex justify-between text-[9px] text-slate-400" aria-hidden>
-                <span>Build 2.2</span>
-                <span>Build 2.8</span>
-              </p>
-            </div>
-          </div>
-
-          {/* People */}
-          <div className="grid grid-cols-4 gap-2 lg:grid-cols-1">
-            {CALLERS.map((p) => (
-              <CallTile key={p.name} p={p} hand={hand} cheer={cheer} reduce={reduce} />
-            ))}
-          </div>
-        </div>
-
-        {/* Controls, as in the call dock */}
-        <div className="mt-2.5 flex items-center justify-center gap-1.5 sm:gap-2" aria-hidden>
-          {CONTROLS.map((c) => (
-            <span
-              key={c.label}
-              title={c.label}
-              className={`h-8 w-8 items-center justify-center rounded-full sm:h-9 sm:w-9 ${c.wide ? "hidden sm:flex" : "flex"} ${
-                c.on ? "bg-[#8ab4f8] text-[#202124]" : "bg-[#3c4043] text-white"
-              }`}
-            >
-              <Icon icon={c.icon} className="text-[16px]" />
-            </span>
-          ))}
-          <span title="Leave call" className="ml-1 flex h-8 w-12 items-center justify-center rounded-full bg-[#ea4335] text-white sm:h-9 sm:w-14">
-            <Icon icon="mdi:phone-hangup" className="text-[17px]" />
-          </span>
-        </div>
-      </motion.div>
-
-      {/* Call history */}
-      <div className="rounded-xl border border-slate-200/80 bg-white p-2">
-        <p className="flex items-center gap-1.5 px-1 pb-1 text-[10.5px] font-semibold text-slate-700">
-          <Icon icon="mdi:phone-log-outline" className="text-[13px] text-[#0078d4]" aria-hidden />
-          Call history
-        </p>
-        <ul className="grid gap-1 sm:grid-cols-3">
-          {CALL_LOG.map((c, i) => (
-            <Rise key={c.who} show={show} reduce={reduce} delay={0.5 + i * 0.1} className="flex items-center gap-2 rounded-lg bg-slate-50 px-2 py-1.5">
-              <Av name={c.who === "Web platform" ? "Sneha Pillai" : c.who} />
-              <span className="min-w-0">
-                <span className="block truncate text-[10.5px] font-semibold text-slate-800">{c.who}</span>
-                <span className={`flex items-center gap-1 text-[9.5px] ${c.tone}`}>
-                  <Icon icon={c.icon} className="text-[11px]" aria-hidden />
-                  {c.text}
-                </span>
+    <div className="rounded-xl border border-slate-200/80 bg-white p-2">
+      <p className="flex items-center gap-1.5 px-1 pb-1 text-[10.5px] font-semibold text-slate-700">
+        <Icon icon="mdi:phone-log-outline" className="text-[13px] text-[#0078d4]" aria-hidden />
+        Call history
+      </p>
+      <ul className="grid gap-1 sm:grid-cols-3">
+        {CALL_LOG.map((c, i) => (
+          <Rise key={c.who} show={show} reduce={reduce} delay={0.5 + i * 0.1} className="flex items-center gap-2 rounded-lg bg-slate-50 px-2 py-1.5">
+            <Av name={c.who} />
+            <span className="min-w-0">
+              <span className="block truncate text-[10.5px] font-semibold text-slate-800">{c.who}</span>
+              <span className={`flex items-center gap-1 text-[9.5px] ${c.tone}`}>
+                <Icon icon={c.icon} className="text-[11px]" aria-hidden />
+                {c.text}
               </span>
-            </Rise>
-          ))}
-        </ul>
-      </div>
+            </span>
+          </Rise>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -466,104 +275,6 @@ export function MeetingsVisual() {
             </AnimatePresence>
           </span>
         </div>
-      </Rise>
-    </div>
-  );
-}
-
-/* ------------------------- Scheduled, drafts, to-dos ------------------------- */
-
-const SCHEDULED = [
-  { to: "Web platform", group: true, text: "Standup moves to 10:15 tomorrow.", when: "Tomorrow at 9:00 AM" },
-  { to: "Meera Iyer", text: "Sharing the client travel summary.", when: "Monday at 9:00 AM" },
-];
-
-export function ScheduledVisual() {
-  const [ref, show, reduce] = useShown(0.4);
-  const ticked = useAfter(show, 1800, reduce);
-  return (
-    <div ref={ref} className="flex h-full flex-col gap-2.5">
-      <div className="flex items-center gap-2">
-        <span className="text-[11.5px] font-semibold text-slate-800">Scheduled &amp; Drafts</span>
-        <span className="ml-auto inline-flex rounded-md border border-slate-200 bg-slate-100 p-0.5 text-[10.5px]">
-          <span className="rounded bg-white px-2 py-0.5 font-semibold text-[#0078d4] shadow-xs">Scheduled 2</span>
-          <span className="px-2 py-0.5 text-slate-500">Drafts 1</span>
-        </span>
-      </div>
-      <ul className="space-y-1.5">
-        {SCHEDULED.map((s, i) => (
-          <Rise
-            key={s.to}
-            show={show}
-            reduce={reduce}
-            delay={0.15 + i * 0.12}
-            x={12}
-            y={0}
-            className="flex items-center gap-2.5 rounded-xl border border-slate-200/80 bg-white px-2.5 py-2"
-          >
-            {s.group ? (
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-blue-200/80 bg-blue-50 text-[#0078d4]" aria-hidden>
-                <Icon icon="mdi:account-group-outline" className="text-[14px]" />
-              </span>
-            ) : (
-              <Av name={s.to} size="h-7 w-7 text-[11px]" />
-            )}
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-[11.5px] font-semibold text-slate-800">{s.to}</span>
-              <span className="block truncate text-[10.5px] text-slate-500">{s.text}</span>
-            </span>
-            <span className="shrink-0 text-right">
-              <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-1.5 py-0.5 text-[9.5px] font-semibold text-[#005a9e]">
-                <Icon icon="mdi:clock-outline" className="text-[11px]" aria-hidden />
-                {s.when}
-              </span>
-              <span className="mt-1 flex justify-end gap-1.5 text-slate-400" aria-hidden>
-                <Icon icon="mdi:send-outline" className="text-[12px]" />
-                <Icon icon="mdi:pencil-outline" className="text-[12px]" />
-                <Icon icon="mdi:trash-can-outline" className="text-[12px]" />
-              </span>
-            </span>
-          </Rise>
-        ))}
-      </ul>
-      <Rise
-        show={show}
-        reduce={reduce}
-        delay={0.45}
-        y={10}
-        className={`mt-auto flex items-center gap-2.5 rounded-xl border px-2.5 py-2 transition-colors duration-500 ${
-          ticked ? "border-slate-200/80 bg-slate-50" : "border-amber-200/80 bg-white"
-        }`}
-      >
-        <span
-          className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ${
-            ticked ? "border-emerald-600 bg-emerald-600" : "border-slate-300 bg-white"
-          }`}
-          aria-hidden
-        >
-          {ticked ? (
-            <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
-              <motion.path d="M5 12.5l4.2 4.2L19 7" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.35 }} />
-            </svg>
-          ) : null}
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className={`block truncate text-[11.5px] font-semibold transition-colors duration-300 ${ticked ? "text-slate-400 line-through" : "text-slate-800"}`}>
-            Send appraisal feedback to Priya
-          </span>
-          <span className="flex items-center gap-1 text-[10px] text-slate-500">
-            <Icon icon="mdi:alarm" className="text-[11px]" aria-hidden />
-            To-do · Reminder today, 5:00 PM
-          </span>
-        </span>
-        <Swap
-          k={ticked ? "done" : "open"}
-          className={`shrink-0 rounded-full border px-1.5 py-0.5 text-[9.5px] font-semibold ${
-            ticked ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-amber-200 bg-amber-50 text-amber-800"
-          }`}
-        >
-          {ticked ? "Completed" : "In progress"}
-        </Swap>
       </Rise>
     </div>
   );
@@ -1056,88 +767,6 @@ export function BroadcastVisual() {
               </span>
             );
           })}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ---------------------------- Admin controls ---------------------------- */
-
-const MEMBERS = [
-  { name: "Aarav Sharma", role: "HR Admin", rights: [1, 1] },
-  { name: "Sneha Pillai", role: "Frontend lead", rights: [1, 0] },
-  { name: "Rahul Mehta", role: "Frontend engineer", rights: [0, 0] },
-];
-
-function Switch({ on, delay, reduce }) {
-  return (
-    <span
-      className={`relative block h-[14px] w-[24px] rounded-full transition-colors duration-300 ${on ? "bg-[#0078d4]" : "bg-slate-200"}`}
-      style={{ transitionDelay: reduce ? "0ms" : `${delay}ms` }}
-      aria-hidden
-    >
-      <span
-        className={`absolute top-[2px] h-[10px] w-[10px] rounded-full bg-white shadow-xs transition-[left] duration-300 ${on ? "left-[12px]" : "left-[2px]"}`}
-        style={{ transitionDelay: reduce ? "0ms" : `${delay}ms` }}
-      />
-    </span>
-  );
-}
-
-export function AdminVisual() {
-  const [ref, show, reduce] = useShown(0.45);
-  return (
-    <div ref={ref} className="flex h-full flex-col gap-2">
-      <div className="flex gap-1">
-        {["Member Permissions", "Message Policies"].map((t, i) => (
-          <span
-            key={t}
-            className={`rounded-full border px-2 py-0.5 text-[10.5px] font-medium ${
-              i === 0 ? "border-sky-200 bg-sky-50 text-[#0078d4]" : "border-slate-200 bg-white text-slate-500"
-            }`}
-          >
-            {t}
-          </span>
-        ))}
-      </div>
-      <div className="rounded-xl border border-slate-200/80 bg-white p-2.5">
-        <div className="grid grid-cols-[minmax(0,1fr)_repeat(2,52px)] items-center gap-y-2">
-          <span className="text-[9.5px] font-medium uppercase tracking-[0.08em] text-slate-400">Member</span>
-          <span className="text-center text-[9px] font-medium text-slate-400">Create Group</span>
-          <span className="text-center text-[9px] font-medium text-slate-400">Delete Group</span>
-          {MEMBERS.map((m, mi) => (
-            <div key={m.name} className="contents">
-              <span className="flex min-w-0 items-center gap-1.5">
-                <Av name={m.name} />
-                <span className="min-w-0">
-                  <span className="block truncate text-[11px] font-medium text-slate-700">{m.name}</span>
-                  <span className="block truncate text-[9.5px] text-slate-400">{m.role}</span>
-                </span>
-              </span>
-              {m.rights.map((on, ri) => (
-                <span key={ri} className="flex justify-center">
-                  <Switch on={Boolean(on) && show} delay={300 + (mi * 2 + ri) * 110} reduce={reduce} />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="grid grid-cols-2 gap-2">
-        <div className="rounded-xl border border-slate-200/80 bg-white px-2.5 py-2">
-          <p className="flex items-center gap-1 text-[9.5px] text-slate-500">
-            <Icon icon="mdi:clock-edit-outline" className="text-[12px] text-[#0078d4]" aria-hidden />
-            Edit &amp; delete window
-          </p>
-          <p className="mt-0.5 text-[11px] font-semibold text-slate-800">Groups 2 h · DMs 24 h</p>
-        </div>
-        <div className="rounded-xl border border-slate-200/80 bg-white px-2.5 py-2">
-          <p className="flex items-center gap-1 text-[9.5px] text-slate-500">
-            <Icon icon="mdi:check-all" className="text-[12px] text-[#0078d4]" aria-hidden />
-            Read receipts
-          </p>
-          <p className="mt-0.5 text-[11px] font-semibold text-slate-800">Groups on · DMs on</p>
         </div>
       </div>
     </div>

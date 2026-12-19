@@ -1,10 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Icon } from "@iconify/react";
 import { animate, useInView, useMotionValue, useReducedMotion } from "framer-motion";
 import { Desktop, DESK_H, DESK_W, StageScaler } from "./ConnectStoryScenes";
-import { CallsVisual, ScheduledVisual } from "./ConnectBento";
+import { ScheduledVisual } from "./ScheduledDraftsVisual";
+import { pic } from "./ConnectWindowPicture";
+import { FilesPageVisual } from "./FilesPageVisual";
+import { MeetingFlowVisual } from "./MeetingFlowVisual";
+import { DirectScreenShareVisual } from "./ScreenShareVisual";
+import { FollowUpsVisual } from "./FollowUpsVisual";
 
 /**
  * The real Empayro Connect desktop app (same replica as empayro.com/chat), held on one "moment"
@@ -14,10 +18,15 @@ import { CallsVisual, ScheduledVisual } from "./ConnectBento";
 export function DesktopMoment({
   moment,
   playing = true,
+  zoom = 1,
+  titleBar = true,
   className = "",
 }: {
   moment: number;
   playing?: boolean;
+  /** Design-canvas multiplier: the box keeps its size, the app UI inside is drawn smaller. */
+  zoom?: number;
+  titleBar?: boolean;
   className?: string;
 }) {
   const reduce = useReducedMotion();
@@ -44,63 +53,51 @@ export function DesktopMoment({
 
   return (
     <div ref={ref} className={`connect-ui w-full ${className}`}>
-      <StageScaler w={DESK_W} h={DESK_H} aspect max={2}>
-        <Desktop p={p} />
+      <StageScaler w={DESK_W * zoom} h={DESK_H * zoom} aspect max={2 / zoom}>
+        <Desktop p={p} titleBar={titleBar} />
       </StageScaler>
     </div>
   );
 }
 
-/** A real-UI picture (calls, to-dos…) inside the same Connect desktop window. */
-export function BentoPicture({ children, title, className = "" }: { children: React.ReactNode; title?: string; className?: string }) {
+/** A real-UI picture (calls, to-dos…) inside a Connect window frame. */
+export function BentoPicture({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <div className={`connect-ui flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_44px_80px_-44px_rgba(15,42,92,0.55),0_2px_6px_-2px_rgba(15,23,42,0.08)] ${className}`}>
-      <div className="flex h-9 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white px-3.5">
-        <span className="flex min-w-0 items-center gap-2 text-[12px] font-semibold text-slate-700">
-          <img src="https://empayro-assets.s3.ap-south-1.amazonaws.com/assets/CONNECT/1500x390.png" alt="Empayro Connect" className="h-[18px] w-auto shrink-0 select-none" draggable={false} />
-          {title ? <span className="truncate font-normal text-slate-400">· {title}</span> : null}
-        </span>
-        <span className="flex shrink-0 items-center gap-3.5 text-[14px] text-slate-400" aria-hidden>
-          <Icon icon="mdi:minus" />
-          <Icon icon="mdi:checkbox-blank-outline" className="text-[12px]" />
-          <Icon icon="mdi:close" />
-        </span>
-      </div>
       <div className="hf-bento-visual flex min-h-0 flex-1 flex-col justify-center overflow-hidden p-5">{children}</div>
     </div>
   );
 }
 
+const FilesPicture = pic("Files", FilesPageVisual, 1, true);
+const MeetingFlowPicture = pic("Schedule meeting", MeetingFlowVisual, 1, true);
+const DirectCallPicture = pic("Direct call", DirectScreenShareVisual, 0.86);
+const FollowUpsPicture = pic("Follow-ups", FollowUpsVisual);
+
 /** Feature-spotlight picture for each tab of the home page spotlight. */
 export function SpotlightScene({ id, active = true }: { id: string; active?: boolean }) {
   switch (id) {
     case "chat":
-      return <DesktopMoment moment={0} playing={active} />;
+      return <DesktopMoment moment={0} playing={active} titleBar={false} />;
     case "groups":
-      return <DesktopMoment moment={1} playing={active} />;
+      return <DesktopMoment moment={1} playing={active} titleBar={false} />;
     case "meetings":
-      return <DesktopMoment moment={3} playing={active} />;
+      return <MeetingFlowPicture />;
     case "files":
-      return <DesktopMoment moment={4} playing={active} />;
+      return <FilesPicture />;
     case "reminders":
-      return <DesktopMoment moment={5} playing={active} />;
+      return <FollowUpsPicture />;
     case "vc":
-      return (
-        <StageScaler w={DESK_W} h={DESK_H} aspect max={2}>
-          <BentoPicture title="Web platform call" className="h-full">
-            <CallsVisual />
-          </BentoPicture>
-        </StageScaler>
-      );
+      return <DirectCallPicture />;
     case "todos":
       return (
         <StageScaler w={DESK_W} h={DESK_H} aspect max={2}>
-          <BentoPicture title="Scheduled & Drafts" className="h-full">
+          <BentoPicture className="h-full">
             <ScheduledVisual />
           </BentoPicture>
         </StageScaler>
       );
     default:
-      return <DesktopMoment moment={0} playing={active} />;
+      return <DesktopMoment moment={0} playing={active} titleBar={false} />;
   }
 }

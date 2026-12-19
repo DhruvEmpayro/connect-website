@@ -34,7 +34,7 @@ export default function FeaturesPage() {
             <span className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">
               <Sparkles className="h-3.5 w-3.5" /> All features
             </span>
-            <h1 className="heading-display mt-5 text-4xl font-extrabold text-navy sm:text-6xl">
+            <h1 className="heading-display mt-5 text-4xl leading-[1.2] font-extrabold text-navy sm:text-6xl sm:leading-[1.2]">
               Everything your team needs. <span className="text-shimmer">Nothing it doesn&apos;t.</span>
             </h1>
             <p className="mt-5 text-lg text-muted">
@@ -62,7 +62,7 @@ export default function FeaturesPage() {
         return (
           <section key={slug} id={slug} className={cn("section-shell scroll-mt-24", i % 2 === 0 ? "bg-white/70" : "")}>
             <Container className="grid items-center gap-12 lg:grid-cols-2">
-              <Reveal direction={flip ? "right" : "left"} className={cn(flip && "lg:order-2")}>
+              <Reveal direction={flip ? "right" : "left"} className={cn("relative z-10", flip && "lg:order-2")}>
                 <span className="text-xs font-bold tracking-[0.14em] text-orange-500 uppercase">
                   {String(i + 1).padStart(2, "0")} · {page.title}
                 </span>
@@ -88,9 +88,9 @@ export default function FeaturesPage() {
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Reveal>
-              <Reveal direction="scale" delay={0.1} className={cn("relative", flip && "lg:order-1")}>
+              <Reveal direction="none" delay={0.1} className={cn("relative min-w-0", flip && "lg:order-1")}>
                 <div aria-hidden className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-orange-400/25 via-amber-300/15 to-transparent blur-3xl" />
-                <div className="relative">
+                <div className="relative mx-auto w-full max-w-[680px]">
                   <Demo id={story.heroDemo} />
                 </div>
               </Reveal>

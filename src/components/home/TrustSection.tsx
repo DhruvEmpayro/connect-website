@@ -15,6 +15,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { EASE } from "@/components/motion/tokens";
 import { Container } from "@/components/ui/Container";
 import { trustHighlights } from "@/config/features";
+import { avatarInitial } from "@/lib/avatar";
 
 const [messagesItem, collabItem, filesItem, meetingsItem] = trustHighlights;
 
@@ -149,15 +150,15 @@ export function TrustSection() {
               <div className="mt-3.5 flex items-center justify-between">
                 <div className="flex -space-x-2">
                   {[
-                    { initials: "PS", bg: "bg-orange-500" },
-                    { initials: "AK", bg: "bg-zinc-900" },
-                    { initials: "NP", bg: "bg-amber-500" },
+                    { name: "Priya Shah", bg: "bg-orange-500" },
+                    { name: "Aarav Kapoor", bg: "bg-zinc-900" },
+                    { name: "Neha Patel", bg: "bg-amber-500" },
                   ].map((m) => (
                     <span
-                      key={m.initials}
+                      key={m.name}
                       className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-white text-[10px] font-bold text-white ${m.bg}`}
                     >
-                      {m.initials}
+                      {avatarInitial(m.name)}
                     </span>
                   ))}
                 </div>

@@ -206,11 +206,3 @@ export const GROUPS: MockupThread[] = [
     ],
   },
 ];
-
-export function initials(name: string) {
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2);
-}

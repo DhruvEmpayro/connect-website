@@ -1,4 +1,4 @@
-import type { DemoKey } from "@/components/features/demos";
+﻿import type { DemoKey } from "@/components/features/demos";
 import type { FeatureDetailSlug } from "@/config/features";
 
 export type Story = {
@@ -53,7 +53,7 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
     eyebrow: "Voice & Video",
     headline: ["From chat to face-to-face", "in one click."],
     lead: "Crystal-clear 1:1 voice and video calls with screen sharing, annotation, noise suppression, background effects, and call history.",
-    heroDemo: "screenshare",
+    heroDemo: "screenshare1to1",
     facts: [
       { value: "1-click", label: "call from any conversation" },
       { value: "Always-on", label: "AI noise suppression" },
@@ -70,7 +70,7 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
       { title: "Pre-join preview", text: "Check your camera, mic and speaker before you walk in — switch devices in one click.", demo: "prejoin", bullets: ["Camera preview", "Mic & speaker picker", "Join muted or on camera"] },
       { title: "HD voice & video", text: "Crisp 1:1 audio and video straight from any chat, with a live call timer.", demo: "call", bullets: ["1-click from chat", "Voice or video", "Live call timer"] },
       { title: "Incoming call alerts", text: "Calls ring on desktop, web and phone. Answer anywhere — the rest stop ringing.", demo: "incoming", bullets: ["Rings on every device", "Accept / decline", "Missed-call notification"] },
-      { title: "Screen share + annotation", text: "Present any screen and draw on it to point at exactly what matters.", demo: "screenshare", bullets: ["Presenter rail", "Desktop annotation", "Share window or screen"] },
+      { title: "Screen share + annotation", text: "Present any screen and draw on it to point at exactly what matters.", demo: "screenshare1to1", bullets: ["Presenter rail", "Desktop annotation", "Share window or screen"] },
       { title: "React, raise hand & chat", text: "Floating reactions, raise hand, an in-call chat drawer and a people list — without leaving the call.", demo: "incall", bullets: ["Floating reactions", "Raise hand", "In-call chat & people drawer"] },
       { title: "Noise suppression", text: "Keyboards, fans and traffic are filtered out on every call — always on, nothing to set up.", demo: "noise", bullets: ["Always on", "Voice-only audio", "No plugin needed"] },
       { title: "Background effects", text: "Blur your room or swap in a virtual background in a single tap.", demo: "background", bullets: ["Background blur", "Virtual backgrounds", "Works on video calls"] },

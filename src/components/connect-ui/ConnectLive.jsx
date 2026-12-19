@@ -14,6 +14,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { HF_EASE } from "./tokens";
+import { avatarInitial } from "@/lib/avatar";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 
 /*
@@ -421,7 +422,7 @@ function Avatar({ who, size = "xs", showStatus = false }) {
         className="flex h-full w-full select-none items-center justify-center rounded-full font-semibold text-white"
         style={{ backgroundColor: p.color }}
       >
-        {p.name[0]}
+        {avatarInitial(p.name)}
       </span>
       {showStatus ? <span className={`absolute bottom-0 right-0 box-border rounded-full ${dot} ${tone}`} /> : null}
     </span>
@@ -1863,7 +1864,7 @@ function WhoAvatar({ who, size = 28 }) {
       style={{ width: size, height: size, fontSize: size * 0.4, backgroundColor: p.color }}
       aria-hidden
     >
-      {p.name[0]}
+      {avatarInitial(p.name)}
     </span>
   );
 }

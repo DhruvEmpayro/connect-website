@@ -10,7 +10,11 @@ const config: Config = {
   },
   setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
   transform: {
-    "^.+\\.(t|j)sx?$": [
+    "^.+\\.jsx?$": [
+      "@swc/jest",
+      { jsc: { parser: { syntax: "ecmascript", jsx: true }, transform: { react: { runtime: "automatic" } } } },
+    ],
+    "^.+\\.tsx?$": [
       "@swc/jest",
       {
         jsc: {

@@ -75,7 +75,7 @@ function Hero({ story, title }: { story: Story; title: string }) {
 
         <motion.div style={reduce ? undefined : { y, rotate }} className="relative mx-auto w-full max-w-[600px] lg:ml-auto">
           <div aria-hidden className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-orange-500/30 via-amber-300/20 to-transparent blur-3xl" />
-          <Reveal direction="scale" delay={0.1} className="relative">
+          <Reveal direction="none" delay={0.1} className="relative min-w-0">
             <Demo id={story.heroDemo} />
           </Reveal>
         </motion.div>

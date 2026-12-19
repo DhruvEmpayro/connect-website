@@ -116,7 +116,7 @@ export function Demo({ id }: { id: DemoKey }) {
   if (still) return <C />;
 
   return (
-    <div className="grid" style={minH ? { minHeight: minH } : undefined}>
+    <div className="grid grid-cols-1" style={minH ? { minHeight: minH } : undefined}>
       <DemoStill.Provider value={true}>
         <div aria-hidden inert className="invisible [grid-area:1/1] [&>div]:h-full">
           <C />

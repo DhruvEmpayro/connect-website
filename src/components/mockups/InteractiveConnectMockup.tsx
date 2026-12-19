@@ -18,9 +18,9 @@ import { MockupSidebar } from "@/components/mockups/MockupSidebar";
 import {
   DMS,
   GROUPS,
-  initials,
   type DemoMessage,
 } from "@/components/mockups/connectMockupData";
+import { avatarInitial } from "@/lib/avatar";
 import { cn } from "@/lib/utils";
 
 export function InteractiveConnectMockup() {
@@ -149,7 +149,7 @@ export function InteractiveConnectMockup() {
             <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-3">
               <div className="flex min-w-0 items-center gap-3">
                 <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-amber-500 text-xs font-bold text-white shadow-xs">
-                  {initials(active.name)}
+                  {avatarInitial(active.name)}
                   {active.online ? (
                     <span className="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
                   ) : null}

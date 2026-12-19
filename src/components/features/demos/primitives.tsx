@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
-import { Minus, Square, X } from "lucide-react";
+import { avatarInitial } from "@/lib/avatar";
 import { cn } from "@/lib/utils";
 
 /**
@@ -68,6 +68,8 @@ export function DemoFrame({
 }) {
   return (
     <div
+      role="group"
+      aria-label={title}
       className={cn(
         dark
           ? "connect-ui relative flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-white/10 bg-zinc-950 text-white shadow-[0_40px_80px_-30px_rgba(9,9,11,0.55)]"
@@ -81,21 +83,7 @@ export function DemoFrame({
           <div aria-hidden className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-orange-500/25 blur-3xl" />
         </>
       ) : null}
-      <div className={cn("relative flex h-10 shrink-0 items-center justify-between gap-3 border-b px-3.5", dark ? "border-white/10" : "border-slate-200/80 bg-white")}>
-        <span className="flex min-w-0 items-center gap-2 text-[12px] font-semibold text-slate-700">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={dark ? "https://empayro-assets.s3.ap-south-1.amazonaws.com/assets/CONNECT/1500-by-390_Full_White.png" : "https://empayro-assets.s3.ap-south-1.amazonaws.com/assets/CONNECT/1500x390.png"} alt="Empayro Connect" className="h-[18px] w-auto shrink-0 select-none" draggable={false} />
-          <span className={cn("truncate font-normal", dark ? "text-zinc-400" : "text-slate-400")}>· {title}</span>
-        </span>
-        <span className="flex shrink-0 items-center gap-3">
-          {right}
-          <span className="hidden items-center gap-3 text-slate-400 sm:flex" aria-hidden>
-            <Minus className="h-3.5 w-3.5" />
-            <Square className="h-3 w-3" />
-            <X className="h-3.5 w-3.5" />
-          </span>
-        </span>
-      </div>
+      {right ? <div className="relative flex shrink-0 justify-end px-3.5 pt-3">{right}</div> : null}
       <div className={cn("relative flex-1 p-4 sm:p-5", !dark && "hf-bento-visual", bodyClassName)}>{children}</div>
     </div>
   );
@@ -121,11 +109,6 @@ export function Avatar({
   size?: "sm" | "md" | "lg";
   status?: "online" | "away" | "busy" | "offline";
 }) {
-  const initials = name
-    .split(" ")
-    .map((p) => p[0])
-    .slice(0, 2)
-    .join("");
   return (
     <span className="relative inline-flex shrink-0">
       <span
@@ -137,7 +120,7 @@ export function Avatar({
           size === "lg" && "h-14 w-14 text-base",
         )}
       >
-        {initials}
+        {avatarInitial(name)}
       </span>
       {status ? (
         <span

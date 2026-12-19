@@ -1,7 +1,7 @@
 "use client";
 
 import { MessageCircle, Users } from "lucide-react";
-import { initials } from "@/components/mockups/connectMockupData";
+import { avatarInitial } from "@/lib/avatar";
 import { cn } from "@/lib/utils";
 
 type ChatItem = {
@@ -70,7 +70,7 @@ export function MockupSidebar({
                 <span className="absolute top-3 bottom-3 left-0 w-0.5 rounded-full bg-orange-500" />
               ) : null}
               <span className="relative mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-primary/5 text-[10px] font-bold text-navy ring-1 ring-border/60">
-                {initials(chat.name)}
+                {avatarInitial(chat.name)}
                 {chat.online ? (
                   <span className="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-emerald-500" />
                 ) : null}

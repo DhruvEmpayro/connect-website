@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import { motion, useMotionValue, useTransform } from "framer-motion";
+import { avatarInitial } from "@/lib/avatar";
 
 /*
  * The "one conversation" stage for the Connect page: Priya's phone and Rahul's desktop showing the
@@ -237,7 +238,13 @@ export function StageScaler({ w, h, max = 1, aspect = false, className = "", chi
     >
       <div
         className="absolute left-0 top-0 origin-top-left"
-        style={{ width: w, height: h, transform: `translate(${dx}px, ${dy}px) scale(${s})`, visibility: fit ? undefined : "hidden" }}
+        style={{
+          width: w,
+          height: h,
+          // Collapsed until measured: an unscaled canvas would inflate ancestors' scrollHeight (Demo sizes from it).
+          transform: fit ? `translate(${dx}px, ${dy}px) scale(${s})` : "scale(0)",
+          visibility: fit ? undefined : "hidden",
+        }}
       >
         {children}
       </div>
@@ -312,10 +319,10 @@ function useColumnScroll(p, viewportRef, columnRef, stops, pad = 10) {
 /* ------------------------------------------------------------------ */
 
 const PEOPLE = {
-  priya: { name: "Priya Shah", first: "Priya", initials: "PS", tone: "bg-pink-500" },
-  rahul: { name: "Rahul Mehta", first: "Rahul", initials: "RM", tone: "bg-blue-500" },
-  neha: { name: "Neha Patel", first: "Neha", initials: "NP", tone: "bg-emerald-500" },
-  vikram: { name: "Vikram Rao", first: "Vikram", initials: "VR", tone: "bg-amber-500" },
+  priya: { name: "Priya Shah", first: "Priya", tone: "bg-pink-500" },
+  rahul: { name: "Rahul Mehta", first: "Rahul", tone: "bg-blue-500" },
+  neha: { name: "Neha Patel", first: "Neha", tone: "bg-emerald-500" },
+  vikram: { name: "Vikram Rao", first: "Vikram", tone: "bg-amber-500" },
 };
 
 function Av({ who, size = 20, online = false, className = "" }) {
@@ -326,7 +333,7 @@ function Av({ who, size = 20, online = false, className = "" }) {
         className={`flex h-full w-full items-center justify-center rounded-full font-semibold text-white ${person.tone}`}
         style={{ fontSize: Math.max(7, Math.round(size * 0.38)) }}
       >
-        {person.initials}
+        {avatarInitial(person.name)}
       </span>
       {online ? (
         <span className="absolute -bottom-px -right-px h-[7px] w-[7px] rounded-full border-[1.5px] border-white bg-emerald-500" />
@@ -1800,43 +1807,22 @@ function RemindersPage({ p }) {
   );
 }
 
-/** Top hairline of the desktop window in the current moment's colour (cross-fading). */
-function AccentLine({ p, i }) {
-  const first = i === 0;
-  const last = i === MOMENT_COLORS.length - 1;
-  const opacity = useTransform(
-    p,
-    [first ? -2 : i - 0.1, first ? -1 : i + 0.1, last ? 98 : i + 0.9, last ? 99 : i + 1.1],
-    [first ? 1 : 0, 1, 1, last ? 1 : 0],
-  );
-  const c = MOMENT_COLORS[i];
-  return (
-    <motion.span
-      aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-0 z-40 h-[2px]"
-      style={{ opacity, background: `linear-gradient(90deg, transparent, ${c} 25%, ${c} 75%, transparent)` }}
-    />
-  );
-}
-
 export const DESK_W = 560;
 export const DESK_H = 440;
 
-export function Desktop({ p }) {
+export function Desktop({ p, titleBar = true }) {
   return (
     <div className="relative flex h-full w-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_44px_80px_-44px_rgba(15,42,92,0.55),0_2px_6px_-2px_rgba(15,23,42,0.08)]">
-      {MOMENT_COLORS.map((c, i) => (
-        <AccentLine key={c} p={p} i={i} />
-      ))}
-      {/* Window title bar (the Connect desktop app) */}
-      <div className="flex h-6 shrink-0 items-center justify-between border-b border-slate-200/70 bg-white px-2.5">
-        <img src="https://empayro-assets.s3.ap-south-1.amazonaws.com/assets/CONNECT/1500x390.png" alt="" className="h-[13px] w-auto select-none" draggable={false} />
-        <span className="flex items-center gap-2.5 text-[10px] text-slate-400" aria-hidden>
-          <Icon icon="mdi:minus" />
-          <Icon icon="mdi:checkbox-blank-outline" className="text-[9px]" />
-          <Icon icon="mdi:close" />
-        </span>
-      </div>
+      {titleBar ? (
+        <div className="flex h-6 shrink-0 items-center justify-between border-b border-slate-200/70 bg-white px-2.5">
+          <img src="https://empayro-assets.s3.ap-south-1.amazonaws.com/assets/CONNECT/1500x390.png" alt="" className="h-[13px] w-auto select-none" draggable={false} />
+          <span className="flex items-center gap-2.5 text-[10px] text-slate-400" aria-hidden>
+            <Icon icon="mdi:minus" />
+            <Icon icon="mdi:checkbox-blank-outline" className="text-[9px]" />
+            <Icon icon="mdi:close" />
+          </span>
+        </div>
+      ) : null}
       <div className="relative flex min-h-0 flex-1">
         <Rail p={p} />
         <div className="relative flex min-w-0 flex-1 flex-col">

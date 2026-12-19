@@ -5,40 +5,40 @@ import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import {
-  CallsVisual,
   FilesVisual,
   MeetingsVisual,
-  ScheduledVisual,
   SearchVisual,
   ThreadsVisual,
   Tile,
 } from "@/components/connect-ui/ConnectBento";
+import { ScheduledTourVisual } from "@/components/connect-ui/ScheduledDraftsVisual";
+import { DirectCallTourVisual } from "@/components/connect-ui/ScreenShareVisual";
 
 /** The tour: the real Connect UI, named as the app names it. */
 const TILES = [
   {
-    Visual: CallsVisual,
+    Visual: DirectCallTourVisual,
     className: "md:col-span-2 lg:col-span-7 lg:row-span-2",
     visualClassName: "",
     icon: "mdi:headphones",
     title: "Calls, video and screen sharing",
-    desc: "Start a Connect call from any chat, voice or video, one-to-one or with the group. Present your screen and draw on it together, raise a hand, react and keep the call's chat in its own thread. Every call lands in Call history.",
+    desc: "Start a voice or video call from any chat, one-to-one or with the group. Present your screen, draw on it together, and find every call in Call history.",
   },
   {
     Visual: MeetingsVisual,
     className: "lg:col-span-5",
-    visualClassName: "min-h-[236px]",
+    visualClassName: "",
     icon: "mdi:video-outline",
     title: "Meetings with RSVPs",
-    desc: "Schedule a meeting with an agenda, date, time and duration. Invite people from your company, or guests by email, and see who accepted, declined or hasn't replied.",
+    desc: "Invite your team or guests by email, and see who accepted, declined or hasn't replied.",
   },
   {
-    Visual: ScheduledVisual,
+    Visual: ScheduledTourVisual,
     className: "lg:col-span-5",
-    visualClassName: "min-h-[236px]",
+    visualClassName: "",
     icon: "mdi:calendar-clock-outline",
     title: "Scheduled messages, to-dos & reminders",
-    desc: "Write now and send it tomorrow at 9. Unsent text waits in Drafts. Ask Connect to remind you about any message, and keep your own to-dos until you mark them complete.",
+    desc: "Send it tomorrow at 9, keep unsent text in Drafts and get reminded about any message.",
   },
   {
     Visual: SearchVisual,

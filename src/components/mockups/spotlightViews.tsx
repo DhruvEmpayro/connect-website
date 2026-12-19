@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { avatarInitial } from "@/lib/avatar";
 import {
   Bell,
   Calendar,
@@ -138,7 +139,7 @@ export function ChatView() {
                   chat.bg,
                 )}
               >
-                {chat.name.split(" ").map((p) => p[0]).join("").slice(0, 2)}
+                {avatarInitial(chat.name)}
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-1">
@@ -285,7 +286,7 @@ export function VcView() {
               )}
             >
               <span className={cn("flex h-12 w-12 items-center justify-center rounded-full text-xs font-bold text-white", p.bg)}>
-                {p.name.slice(0, 2).toUpperCase()}
+                {avatarInitial(p.name)}
               </span>
               <span className="mt-2.5 text-xs font-bold text-navy">{p.name}</span>
               <span className="text-[10px] text-muted">{p.status}</span>
