@@ -2,13 +2,10 @@
 
 import { useContext, type ComponentType } from "react";
 import {
-  ActivityVisual,
   AppsVisual,
   BroadcastVisual,
   MeetingsVisual,
-  PollVisual,
   SearchVisual,
-  ThreadsVisual,
 } from "@/components/connect-ui/ConnectBento";
 import { ScheduledVisual } from "@/components/connect-ui/ScheduledDraftsVisual";
 import { AdminVisual } from "@/components/connect-ui/AdminSettingsVisual";
@@ -35,10 +32,7 @@ export const REAL_DEMOS = {
   wizard: pic("Schedule meeting", MeetingFlowVisual, 1, true),
   upload: pic("Files", FilesPageVisual, 1, true),
   reminder: () => <Desk moment={5} />,
-  thread: pic("Threads", ThreadsVisual),
-  poll: pic("Web platform · Poll", PollVisual),
   broadcast: pic("Broadcast", BroadcastVisual),
-  activity: pic("Activity", ActivityVisual),
   screenshare: pic("Web platform call", ScreenShareVisual, 0.86),
   screenshare1to1: pic("Direct call", DirectScreenShareVisual, 0.86),
   groupcall: pic("Weekly all-hands call", GroupCallVisual),

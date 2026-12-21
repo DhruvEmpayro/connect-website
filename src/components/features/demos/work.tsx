@@ -16,14 +16,11 @@ import {
   Image as ImageIcon,
   Link2,
   Mail,
-  Moon,
   PenLine,
   RotateCw,
   Search,
   Send,
   ShieldCheck,
-  Sun,
-  Users,
   XCircle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -421,30 +418,6 @@ export function ReminderDemo() {
             </motion.div>
           ) : null}
         </AnimatePresence>
-      </DemoFrame>
-    </div>
-  );
-}
-
-/* ── Personalise: dark mode, wallpapers, bubble colours ── */
-export function PersonalizeDemo() {
-  const { ref, step } = useLoop(3, 1500, 1500);
-  const themes = [
-    { bg: "bg-zinc-100", bubble: "from-[#0078d4] to-sky-500", other: "bg-white text-zinc-800", icon: Sun },
-    { bg: "bg-zinc-900", bubble: "from-sky-500 to-cyan-400", other: "bg-zinc-800 text-zinc-100", icon: Moon },
-    { bg: "bg-[radial-gradient(circle_at_20%_20%,#fed7aa,#fdba74_40%,#fb923c)]", bubble: "from-violet-500 to-fuchsia-500", other: "bg-white/90 text-zinc-800", icon: ImageIcon },
-  ];
-  const th = themes[step];
-  return (
-    <div ref={ref}>
-      <DemoFrame title="Appearance" right={<th.icon className="h-4 w-4 text-[#0078d4]" />} bodyClassName="min-h-[220px]">
-        <div className={cn("space-y-2 rounded-xl p-4 transition-all duration-700", th.bg)}>
-          <div className={cn("w-fit rounded-2xl rounded-bl-md px-3 py-2 text-[12px] transition-colors duration-700", th.other)}>Love the new look!</div>
-          <div className={cn("ml-auto w-fit rounded-2xl rounded-br-md bg-gradient-to-br px-3 py-2 text-[12px] text-slate-900 transition-all duration-700", th.bubble)}>Dark mode + custom wallpaper 😎</div>
-        </div>
-        <p className="mt-3 flex items-center gap-1.5 text-[11px] text-slate-500">
-          <Users className="h-3.5 w-3.5" /> Light / dark mode · chat wallpapers · bubble colours · hide previews
-        </p>
       </DemoFrame>
     </div>
   );

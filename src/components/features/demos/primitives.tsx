@@ -11,6 +11,9 @@ import { cn } from "@/lib/utils";
  */
 export const DemoStill = createContext(false);
 
+/** True inside the Connect app shell (see shell.tsx): DemoFrame then draws as the open page. */
+export const InShell = createContext(false);
+
 /**
  * Steps 0 → count-1 on a timer while the demo is on screen, then loops.
  * Reduced motion: jumps straight to the final (complete) step.
@@ -66,6 +69,24 @@ export function DemoFrame({
   className?: string;
   bodyClassName?: string;
 }) {
+  const inShell = useContext(InShell);
+  if (inShell) {
+    // Inside the Connect app shell: the open page, with its own header instead of a card.
+    return (
+      <div role="group" aria-label={title} className="connect-ui relative flex min-h-full flex-col text-slate-900">
+        <div className="flex shrink-0 items-center gap-2.5 border-b border-slate-200/80 bg-white/90 px-5 py-3 backdrop-blur-sm">
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[15px] font-semibold tracking-tight text-slate-900">{title}</span>
+          </span>
+          {right ? <span className="flex shrink-0 items-center">{right}</span> : null}
+          <span className="flex shrink-0 items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" /> Synced
+          </span>
+        </div>
+        <div className={cn("relative flex-1 p-5", bodyClassName, "min-h-0")}>{children}</div>
+      </div>
+    );
+  }
   return (
     <div
       role="group"

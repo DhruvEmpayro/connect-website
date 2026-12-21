@@ -242,15 +242,15 @@ export const features: Feature[] = [
     title: "Availability & Custom Status",
     shortTitle: "Availability",
     summary:
-      "Show online, away, or busy and set a custom status so teammates know when to reach you.",
+      "Go Active or Away and set a custom status so teammates know when to reach you.",
     description:
-      "Share your availability and a short custom status across Connect. Teammates can see when you are free, focused, or away before they start a chat or call.",
+      "Switch between Active and Away, and add an emoji status like “Focusing” that clears itself. Teammates see it next to your name before they start a chat or call.",
     points: [
-      "Online / away / busy presence",
-      "Custom status text",
-      "Status presets",
-      "Last-seen awareness",
-      "Respectful interruption cues",
+      "Active / Away presence",
+      "Custom status with emoji",
+      "Quick activity presets",
+      "Status that clears itself",
+      "Last seen & in-call",
     ],
     accent: "#0F9F6E",
     href: "/features/messaging",
@@ -265,12 +265,12 @@ export const features: Feature[] = [
       {
         title: "Deep work blocks",
         description:
-          "Set Busy with a custom status so urgent chats wait until you are free.",
+          "Pick the “Focusing · 2 hrs” preset so teammates know to wait until you are free.",
       },
       {
         title: "Hybrid days",
         description:
-          "Show Away while commuting and Online once you are at the desk.",
+          "Use the “Commuting · 30 min” preset on the way, then switch back to Active at your desk.",
       },
     ],
     whyTeams:
@@ -279,7 +279,7 @@ export const features: Feature[] = [
       {
         question: "Can I set a custom status message?",
         answer:
-          "Yes. Connect supports presence states plus custom status text so teammates understand your context.",
+          "Yes. Pick an emoji, type your status, and choose when it clears — 30 minutes, 1 hour, 4 hours, today, this week, or a date you pick.",
       },
     ],
     related: ["messaging", "voice-video", "meetings"],

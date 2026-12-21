@@ -53,7 +53,7 @@ export const faqItems: FaqItem[] = [
     category: "Messaging",
     question: "Can conversations stay organized with threads and scheduling?",
     answer:
-      "Yes. Inline message threads keep replies organized, while drafts, scheduled messages, message reminders, and AI chat rephrase help teams communicate clearly.",
+      "Yes. Inline message threads keep replies organized, while drafts, scheduled messages, message reminders, and Improve with AI (Clearer or Professional) help teams communicate clearly.",
   },
   {
     id: "voice-video",

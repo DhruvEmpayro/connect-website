@@ -65,7 +65,7 @@ export function CTASection({
                 <span>Empayro Connect</span>
               </div>
 
-              <h2 className="heading-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
+              <h2 className="heading-display text-3xl leading-[1.25] font-bold tracking-tight text-white sm:text-5xl sm:leading-[1.2]">
                 {title}
               </h2>
               <p className="mt-4 text-base leading-relaxed text-zinc-300 sm:text-lg">

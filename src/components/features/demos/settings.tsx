@@ -6,21 +6,14 @@ import {
   BellOff,
   Building2,
   Check,
-  CheckCheck,
   Clock,
-  Coffee,
   Globe,
-  Home,
   KeyRound,
   Laptop,
   Lock,
   Monitor,
-  Moon,
   ShieldCheck,
   Smartphone,
-  Target,
-  Thermometer,
-  Users,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -31,100 +24,6 @@ function Toggle({ on }: { on: boolean }) {
     <span className={cn("relative inline-flex h-5 w-9 shrink-0 rounded-full transition-colors duration-300", on ? "bg-[#0078d4]" : "bg-slate-200/70")}>
       <span className={cn("absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all duration-300", on ? "left-[18px]" : "left-0.5")} />
     </span>
-  );
-}
-
-/* ── Availability & status presets ── */
-export function StatusPresetsDemo() {
-  const { ref, step } = useLoop(5, 1400, 2400);
-  const presets = [
-    { icon: Users, label: "In a meeting", until: "1 hr" },
-    { icon: Target, label: "Focusing", until: "2 hrs" },
-    { icon: Coffee, label: "Out for lunch", until: "1 hr" },
-    { icon: Home, label: "Working remotely", until: "Today" },
-    { icon: Thermometer, label: "Out sick", until: "Today" },
-  ];
-  const active = presets[step];
-  return (
-    <div ref={ref}>
-      <DemoFrame title="Availability & Status" bodyClassName="min-h-[280px]">
-        <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
-          <Avatar name="Riya Mehta" i={0} size="md" status={step === 1 ? "busy" : step >= 3 ? "away" : "online"} />
-          <div className="min-w-0 flex-1">
-            <p className="text-[13px] font-bold">Riya Mehta</p>
-            <AnimatePresence mode="wait">
-              <motion.p key={step} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} className="flex items-center gap-1 text-[11px] text-[#0078d4]">
-                <active.icon className="h-3 w-3" /> {active.label} · clears in {active.until}
-              </motion.p>
-            </AnimatePresence>
-          </div>
-        </div>
-        <p className="mt-3 mb-1.5 text-[10px] font-bold tracking-wider text-slate-400 uppercase">Quick presets</p>
-        <div className="space-y-1.5">
-          {presets.map((p, i) => (
-            <div key={p.label} className={cn("flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-[12px] transition-colors", i === step ? "bg-sky-500/20 text-white" : "bg-white/[0.03] text-slate-500")}>
-              <p.icon className="h-3.5 w-3.5" />
-              <span className="flex-1">{p.label}</span>
-              <span className="text-[10px] text-slate-400">{p.until}</span>
-            </div>
-          ))}
-        </div>
-        <div className="mt-3 flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-[11px]">
-          <span className="flex items-center gap-1.5"><Moon className="h-3.5 w-3.5 text-slate-500" /> Do Not Disturb · pauses push on all devices</span>
-          <Toggle on={step === 1} />
-        </div>
-      </DemoFrame>
-    </div>
-  );
-}
-
-/* ── Appearance & wallpaper: theme, dimming, bubble colours ── */
-export function AppearanceDemo() {
-  const { ref, step } = useLoop(4, 1500, 2200);
-  const walls = [
-    "bg-[linear-gradient(135deg,#1c1917,#292524)]",
-    "bg-[radial-gradient(circle_at_20%_20%,#fb923c55,transparent_40%),radial-gradient(circle_at_80%_70%,#f59e0b44,transparent_45%),#18181b]",
-    "bg-[repeating-linear-gradient(45deg,#27272a_0_10px,#1f1f23_10px_20px)]",
-    "bg-[linear-gradient(160deg,#0f766e,#164e63)]",
-  ];
-  const sent = ["bg-[#0078d4]", "bg-[#0078d4]", "bg-violet-500", "bg-emerald-500"];
-  const dim = [20, 20, 40, 60][step];
-  return (
-    <div ref={ref}>
-      <DemoFrame title="Appearance & Wallpaper" bodyClassName="min-h-[280px]">
-        <div className={cn("relative overflow-hidden rounded-xl p-3 transition-all duration-700", walls[step])}>
-          <div className="absolute inset-0 bg-black transition-opacity duration-700" style={{ opacity: dim / 100 }} />
-          <div className="relative space-y-2 text-[12px]">
-            <p className="w-fit max-w-[75%] rounded-2xl rounded-bl-md bg-zinc-700 px-3 py-1.5 text-white">Is the deck ready?</p>
-            <p className={cn("ml-auto flex w-fit max-w-[75%] items-end gap-1 rounded-2xl rounded-br-md px-3 py-1.5 transition-colors duration-500", sent[step])}>
-              Yes — pinned it in the chat <CheckCheck className={cn("h-3.5 w-3.5", step >= 2 ? "text-sky-200" : "text-slate-700")} />
-            </p>
-          </div>
-        </div>
-        <div className="mt-3 space-y-2 text-[11px]">
-          <div className="flex items-center gap-2">
-            <span className="w-20 text-slate-500">Wallpaper</span>
-            {["Color", "Pattern", "Custom image"].map((t, i) => (
-              <span key={t} className={cn("rounded-full px-2 py-0.5", (step === 0 ? 0 : step === 2 ? 1 : 2) === i ? "bg-[#0078d4] text-white" : "bg-slate-100 text-slate-500")}>{t}</span>
-            ))}
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-20 text-slate-500">Dimming</span>
-            <span className="relative h-1.5 flex-1 rounded-full bg-slate-100">
-              <span className="absolute inset-y-0 left-0 rounded-full bg-[#0078d4] transition-all duration-700" style={{ width: `${(dim / 80) * 100}%` }} />
-            </span>
-            <span className="w-8 text-right tabular-nums">{dim}%</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-20 text-slate-500">Bubbles</span>
-            {sent.slice(1).map((c, i) => (
-              <span key={c} className={cn("h-4 w-4 rounded-full ring-2 transition", c, step === i + 1 || (step === 0 && i === 0) ? "ring-white" : "ring-transparent")} />
-            ))}
-            <span className="ml-auto flex items-center gap-1 text-slate-500"><CheckCheck className="h-3 w-3" /> Seen-tick colour</span>
-          </div>
-        </div>
-      </DemoFrame>
-    </div>
   );
 }
 
