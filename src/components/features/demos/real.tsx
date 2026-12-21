@@ -13,6 +13,22 @@ import { FilesPageVisual } from "@/components/connect-ui/FilesPageVisual";
 import { MeetingFlowVisual } from "@/components/connect-ui/MeetingFlowVisual";
 import { GroupCallVisual } from "@/components/connect-ui/GroupCallVisual";
 import { DirectScreenShareVisual, ScreenShareVisual } from "@/components/connect-ui/ScreenShareVisual";
+import { ScreenAnnotateVisual } from "@/components/connect-ui/ScreenAnnotateVisual";
+import { BackgroundEffectsVisual } from "@/components/connect-ui/BackgroundEffectsVisual";
+import { CallHistoryPageVisual } from "@/components/connect-ui/CallHistoryPageVisual";
+import { CallPreJoinVisual } from "@/components/connect-ui/CallPreJoinVisual";
+import { DirectCallVisual } from "@/components/connect-ui/DirectCallVisual";
+import { GuestJoinVisual } from "@/components/connect-ui/GuestJoinVisual";
+import { EncryptedFileVisual } from "@/components/connect-ui/EncryptedFileVisual";
+import { AttachmentReviewVisual } from "@/components/connect-ui/AttachmentReviewVisual";
+import { SecuritySettingsVisual } from "@/components/connect-ui/SecuritySettingsVisual";
+import { TodosPageVisual } from "@/components/connect-ui/TodosPageVisual";
+import { MeetingHostVisual } from "@/components/connect-ui/MeetingHostVisual";
+import { HostControlsVisual } from "@/components/connect-ui/HostControlsVisual";
+import { InCallToolsVisual } from "@/components/connect-ui/InCallToolsVisual";
+import { IncomingCallVisual } from "@/components/connect-ui/IncomingCallVisual";
+import { NoiseSuppressionVisual } from "@/components/connect-ui/NoiseSuppressionVisual";
+import { ReconnectVisual } from "@/components/connect-ui/ReconnectVisual";
 import { DesktopMoment } from "@/components/connect-ui/ConnectScenes";
 import { ZOOM, pic } from "@/components/connect-ui/ConnectWindowPicture";
 import { DemoStill } from "./primitives";
@@ -22,22 +38,42 @@ import { DemoStill } from "./primitives";
  * the desktop app playing one moment of its story, or a real-UI picture in a Connect window.
  */
 
-function Desk({ moment }: { moment: number }) {
+/** `zoom` below ZOOM draws the app larger in the same box (for scenes with small text). */
+function Desk({ moment, zoom = ZOOM }: { moment: number; zoom?: number }) {
   const still = useContext(DemoStill);
-  return <DesktopMoment moment={moment} playing={!still} zoom={ZOOM} titleBar={false} />;
+  return <DesktopMoment moment={moment} playing={!still} zoom={zoom} titleBar={false} />;
 }
 
+const AllSearchResults = () => <SearchVisual more />;
+const UpcomingMeetings = () => <MeetingsVisual more />;
+
 export const REAL_DEMOS = {
-  chat: () => <Desk moment={0} />,
+  chat: () => <Desk moment={0} zoom={1} />,
   wizard: pic("Schedule meeting", MeetingFlowVisual, 1, true),
   upload: pic("Files", FilesPageVisual, 1, true),
-  reminder: () => <Desk moment={5} />,
+  reminder: () => <Desk moment={5} zoom={0.85} />,
   broadcast: pic("Broadcast", BroadcastVisual),
   screenshare: pic("Web platform call", ScreenShareVisual, 0.86),
   screenshare1to1: pic("Direct call", DirectScreenShareVisual, 0.86),
+  annotate: pic("Screen share", ScreenAnnotateVisual, 0.95),
   groupcall: pic("Weekly all-hands call", GroupCallVisual),
-  calendar: pic("Meetings", MeetingsVisual),
-  search: pic("Search", SearchVisual),
+  prejoin: pic("Join call", CallPreJoinVisual, 0.95),
+  call: pic("Direct call", DirectCallVisual, 0.86),
+  incoming: pic("Incoming call", IncomingCallVisual, 0.95),
+  host: pic("Release planning call", HostControlsVisual, 1),
+  incall: pic("In-call tools", InCallToolsVisual, 1),
+  noise: pic("Noise suppression", NoiseSuppressionVisual, 0.86),
+  background: pic("Background effects", BackgroundEffectsVisual, 0.86),
+  history: pic("Calls", CallHistoryPageVisual),
+  reconnect: pic("Reconnecting", ReconnectVisual, 0.86),
+  encryption: pic("Encrypted file", EncryptedFileVisual, 1.12),
+  editor: pic("Review attachment", AttachmentReviewVisual, 1.1, true),
+  meetinghost: pic("Meetings", MeetingHostVisual, 1.05),
+  guest: pic("Join as guest", GuestJoinVisual, 1.12),
+  todos: () => <TodosPageVisual />,
+  securitySettings: pic("Settings · Security", SecuritySettingsVisual, 1.4, true),
+  calendar: pic("Meetings", UpcomingMeetings),
+  search: pic("Search", AllSearchResults),
   schedule: pic("Scheduled & Drafts", ScheduledVisual),
   permissions: pic("Settings · Admin", AdminVisual),
   platforms: pic("Desktop · Web · Mobile", AppsVisual),

@@ -3,6 +3,7 @@ import { Icon } from "@iconify/react";
 const TONES = {
   on: "bg-[#8ab4f8] text-[#202124]",
   amber: "bg-amber-300 text-amber-900",
+  red: "bg-[#ea4335] text-white",
 };
 
 /** The call dock: round control buttons ending in Leave call. `tone` highlights a toggled-on control. */

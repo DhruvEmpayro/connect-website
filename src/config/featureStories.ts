@@ -70,7 +70,7 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
       { title: "Pre-join preview", text: "Check your camera, mic and speaker before you walk in — switch devices in one click.", demo: "prejoin", bullets: ["Camera preview", "Mic & speaker picker", "Join muted or on camera"] },
       { title: "HD voice & video", text: "Crisp 1:1 audio and video straight from any chat, with a live call timer.", demo: "call", bullets: ["1-click from chat", "Voice or video", "Live call timer"] },
       { title: "Incoming call alerts", text: "Calls ring on desktop, web and phone. Answer anywhere — the rest stop ringing.", demo: "incoming", bullets: ["Rings on every device", "Accept / decline", "Missed-call notification"] },
-      { title: "Screen share + annotation", text: "Present any screen and draw on it to point at exactly what matters.", demo: "screenshare1to1", bullets: ["Presenter rail", "Desktop annotation", "Share window or screen"] },
+      { title: "Screen share + annotation", text: "Present any screen and draw on it to point at exactly what matters.", demo: "annotate", bullets: ["Everyone draws in their colour", "Ink fades after 5s", "Share window or screen"] },
       { title: "React, raise hand & chat", text: "Floating reactions, raise hand, an in-call chat drawer and a people list — without leaving the call.", demo: "incall", bullets: ["Floating reactions", "Raise hand", "In-call chat & people drawer"] },
       { title: "Noise suppression", text: "Keyboards, fans and traffic are filtered out on every call — always on, nothing to set up.", demo: "noise", bullets: ["Always on", "Voice-only audio", "No plugin needed"] },
       { title: "Background effects", text: "Blur your room or swap in a virtual background in a single tap.", demo: "background", bullets: ["Background blur", "Virtual backgrounds", "Works on video calls"] },
@@ -136,7 +136,7 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
       { title: "Schedule in four steps", text: "Details → When → People → Review. Invite teammates and outside guests by email.", demo: "wizard", bullets: ["Guided wizard", "Outside guest invites", "Shareable link"] },
       { title: "Calendar & RSVPs", text: "Calendar and list views with upcoming, past, and live RSVP tracking.", demo: "calendar", bullets: ["Calendar & list views", "Accept / decline", "Week-start setting"] },
       { title: "Secure guest join", text: "Guests verify with a one-time code and wait in a lobby until the host admits them.", demo: "guest", bullets: ["Email OTP", "Waiting lobby", "Guest device preview"] },
-      { title: "Host the session", text: "Approve, remove, and hand over — plus edit, cancel, or transfer the meeting.", demo: "host", bullets: ["Edit & cancel", "Transfer host", "In-meeting thread"] },
+      { title: "Host the session", text: "Approve, remove, and hand over — plus edit, cancel, or transfer the meeting.", demo: "meetinghost", bullets: ["Edit & cancel", "Transfer host", "In-meeting thread"] },
     ],
     flow: [
       { title: "Add the details", text: "Give it a title and agenda, then choose the date, time, and duration." },
@@ -195,7 +195,7 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
     capabilities: [
       { title: "Drafts & scheduled send", text: "Drafts save automatically; schedule any message and manage it from the Scheduled tab.", demo: "schedule", bullets: ["Auto-drafts", "Schedule send", "Edit, send now, cancel"] },
       { title: "Message reminders", text: "Snooze any message to the right moment and get a notification when it's due.", demo: "reminder", bullets: ["Quick presets", "Custom time", "Reminder workspace"] },
-      { title: "To-dos", text: "Rich-text to-dos with due dates, status, reminders, and a detail drawer.", demo: "todo", bullets: ["Due dates", "Status tracking", "Reminders"] },
+      { title: "To-dos", text: "Rich-text to-dos with due dates, status, reminders, and a detail drawer.", demo: "todos", bullets: ["Due dates", "Status tracking", "Reminders"] },
       { title: "Saved, pinned, findable", text: "Save messages, pin decisions, and find anything with search.", demo: "search", bullets: ["Saved tab", "Pins per chat", "Global search"] },
     ],
     flow: [

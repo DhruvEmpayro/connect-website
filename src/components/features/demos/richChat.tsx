@@ -155,7 +155,7 @@ export function ThreadPanelDemo() {
         </ChatColumn>
 
         {/* Thread panel */}
-        <aside className="flex w-[318px] shrink-0 flex-col bg-white">
+        <aside className="flex shrink-0 flex-col bg-white" style={{ width: "clamp(250px, 46%, 318px)" }}>
           <div className="flex items-center gap-2 border-b border-gray-200 px-3 py-3">
             <span className="rounded-md p-1.5 text-[#939393]">
               <Icon icon="mdi:close" className="text-[17px]" aria-hidden />

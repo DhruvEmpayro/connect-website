@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  AlarmClock,
   BellRing,
   CalendarClock,
   Check,
@@ -352,39 +351,6 @@ export function ScheduleDemo() {
             Scheduled ✓ — edit, send now, or cancel from the Scheduled tab
           </motion.p>
         ) : null}
-      </DemoFrame>
-    </div>
-  );
-}
-
-/* ── To-dos with due reminders ── */
-export function TodoDemo() {
-  const { ref, step } = useLoop(4, 1100, 2200);
-  const todos = [
-    { t: "Send revised quote to Acme", due: "Today 5 PM" },
-    { t: "Review Priya's design PR", due: "Tomorrow" },
-    { t: "Prepare all-hands slides", due: "Fri" },
-  ];
-  return (
-    <div ref={ref}>
-      <DemoFrame title="My to-dos" right={<span className="text-[11px] text-slate-500">{step}/3 done</span>} bodyClassName="min-h-[240px] space-y-2">
-        {todos.map((td, i) => {
-          const done = step > i;
-          return (
-            <div key={td.t} className="flex items-center gap-3 rounded-xl bg-slate-50 px-3 py-2.5">
-              <motion.span
-                animate={{ scale: done ? [1, 1.25, 1] : 1 }}
-                className={cn("inline-flex h-5 w-5 items-center justify-center rounded-md border transition-colors", done ? "border-sky-500 bg-[#0078d4] text-white" : "border-slate-300")}
-              >
-                {done ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : null}
-              </motion.span>
-              <span className={cn("flex-1 text-[13px] transition-all", done && "text-slate-400 line-through")}>{td.t}</span>
-              <span className="inline-flex items-center gap-1 text-[10px] text-slate-500">
-                <AlarmClock className="h-3 w-3" /> {td.due}
-              </span>
-            </div>
-          );
-        })}
       </DemoFrame>
     </div>
   );

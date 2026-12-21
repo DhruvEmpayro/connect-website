@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { useShown } from "./ConnectBento";
-import { CALL_FRAME, CallTopBar, CameraFeed, FloatingDock, callDockItems } from "./callDrawerParts";
+import { CALL_FRAME, CallTopBar, CameraFeed, FloatingDock, MicBadge, TileName, callDockItems } from "./callDrawerParts";
 
 const BLUR = [
   { id: "low", label: "Low", px: 3 },
@@ -157,20 +157,14 @@ export function BackgroundEffectsVisual() {
 
   return (
     <div ref={ref} className={CALL_FRAME}>
-      <CallTopBar title="Design review" count={3} />
+      <CallTopBar title="Call with Sneha Pillai" count={2} />
       <div className="relative flex min-h-0 flex-1 gap-3 p-3 pb-[68px]">
         <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden rounded-2xl bg-[#3c4043] shadow-lg ring-2 ring-white/10">
           <CameraFeed blur={blur} scene={scene} />
-          <span
-            title="Unmuted"
-            className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-black/55 text-white"
-            aria-hidden
-          >
-            <Icon icon="material-symbols:mic-rounded" className="text-[15px]" />
-          </span>
-          <span className="absolute bottom-2 left-2 max-w-[calc(100%-16px)] truncate rounded-md bg-black/55 px-2 py-1 text-[11px] font-medium text-white">
-            Aarav Sharma (You)
-          </span>
+          <div className="absolute right-2 top-2" aria-hidden>
+            <MicBadge />
+          </div>
+          <TileName name="Aarav Sharma" self />
         </div>
         <EffectsPanel sel={phase.sel} busy={Boolean(phase.busy)} />
         <FloatingDock items={callDockItems(true)} />

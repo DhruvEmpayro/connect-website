@@ -42,8 +42,45 @@ export type ShellPane =
   | { kind: "settings"; active: SettingsId }
   | { kind: "none" };
 
-/** fill: the demo draws the whole page itself at the main area size (no page header, no scaling). */
-export type ShellSpec = { rail: RailId; pane: ShellPane; fill?: boolean };
+/**
+ * fill: the demo draws the whole page itself at the main area size (no page header, no scaling).
+ * tabs: Connect's chat tab strip (All, DMs, Groups…) across the list and the page, as in the app.
+ */
+export type ShellSpec = { rail: RailId; pane: ShellPane; fill?: boolean; tabs?: boolean };
+
+const CHROME_TABS = [
+  { label: "All", icon: "mdi:home" },
+  { label: "DMs", icon: "mdi:message-text-outline" },
+  { label: "Groups", icon: "mdi:account-group-outline" },
+  { label: "Threads", icon: "mdi:message-reply-text-outline" },
+  { label: "Saved", icon: "mdi:bookmark-outline" },
+  { label: "Scheduled", icon: "mdi:calendar-clock-outline" },
+  { label: "Broadcast", icon: "mdi:bullhorn-outline" },
+];
+
+/** The browser-style tab strip on top of Connect's chat screen. */
+function ChromeTabs() {
+  return (
+    <div className="flex h-[38px] shrink-0 items-end gap-px border-b border-[#bfdbfe] px-2" style={{ background: "linear-gradient(180deg, #bfdbfe 0%, #dbeafe 100%)" }}>
+      {CHROME_TABS.map((t, i) => {
+        const active = i === 0;
+        return (
+          <span
+            key={t.label}
+            className={cn(
+              "relative flex h-[31px] w-[92px] shrink-0 items-center gap-1.5 rounded-t-[10px] pl-3 pr-1.5 text-[11px]",
+              active ? "bg-white font-semibold text-[#0f4c81] shadow-[0_-2px_8px_rgba(15,23,42,0.04)]" : "font-medium text-slate-600",
+            )}
+          >
+            {i > 1 ? <span className="absolute -left-px top-[9px] bottom-[9px] w-px bg-slate-900/10" aria-hidden /> : null}
+            <Icon icon={t.icon} className={cn("text-[13px]", active ? "text-sky-600" : "text-slate-500")} aria-hidden />
+            {t.label}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
 
 type SettingsId = "profile" | "status" | "appearance" | "security" | "permissions" | "policies" | "platform-access";
 
@@ -76,12 +113,17 @@ export function ConnectShell({ spec, children }: { spec: ShellSpec; children: Re
       >
         <div className="relative flex min-h-0 flex-1">
           <Rail active={spec.rail} beat={n} />
-          {spec.pane.kind === "none" ? null : <Pane pane={spec.pane} beat={n} />}
-          <main className="hf-bento-visual relative flex min-w-0 flex-1 flex-col">
-            <InShell.Provider value={true}>
-              {spec.fill ? <div className="relative flex min-h-0 flex-1 flex-col">{children}</div> : <FitBox>{children}</FitBox>}
-            </InShell.Provider>
-          </main>
+          <div className="flex min-w-0 flex-1 flex-col">
+            {spec.tabs ? <ChromeTabs /> : null}
+            <div className="relative flex min-h-0 flex-1">
+              {spec.pane.kind === "none" ? null : <Pane pane={spec.pane} beat={n} />}
+              <main className="hf-bento-visual relative flex min-w-0 flex-1 flex-col">
+                <InShell.Provider value={true}>
+                  {spec.fill ? <div className="relative flex min-h-0 flex-1 flex-col">{children}</div> : <FitBox>{children}</FitBox>}
+                </InShell.Provider>
+              </main>
+            </div>
+          </div>
         </div>
       </div>
     </StageScaler>
@@ -305,13 +347,6 @@ function InboxPane({ active, beat }: { active: string; beat: number }) {
   return (
     <>
       <PaneHeader title="Connect" search="Search by name..." />
-      <div className="flex shrink-0 gap-1 px-2.5 pb-2">
-        {["All", "Unread", "Mentions"].map((t, k) => (
-          <span key={t} className={cn("rounded-full border px-2 py-[2px] text-[8.5px] font-semibold", k === 0 ? "border-sky-200 bg-sky-50 text-[#0078d4]" : "border-slate-200 text-slate-500")}>
-            {t}
-          </span>
-        ))}
-      </div>
       <Section icon="mdi:account-group-outline" label="Groups" count={GROUPS.length} />
       <div className="py-1">
         {GROUPS.map((g, k) => {

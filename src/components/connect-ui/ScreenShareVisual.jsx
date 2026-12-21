@@ -1,8 +1,9 @@
-import { useEffect, useId } from "react";
+import { useEffect } from "react";
 import { Icon } from "@iconify/react";
 import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
 import { Av, CallHistory, useShown } from "./ConnectBento";
 import { CallDock } from "./CallDock";
+import { arc, drawnPath, ease, penAt, quad, span, toPath } from "./inkPath";
 
 const GROUP = [
   { name: "Sneha Pillai", speaking: true },
@@ -22,37 +23,24 @@ const DOCK = [
   { icon: "mdi:message-reply-text-outline", label: "Thread" },
 ];
 
-const EVENTS = [
-  { icon: "mdi:comment-text-outline", tone: "text-violet-500", text: "Rohan commented on PR #218", seen: "just now" },
-  { icon: "mdi:rocket-launch-outline", tone: "text-sky-600", text: "web-api deployed to production", seen: "3s ago" },
-  { icon: "mdi:check-circle", tone: "text-emerald-500", text: "Build #412 passed · 38 tests", seen: "6s ago" },
+/* The slide Sneha presents: weekly active teams, with the jump after Threads launched in week 7. */
+const WEEKS = [
+  { w: "W1", v: 412 },
+  { w: "W2", v: 428 },
+  { w: "W3", v: 441 },
+  { w: "W4", v: 452 },
+  { w: "W5", v: 466 },
+  { w: "W6", v: 471 },
+  { w: "W7", v: 568, launch: true },
+  { w: "W8", v: 651, launch: true },
 ];
+const PEAK = 700;
 
-const KPIS = [
-  { label: "Active users", value: "1,236", delta: "▲ 4.2%" },
-  { label: "Requests / min", value: "1,100", delta: "▲ 1.8%" },
-  { label: "Error rate", value: "0.23%", delta: "▼ 0.1%" },
+const TAKEAWAYS = [
+  { icon: "mdi:trending-up", tone: "text-emerald-600 bg-emerald-50", value: "+38%", label: "Active teams" },
+  { icon: "mdi:message-reply-text-outline", tone: "text-sky-700 bg-sky-50", value: "2.4k", label: "Threads / day" },
+  { icon: "mdi:calendar-check-outline", tone: "text-violet-600 bg-violet-50", value: "14 Jan", label: "Release 2.9" },
 ];
-
-/* The chart is a fixed picture (nothing moves); only the pencil strokes animate over it. */
-const VALUES = [22, 30, 34, 48, 68, 72, 62, 60, 68, 66, 63, 70, 76, 68, 55, 38, 31, 28, 20, 18, 30, 40, 34, 28, 34, 38, 38, 52, 72, 82, 76];
-const toY = (v) => 92 - v * 0.8;
-const CHART = VALUES.map((v, i) => [(i / (VALUES.length - 1)) * 100, toY(v)]);
-const toPath = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)}`).join(" ");
-const LINE = toPath(CHART);
-const LAST_Y = CHART[CHART.length - 1][1];
-
-const arc = (cx, cy, rx, ry, from, to, n) =>
-  Array.from({ length: n + 1 }, (_, i) => {
-    const a = ((from + ((to - from) * i) / n) * Math.PI) / 180;
-    return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)];
-  });
-const quad = ([x0, y0], [x1, y1], [x2, y2], n) =>
-  Array.from({ length: n + 1 }, (_, i) => {
-    const t = i / n;
-    const u = 1 - t;
-    return [u * u * x0 + 2 * u * t * x1 + t * t * x2, u * u * y0 + 2 * u * t * y1 + t * t * y2];
-  });
 
 // Pencil strokes in chart percentages: a ring round the spike, then an arrow pointing at it.
 const TIP = [83.5, 31];
@@ -68,63 +56,19 @@ const CYCLE = 9;
 const HOLD_END = 7.6;
 const FADE_END = 8.4;
 
-const ease = (x) => x * x * (3 - 2 * x);
-const span = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
-const lerp = (a, b, k) => a + (b - a) * k;
-
-/** Point a fraction `f` (0–1) of the way along a polyline of evenly spaced samples. */
-const pointAt = (pts, f) => {
-  const k = f * (pts.length - 1);
-  const i = Math.min(pts.length - 2, Math.floor(k));
-  const r = k - i;
-  return [lerp(pts[i][0], pts[i + 1][0], r), lerp(pts[i][1], pts[i + 1][1], r)];
-};
-const drawnPath = (pts, f) => (f <= 0 ? "" : toPath([...pts.slice(0, Math.floor(f * (pts.length - 1)) + 1), pointAt(pts, f)]));
-
-/** Where the pencil tip is at time `v`: waiting at the first stroke, then always at the head of the line being drawn. */
-const penAt = (v) => {
-  let at = STROKES[0].pts[0];
-  let since = 0;
-  for (const { pts, from, to } of STROKES) {
-    if (v < from) {
-      const k = ease(span(v, since, from));
-      return [lerp(at[0], pts[0][0], k), lerp(at[1], pts[0][1], k)];
-    }
-    if (v < to) return pointAt(pts, ease(span(v, from, to)));
-    at = pts[pts.length - 1];
-    since = to;
-  }
-  return at;
-};
-
-function Kpi({ label, value, delta }) {
+function Bars() {
   return (
-    <div className="rounded-lg border border-slate-200 px-2.5 py-2">
-      <p className="text-[10.5px] text-slate-500">{label}</p>
-      <p className="flex items-baseline gap-1.5">
-        <span className="text-[20px] font-semibold leading-tight tabular-nums text-slate-900">{value}</span>
-        <span className="text-[10px] font-semibold text-emerald-600">{delta}</span>
-      </p>
-    </div>
-  );
-}
-
-function Chart() {
-  const gid = useId();
-  return (
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
-      <defs>
-        <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#0078d4" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#0078d4" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {[25, 50, 75].map((y) => (
-        <line key={y} x1="0" x2="100" y1={y} y2={y} stroke="#e2e8f0" strokeWidth="0.6" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
+    <div className="absolute inset-0 flex items-end gap-[6%] px-[2.5%]" aria-hidden>
+      {WEEKS.map(({ w, v, launch }) => (
+        <div key={w} className="flex h-full min-w-0 flex-1 flex-col justify-end">
+          <span className="mb-0.5 text-center text-[9px] font-semibold tabular-nums text-slate-500">{v}</span>
+          <span
+            className="block w-full rounded-t-[4px]"
+            style={{ height: `${(v / PEAK) * 82}%`, background: launch ? "linear-gradient(#0078d4,#00a4ef)" : "#cfe3f6" }}
+          />
+        </div>
       ))}
-      <path d={`${LINE} L100 100 L0 100 Z`} fill={`url(#${gid})`} />
-      <path d={LINE} fill="none" stroke="#0078d4" strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-    </svg>
+    </div>
   );
 }
 
@@ -152,8 +96,8 @@ function PencilAnnotation({ reduce, name }) {
     return () => controls.stop();
   }, [reduce, t]);
 
-  const left = useTransform(t, (v) => `${penAt(v)[0]}%`);
-  const top = useTransform(t, (v) => `${penAt(v)[1]}%`);
+  const left = useTransform(t, (v) => `${penAt(v, STROKES)[0]}%`);
+  const top = useTransform(t, (v) => `${penAt(v, STROKES)[1]}%`);
   const penOpacity = useTransform(t, (v) => span(v, 0, 0.4) * (1 - span(v, HOLD_END, FADE_END)));
 
   const overlay = "pointer-events-none absolute inset-0 h-full w-full overflow-visible";
@@ -186,43 +130,45 @@ function PencilAnnotation({ reduce, name }) {
 
 function SharedScreen({ draw, reduce, penName }) {
   return (
-    <div className="flex h-full min-h-0 flex-col gap-2.5">
-      <div className="flex items-center justify-between">
-        <p className="text-[13px] font-semibold text-slate-900">Release 2.8 · Live monitoring</p>
-        <span className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-          LIVE
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5 text-[10px] text-slate-500">
+        <span className="flex min-w-0 items-center gap-1.5">
+          <Icon icon="mdi:presentation" className="shrink-0 text-[13px] text-[#ED6D19]" aria-hidden />
+          <span className="truncate font-medium text-slate-600">Release 2.8 review</span>
         </span>
+        <span className="shrink-0 tabular-nums">Slide 3 / 8</span>
       </div>
-      <div className="grid grid-cols-3 gap-2">
-        {KPIS.map((k) => (
-          <Kpi key={k.label} {...k} />
+      <p className="mt-2 text-[14px] font-bold leading-tight text-slate-900">Threads lifted weekly active teams</p>
+      <p className="flex items-center gap-2 text-[10.5px] text-slate-500">
+        Weekly active teams · last 8 weeks
+        <span className="ml-auto flex items-center gap-1 text-[9.5px]">
+          <span className="h-2 w-2 rounded-sm bg-[#0078d4]" aria-hidden />
+          After Threads launch
+        </span>
+      </p>
+      <div className="relative mt-2 min-h-0 flex-1">
+        <Bars />
+        <span className="absolute bottom-0 top-0 border-l border-dashed border-slate-300" style={{ left: "74.5%" }} aria-hidden />
+        {draw ? <PencilAnnotation reduce={reduce} name={penName} /> : null}
+      </div>
+      <div className="mt-1 flex border-t border-slate-100 pt-0.5" aria-hidden>
+        {WEEKS.map(({ w }) => (
+          <span key={w} className="flex-1 text-center text-[9px] text-slate-400">{w}</span>
         ))}
       </div>
-      <div className="flex min-h-0 flex-1 flex-col rounded-lg border border-slate-200 px-2.5 py-2">
-        <p className="flex justify-between text-[10.5px] text-slate-500">
-          <span>Requests per minute</span>
-          <span className="tabular-nums">last 60s</span>
-        </p>
-        <div className="relative mt-1 min-h-[88px] flex-1">
-          <Chart />
-          <span
-            className="absolute right-0 h-2.5 w-2.5 translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0078d4] ring-2 ring-white"
-            style={{ top: `${LAST_Y}%` }}
-            aria-hidden
-          />
-          {draw ? <PencilAnnotation reduce={reduce} name={penName} /> : null}
-        </div>
-      </div>
-      <ul className="grid gap-1" aria-hidden>
-        {EVENTS.map((e) => (
-          <li key={e.text} className="flex items-center gap-2 rounded-md bg-slate-50 px-2 py-1 text-[10.5px] text-slate-700">
-            <Icon icon={e.icon} className={`shrink-0 text-[13px] ${e.tone}`} />
-            <span className="min-w-0 flex-1 truncate">{e.text}</span>
-            <span className="shrink-0 text-[9.5px] text-slate-400">{e.seen}</span>
-          </li>
+      <div className="mt-2 grid grid-cols-3 gap-1.5" aria-hidden>
+        {TAKEAWAYS.map((x) => (
+          <div key={x.label} className="flex min-w-0 items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-1.5">
+            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${x.tone}`}>
+              <Icon icon={x.icon} className="text-[14px]" />
+            </span>
+            <span className="min-w-0 leading-tight">
+              <span className="block text-[12px] font-bold tabular-nums text-slate-900">{x.value}</span>
+              <span className="block truncate text-[9px] text-slate-500">{x.label}</span>
+            </span>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }
@@ -258,7 +204,7 @@ function Watcher({ p }) {
 }
 
 /**
- * One person presenting a static dashboard while the pencil annotates it.
+ * One person presenting a slide while the pencil annotates it.
  * `direct` is the 1:1 call (the other person only); otherwise a group call with the whole team on the rail.
  */
 export function ScreenShareVisual({ direct = false }) {

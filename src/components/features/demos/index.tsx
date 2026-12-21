@@ -24,7 +24,6 @@ import {
   MessagePolicyDemo,
   PermissionsDemo,
   PlatformAccessDemo,
-  SecuritySettingsDemo,
 } from "./settings";
 import {
   CalendarRsvpDemo,
@@ -34,7 +33,6 @@ import {
   ReminderDemo,
   ScheduleDemo,
   SearchDemo,
-  TodoDemo,
   UploadDemo,
 } from "./work";
 
@@ -66,7 +64,6 @@ const DARK_DEMOS = {
   search: SearchDemo,
   editor: ImageEditorDemo,
   schedule: ScheduleDemo,
-  todo: TodoDemo,
   reminder: ReminderDemo,
   personalize: AppearanceStudioDemo,
   status: PresencePageDemo,
@@ -74,7 +71,6 @@ const DARK_DEMOS = {
   permissions: PermissionsDemo,
   policies: MessagePolicyDemo,
   platforms: PlatformAccessDemo,
-  securitySettings: SecuritySettingsDemo,
   general: GeneralSettingsDemo,
 } satisfies Record<string, ComponentType>;
 
@@ -87,9 +83,6 @@ export type DemoKey = keyof typeof DEMOS;
  * Where each card-style demo lives in the Connect app. On the capability stage these demos open as
  * a page inside the full desktop app (rail + section list), so they match the real-UI replicas.
  */
-const CHAT = (active: string): ShellSpec => ({ rail: "chat", pane: { kind: "inbox", active } });
-const CALLS = (active: number): ShellSpec => ({ rail: "calls", pane: { kind: "calls", active } });
-const MEET = (active: number): ShellSpec => ({ rail: "meetings", pane: { kind: "meetings", active } });
 const SET = (active: Extract<ShellSpec["pane"], { kind: "settings" }>["active"]): ShellSpec => ({
   rail: "settings",
   pane: { kind: "settings", active },
@@ -99,30 +92,17 @@ const SET = (active: Extract<ShellSpec["pane"], { kind: "settings" }>["active"])
 const PAGE = (rail: ShellSpec["rail"]): ShellSpec => ({ rail, pane: { kind: "none" }, fill: true });
 
 const SHELLS: Partial<Record<DemoKey, ShellSpec>> = {
-  thread: PAGE("chat"),
+  thread: { rail: "chat", pane: { kind: "inbox", active: "# product-launch" }, fill: true, tabs: true },
+  todos: PAGE("todos"),
   actions: PAGE("chat"),
   poll: PAGE("chat"),
   ai: PAGE("chat"),
   activity: PAGE("activity"),
   presence: PAGE("settings"),
   status: PAGE("settings"),
-  encryption: CHAT("Rahul Mehta"),
-  editor: CHAT("Neha Kapoor"),
-  call: CALLS(0),
-  prejoin: CALLS(0),
-  incoming: CALLS(0),
-  noise: CALLS(0),
-  background: CALLS(0),
-  reconnect: CALLS(0),
-  history: CALLS(1),
-  incall: MEET(0),
-  host: MEET(0),
-  guest: MEET(1),
-  todo: { rail: "todos", pane: { kind: "todos", active: 0 } },
   personalize: PAGE("settings"),
   appearance: PAGE("settings"),
   policies: SET("policies"),
-  securitySettings: SET("security"),
   general: SET("security"),
 };
 

@@ -32,24 +32,24 @@ function OtherDevice({ open, reduce }) {
           <motion.div
             key="panel"
             {...rise(reduce)}
-            className="absolute right-0 top-[calc(100%+10px)] z-20 w-[310px] rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-[0_16px_40px_-12px_rgba(15,23,42,0.35)]"
+            className="absolute right-0 top-[calc(100%+10px)] z-20 w-[250px] rounded-xl border border-slate-200 bg-white p-3 text-left shadow-[0_16px_40px_-12px_rgba(15,23,42,0.35)]"
           >
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-amber-200">
-                <Icon icon="mdi:monitor-cellphone" className="text-[20px]" />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600 ring-1 ring-amber-200">
+                <Icon icon="mdi:monitor-cellphone" className="text-[17px]" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[13px] font-semibold text-slate-800">You&apos;re in this call on another device</span>
-                <span className="mt-0.5 block truncate text-[11px] text-slate-500">Connect with {CALLER}</span>
+                <span className="block text-[11.5px] font-semibold leading-snug text-slate-800">You&apos;re in this call on another device</span>
+                <span className="mt-0.5 block truncate text-[10px] text-slate-500">Connect with {CALLER}</span>
               </span>
               <Icon icon="mdi:close" className="-mr-1 -mt-1 shrink-0 text-[16px] text-slate-400" />
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-2">
-              <span className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[#0078d4] px-3 text-[11px] font-semibold text-white">
-                <Icon icon="mdi:swap-horizontal" className="text-[16px]" />
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <span className="inline-flex h-7 items-center justify-center gap-1 rounded-lg bg-[#0078d4] px-2 text-[10px] font-semibold text-white">
+                <Icon icon="mdi:swap-horizontal" className="text-[14px]" />
                 Switch here
               </span>
-              <span className="inline-flex h-9 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 px-3 text-[11px] font-semibold text-rose-600">
+              <span className="inline-flex h-7 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 px-2 text-[10px] font-semibold text-rose-600">
                 Leave call
               </span>
             </div>
@@ -64,16 +64,16 @@ function OtherDevice({ open, reduce }) {
 function MissedCard({ reduce }) {
   return (
     <motion.div className="flex" {...rise(reduce)}>
-      <div className="inline-flex max-w-full items-start gap-2.5 rounded-xl border border-red-200 bg-gradient-to-br from-red-50 to-white px-3 py-2.5 shadow-sm">
-        <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-red-500 to-rose-600 text-white shadow-sm">
-          <Icon icon="mdi:headphones" className="text-[19px]" />
+      <div className="inline-flex max-w-full items-start gap-2 rounded-xl border border-red-200 bg-gradient-to-br from-red-50 to-white px-2.5 py-2 shadow-sm">
+        <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 to-rose-600 text-white shadow-sm">
+          <Icon icon="mdi:headphones" className="text-[15px]" />
         </span>
         <div className="min-w-0 pt-0.5">
           <p className="flex flex-wrap items-center gap-x-2">
-            <span className="text-[13px] font-semibold text-slate-900">You missed a Connect</span>
-            <span className="text-[11px] text-slate-500">10:42 AM</span>
+            <span className="text-[11.5px] font-semibold text-slate-900">You missed a Connect</span>
+            <span className="text-[10px] text-slate-500">10:42 AM</span>
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-600">{CALLER} was in a Connect for less than a minute.</p>
+          <p className="mt-0.5 text-[10px] text-slate-600">{CALLER} was in a Connect for less than a minute.</p>
         </div>
       </div>
     </motion.div>
@@ -98,7 +98,6 @@ export function IncomingCallVisual() {
     <div ref={ref} className="relative flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-200/80 shadow-[0_30px_60px_-36px_rgba(15,23,42,0.7)]">
       <AppBackdrop
         ringing={ringing}
-        missed={after && story === "missed" ? 1 : 0}
         header={<AnimatePresence>{after && story === "phone" ? <OtherDevice key="other" open={t >= PANEL} reduce={reduce} /> : null}</AnimatePresence>}
       >
         <AnimatePresence>{after && story === "missed" ? <MissedCard key="missed" reduce={reduce} /> : null}</AnimatePresence>

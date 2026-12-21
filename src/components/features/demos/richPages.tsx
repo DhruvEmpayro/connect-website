@@ -108,7 +108,7 @@ export function ActivityPageDemo() {
   useEffect(() => {
     const row = filtersRef.current;
     const btn = row?.querySelector<HTMLElement>(`[data-filter="${f}"]`);
-    if (row && btn) row.scrollTo({ left: btn.offsetLeft - 12, behavior: "smooth" });
+    if (row && btn) row.scrollTo?.({ left: btn.offsetLeft - 12, behavior: "smooth" });
   }, [f]);
 
   const take = () => setTouched(true);

@@ -458,10 +458,13 @@ function PieceBody({ id, reduce }: { id: string; reduce: boolean }) {
       );
     case "typing":
       return (
-        <div className={`${CARD} flex items-center gap-2 rounded-full px-2.5 py-2`}>
+        <div
+          className={`${CARD} inline-flex items-center gap-2 rounded-full px-3 py-2`}
+          style={{ backgroundColor: "#ffffff" }}
+        >
           <Av name="Neha Patel" bg="#16a34a" size={24} />
-          <span className="text-[11px] font-medium text-slate-600">Neha is typing</span>
-          <span className="flex items-center gap-[3px] text-slate-400">
+          <span className="whitespace-nowrap text-[12.5px] font-semibold text-slate-800">Neha is typing</span>
+          <span className="flex items-center gap-[3px] text-[#0078d4]">
             <span className="cl-dot" />
             <span className="cl-dot" />
             <span className="cl-dot" />

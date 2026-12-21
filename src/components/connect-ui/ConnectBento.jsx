@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { HF_EASE } from "./tokens";
+import { MeetingListCards } from "./MeetingListCards";
 import { avatarInitial } from "@/lib/avatar";
 
 /*
@@ -184,7 +185,7 @@ function InviteChip({ status }) {
   );
 }
 
-export function MeetingsVisual() {
+export function MeetingsVisual({ more = false }) {
   const [ref, show, reduce] = useShown(0.4);
   const accepted = useAfter(show, 1500, reduce);
   const active = useAfter(show, 2900, reduce);
@@ -201,7 +202,7 @@ export function MeetingsVisual() {
         </span>
         <span className="text-[10.5px] font-medium text-slate-500">Mon, 14 Dec 2026</span>
       </div>
-      <Rise show={show} reduce={reduce} delay={0.15} y={10} className="flex-1 rounded-xl border border-slate-200/80 bg-white p-3">
+      <Rise show={show} reduce={reduce} delay={0.15} y={10} className={`${more ? "shrink-0" : "flex-1"} rounded-xl border border-slate-200/80 bg-white p-3`}>
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <p className="truncate text-[12.5px] font-semibold text-slate-900">Release review</p>
@@ -276,6 +277,7 @@ export function MeetingsVisual() {
           </span>
         </div>
       </Rise>
+      {more ? <MeetingListCards show={show} reduce={reduce} /> : null}
     </div>
   );
 }
@@ -284,9 +286,8 @@ export function MeetingsVisual() {
 
 const QUERY = "release";
 const FILTERS = [
-  { icon: "mdi:account-outline", label: "From: Sneha Pillai" },
-  { icon: "mdi:pound", label: "In: Web platform" },
-  { icon: "mdi:paperclip", label: "Has: File" },
+  { icon: "mdi:account-outline", label: "From: Anyone" },
+  { icon: "mdi:forum-outline", label: "In: All chats" },
   { icon: "mdi:calendar-month-outline", label: "Last 7 days" },
 ];
 
@@ -302,7 +303,18 @@ function Marked({ text }) {
   );
 }
 
-export function SearchVisual() {
+const RESULTS = [
+  { who: "Sneha Pillai", place: "# Web platform", file: "release-notes-2.8.pdf", icon: "mdi:file-pdf-box", tone: "text-rose-500", time: "Today, 11:08 AM" },
+  { who: "Rahul Mehta", place: "# Product launch", text: "Release 2.8 goes out tonight at 9 PM.", time: "Today, 9:45 AM" },
+  { who: "Neha Patel", place: "Direct message", file: "release-checklist.xlsx", icon: "mdi:file-excel-box", tone: "text-emerald-600", time: "Yesterday, 6:20 PM" },
+  { who: "Vivek Kulkarni", place: "# QA team", text: "Can someone review the release branch before QA?", time: "Yesterday, 2:05 PM" },
+  { who: "Meera Iyer", place: "# Design", file: "release-banner.png", icon: "mdi:file-image-outline", tone: "text-amber-500", time: "Mon, 4:12 PM" },
+  { who: "Rohan Desai", place: "# Engineering", text: "Release 2.7 retro notes are in the doc.", time: "Sat, 10:30 AM" },
+];
+
+/** `more` lists the whole week's matches (for a tall window); the default shows the latest two. */
+export function SearchVisual({ more = false }) {
+  const rows = more ? RESULTS : RESULTS.slice(0, 2);
   const [ref, show, reduce] = useShown(0.45);
   const [n, setN] = useState(reduce ? QUERY.length : 0);
   useEffect(() => {
@@ -349,13 +361,10 @@ export function SearchVisual() {
           </motion.span>
         ))}
       </div>
-      <div className="mt-0.5 flex-1 rounded-xl border border-slate-200/80 bg-white p-2">
-        <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400">{results ? "Messages · 2" : "Messages"}</p>
+      <div className="mt-0.5 flex-1 overflow-hidden rounded-xl border border-slate-200/80 bg-white p-2">
+        <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400">{results ? `Messages · ${rows.length}` : "Messages"}</p>
         <ul className="mt-1 space-y-1">
-          {[
-            { file: "release-notes-2.8.pdf", time: "Today, 11:08 AM" },
-            { text: "Release 2.8 goes out tonight at 9 PM.", time: "Today, 9:45 AM" },
-          ].map((r, i) => (
+          {rows.map((r, i) => (
             <motion.li
               key={r.time}
               initial={reduce ? false : { opacity: 0, y: 8 }}
@@ -363,15 +372,17 @@ export function SearchVisual() {
               transition={{ duration: 0.4, delay: i * 0.1, ease: HF_EASE }}
               className="flex items-start gap-2 rounded-lg px-1.5 py-1.5 even:bg-slate-50"
             >
-              <Av name="Sneha Pillai" />
+              <Av name={r.who} />
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1.5 text-[10.5px]">
-                  <span className="font-semibold text-slate-800">Sneha Pillai</span>
-                  <span className="truncate text-slate-400"># Web platform · {r.time}</span>
+                  <span className="shrink-0 font-semibold text-slate-800">{r.who}</span>
+                  <span className="truncate text-slate-400">
+                    {r.place} · {r.time}
+                  </span>
                 </span>
                 {r.file ? (
                   <span className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-slate-700">
-                    <Icon icon="mdi:file-pdf-box" className="shrink-0 text-[13px] text-rose-500" aria-hidden />
+                    <Icon icon={r.icon} className={`shrink-0 text-[13px] ${r.tone}`} aria-hidden />
                     <Marked text={r.file} />
                   </span>
                 ) : (

@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { Icon } from "@iconify/react";
+import { connectMarkUrl } from "@/config/brandLogos";
 import { CallDock } from "./CallDock";
 
 export const CALL_FRAME =
@@ -36,10 +38,8 @@ export function CallTopBar({ title, count, threadOpen = false, unread = 0 }) {
       aria-hidden
     >
       <p className="flex min-w-0 items-center gap-2">
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0078d4] text-white">
-          <Icon icon="mdi:headphones" className="text-[15px]" />
-        </span>
-        <span className="truncate text-[12.5px] font-semibold tracking-tight text-white">{title}</span>
+        <Image src={connectMarkUrl} alt="" width={28} height={28} className="h-7 w-7 shrink-0 object-contain" draggable={false} />
+        <span className="truncate text-[13px] font-semibold tracking-tight text-white">{title}</span>
       </p>
       <span className="flex items-center gap-1.5 rounded-full border border-[#3c4043] bg-[#292a2d]/90 px-2.5 py-1 text-[11px] font-medium tabular-nums text-white/90">
         <span className="relative flex h-1.5 w-1.5">
@@ -72,6 +72,46 @@ export function CallTopBar({ title, count, threadOpen = false, unread = 0 }) {
         />
         <HeadButton icon="mdi:arrow-collapse" label="Minimize" />
       </div>
+    </div>
+  );
+}
+
+export function HostTag() {
+  return (
+    <span className="inline-flex shrink-0 items-center rounded-md bg-[#f9ab00] px-1.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wide text-zinc-900">
+      Host
+    </span>
+  );
+}
+
+/** Round status badge in a tile's top-right corner (hand raised, camera off, mic). */
+export function TileBadge({ className, icon, title }) {
+  return (
+    <span title={title} className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${className}`}>
+      <Icon icon={icon} className="text-[15px]" />
+    </span>
+  );
+}
+
+export function MicBadge({ muted = false }) {
+  return (
+    <TileBadge
+      className={muted ? "bg-[#ea4335] text-white" : "bg-black/55 text-white"}
+      icon={muted ? "material-symbols:mic-off-rounded" : "material-symbols:mic-rounded"}
+      title={muted ? "Muted" : "Unmuted"}
+    />
+  );
+}
+
+/** A tile's name label (bottom-left); `children` follow it, e.g. the Host tag. */
+export function TileName({ name, self = false, children = null }) {
+  return (
+    <div className="absolute bottom-2 left-2 right-2 flex min-w-0 items-center gap-0.5">
+      <span className="truncate rounded-md bg-black/55 px-2 py-1 text-[11px] font-medium text-white">
+        {name}
+        {self ? " (You)" : ""}
+      </span>
+      {children}
     </div>
   );
 }

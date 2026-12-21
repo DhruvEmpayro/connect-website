@@ -116,7 +116,7 @@ export function CallHistoryPageVisual() {
   const order = groups.flatMap((g) => g.calls);
 
   return (
-    <div ref={ref} className="relative flex h-full min-h-0 flex-col">
+    <div ref={ref} className="relative flex h-full min-h-0 flex-col overflow-hidden rounded-2xl">
       <ChromeTabStrip tabs={tabs} value={tab} onChange={selectTab} label="Calls" />
 
       <div className="flex shrink-0 items-center gap-2 border-b border-gray-200/80 bg-white px-4 py-2.5">

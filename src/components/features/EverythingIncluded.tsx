@@ -21,12 +21,14 @@ import { CapabilityTile } from "./CapabilityTile";
 
 export type IncludedFeature = {
   id: string;
-  number: string;
   title: string;
   shortTitle: string;
   summary: string;
   points: string[];
 };
+
+/** Modules are numbered per page, always from 01. */
+const moduleNo = (i: number) => String(i + 1).padStart(2, "0");
 
 /** How long each module stays on screen while the tour plays itself. */
 const AUTO_MS = 6000;
@@ -95,7 +97,7 @@ export function EverythingIncluded({ features }: { features: IncludedFeature[] }
   useEffect(() => {
     const row = tabsRef.current;
     const tab = tabRefs.current[active];
-    if (row && tab) row.scrollTo({ left: tab.offsetLeft - (row.clientWidth - tab.clientWidth) / 2, behavior: "smooth" });
+    if (row && tab) row.scrollTo?.({ left: tab.offsetLeft - (row.clientWidth - tab.clientWidth) / 2, behavior: "smooth" });
   }, [active]);
 
   const reveal = (delay = 0) =>
@@ -159,7 +161,7 @@ export function EverythingIncluded({ features }: { features: IncludedFeature[] }
                   role="tablist"
                   aria-label="Modules"
                   onKeyDown={onKey}
-                  className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  className="-mx-1 -my-2 flex gap-2 overflow-x-auto px-1 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
                   {features.map((f, i) => {
                     const on = i === active;
@@ -189,7 +191,7 @@ export function EverythingIncluded({ features }: { features: IncludedFeature[] }
                           />
                         ) : null}
                         <span className="relative flex items-center gap-2.5 text-sm font-semibold whitespace-nowrap">
-                          <span className={cn("font-mono text-[11px]", on ? "text-orange-400" : "text-zinc-500")}>{f.number}</span>
+                          <span className={cn("font-mono text-[11px]", on ? "text-orange-400" : "text-zinc-500")}>{moduleNo(i)}</span>
                           {f.shortTitle}
                         </span>
                         {on ? (
@@ -241,7 +243,7 @@ export function EverythingIncluded({ features }: { features: IncludedFeature[] }
                       transition={{ duration: 0.45, ease: EASE }}
                       className="heading-display absolute inset-0 flex items-center justify-center text-4xl font-extrabold"
                     >
-                      {current.number}
+                      {moduleNo(active)}
                     </motion.span>
                   </AnimatePresence>
                 </div>
@@ -252,11 +254,11 @@ export function EverythingIncluded({ features }: { features: IncludedFeature[] }
                   on={{ opacity: 1, x: 0 }}
                   off={{ opacity: 0, x: -14 }}
                   transition={{ duration: 0.35 }}
-                  items={features.map((f) => ({
+                  items={features.map((f, i) => ({
                     key: f.id,
                     node: (
                       <>
-                        <p className="font-mono text-xs font-bold tracking-[0.14em] text-orange-400">MODULE {f.number}</p>
+                        <p className="font-mono text-xs font-bold tracking-[0.14em] text-orange-400">MODULE {moduleNo(i)}</p>
                         <h3 className="mt-1.5 text-2xl font-bold">{f.title}</h3>
                         <p className="mt-2 text-sm leading-relaxed text-zinc-400">{f.summary}</p>
                       </>
@@ -291,7 +293,7 @@ export function EverythingIncluded({ features }: { features: IncludedFeature[] }
                 id={`${baseId}-panel`}
                 role={multi ? "tabpanel" : undefined}
                 aria-labelledby={multi ? `${baseId}-tab-${active}` : undefined}
-                className="relative grid min-w-0 overflow-hidden rounded-3xl"
+                className="relative grid min-w-0"
               >
                 {features.map((f, fi) => {
                   const on = fi === active;
@@ -315,14 +317,15 @@ export function EverythingIncluded({ features }: { features: IncludedFeature[] }
                   );
                 })}
                 {reduce || !boardInView ? null : (
-                  <motion.span
-                    key={active}
-                    aria-hidden
-                    initial={{ x: "-130%" }}
-                    animate={{ x: "330%" }}
-                    transition={{ duration: 1.2, ease: EASE }}
-                    className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-[18deg] bg-gradient-to-r from-transparent via-orange-400/20 to-transparent"
-                  />
+                  <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
+                    <motion.span
+                      key={active}
+                      initial={{ x: "-130%" }}
+                      animate={{ x: "330%" }}
+                      transition={{ duration: 1.2, ease: EASE }}
+                      className="absolute inset-y-0 left-0 w-1/3 -skew-x-[18deg] bg-gradient-to-r from-transparent via-orange-400/20 to-transparent"
+                    />
+                  </div>
                 )}
               </motion.div>
             </div>

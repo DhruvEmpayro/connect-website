@@ -8,11 +8,8 @@ import {
   Check,
   Clock,
   Globe,
-  KeyRound,
   Laptop,
-  Lock,
   Monitor,
-  ShieldCheck,
   Smartphone,
   X,
 } from "lucide-react";
@@ -164,66 +161,6 @@ export function PlatformAccessDemo() {
             </motion.div>
           ) : null}
         </AnimatePresence>
-      </DemoFrame>
-    </div>
-  );
-}
-
-/* ── Account security: 2FA, PIN, password policy, trusted devices ── */
-export function SecuritySettingsDemo() {
-  const { ref, step } = useLoop(4, 1400, 2600);
-  const strength = [1, 2, 3, 4][step];
-  return (
-    <div ref={ref}>
-      <DemoFrame title="Security" bodyClassName="min-h-[280px] space-y-2.5">
-        <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2.5 text-[12px]">
-          <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-emerald-400" /> Two-factor authentication</span>
-          <Toggle on={step >= 1} />
-        </div>
-        <div className="rounded-xl bg-slate-50 px-3 py-2.5 text-[12px]">
-          <div className="flex items-center justify-between">
-            <span className="flex items-center gap-2"><KeyRound className="h-4 w-4 text-[#0078d4]" /> Sign-in PIN</span>
-            <span className="text-[10px] text-slate-500">6 digits</span>
-          </div>
-          <div className="mt-2 flex gap-1.5">
-            {Array.from({ length: 6 }, (_, i) => (
-              <span key={i} className={cn("flex h-7 flex-1 items-center justify-center rounded-md border text-sm transition-colors", i < (step + 1) * 2 - 1 ? "border-sky-500/50 bg-sky-500/10" : "border-slate-200")}>
-                {i < (step + 1) * 2 - 1 ? "•" : ""}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="rounded-xl bg-slate-50 px-3 py-2.5 text-[12px]">
-          <div className="flex items-center justify-between">
-            <span className="flex items-center gap-2"><Lock className="h-4 w-4 text-sky-600" /> Password policy</span>
-            <span className={cn("text-[10px] font-bold", strength >= 4 ? "text-emerald-600" : strength >= 3 ? "text-amber-600" : "text-red-600")}>
-              {["", "Weak", "Fair", "Good", "Strong"][strength]}
-            </span>
-          </div>
-          <div className="mt-2 grid grid-cols-4 gap-1">
-            {[1, 2, 3, 4].map((b) => (
-              <span key={b} className={cn("h-1.5 rounded-full transition-colors duration-500", b <= strength ? (strength >= 4 ? "bg-emerald-400" : strength >= 3 ? "bg-amber-400" : "bg-red-400") : "bg-slate-100")} />
-            ))}
-          </div>
-          <p className="mt-1.5 text-[10px] text-slate-400">Min. length · upper · lower · number · special</p>
-        </div>
-        <div className="rounded-xl bg-slate-50 px-3 py-2.5 text-[11px]">
-          <p className="mb-1.5 font-semibold">Where you&apos;re signed in</p>
-          {[
-            { icon: Laptop, d: "Windows app · this device", trusted: true },
-            { icon: Smartphone, d: "iPhone · Mumbai", trusted: true },
-            { icon: Globe, d: "Chrome · unknown location", trusted: false },
-          ].map((s) => (
-            <p key={s.d} className="flex items-center gap-2 py-0.5 text-slate-600">
-              <s.icon className="h-3.5 w-3.5" /> <span className="flex-1">{s.d}</span>
-              {s.trusted ? (
-                <span className="text-emerald-600">Trusted</span>
-              ) : (
-                <span className={cn("rounded-full px-2 py-0.5 transition-colors", step === 3 ? "bg-red-500 text-white" : "bg-slate-100")}>{step === 3 ? "Signed out" : "Sign out"}</span>
-              )}
-            </p>
-          ))}
-        </div>
       </DemoFrame>
     </div>
   );
