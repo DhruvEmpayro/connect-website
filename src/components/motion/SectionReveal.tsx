@@ -60,7 +60,8 @@ function SectionRevealInner({
   const scale = useTransform(p, [0, 1], [0.94, 1]);
   const opacity = useTransform(p, [0, 0.55], [0.15, 1]);
   const radius = useTransform(p, [0, 1], [42, 0]);
-  const filter = useTransform(p, [0, 1], ["blur(8px)", "blur(0px)"]);
+  const filter = useTransform(p, (v) => (v > 0.995 ? "none" : `blur(${(1 - Math.min(1, v)) * 8}px)`));
+  const willChange = useTransform(p, (v) => (v > 0.995 ? "auto" : "transform, opacity, filter"));
 
   return (
     <motion.div
@@ -75,7 +76,7 @@ function SectionRevealInner({
         borderTopRightRadius: radius,
         filter,
         transformOrigin: "50% 0%",
-        willChange: "transform, opacity, filter",
+        willChange,
       }}
     >
       {children}

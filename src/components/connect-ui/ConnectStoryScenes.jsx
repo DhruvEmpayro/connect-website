@@ -228,8 +228,8 @@ export function StageScaler({ w, h, max = 1, aspect = false, className = "", chi
   }, [w, h, max]);
 
   const s = fit?.s ?? 1;
-  const dx = fit ? (fit.bw - w * s) / 2 : 0;
-  const dy = fit ? (fit.bh - h * s) / 2 : 0;
+  const dx = fit ? Math.round((fit.bw - w * s) / 2) : 0;
+  const dy = fit ? Math.round((fit.bh - h * s) / 2) : 0;
   return (
     <div
       ref={boxRef}

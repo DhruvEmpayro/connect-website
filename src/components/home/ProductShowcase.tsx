@@ -47,7 +47,7 @@ const ACCENT: Record<string, string> = {
 const DOCK = 100;
 const PEEK = 14;
 /** Card height: always fits the viewport under the navbar and the stacked tabs. */
-const CARD_H = `min(640px, calc(100vh - ${DOCK + PEEK * (N - 1) + 24}px))`;
+const CARD_H = `min(700px, calc(100vh - ${DOCK + PEEK * (N - 1) + 24}px))`;
 /** Scroll spent on each card while it is docked: its steps play over this distance. */
 const DWELL = "60vh";
 
@@ -168,10 +168,17 @@ function FeatureCard({
     <>
       <motion.div
         ref={cardRef}
-        className={stacked ? "sticky origin-top will-change-transform" : "relative"}
+        className={stacked ? "sticky origin-top" : "relative"}
         style={
           stacked
             ? { top: DOCK + index * PEEK, height: CARD_H, scale, rotateX, transformPerspective: 1600, zIndex: index + 1 }
+            : undefined
+        }
+        transformTemplate={
+          stacked
+            ? ({ scale: sc, rotateX: rx }, generated) =>
+                // At rest the card is drawn flat and unscaled, so its text is rasterised sharp.
+                Math.abs(parseFloat(String(rx ?? 0))) < 0.05 && Math.abs(Number(sc ?? 1) - 1) < 0.001 ? "none" : generated
             : undefined
         }
       >
@@ -207,7 +214,7 @@ function FeatureCard({
             </span>
           </header>
 
-          <div className="grid min-h-0 flex-1 gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:gap-8">
+          <div className="grid min-h-0 flex-1 gap-6 p-5 sm:p-6 lg:grid-cols-[minmax(0,0.68fr)_minmax(0,1.32fr)] lg:gap-6 lg:p-4 lg:pl-8">
             {/* Copy and steps */}
             <div className="flex min-h-0 flex-col justify-center">
               <motion.h3
@@ -254,7 +261,7 @@ function FeatureCard({
 
             {/* The real screen, on a tinted stage */}
             <div
-              className="relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-[22px] p-4 sm:p-6"
+              className="relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-[22px] p-3 sm:p-4 lg:p-3"
               style={{
                 background: `radial-gradient(70% 60% at 70% 30%, ${accent}2e, transparent 70%), radial-gradient(60% 60% at 20% 90%, rgba(249,115,22,0.14), transparent 70%), #f8fafc`,
               }}
@@ -278,14 +285,15 @@ function FeatureCard({
               </span>
               <motion.div
                 className="relative aspect-[560/440] w-full"
-                style={{ maxWidth: stacked ? `calc((${CARD_H} - 140px) * 560 / 440)` : 620 }}
+                style={{ maxWidth: stacked ? `calc((${CARD_H} - 46px - 32px - 24px) * 560 / 440)` : 620 }}
                 initial={stacked ? { opacity: 0, scale: 0.86, y: 40, rotate: index % 2 ? 2.5 : -2.5 } : false}
                 animate={shown ? { opacity: 1, scale: 1, y: 0, rotate: 0 } : undefined}
                 transition={{ duration: 0.9, delay: 0.12, ease: EASE }}
               >
                 {visible || !stacked ? (
                   <div className="absolute inset-0 flex items-center">
-                    <div className="w-full drop-shadow-[0_30px_40px_rgba(15,23,42,0.22)]">
+                    <div className="relative w-full">
+                      <span aria-hidden className="pointer-events-none absolute inset-x-[6%] top-[12%] -bottom-3 rounded-[24px] bg-slate-900/25 blur-2xl" />
                       <SpotlightScene id={f.id} active={live} />
                     </div>
                   </div>
