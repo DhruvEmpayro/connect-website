@@ -17,6 +17,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { Demo } from "@/components/features/demos";
 import { CapabilityShowcase } from "@/components/features/CapabilityShowcase";
+import { SecureFlowVisual } from "@/components/features/SecureFlowVisual";
 import { StableSwap } from "@/components/motion/StableSwap";
 import { EverythingIncluded } from "@/components/features/EverythingIncluded";
 import { HowItWorks } from "@/components/features/HowItWorks";
@@ -46,9 +47,12 @@ function Hero({ story, title }: { story: Story; title: string }) {
       <Aurora />
       <Container className="relative grid items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
         <Reveal>
-          <Eyebrow>{title}</Eyebrow>
-          <h1 className="heading-display mt-5 text-4xl font-extrabold text-navy sm:text-6xl">
-            {story.headline[0]} <span className="text-shimmer">{story.headline[1]}</span>
+          {/* The eyebrow (the feature's name) is part of the h1, so the main heading names the topic. */}
+          <h1>
+            <Eyebrow>{title}</Eyebrow>
+            <span className="heading-display mt-5 block text-4xl font-extrabold text-navy sm:text-6xl">
+              {story.headline[0]} <span className="text-shimmer">{story.headline[1]}</span>
+            </span>
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{story.lead}</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -214,7 +218,7 @@ export function FeatureDetailView({ slug }: { slug: FeatureDetailSlug }) {
       {/* Security strip */}
       <section className="section-shell !pt-0">
         <Container>
-          <div className="grid items-center gap-10 rounded-[2rem] border border-border bg-gradient-to-br from-orange-50 via-white to-amber-50 p-6 sm:p-10 lg:grid-cols-2">
+          <div className="grid items-center gap-10 rounded-[2rem] border border-border bg-gradient-to-br from-orange-50 via-white to-amber-50 p-6 sm:p-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)]">
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-3.5 py-1 text-xs font-semibold tracking-[0.12em] text-white uppercase">
                 <Lock className="h-3.5 w-3.5 text-orange-400" /> Encrypted &amp; isolated
@@ -230,7 +234,7 @@ export function FeatureDetailView({ slug }: { slug: FeatureDetailSlug }) {
               </Link>
             </Reveal>
             <Reveal delay={0.1} direction="scale">
-              <Demo id="encryption" />
+              <SecureFlowVisual />
             </Reveal>
           </div>
         </Container>

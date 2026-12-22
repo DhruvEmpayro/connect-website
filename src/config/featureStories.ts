@@ -29,7 +29,7 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
     problems: [
       { issue: "“Did anyone even read my message?”", impact: "People chase updates over calls and email.", fix: "Seen ticks, seen-by lists, and message info show exactly who read it." },
       { issue: "Important replies drown in busy groups", impact: "Decisions get lost; context restarts every day.", fix: "Threads keep side-discussions nested, with unread reply badges." },
-      { issue: "Team chat lives on personal WhatsApp", impact: "Company data leaves the company with every resignation.", fix: "A company-owned, organization-isolated workspace with admin control." },
+      { issue: "Team chat lives on personal WhatsApp", impact: "Company data leaves the company with every resignation.", fix: "A company-owned, organization-isolated workspace where admins control access and policies." },
       { issue: "Announcements spam everyone", impact: "Groups get muted — and the next critical update is missed.", fix: "Broadcast lists deliver privately to each person, replies come back 1:1." },
     ],
     capabilities: [
@@ -37,7 +37,7 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
       { title: "Threads that keep context", text: "Reply in a side panel without leaving the chat, see \"3 new replies\" right under the message, and tick \"Also send to #channel\" to share a reply back.", demo: "thread", bullets: ["Thread side panel", "Also send to #channel", "Unread reply badges"] },
       { title: "Every message tool you need", text: "Hover for quick actions or open the ⋮ menu: reply, thread, react, edit, forward, copy, pin, save, remind me, mark unread, select, and message info.", demo: "actions", bullets: ["Quick reactions", "Pin, save & remind me", "Forward & multi-select"] },
       { title: "Polls & broadcasts", text: "Ask the group with up to 10 options, set an auto-close time, and see exactly who voted for what. Broadcast lists send one update privately to many people.", demo: "poll", bullets: ["Up to 10 options", "Auto-close & multi-answer", "See who voted"] },
-      { title: "Improve with AI", text: "Write it rough, tap ✨ and pick Clearer or Professional. The rewrite lands right in your composer, keeps your @mentions and emoji, and Ctrl+Z undoes it.", demo: "ai", bullets: ["Clearer or Professional", "Keeps mentions & emoji", "Ctrl+Z to undo"] },
+      { title: "Improve with AI", text: "Write it rough, tap ✨ and pick Clearer or Professional. The rewrite lands right in your composer (and in thread replies, edits, captions and broadcasts), keeps your @mentions and emoji, and Ctrl+Z undoes it.", demo: "ai", bullets: ["Clearer or Professional", "Keeps mentions & emoji", "Ctrl+Z to undo"] },
       { title: "Activity that never misses a beat", text: "DMs, group messages, mentions, thread replies, reactions and group adds in one inbox. Filter by type, switch to Unread, and open any item right at the message.", demo: "activity", bullets: ["7 filters with unread counts", "All / Unread view", "Bulk mark read"] },
       { title: "Availability & status", text: "Go Active or Away, set a custom status with an emoji that clears itself, or pick a one-click preset like “Focusing · 2 hrs”.", demo: "presence", bullets: ["Active / Away", "Custom status with expiry", "Quick activity presets"] },
       { title: "Make it yours", text: "Pick from 8 chat themes, or set your own background colour, pattern or photo with dimming, plus sender, receiver and seen-tick colours. Dark mode is one click away.", demo: "personalize", bullets: ["8 chat themes", "Wallpaper & dimming", "Bubble & seen-tick colours"] },
@@ -118,10 +118,10 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
   meetings: {
     eyebrow: "Meetings",
     headline: ["Meetings scheduled,", "guests verified."],
-    lead: "A four-step scheduling wizard, calendar and list views, RSVP tracking, and secure guest join with email OTP and a host-controlled lobby.",
+    lead: "A three-step scheduling wizard, calendar and list views, RSVP tracking, and secure guest join with email OTP and a host-controlled lobby.",
     heroDemo: "wizard",
     facts: [
-      { value: "4-step", label: "scheduling wizard" },
+      { value: "3-step", label: "scheduling wizard" },
       { value: "RSVP", label: "accept / decline tracking" },
       { value: "OTP", label: "verified outside guests" },
       { value: "Lobby", label: "host admits every guest" },
@@ -133,10 +133,10 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
       { issue: "The organizer is on leave", impact: "Recurring syncs get cancelled.", fix: "Transfer the meeting host to a teammate." },
     ],
     capabilities: [
-      { title: "Schedule in four steps", text: "Details → When → People → Review. Invite teammates and outside guests by email.", demo: "wizard", bullets: ["Guided wizard", "Outside guest invites", "Shareable link"] },
+      { title: "Schedule in three steps", text: "Details (title, agenda, date and time) → Participants → Review. Invite teammates and outside guests by email.", demo: "wizard", bullets: ["Guided wizard", "Outside guest invites", "Shareable link"] },
       { title: "Calendar & RSVPs", text: "Calendar and list views with upcoming, past, and live RSVP tracking.", demo: "calendar", bullets: ["Calendar & list views", "Accept / decline", "Week-start setting"] },
       { title: "Secure guest join", text: "Guests verify with a one-time code and wait in a lobby until the host admits them.", demo: "guest", bullets: ["Email OTP", "Waiting lobby", "Guest device preview"] },
-      { title: "Host the session", text: "Approve, remove, and hand over — plus edit, cancel, or transfer the meeting.", demo: "meetinghost", bullets: ["Edit & cancel", "Transfer host", "In-meeting thread"] },
+      { title: "Host the session", text: "Approve, remove, and hand over — plus edit, cancel, or transfer the meeting. Afterwards, its chat stays as a transcript you can download as a PDF.", demo: "meetinghost", bullets: ["Edit, cancel & transfer", "In-meeting chat", "Transcript PDF"] },
     ],
     flow: [
       { title: "Add the details", text: "Give it a title and agenda, then choose the date, time, and duration." },
@@ -163,7 +163,7 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
       { issue: "Big uploads block the conversation", impact: "People wait instead of working.", fix: "Uploads run in the background while you keep chatting." },
     ],
     capabilities: [
-      { title: "Drag, drop, done", text: "Upload many files at once with live progress, and download them all as a ZIP.", demo: "upload", bullets: ["Background uploads", "Multi-file", "Download all (.zip)"] },
+      { title: "Drag, drop, done", text: "Upload up to 5 files (1 GB in total) at once with live progress, and download them all as a ZIP.", demo: "upload", bullets: ["Background uploads", "Multi-file", "Download all (.zip)"] },
       { title: "Smart search", text: "Slack-style filters find the exact file or message across every chat.", demo: "search", bullets: ["from: / with: / in:", "has: file", "Date ranges"] },
       { title: "Edit before you send", text: "Crop, rotate, and draw on images in the attachment review screen.", demo: "editor", bullets: ["Crop & rotate", "Draw & highlight", "View-once media"] },
       { title: "Protected by default", text: "Files stay inside your organization's isolated, encrypted workspace.", demo: "encryption", bullets: ["Workspace isolation", "Encrypted storage", "Admin platform control"] },
@@ -225,9 +225,9 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
     capabilities: [
       { title: "Availability & status", text: "Active or Away, a custom status with expiry, and quick presets.", demo: "status", bullets: ["In a meeting · Focusing · Out for lunch", "Custom status with expiry", "Active / Away"] },
       { title: "Appearance & wallpaper", text: "Chat themes, colour, pattern or custom-image wallpapers, dimming, bubble and seen-tick colours.", demo: "appearance", bullets: ["Custom image wallpaper", "Dimming 0–80%", "Bubble & tick colours"] },
-      { title: "Account security", text: "Two-factor authentication, a 6-digit sign-in PIN, a strong password policy, and every signed-in device in one list.", demo: "securitySettings", bullets: ["Two-factor sign-in", "6-digit PIN", "Trusted devices & sign-out"] },
+      { title: "Account security", text: "Two-factor sign-in with an authenticator app and recovery codes, a 6-digit PIN, a strong password policy, and every signed-in device in one list.", demo: "securitySettings", bullets: ["Two-factor sign-in", "6-digit PIN", "Trusted devices & sign-out"] },
       { title: "Member permissions", text: "A simple table to decide who can create or delete groups, invite guests, and manage employees and guests.", demo: "permissions", bullets: ["Per-member rights", "Employee, Guest, Workspace Member", "Access across group companies"] },
-      { title: "Message policies", text: "Separate edit and delete windows for direct messages and for group channels — from no limit to a few minutes.", demo: "policies", bullets: ["DM edit/delete window", "Group edit/delete window", "Trustworthy records"] },
+      { title: "Message policies", text: "Separate edit and delete windows for direct messages and for group channels — no limit, or anywhere from 30 minutes to 24 hours.", demo: "policies", bullets: ["DM edit/delete window", "Group edit/delete window", "Trustworthy records"] },
       { title: "Device & platform access", text: "Choose EMPAYRO & Connect, Connect only, or EMPAYRO only, and cap browser, desktop, and mobile logins.", demo: "platforms", bullets: ["Platform policy", "Login limits per device type", "Per-member access"] },
       { title: "General & notifications", text: "Read receipts for direct and group chats, guest invites, week-start day, and notifications on or off per module.", demo: "general", bullets: ["Read-receipt rules", "Week-start day", "Per-module notifications"] },
     ],

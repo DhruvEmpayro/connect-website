@@ -81,7 +81,7 @@ export function PermissionsDemo() {
 /* ── Message edit/delete policies ── */
 export function MessagePolicyDemo() {
   const { ref, step } = useLoop(3, 1700, 2400);
-  const windows = ["No restriction", "15 minutes", "1 hour"];
+  const windows = ["No restriction", "30 minutes", "1 hour"];
   return (
     <div ref={ref}>
       <DemoFrame title="Message Policies" bodyClassName="min-h-[260px] space-y-3">

@@ -95,7 +95,7 @@ export function PartnerForm() {
         message={success}
         onReset={reset}
         resetLabel="Submit another application"
-        fallback="Thank you! Your partnership request has been successfully submitted. A confirmation email has been sent to you. Our team will review your request and typically respond within 2–3 business days."
+        fallback="Thank you! Your partnership request has been successfully submitted. A confirmation email has been sent to you. Our team will review your request and respond within two working days."
       />
     );
   }

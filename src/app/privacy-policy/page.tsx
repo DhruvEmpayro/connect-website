@@ -7,7 +7,7 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Privacy Policy",
   description:
-    "How Exalron LLP, provider of EMPAYRO, collects, uses, and protects personal information on the Empayro Connect website and in the Connect web, desktop, and mobile apps.",
+    "How Exalron LLP, provider of EMPAYRO, collects, uses and protects personal information on the Empayro Connect website and in its web, desktop and mobile apps.",
   path: "/privacy-policy",
   keywords: ["Empayro Connect privacy policy", "Exalron LLP privacy", "business chat data protection", "DPDP Act"],
 });

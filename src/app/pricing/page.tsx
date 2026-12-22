@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Pricing & Plans – Business Chat and Video Meetings",
+  title: "Pricing – Team Chat & Video Meeting Plans",
   description:
     "Compare Empayro Connect plans for team chat, video calls, and meetings. See monthly and yearly pricing, Enterprise options, and start a free trial.",
   path: "/pricing",

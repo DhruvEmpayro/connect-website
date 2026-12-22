@@ -174,11 +174,11 @@ function SharedPage({ t, reduce }) {
 function FilmTile({ name, self = false, speaking = false, reduce }) {
   return (
     <div
-      className={`relative flex min-h-0 items-center justify-center overflow-hidden rounded-xl bg-[#3c4043] ring-2 ${
+      className={`relative flex aspect-[4/3] min-h-0 items-center justify-center overflow-hidden rounded-xl bg-[#3c4043] ring-2 ${
         speaking ? "ring-[#8ab4f8]" : "ring-white/10"
       }`}
     >
-      {self ? <CameraFeed who="aarav" reduce={reduce} /> : <Av name={name} size="h-10 w-10 text-[15px]" />}
+      {self ? <CameraFeed who="aarav" reduce={reduce} /> : <Av name={name} size="h-8 w-8 text-[13px]" />}
       <span className="absolute bottom-1.5 left-1.5 max-w-[calc(100%-12px)] truncate rounded bg-black/55 px-1.5 py-0.5 text-[9.5px] font-medium text-white">
         {self ? "You" : name}
       </span>
@@ -236,7 +236,7 @@ export function ScreenAnnotateVisual() {
           </div>
           {show ? <SharedPage t={t} reduce={reduce} /> : <div className="flex-1 rounded-lg bg-white" />}
         </div>
-        <div className="grid shrink-0 grid-rows-2 gap-2.5" style={{ width: 136 }}>
+        <div className="flex shrink-0 flex-col gap-2 self-start" style={{ width: 104 }}>
           <FilmTile name={PEER} speaking reduce={reduce} />
           <FilmTile name={SELF} self reduce={reduce} />
         </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useContext, type ComponentType } from "react";
+import { SecureFlowVisual } from "@/components/features/SecureFlowVisual";
 import {
   AppsVisual,
   BroadcastVisual,
@@ -19,7 +20,6 @@ import { CallHistoryPageVisual } from "@/components/connect-ui/CallHistoryPageVi
 import { CallPreJoinVisual } from "@/components/connect-ui/CallPreJoinVisual";
 import { DirectCallVisual } from "@/components/connect-ui/DirectCallVisual";
 import { GuestJoinVisual } from "@/components/connect-ui/GuestJoinVisual";
-import { EncryptedFileVisual } from "@/components/connect-ui/EncryptedFileVisual";
 import { AttachmentReviewVisual } from "@/components/connect-ui/AttachmentReviewVisual";
 import { SecuritySettingsVisual } from "@/components/connect-ui/SecuritySettingsVisual";
 import { TodosPageVisual } from "@/components/connect-ui/TodosPageVisual";
@@ -47,6 +47,11 @@ function Desk({ moment, zoom = ZOOM }: { moment: number; zoom?: number }) {
 const AllSearchResults = () => <SearchVisual more />;
 const UpcomingMeetings = () => <MeetingsVisual more />;
 
+/** File sharing: a file encrypted for the trip, stored sealed on the server and decrypted on arrival. */
+function SecureFileFlow() {
+  return <SecureFlowVisual variant="file" framed={false} />;
+}
+
 export const REAL_DEMOS = {
   chat: () => <Desk moment={0} zoom={1} />,
   wizard: pic("Schedule meeting", MeetingFlowVisual, 1, true),
@@ -66,7 +71,7 @@ export const REAL_DEMOS = {
   background: pic("Background effects", BackgroundEffectsVisual, 0.86),
   history: pic("Calls", CallHistoryPageVisual),
   reconnect: pic("Reconnecting", ReconnectVisual, 0.86),
-  encryption: pic("Encrypted file", EncryptedFileVisual, 1.12),
+  encryption: SecureFileFlow,
   editor: pic("Review attachment", AttachmentReviewVisual, 1.1, true),
   meetinghost: pic("Meetings", MeetingHostVisual, 1.05),
   guest: pic("Join as guest", GuestJoinVisual, 1.12),

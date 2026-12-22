@@ -1,5 +1,6 @@
 import { LegalPage } from "@/components/legal/LegalPage";
-import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Terms & Conditions",
@@ -10,7 +11,9 @@ export const metadata = buildMetadata({
 
 export default function TermsPage() {
   return (
-    <LegalPage
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Terms & Conditions", path: "/terms-and-conditions" }])} />
+      <LegalPage
       title="Terms & Conditions"
       intro="These Terms & Conditions govern access to the Empayro Connect website and workplace communication platform (operated by EMPAYRO - By Exalron)."
       sections={[
@@ -70,5 +73,6 @@ export default function TermsPage() {
         },
       ]}
     />
+    </>
   );
 }

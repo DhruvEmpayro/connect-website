@@ -70,6 +70,12 @@ export function Accordion({
                 </motion.div>
               ) : null}
             </AnimatePresence>
+            {/* Closed answers stay in the HTML (hidden) so search engines and the FAQ schema see them. */}
+            {isOpen ? null : (
+              <div hidden>
+                <p>{item.answer}</p>
+              </div>
+            )}
           </div>
         );
       })}

@@ -6,7 +6,7 @@ import { breadcrumbJsonLd, buildMetadata, faqPageJsonLd } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Online Meeting Scheduler with Guest Access",
   description:
-    "Schedule online meetings with agendas, RSVPs, calendar and list views, external guest email invites, OTP verification, and a host-controlled lobby in Empayro Connect.",
+    "Schedule online meetings with agendas, RSVPs and calendar views, invite outside guests by email with OTP verification, and admit them from a host lobby.",
   path: "/features/meetings",
   keywords: ["online meeting scheduler", "video meeting software", "meeting with external guests"],
 });

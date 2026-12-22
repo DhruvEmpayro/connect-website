@@ -88,7 +88,7 @@ export const faqItems: FaqItem[] = [
     category: "Security",
     question: "How does Connect isolate and protect company data?",
     answer:
-      "Each organization’s Connect data is stored in an isolated tenant database with tenant-bound authentication. Admins can manage platform access (web, desktop, mobile), message edit/delete windows (0.5–24 hours), read receipts, and view-once media expiry. Mobile Chat Lock (PIN/biometric) is also available on iOS and Android.",
+      "Each organization’s Connect data is stored in an isolated tenant database with tenant-bound authentication. Admins can manage platform access (web, desktop, mobile), message edit/delete windows (0.5–24 hours), and read receipts. View-once media expires automatically after 14 days. Mobile Chat Lock (PIN/biometric) is also available on iOS and Android.",
   },
   {
     id: "pricing-placeholders",

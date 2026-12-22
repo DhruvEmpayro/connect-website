@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Contact Sales & Book a Free Demo",
   description:
-    "Talk to the Empayro Connect team: book a free personalised demo, ask about pricing, or plan a secure business chat and video meeting rollout for your organization.",
+    "Talk to the Empayro Connect team: book a free personalised demo, ask about pricing, or plan a secure team chat and video meeting rollout for your company.",
   path: "/contact",
   keywords: ["Empayro Connect demo", "business chat demo", "contact EMPAYRO"],
 });
@@ -53,7 +53,7 @@ export default function ContactPage() {
                     </span>
                     <div>
                       <p className="text-[11px] font-bold tracking-[0.14em] text-orange-500 uppercase">Step {i + 1}</p>
-                      <h3 className="font-semibold text-navy">{title}</h3>
+                      <h2 className="font-semibold text-navy">{title}</h2>
                       <p className="mt-0.5 text-sm text-muted">{text}</p>
                     </div>
                   </div>

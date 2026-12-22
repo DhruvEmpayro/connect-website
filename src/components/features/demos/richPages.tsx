@@ -148,7 +148,7 @@ export function ActivityPageDemo() {
             </span>
           </header>
 
-          <div ref={filtersRef} className="flex flex-nowrap gap-1.5 overflow-x-auto border-b border-slate-100 px-3 py-2.5 [scrollbar-width:thin]">
+          <div ref={filtersRef} className="flex flex-nowrap gap-1.5 demo-scroll overflow-x-auto border-b border-slate-100 px-3 py-2.5">
             {FILTERS.map((fl) => {
               const on = f === fl.id;
               return (
@@ -193,7 +193,7 @@ export function ActivityPageDemo() {
             </span>
           </div>
 
-          <div className="min-h-0 flex-1 overflow-y-auto">
+          <div className="demo-scroll min-h-0 flex-1 overflow-y-auto">
             <AnimatePresence mode="popLayout" initial={false}>
               {list.length ? (
                 list.map((it, k) => {

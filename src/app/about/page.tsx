@@ -25,7 +25,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "About Us – Secure Workplace Communication by EMPAYRO",
+  title: "About Us – Secure Workplace Communication",
   description:
     "Why we built Empayro Connect: one secure, company-owned workspace for team chat, calls, meetings, and files — made in India by Exalron LLP, provider of EMPAYRO.",
   path: "/about",
@@ -42,7 +42,7 @@ const PROBLEMS = [
 const VALUES = [
   { icon: Lightbulb, title: "Clarity", text: "Communication should reduce friction, not add another disconnected tool." },
   { icon: Users, title: "Connection", text: "Teams do their best work when conversations, meetings, and files share one context." },
-  { icon: ShieldCheck, title: "Responsibility", text: "Company data belongs to the company — encrypted, isolated, and governed by admins." },
+  { icon: ShieldCheck, title: "Responsibility", text: "Company data belongs to the company — encrypted, isolated, and with access set by its admins." },
   { icon: Target, title: "Usefulness", text: "Every feature must help people communicate faster and follow through." },
   { icon: HeartHandshake, title: "Partnership", text: "We onboard alongside our customers and build from their feedback." },
   { icon: Compass, title: "Craft", text: "Fast, polished, delightful apps on every platform your team uses." },

@@ -36,7 +36,8 @@ export function buildMetadata({
   const url = absoluteUrl(path);
   const fullTitle =
     absoluteTitle || title === siteConfig.name ? title : `${title} | ${siteConfig.name}`;
-  const allKeywords = Array.from(new Set([...keywords, ...siteConfig.keywords]));
+  // A page lists its own keywords; only pages without any fall back to the site-wide list.
+  const allKeywords = keywords.length ? Array.from(new Set([siteConfig.name, ...keywords])) : [...siteConfig.keywords];
   const image = { ...OG_IMAGE, url: absoluteUrl(OG_IMAGE.url) };
 
   return {
@@ -144,12 +145,6 @@ export function softwareApplicationJsonLd() {
     ],
     publisher: { "@id": ORG_ID },
     provider: { "@id": ORG_ID },
-    offers: {
-      "@type": "Offer",
-      url: `${siteConfig.url}/pricing`,
-      availability: "https://schema.org/InStock",
-      seller: { "@id": ORG_ID },
-    },
   };
 }
 

@@ -116,7 +116,7 @@ function BottomBar({ s }) {
     <div className="shrink-0 border-t border-slate-800 px-4 pb-3 pt-3" style={{ backgroundColor: "#0b1222" }}>
       <div className="flex items-center gap-2.5 px-1">
         <Thumb s={s} />
-        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-dashed border-white/20 text-slate-400">
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border-[1.5px] border-dashed border-white/45 bg-white/[0.04] text-slate-300 transition-colors hover:border-white/70 hover:text-white">
           <Icon icon="mdi:plus" className="text-[24px]" />
         </span>
         <span className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-3 text-[11.5px] font-semibold text-slate-200">

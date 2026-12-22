@@ -10,10 +10,10 @@ export const siteConfig = {
   brand: "EMPAYRO",
   copyrightYear: 2026,
   /** Home page <title>: brand first, then the main search phrases. */
-  homeTitle: "Empayro Connect – Secure Business Chat, Video Calls & Team Collaboration",
+  homeTitle: "Empayro Connect – Secure Team Chat, Video Calls & Meetings",
   tagline: "Secure business chat, calls & meetings for your team",
   description:
-    "Empayro Connect is a secure business communication app for teams: workplace chat, group messaging, HD voice and video calls, online meetings, and file sharing on web, Windows, Android, and iOS.",
+    "Secure business chat app for teams: group messaging, HD video calls, online meetings and file sharing on web, Windows, Android and iOS.",
   url: (envUrl || (process.env.NODE_ENV === "production" ? PRODUCTION_URL : "http://localhost:3000")).replace(/\/$/, ""),
   locale: "en_IN",
   language: "en-IN",

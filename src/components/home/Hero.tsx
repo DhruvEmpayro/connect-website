@@ -51,21 +51,25 @@ export function Hero() {
             Connect · Workplace communication
           </motion.div>
 
-          <TextReveal
-            text="Unite your team."
-            className="heading-display text-4xl font-bold leading-[1.05] text-navy sm:text-5xl lg:text-6xl"
-            delay={0.08}
-          />
-          <motion.div
-            className="mt-2"
-            initial={reduce ? false : { opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.45, ease: EASE }}
-          >
-            <span className="heading-display block bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-4xl font-bold text-transparent sm:text-5xl lg:text-6xl">
-              One connected workspace.
-            </span>
-          </motion.div>
+          {/* One h1 holds both lines, so the page's main heading is the full message. */}
+          <h1>
+            <TextReveal
+              as="span"
+              text="Unite your team."
+              className="heading-display text-4xl font-bold leading-[1.05] text-navy sm:text-5xl lg:text-6xl"
+              delay={0.08}
+            />
+            <motion.span
+              className="mt-2 block"
+              initial={reduce ? false : { opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.45, ease: EASE }}
+            >
+              <span className="heading-display block bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-4xl font-bold text-transparent sm:text-5xl lg:text-6xl">
+                One connected workspace.
+              </span>
+            </motion.span>
+          </h1>
 
           <motion.p
             className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"

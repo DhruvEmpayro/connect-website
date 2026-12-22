@@ -92,7 +92,7 @@ const SET = (active: Extract<ShellSpec["pane"], { kind: "settings" }>["active"])
 const PAGE = (rail: ShellSpec["rail"]): ShellSpec => ({ rail, pane: { kind: "none" }, fill: true });
 
 const SHELLS: Partial<Record<DemoKey, ShellSpec>> = {
-  thread: { rail: "chat", pane: { kind: "inbox", active: "# product-launch" }, fill: true, tabs: true },
+  thread: { rail: "chat", pane: { kind: "none" }, fill: true, tabs: true },
   todos: PAGE("todos"),
   actions: PAGE("chat"),
   poll: PAGE("chat"),

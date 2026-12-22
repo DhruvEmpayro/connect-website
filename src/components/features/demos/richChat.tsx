@@ -82,7 +82,7 @@ function RepliesLink({ count, unread }: { count: number; unread: boolean }) {
       key={`${count}-${unread}`}
       initial={{ opacity: 0.4, x: -4 }}
       animate={{ opacity: 1, x: 0 }}
-      className="mt-1 inline-flex items-center gap-1.5 rounded-r-md border-l-2 border-[#0078d4]/40 bg-[#deeefa]/50 py-0.5 pr-1.5 pl-2 text-[11px] font-semibold text-[#0078d4]"
+      className="mt-0.5 inline-flex max-w-full items-center gap-1.5 rounded-r-md border-l-2 border-[#0078d4]/40 py-0.5 pr-1.5 pl-2 text-left text-[11px] font-semibold text-[#0078d4]"
     >
       <Icon icon="mdi:message-reply-text-outline" className="text-[13px] text-[#0078d4]/80" aria-hidden />
       {unread ? (
@@ -100,8 +100,8 @@ function RepliesLink({ count, unread }: { count: number; unread: boolean }) {
   );
 }
 
-const PARENT = "Release 2.8 goes out tonight at 9 PM. QA sign-off by 6, please.";
-const MY_REPLY = "Great work, team — shipping at 9 PM 🚀";
+const PARENT = "Release 2.8 ships at 9 PM 🚀";
+const MY_REPLY = "Great work, team! 🙌";
 
 export function ThreadPanelDemo() {
   // 0 open · 1 Neha typing · 2 Neha replies · 3 I type · 4 "Also send to" ticked · 5 sent (thread + channel)
@@ -118,18 +118,12 @@ export function ThreadPanelDemo() {
         >
           <DayDivider />
           <Bubble who="vikram" time="5:12 PM">
-            Staging build is up — link pinned in the channel 📌
+            Staging is live 📌
           </Bubble>
           <Bubble
             who="sneha"
             time="5:20 PM"
-            meta={
-              <span className="flex items-center gap-1.5 text-[9.5px] font-semibold text-[#0078d4]">
-                <Icon icon="mdi:pin" className="text-[11px] text-amber-500" aria-hidden /> Pinned
-              </span>
-            }
             below={<RepliesLink count={replies} unread={step < 1} />}
-            className="ring-2 ring-[#0078d4]/25"
           >
             {PARENT}
           </Bubble>
@@ -141,12 +135,11 @@ export function ThreadPanelDemo() {
                   mine
                   time="5:48 PM"
                   ticks={<Tick status="delivered" />}
-                  above={
-                    <span className="mb-1 flex items-center gap-1 text-[10px] text-slate-500">
-                      <Icon icon="mdi:message-reply-text-outline" className="text-[12px]" aria-hidden /> Replied to a thread: <span className="max-w-[140px] truncate font-medium text-slate-700">{PARENT}</span>
-                    </span>
-                  }
                 >
+                  <span className="mb-1 flex max-w-full items-center gap-1 text-[11px] leading-snug text-white/80">
+                    <span className="shrink-0">replied to a thread:</span>
+                    <span className="min-w-0 max-w-[140px] truncate font-medium text-white">{PARENT}</span>
+                  </span>
                   {MY_REPLY}
                 </Bubble>
               </motion.div>
@@ -183,17 +176,17 @@ export function ThreadPanelDemo() {
               <span className="h-px flex-1 bg-slate-300/70" />
             </div>
             <Bubble who="vivek" time="5:31 PM">
-              Smoke tests are green on staging.
+              Smoke tests green ✅
             </Bubble>
             <Bubble who="rahul" time="5:36 PM" meta={<span className="rounded-full border border-slate-200 px-1.5 text-[10px]">✅ 3</span>}>
-              Date picker fix is merged.
+              Date picker fixed
             </Bubble>
             <AnimatePresence mode="popLayout">
               {step === 1 ? <TypingRow key="t" who="neha" label="Neha" /> : null}
               {step >= 2 ? (
                 <motion.div key="n" {...pop}>
                   <Bubble who="neha" time="5:44 PM">
-                    QA signed off 🎉 Ready to ship.
+                    QA signed off 🎉
                   </Bubble>
                 </motion.div>
               ) : null}

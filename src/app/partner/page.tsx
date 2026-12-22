@@ -7,7 +7,8 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { PARTNER_FAQS, PARTNER_HIGHLIGHTS } from "@/config/partner";
 import { FaqChat } from "@/components/ui/FaqChat";
-import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Partner Program – Refer & Resell EMPAYRO",
@@ -37,6 +38,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 export default function PartnerPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Partner Program", path: "/partner" }])} />
       {/* Hero */}
       <section className="relative overflow-hidden section-shell">
         <Aurora />

@@ -6,7 +6,7 @@
  *  - GET  /api/v1/website/plans   → price list the Owner manages (Connect = suite "Connect")
  */
 export const API_BASE = (
-  process.env.NEXT_PUBLIC_EMPAYRO_API_URL || "https://home-api.empayro.com"
+  process.env.NEXT_PUBLIC_EMPAYRO_API_URL || "https://businessapi.empayro.com"
 ).replace(/\/$/, "");
 
 export class ApiError extends Error {

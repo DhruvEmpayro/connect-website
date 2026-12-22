@@ -4,11 +4,11 @@ import { featureFaqs } from "@/config/featureFaqs";
 import { breadcrumbJsonLd, buildMetadata, faqPageJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Settings & Admin Controls for Business Chat",
+  title: "Admin Controls & Settings for Team Chat",
   description:
-    "Personal settings like status, Do Not Disturb, wallpapers, 2FA and PIN, plus admin controls for permissions, message policies, platform access, and device limits.",
+    "Status, Do Not Disturb, wallpapers, 2FA and PIN for everyone, plus admin controls for permissions, message policies, platform access and device limits.",
   path: "/features/settings",
-  keywords: ["chat admin controls", "device limits", "message retention policy"],
+  keywords: ["chat admin controls", "device limits", "message edit and delete policy"],
 });
 
 export default function SettingsFeaturePage() {

@@ -30,7 +30,7 @@ export function BrandLogo({
         width={220}
         height={56}
         className="h-8 w-auto max-w-[10rem] object-contain object-left sm:h-10 sm:max-w-[12rem] md:h-12 md:max-w-none lg:h-14"
-        priority
+        preload
       />
     </Link>
   );

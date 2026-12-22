@@ -26,7 +26,7 @@ export function PlatformsSection() {
             </p>
             <ul className="mt-6 space-y-2 text-sm text-navy">
               <li>• Push, desktop, and badge notifications with Do Not Disturb sync</li>
-              <li>• Desktop deep links and &ldquo;Share to Connect&rdquo; from any Mac app</li>
+              <li>• Desktop deep links that open chats and calls straight in the app</li>
               <li>• Switch between multiple companies in one click</li>
             </ul>
           </Reveal>
@@ -78,7 +78,8 @@ export async function PricingTeaser() {
   if (!pricing.ok) return null;
   const { showPricing, enterprise } = pricing;
   const plans = enterprise ? [...pricing.plans, enterprise] : pricing.plans;
-  const from = Math.min(...pricing.plans.map((p) => p.yearly || p.monthly));
+  const prices = pricing.plans.map((p) => p.yearly || p.monthly).filter((n) => Number.isFinite(n) && n > 0);
+  const from = prices.length ? Math.min(...prices) : 0;
 
   return (
     <section className="section-shell !pt-0">
@@ -90,7 +91,7 @@ export async function PricingTeaser() {
               <div>
                 <p className="text-sm font-semibold tracking-[0.14em] text-white/80 uppercase">Simple pricing</p>
                 <h2 className="heading-display mt-2 text-3xl font-extrabold sm:text-5xl">
-                  {showPricing ? <>Plans from {rupees(from)} /User /Month</> : <>Plans for every team size</>}
+                  {showPricing && from > 0 ? <>Plans from {rupees(from)} /User /Month</> : <>Plans for every team size</>}
                 </h2>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {plans.map((p) => (

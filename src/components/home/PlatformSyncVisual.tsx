@@ -18,7 +18,6 @@ import {
   Files,
   Globe,
   Headphones,
-  Laptop,
   Lock,
   MessagesSquare,
   Monitor,
@@ -37,7 +36,6 @@ import { avatarInitial } from "@/lib/avatar";
 const PLATFORMS = [
   { icon: Globe, name: "Web", note: "Any modern browser" },
   { icon: Monitor, name: "Windows", note: "Microsoft Store app" },
-  { icon: Laptop, name: "macOS", note: "Universal Apple-silicon build" },
   { icon: Smartphone, name: "Android", note: "Google Play" },
   { icon: Tablet, name: "iOS", note: "App Store" },
 ];
@@ -476,7 +474,7 @@ export function PlatformSyncVisual() {
       </div>
 
       {/* ── Platform strip ── */}
-      <ul className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+      <ul className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {PLATFORMS.map(({ icon: Icon, name, note }, i) => (
           <motion.li
             key={name}
@@ -486,7 +484,6 @@ export function PlatformSyncVisual() {
             transition={{ duration: 0.5, ease: EASE, delay: 0.1 + i * 0.06 }}
             className={cn(
               "group flex items-center gap-2.5 rounded-2xl border border-border bg-white p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-[var(--shadow-lift)] sm:flex-col sm:text-center",
-              i === PLATFORMS.length - 1 && "col-span-2 sm:col-span-1",
             )}
           >
             <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600 transition-colors group-hover:bg-orange-500 group-hover:text-white">

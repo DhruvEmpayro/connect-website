@@ -148,6 +148,12 @@ export function FaqChat({
                   </motion.div>
                 ) : null}
               </AnimatePresence>
+              {/* Closed answers stay in the HTML (hidden) so search engines and the FAQ schema see them. */}
+              {on ? null : (
+                <div hidden>
+                  <p>{it.answer}</p>
+                </div>
+              )}
             </motion.li>
           );
         })}

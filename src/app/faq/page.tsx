@@ -3,18 +3,19 @@ import { Reveal } from "@/components/motion/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { faqItems } from "@/config/faq";
-import { buildMetadata, faqPageJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMetadata, faqPageJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "FAQ",
+  title: "FAQs – Team Chat, Video Calls & Meetings",
   description:
-    "Find answers about Empayro Connect messaging, voice and video, meetings, file sharing, security, pricing, and support.",
+    "Answers about Empayro Connect: team messaging, voice and video calls, online meetings, file sharing, security, pricing, supported platforms and support.",
   path: "/faq",
 });
 
 export default function FaqPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "FAQs", path: "/faq" }])} />
       <JsonLd
         data={faqPageJsonLd(
           faqItems.map((item) => ({

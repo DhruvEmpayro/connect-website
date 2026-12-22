@@ -6,7 +6,7 @@ import { breadcrumbJsonLd, buildMetadata, faqPageJsonLd } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Secure File Sharing for Teams",
   description:
-    "Share documents, images, audio, and video securely: drag-and-drop uploads, in-app previews, image editing, ZIP downloads, and smart search filters in Empayro Connect.",
+    "Share documents, images, audio and video securely: drag-and-drop uploads, in-app previews, image editing, ZIP downloads and smart search in Empayro Connect.",
   path: "/features/file-sharing",
   keywords: ["secure file sharing", "file sharing for teams", "share documents in chat"],
 });

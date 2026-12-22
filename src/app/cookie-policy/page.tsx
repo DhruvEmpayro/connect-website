@@ -1,5 +1,6 @@
 import { LegalPage } from "@/components/legal/LegalPage";
-import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Cookie Policy",
@@ -10,7 +11,9 @@ export const metadata = buildMetadata({
 
 export default function CookiePolicyPage() {
   return (
-    <LegalPage
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Cookie Policy", path: "/cookie-policy" }])} />
+      <LegalPage
       title="Cookie Policy"
       intro="This Cookie Policy explains how Empayro Connect uses cookies and browser storage across our website and Connect web/desktop applications."
       sections={[
@@ -52,5 +55,6 @@ export default function CookiePolicyPage() {
         },
       ]}
     />
+    </>
   );
 }

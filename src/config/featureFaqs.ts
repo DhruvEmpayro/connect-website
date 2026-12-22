@@ -25,7 +25,7 @@ export const featureFaqs: Record<FeatureDetailSlug, FiveFaqs> = {
     {
       question: "Does Connect support polls and snippets?",
       answer:
-        "Yes. Groups can run polls and see who voted, and teammates can reuse saved text snippets in the composer.",
+        "Yes. Groups can run polls and see who voted, and anyone can share a code or text snippet as a message, with a title and automatic language detection.",
     },
     {
       question: "Are my messages encrypted?",
@@ -96,7 +96,7 @@ export const featureFaqs: Record<FeatureDetailSlug, FiveFaqs> = {
     {
       question: "How do I schedule a meeting?",
       answer:
-        "Use the four-step wizard — Details, When, People, Review — to add an agenda, pick the date, time, and duration, and invite teammates and guests.",
+        "Use the three-step wizard — Details, Participants, Review. Add a title, agenda, date, time and duration, then invite teammates and outside guests.",
     },
     {
       question: "Can I see who is attending?",
@@ -123,7 +123,7 @@ export const featureFaqs: Record<FeatureDetailSlug, FiveFaqs> = {
     {
       question: "Can I send several files at once?",
       answer:
-        "Yes. Drag and drop many files at once; they upload in the background with live progress while you keep chatting.",
+        "Yes. Drag and drop up to 5 files (1 GB in total) at once; they upload in the background with live progress while you keep chatting.",
     },
     {
       question: "How do I find an old file?",

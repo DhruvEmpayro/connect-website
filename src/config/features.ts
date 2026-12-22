@@ -290,14 +290,14 @@ export const features: Feature[] = [
     title: "Reactions, Voice Notes & Rich Messages",
     shortTitle: "Rich Messages",
     summary:
-      "Communicate with reactions, voice notes, polls, snippets, formatting, and link previews.",
+      "Communicate with reactions, voice notes, polls, code snippets, formatting, and link previews.",
     description:
-      "Make everyday messaging expressive and clear. React quickly, send voice notes, run group polls, reuse snippets, quote or forward messages, format text, mention teammates, and preview shared links.",
+      "Make everyday messaging expressive and clear. React quickly, send voice notes, run group polls, share code or text snippets, quote or forward messages, format text, mention teammates, and preview shared links.",
     points: [
       "Emoji reactions",
       "Voice notes",
       "Group polls",
-      "Saved snippets",
+      "Code & text snippets",
       "Quote and forward",
       "Rich text formatting",
       "Link previews",
@@ -309,7 +309,7 @@ export const features: Feature[] = [
       "Acknowledge updates without adding noise",
       "Speak when typing is slower",
       "Collect quick decisions with polls",
-      "Reuse common replies with snippets",
+      "Share code and long text as tidy snippets",
     ],
     useCases: [
       {
@@ -329,7 +329,7 @@ export const features: Feature[] = [
       {
         question: "Does Connect support polls and snippets?",
         answer:
-          "Yes. Groups can run polls, and teammates can reuse saved text snippets in the composer.",
+          "Yes. Groups can run polls, and anyone can share a code or text snippet as a message, with a title and automatic language detection.",
       },
     ],
     related: ["messaging", "threads", "broadcast"],
@@ -389,12 +389,12 @@ export const features: Feature[] = [
     title: "Group Connect Calls",
     shortTitle: "Group Calls",
     summary:
-      "Host multi-user calls with simultaneous screen sharing, live reactions, and participant controls.",
+      "Host multi-user calls with screen sharing and annotation, live reactions, and participant controls.",
     description:
       "Bring multiple teammates into a live Connect session. Collaborate with shared screens, reactions, and controls designed for productive team conversations.",
     points: [
       "Multi-user calls",
-      "Simultaneous screen sharing",
+      "Screen sharing with annotation",
       "Live reactions",
       "Participant controls",
       "In-call thread chat",
@@ -884,7 +884,7 @@ export const featureDetailPages: Record<
     title: "Group Calls",
     headline: "Multi-user Connect sessions built for teamwork",
     description:
-      "Bring the whole team into a live session with simultaneous screen sharing, reactions, and participant controls.",
+      "Bring the whole team into a live session with screen sharing, reactions, and participant controls.",
     featureIds: ["group-calls"],
     mockupVariant: "group-calls",
   },

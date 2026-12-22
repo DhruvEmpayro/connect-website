@@ -14,6 +14,15 @@ export const moreFeatures: { group: string; items: { title: string; text: string
       { title: "Jump to date", text: "Leap to any day in a long conversation instantly." },
       { title: "Read / unread filters", text: "Filter the inbox and reorder its sections your way." },
       { title: "Mute, hide & clear chats", text: "Tame noisy chats without leaving them." },
+      { title: "Browse & join groups", text: "Find groups you are not in yet and join with one click." },
+    ],
+  },
+  {
+    group: "Calls & meetings",
+    items: [
+      { title: "Minimized call bar", text: "Shrink a call to a small bar and keep chatting while it runs." },
+      { title: "Meeting chat transcripts", text: "A meeting's chat stays readable afterwards and downloads as a PDF." },
+      { title: "Download manager", text: "Track file and ZIP downloads from a chip in the header." },
     ],
   },
   {
@@ -25,13 +34,14 @@ export const moreFeatures: { group: string; items: { title: string; text: string
       { title: "Device limits", text: "Cap the number of signed-in devices per platform." },
       { title: "Guest users", text: "Outside users are clearly tagged everywhere they appear." },
       { title: "White-label branding", text: "Your company logo and branding across the workspace." },
+      { title: "In-app support center", text: "Raise, view and track support tickets without leaving Connect." },
     ],
   },
   {
     group: "Security & sign-in",
     items: [
       { title: "AES-256 encrypted messages", text: "Message content is encrypted at rest with AES-256-GCM." },
-      { title: "Two-factor authentication", text: "Protect every account with a second sign-in factor." },
+      { title: "Two-factor authentication", text: "Authenticator-app codes, recovery codes, and trusted devices." },
       { title: "Desktop sign-in PIN", text: "A 6-digit PIN locks the desktop app." },
       { title: "Signed-in devices", text: "See and sign out of active sessions." },
       { title: "Mobile chat lock", text: "Lock chats with PIN or fingerprint on iOS & Android." },
@@ -41,12 +51,11 @@ export const moreFeatures: { group: string; items: { title: string; text: string
   {
     group: "Apps & everyday comfort",
     items: [
-      { title: "Windows & macOS", text: "Native desktop app, including a universal macOS build." },
+      { title: "Windows desktop app", text: "A native app from the Microsoft Store, with its own sign-in PIN." },
       { title: "iOS & Android", text: "Full Connect on the go with push notifications." },
-      { title: "macOS Share to Connect", text: "Share files from any Mac app straight into a chat." },
       { title: "Multi-company switching", text: "Belong to several organizations and switch in a click." },
       { title: "Dark mode & wallpapers", text: "Light/dark themes, chat wallpapers, and bubble colours." },
-      { title: "Do Not Disturb", text: "Quiet hours that sync across all your devices." },
+      { title: "Do Not Disturb", text: "One switch pauses Connect notifications on all your devices." },
     ],
   },
 ];

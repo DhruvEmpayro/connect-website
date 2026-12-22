@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Security – Encrypted, Tenant-Isolated Business Chat",
+  title: "Security – Encrypted Business Chat & Calls",
   description:
     "How Empayro Connect protects your conversations: AES-256-GCM encryption, encrypted calls, tenant-isolated databases, 2FA, device limits, and admin controls.",
   path: "/security",
