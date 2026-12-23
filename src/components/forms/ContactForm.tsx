@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useId, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -10,7 +10,6 @@ import {
   Building2,
   CalendarDays,
   Check,
-  ChevronDown,
   Clock3,
   Factory,
   Handshake,
@@ -18,7 +17,6 @@ import {
   Loader2,
   Mail,
   MessageSquareText,
-  Phone,
   ShieldCheck,
   User,
   Users,
@@ -37,145 +35,16 @@ import {
   validateContact,
   type ContactErrors,
   type ContactFields,
-  type Option,
 } from "@/config/contact";
 import { DatePicker } from "@/components/forms/DatePicker";
+import { Field, fieldBase } from "@/components/forms/Field";
+import { PhoneInput } from "@/components/forms/PhoneInput";
+import { Select } from "@/components/forms/Select";
 import { ApiError, submitContact } from "@/lib/api";
+import { fullPhone, type CountryCode } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 
 type Key = keyof ContactFields;
-
-export const fieldBase =
-  "h-12 w-full rounded-xl border bg-white pl-10 pr-3.5 text-sm text-text outline-none transition-all duration-200 placeholder:text-zinc-400 hover:border-orange-300 focus:border-orange-500 focus:shadow-[0_0_0_4px_rgba(31,29,26,0.15)] focus-visible:outline-none aria-expanded:border-orange-500 aria-expanded:shadow-[0_0_0_4px_rgba(31,29,26,0.15)]";
-
-export function Field({
-  label,
-  icon,
-  error,
-  required = true,
-  counter,
-  htmlFor,
-  children,
-}: {
-  label: string;
-  icon: ReactNode;
-  error?: string;
-  required?: boolean;
-  counter?: string;
-  htmlFor?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="flex flex-col gap-1.5">
-      <div className="flex items-center justify-between">
-        <label htmlFor={htmlFor} className="text-[13px] font-semibold text-navy">
-          {label}
-          {required ? <span className="ml-0.5 text-orange-500">*</span> : (
-            <span className="ml-1.5 text-[11px] font-normal text-muted">(optional)</span>
-          )}
-        </label>
-        {counter ? <span className="text-[11px] text-muted">{counter}</span> : null}
-      </div>
-      <div className="relative">
-        <span className="pointer-events-none absolute top-[15px] left-3.5 z-10 text-zinc-400">{icon}</span>
-        {children}
-      </div>
-      <AnimatePresence initial={false}>
-        {error ? (
-          <motion.p
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            role="alert"
-            className="flex items-center gap-1 text-xs font-medium text-red-600"
-          >
-            <AlertCircle className="h-3.5 w-3.5 shrink-0" /> {error}
-          </motion.p>
-        ) : null}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-function Select({
-  id,
-  value,
-  options,
-  placeholder,
-  invalid,
-  onChange,
-}: {
-  id: string;
-  value: string;
-  options: Option[];
-  placeholder: string;
-  invalid?: boolean;
-  onChange: (v: string) => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const listId = useId();
-  const selected = options.find((o) => o.value === value);
-
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: MouseEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("mousedown", close);
-    return () => document.removeEventListener("mousedown", close);
-  }, [open]);
-
-  return (
-    <div ref={ref} className="relative" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
-      <button
-        id={id}
-        type="button"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-controls={listId}
-        onClick={() => setOpen((o) => !o)}
-        className={cn(fieldBase, "flex cursor-pointer items-center justify-between text-left", invalid ? "border-red-400" : "border-border")}
-      >
-        <span className={cn("truncate", !selected && "text-zinc-400")}>{selected?.label ?? placeholder}</span>
-        <ChevronDown className={cn("h-4 w-4 shrink-0 text-zinc-400 transition-transform", open && "rotate-180 text-orange-500")} />
-      </button>
-      <AnimatePresence>
-        {open ? (
-          <motion.ul
-            id={listId}
-            role="listbox"
-            initial={{ opacity: 0, y: -6, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.98 }}
-            transition={{ duration: 0.16 }}
-            data-lenis-prevent
-            className="absolute z-30 mt-1.5 max-h-64 w-full overflow-y-auto rounded-xl border border-border bg-white p-1.5 shadow-[0_20px_50px_-15px_rgba(9,9,11,0.25)]"
-          >
-            {options.map((o) => (
-              <li key={o.value} role="option" aria-selected={o.value === value}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onChange(o.value);
-                    setOpen(false);
-                  }}
-                  className={cn(
-                    "flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors",
-                    o.value === value ? "bg-orange-50 font-semibold text-orange-700" : "text-zinc-700 hover:bg-zinc-50",
-                  )}
-                >
-                  {o.label}
-                  {o.value === value ? <Check className="h-4 w-4" /> : null}
-                </button>
-              </li>
-            ))}
-          </motion.ul>
-        ) : null}
-      </AnimatePresence>
-    </div>
-  );
-}
 
 export function SuccessState({
   message,
@@ -250,6 +119,12 @@ export function ContactForm() {
     });
   };
 
+  const setPhone = (phone: string, phoneCountry: CountryCode) => {
+    const next = { ...fields, phone, phoneCountry };
+    setFields(next);
+    if (touched.phone) setErrors((e) => ({ ...e, phone: validateContact(next).phone }));
+  };
+
   const blur = (key: Key) => {
     setTouched((t) => ({ ...t, [key]: true }));
     setErrors((e) => ({ ...e, [key]: validateContact(fields)[key] }));
@@ -278,11 +153,12 @@ export function ContactForm() {
     setLoading(true);
     setSubmitError("");
     try {
+      const { phoneCountry, ...details } = fields;
       const result = await submitContact({
-        ...fields,
+        ...details,
         fullName: fields.fullName.trim(),
         workEmail: fields.workEmail.trim(),
-        phone: fields.phone.trim(),
+        phone: fullPhone(fields.phone, phoneCountry),
         companyName: fields.companyName.trim(),
         message: fields.message.trim(),
         employeeSize: fields.companySize,
@@ -336,10 +212,9 @@ export function ContactForm() {
             value={fields.workEmail} onChange={(e) => set("workEmail", e.target.value)} onBlur={() => blur("workEmail")}
             aria-invalid={Boolean(err("workEmail"))} className={inputClass("workEmail")} />
         </Field>
-        <Field label="Phone Number" icon={<Phone className="h-4 w-4" />} error={err("phone")} htmlFor={id("phone")}>
-          <input id={id("phone")} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210"
-            value={fields.phone} onChange={(e) => set("phone", e.target.value)} onBlur={() => blur("phone")}
-            aria-invalid={Boolean(err("phone"))} className={inputClass("phone")} />
+        <Field label="Phone Number" error={err("phone")} htmlFor={id("phone")}>
+          <PhoneInput id={id("phone")} value={fields.phone} country={fields.phoneCountry} invalid={Boolean(err("phone"))}
+            onChange={setPhone} onBlur={() => blur("phone")} />
         </Field>
         <Field label="Company Size" icon={<Users className="h-4 w-4" />} error={err("companySize")} htmlFor={id("companySize")}>
           <Select id={id("companySize")} value={fields.companySize} options={COMPANY_SIZES} placeholder="Select company size"

@@ -36,7 +36,7 @@ function Heading() {
         Real problems, solved in real time
       </Eyebrow>
       <h2 className="heading-display mt-4 text-3xl font-bold sm:text-5xl lg:[@media(max-height:800px)]:text-4xl">
-        The everyday mess — <span className="text-shimmer">and how Connect fixes it.</span>
+        The everyday mess — and how Connect fixes it.
       </h2>
     </div>
   );

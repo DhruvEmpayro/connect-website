@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, useInView, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
-import { Check } from "lucide-react";
+import { Check, Star } from "lucide-react";
 import { SpotlightScene } from "@/components/connect-ui/ConnectScenes";
 import { DESK_W } from "@/components/connect-ui/ConnectStoryScenes";
 import { ScreenWidth } from "@/components/connect-ui/ConnectWindowPicture";
@@ -83,7 +83,7 @@ function SpiralSpotlight() {
 
         {/* Opening heading: its two lines part and the spiral rushes through */}
         <motion.div className="pointer-events-none absolute inset-x-0 top-[17svh] z-20 px-4 text-center" style={{ opacity: introOpacity }}>
-          <Eyebrow className="flex justify-center">Feature spotlight</Eyebrow>
+          <Eyebrow icon={Star} className="flex justify-center">Feature spotlight</Eyebrow>
           <h2 className="heading-display mt-3 text-[1.75rem] leading-[1.05] font-bold text-navy sm:text-6xl lg:text-7xl">
             <motion.span className="block" style={{ x: introLeft, scale: introScale }}>
               Built for how your team

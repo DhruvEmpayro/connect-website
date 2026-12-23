@@ -1,3 +1,4 @@
+import { LayoutGrid } from "lucide-react";
 import { Aurora } from "@/components/motion/Aurora";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
@@ -12,9 +13,9 @@ export function FeaturesHero() {
       <Aurora />
       <Container className="relative max-w-5xl text-center">
         <Reveal>
-          <Eyebrow>All features</Eyebrow>
+          <Eyebrow icon={LayoutGrid}>All features</Eyebrow>
           <h1 className="heading-display mt-5 text-4xl leading-[1.12] font-extrabold text-navy sm:text-6xl lg:text-7xl">
-            Everything your team needs. <span className="text-shimmer sm:block">Nothing it doesn&apos;t.</span>
+            Everything your team needs. <span className="sm:block">Nothing it doesn&apos;t.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-balance text-muted">
             Chat, calls, meetings, files, and follow-ups in one secure workspace on web, desktop, and mobile.

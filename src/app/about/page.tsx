@@ -13,6 +13,7 @@ import {
   Wallet,
   Package,
   type LucideIcon,
+  Route,
 } from "lucide-react";
 import Image from "next/image";
 import { connectMarkUrl, hiringMarkUrl } from "@/config/brandLogos";
@@ -132,7 +133,7 @@ export default function AboutPage() {
       <section className="section-shell">
         <Container className="max-w-4xl">
           <Reveal className="text-center">
-            <Eyebrow>Our journey</Eyebrow>
+            <Eyebrow icon={Route}>Our journey</Eyebrow>
             <h2 className="heading-display mt-3 text-3xl font-bold text-navy sm:text-4xl">From a problem to a platform.</h2>
           </Reveal>
           <div className="relative mt-12">
@@ -163,7 +164,7 @@ export default function AboutPage() {
         <div aria-hidden className="stage-grid pointer-events-none absolute inset-0" />
         <Container className="relative">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <Eyebrow dark>What we believe</Eyebrow>
+            <Eyebrow icon={HeartHandshake} dark>What we believe</Eyebrow>
             <h2 className="heading-display mt-3 text-3xl font-bold sm:text-5xl">Values we ship with.</h2>
           </Reveal>
           <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

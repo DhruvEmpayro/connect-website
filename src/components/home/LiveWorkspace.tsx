@@ -1,5 +1,6 @@
 "use client";
 
+import { MonitorPlay } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { TourStage } from "@/components/home/TourStage";
 import { Container } from "@/components/ui/Container";
@@ -112,9 +113,9 @@ export function LiveWorkspace() {
 function Heading() {
   return (
     <div className="mx-auto max-w-4xl text-center">
-      <Eyebrow className="flex justify-center">Live product tour</Eyebrow>
+      <Eyebrow icon={MonitorPlay} className="flex justify-center">Live product tour</Eyebrow>
       <h2 className="heading-display mt-2 text-3xl font-bold text-navy sm:text-5xl">
-        One app. <span className="text-shimmer">Every way your team works.</span>
+        One app. Every way your team works.
       </h2>
       <p className="mt-3 hidden text-lg text-muted sm:block [@media(max-height:740px)]:hidden">
         The real Empayro Connect interface — the same screens your team uses every day.

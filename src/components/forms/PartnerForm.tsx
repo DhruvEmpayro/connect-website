@@ -4,7 +4,8 @@ import { useId, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, ArrowRight, Building2, Loader2, Mail, MessageSquareText, Phone, ShieldCheck, User } from "lucide-react";
-import { Field, SuccessState, fieldBase } from "@/components/forms/ContactForm";
+import { SuccessState } from "@/components/forms/ContactForm";
+import { Field, fieldBase } from "@/components/forms/Field";
 import {
   EMPTY_PARTNER,
   PARTNER_MESSAGE_LIMIT,

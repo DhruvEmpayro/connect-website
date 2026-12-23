@@ -49,7 +49,7 @@ function Stage({ progress, step, className }: { progress: MotionValue<number>; s
     <div className={cn("relative h-svh overflow-hidden [--h:calc(100svh-29rem)] lg:[--h:calc(100svh-27.5rem)] lg:[@media(max-height:740px)]:[--h:calc(100svh-24.5rem)]", className)}>
       <RolloutSky progress={progress} />
       <div className="absolute inset-x-0 top-[7rem] z-20 px-4 text-center">
-        <Eyebrow dark={night} className="flex justify-center transition-colors duration-500">Rollout</Eyebrow>
+        <Eyebrow icon={Rocket} dark={night} className="flex justify-center transition-colors duration-500">Rollout</Eyebrow>
         <h2 className={cn("heading-display mt-2 text-3xl leading-[1.08] font-bold text-balance transition-colors duration-500 sm:text-5xl", night ? "text-[#fff]" : "text-navy")}>
           Live in a day, not a quarter.
         </h2>

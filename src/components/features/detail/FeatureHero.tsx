@@ -32,7 +32,7 @@ function Intro({ page }: { page: TourPage }) {
       <h1>
         <Eyebrow icon={page.icon}>{title}</Eyebrow>
         <span className="heading-display mt-5 block text-4xl leading-[1.08] font-extrabold text-balance text-navy sm:text-6xl xl:text-7xl lg:[@media(max-height:800px)]:text-5xl">
-          {story.headline[0]} <span className="text-shimmer">{story.headline[1]}</span>
+          {story.headline[0]} {story.headline[1]}
         </span>
       </h1>
       <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-balance text-muted sm:text-lg">{story.lead}</p>

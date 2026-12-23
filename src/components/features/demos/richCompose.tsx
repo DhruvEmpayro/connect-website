@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Icon } from "@iconify/react";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Av, Bubble, ChatColumn, ChatHeader, Composer, COMPOSER_TOOLS, DayDivider, GroupAv, Tick, type Who } from "./chatKit";
 import { useLoop } from "./primitives";
@@ -77,8 +77,118 @@ function AiMenu({ hi }: { hi: number | null }) {
   );
 }
 
-function Spinner() {
-  return <span className="inline-block h-[17px] w-[17px] animate-spin rounded-full border-2 border-[#0078d4] border-t-transparent" />;
+const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+=<>/?01✦▓▒░";
+
+/** The rewrite decodes in: a wave of scrambled glyphs sweeps left to right and resolves into the new message. */
+function DecodeText({ text, duration = 1000 }: { text: string; duration?: number }) {
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    const t0 = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const v = Math.min(1, (now - t0) / duration);
+      setP(v);
+      if (v < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [text, duration]);
+
+  if (p >= 1) return <Mentions text={text} />;
+  const done = Math.floor(p * text.length);
+  const frame = Math.floor(p * 70);
+  const WAVE = 12;
+  const scrambled = Array.from(text.slice(done, done + WAVE), (c, i) =>
+    c === " " ? " " : GLYPHS[(i * 7 + frame * 13 + done) % GLYPHS.length],
+  ).join("");
+  return (
+    <span>
+      {text.slice(0, done)}
+      <span className="font-semibold text-violet-500 [text-shadow:0_0_8px_rgba(139,92,246,0.7)]">{scrambled}</span>
+      <span className="text-transparent">{text.slice(done + WAVE)}</span>
+    </span>
+  );
+}
+
+/** While AI works the draft glitches (RGB split, jitter), then gets sucked into the orb at the centre. */
+function SuckText({ text }: { text: string }) {
+  return (
+    <motion.span
+      className="block origin-center"
+      animate={{
+        scaleX: [1, 1.04, 0],
+        scaleY: [1, 1, 0.15],
+        opacity: [1, 1, 0],
+        filter: ["blur(0px)", "blur(0px)", "blur(6px)"],
+        textShadow: [
+          "0 0 0 rgba(0,0,0,0)",
+          "2px 0 rgba(217,70,239,0.9), -2px 0 rgba(14,165,233,0.9)",
+          "5px 0 rgba(217,70,239,0.9), -5px 0 rgba(14,165,233,0.9)",
+        ],
+        x: [0, -2, 2, -1, 1, 0],
+      }}
+      transition={{ duration: 1.1, times: [0, 0.35, 1], ease: "easeIn", x: { duration: 0.3, repeat: 3 } }}
+    >
+      <Mentions text={text} />
+    </motion.span>
+  );
+}
+
+/** AI core: a spinning conic orb with rings collapsing into it, pulling the draft in. */
+function AiOrb() {
+  return (
+    <motion.span
+      aria-hidden
+      className="pointer-events-none absolute inset-x-3 top-[38px] bottom-2.5 z-40 flex items-center justify-center"
+      exit={{ opacity: 0, transition: { duration: 0.3 } }}
+    >
+      <motion.span
+        className="relative flex h-14 w-14 items-center justify-center"
+        initial={{ scale: 0, rotate: -90 }}
+        animate={{ scale: [0, 1.25, 1], rotate: 0 }}
+        exit={{ scale: 3.2, opacity: 0 }}
+        transition={{ duration: 0.5, ease: EASE }}
+      >
+        {[0, 1, 2].map((r) => (
+          <motion.span
+            key={r}
+            className="absolute inset-0 rounded-full border-2 border-violet-400"
+            initial={{ scale: 3, opacity: 0 }}
+            animate={{ scale: [3, 1], opacity: [0, 0.9, 0] }}
+            transition={{ duration: 0.8, repeat: Infinity, delay: r * 0.27, ease: "easeIn" }}
+          />
+        ))}
+        <motion.span
+          className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#8b5cf6,#0ea5e9,#d946ef,#f59e0b,#8b5cf6)] shadow-[0_0_40px_14px_rgba(139,92,246,0.55)]"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+        />
+        <motion.span
+          className="absolute inset-[5px] rounded-full bg-white"
+          animate={{ scale: [1, 0.82, 1] }}
+          transition={{ duration: 0.4, repeat: Infinity }}
+        />
+        <Icon icon="mdi:creation" className="relative text-[22px] text-violet-600" />
+      </motion.span>
+    </motion.span>
+  );
+}
+
+/** The orb bursts: two shockwave rings blast out across the composer. */
+function Shockwave() {
+  return (
+    <span aria-hidden className="pointer-events-none absolute inset-x-3 top-[38px] bottom-2.5 z-40 flex items-center justify-center">
+      {[0, 1].map((r) => (
+        <motion.span
+          key={r}
+          className={cn("absolute h-14 w-14 rounded-full border-[3px]", r ? "border-sky-400" : "border-fuchsia-400")}
+          initial={{ scale: 0.6, opacity: 1 }}
+          animate={{ scale: 10, opacity: 0 }}
+          transition={{ duration: 0.9, delay: r * 0.12, ease: [0.16, 1, 0.3, 1] }}
+        />
+      ))}
+    </span>
+  );
 }
 
 export function AiImproveDemo() {
@@ -98,7 +208,17 @@ export function AiImproveDemo() {
         animate={s === 0 ? { scale: [1, 1.15, 1] } : { scale: 1 }}
         transition={{ duration: 1.2, repeat: s === 0 ? Infinity : 0 }}
       >
-        {working ? <Spinner /> : <Icon icon={icon} aria-hidden />}
+        {working ? (
+          <motion.span
+            className="flex text-fuchsia-500"
+            animate={{ rotate: 360, scale: [1, 1.35, 1] }}
+            transition={{ rotate: { duration: 0.8, repeat: Infinity, ease: "linear" }, scale: { duration: 0.5, repeat: Infinity } }}
+          >
+            <Icon icon={icon} aria-hidden />
+          </motion.span>
+        ) : (
+          <Icon icon={icon} aria-hidden />
+        )}
       </motion.span>
     ) : (
       <Icon key={icon} icon={icon} aria-hidden />
@@ -122,6 +242,8 @@ export function AiImproveDemo() {
               above={
                 <>
                   <AnimatePresence>{s === 1 || s === 2 ? <AiMenu key="menu" hi={s === 2 ? round.mode : null} /> : null}</AnimatePresence>
+                  <AnimatePresence>{working ? <AiOrb key="orb" /> : null}</AnimatePresence>
+                  {s === 4 ? <Shockwave key={`sw${step}`} /> : null}
                   <div className="mb-1.5 flex h-[22px] items-center gap-2 px-0.5 text-[10.5px]">
                     <AnimatePresence mode="wait">
                       {working ? (
@@ -153,18 +275,12 @@ export function AiImproveDemo() {
                     Message Priya Shah
                   </motion.span>
                 ) : s === 4 ? (
-                  <motion.span
-                    key={`r${step}`}
-                    initial={{ opacity: 0, filter: "blur(6px)" }}
-                    animate={{ opacity: 1, filter: "blur(0px)" }}
-                    transition={{ duration: 0.6 }}
-                    className="relative block rounded bg-gradient-to-r from-violet-50 via-sky-50 to-indigo-50"
-                  >
-                    <Mentions text={round.result} />
+                  <motion.span key={`r${step}`} className="block rounded bg-gradient-to-r from-violet-50 via-sky-50 to-indigo-50">
+                    <DecodeText text={round.result} />
                   </motion.span>
                 ) : (
-                  <motion.span key={`d${step < 6 ? 0 : 1}`} className={cn("block transition-opacity", working && "animate-pulse opacity-50")}>
-                    {s === 0 ? <Typed text={round.draft} speed={28} /> : <Mentions text={round.draft} />}
+                  <motion.span key={`d${step < 6 ? 0 : 1}`} className="block">
+                    {s === 0 ? <Typed text={round.draft} speed={28} /> : working ? <SuckText text={round.draft} /> : <Mentions text={round.draft} />}
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -209,6 +325,30 @@ export function AiImproveDemo() {
             ) : null}
           </AnimatePresence>
         </ChatColumn>
+        {/* While AI works the chat dims to a violet glow; when the orb bursts the whole screen flashes. */}
+        <AnimatePresence>
+          {working ? (
+            <motion.div
+              key="dim"
+              aria-hidden
+              className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_50%_95%,rgba(139,92,246,0.28),rgba(15,23,42,0.4)_70%)]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, transition: { duration: 0.2 } }}
+              transition={{ duration: 0.4 }}
+            />
+          ) : null}
+        </AnimatePresence>
+        {s === 4 ? (
+          <motion.div
+            key={`flash${step}`}
+            aria-hidden
+            className="pointer-events-none absolute inset-0 z-50 bg-white"
+            initial={{ opacity: 0.85 }}
+            animate={{ opacity: 0 }}
+            transition={{ duration: 0.55, ease: "easeOut" }}
+          />
+        ) : null}
       </div>
     </FillPage>
   );

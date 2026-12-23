@@ -1,4 +1,4 @@
-import { ArrowRight, BadgeIndianRupee, CheckCircle2, Clock3, Handshake, Headphones, Megaphone } from "lucide-react";
+import { ArrowRight, BadgeIndianRupee, CheckCircle2, Clock3, Handshake, Headphones, Megaphone, UserCheck, ClipboardPen } from "lucide-react";
 import { CTASection } from "@/components/home/CTASection";
 import { PartnerForm } from "@/components/forms/PartnerForm";
 import { PartnerSuiteVisual } from "@/components/partner/PartnerSuiteVisual";
@@ -41,7 +41,7 @@ export default function PartnerPage() {
             <Reveal>
               <Eyebrow icon={Handshake}>Partner Program</Eyebrow>
               <h1 className="heading-display mt-5 text-4xl font-bold text-navy sm:text-5xl lg:text-6xl">
-                Join as an <span className="text-shimmer">EMPAYRO Partner</span>
+                Join as an EMPAYRO Partner
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
                 Welcome to the EMPAYRO Partner Program—unlock new opportunities, grow your business, and create
@@ -73,9 +73,9 @@ export default function PartnerPage() {
       <section className="section-shell border-t border-line">
         <Container>
           <Reveal className="mx-auto max-w-3xl text-center">
-            <Eyebrow>Who it&apos;s for</Eyebrow>
+            <Eyebrow icon={UserCheck}>Who it&apos;s for</Eyebrow>
             <h2 className="heading-display mt-4 text-3xl font-bold text-navy sm:text-4xl">
-              Who can become <span className="text-shimmer">our partners?</span>
+              Who can become our partners?
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-muted">
               Explore the diverse businesses and industries that can partner, grow, and succeed with EMPAYRO.
@@ -93,9 +93,9 @@ export default function PartnerPage() {
           <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
             <div>
               <Reveal>
-                <Eyebrow>Apply now</Eyebrow>
+                <Eyebrow icon={ClipboardPen}>Apply now</Eyebrow>
                 <h2 className="heading-display mt-4 text-3xl font-bold text-navy sm:text-4xl">
-                  Be an <span className="text-shimmer">EMPAYRO</span> referral partner!
+                  Be an EMPAYRO referral partner!
                 </h2>
                 <p className="mt-3 text-lg leading-relaxed text-muted">
                   Refer more. Earn more. Join us and start earning attractive commissions with zero investment.

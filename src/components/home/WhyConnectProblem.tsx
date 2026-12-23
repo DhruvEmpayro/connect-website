@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
-import { CheckCircle2, XCircle } from "lucide-react";
+import { CheckCircle2, XCircle, Lightbulb } from "lucide-react";
 import { SOLVED_AT, WhyConnectChapter } from "@/components/home/WhyConnectChapter";
 import { CHAPTERS } from "@/components/home/whyConnectChapters";
 import { getLenis } from "@/components/motion/ScrollChrome";
@@ -21,7 +21,7 @@ const LANDING = 0.3;
 function Heading() {
   return (
     <div className="text-center">
-      <Eyebrow className="[@media(max-height:740px)]:hidden">Why Connect</Eyebrow>
+      <Eyebrow icon={Lightbulb} className="[@media(max-height:740px)]:hidden">Why Connect</Eyebrow>
       <h2 className="heading-display mt-2 text-xl font-bold tracking-tight text-navy sm:text-4xl">
         Manual talking{" "}
         <span className="bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent">slows teams down.</span>

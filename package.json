@@ -17,6 +17,7 @@
     "clsx": "^2.1.1",
     "framer-motion": "^14.14.0",
     "lenis": "^1.3.29",
+    "libphonenumber-js": "^1.13.14",
     "lucide-react": "^1.84.0",
     "next": "16.4.6",
     "react": "19.3.0",

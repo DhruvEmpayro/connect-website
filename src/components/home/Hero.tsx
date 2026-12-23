@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { MessageSquare, ShieldCheck, Users, Video } from "lucide-react";
+import { MessageSquare, ShieldCheck, Users, Video, MessagesSquare } from "lucide-react";
 import { HeroHeadline } from "@/components/home/HeroHeadline";
 import { Aurora } from "@/components/motion/Aurora";
 import { MagneticButton } from "@/components/motion/MagneticButton";
@@ -40,7 +40,7 @@ export function Hero() {
       <Aurora />
       <motion.div style={reduce ? undefined : { opacity, scale }} className="relative mx-auto w-full max-w-6xl px-4 text-center">
         <motion.div {...rise(0.1)} className="mb-6">
-          <Eyebrow>Workplace communication</Eyebrow>
+          <Eyebrow icon={MessagesSquare}>Workplace communication</Eyebrow>
         </motion.div>
         <HeroHeadline />
         <motion.p {...rise(0.75)} className="mx-auto mt-6 max-w-2xl text-base text-balance leading-relaxed text-muted sm:text-xl">

@@ -11,17 +11,21 @@ import {
   useReducedMotion,
   useTransform,
 } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, PackageCheck } from "lucide-react";
 import { EASE } from "@/components/motion/tokens";
 import { StableSwap } from "@/components/motion/StableSwap";
 import { Container } from "@/components/ui/Container";
+import { IncludedCards } from "@/components/features/detail/IncludedCards";
+import { IncludedPillars } from "@/components/features/detail/IncludedPillars";
+import type { FeatureId } from "@/config/features";
+import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { cn } from "@/lib/utils";
 import { CapabilityMarquee } from "./CapabilityMarquee";
 import { CapabilityTile } from "./CapabilityTile";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export type IncludedFeature = {
-  id: string;
+  id: FeatureId;
   title: string;
   shortTitle: string;
   summary: string;
@@ -58,8 +62,15 @@ function Stat({ value, label, still }: { value: number; label: string; still: bo
   );
 }
 
+/** Wide screens get cards that are dealt (one or two modules) or pillars (more); smaller ones and reduced motion get the board with tabs. */
 export function EverythingIncluded({ features }: { features: IncludedFeature[] }) {
+  const wide = useIsDesktop(1024);
   const reduce = !!useReducedMotion();
+  if (!wide || reduce) return <IncludedBoard features={features} reduce={reduce} />;
+  return features.length > 2 ? <IncludedPillars features={features} /> : <IncludedCards features={features} />;
+}
+
+function IncludedBoard({ features, reduce }: { features: IncludedFeature[]; reduce: boolean }) {
   const baseId = useId();
   const [active, setActive] = useState(0);
   const [touched, setTouched] = useState(false);
@@ -141,9 +152,9 @@ export function EverythingIncluded({ features }: { features: IncludedFeature[] }
           <div className="relative">
             <motion.div {...reveal()} className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <Eyebrow dark>What&apos;s inside</Eyebrow>
+                <Eyebrow dark icon={PackageCheck}>What&apos;s inside</Eyebrow>
                 <h2 id={`${baseId}-heading`} className="heading-display mt-5 text-3xl leading-[1.15] font-bold sm:text-4xl lg:text-5xl">
-                  Everything <span className="text-shimmer">included</span>
+                  Everything included
                 </h2>
               </div>
               <div className="flex items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.05] px-5 py-3 backdrop-blur">

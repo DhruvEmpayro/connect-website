@@ -112,10 +112,10 @@ export const spotlightFeatures: SpotlightFeature[] = [
     eyebrow: "To-dos & Reminders",
     title: "Keep your next steps next to your chats",
     description:
-      "Keep a personal to-do list beside your conversations, with due dates and reminders so nothing gets lost in the feed.",
+      "Keep a personal to-do list beside your conversations, with reminders so nothing gets lost in the feed.",
     highlights: [
       "Personal to-dos with rich text",
-      "Due dates and reminders",
+      "A reminder on each to-do",
       "Status tracking in one view",
       "Search and filter your list",
     ],

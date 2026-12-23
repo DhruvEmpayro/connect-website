@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { Pause, Play } from "lucide-react";
+import { Pause, Play, Globe } from "lucide-react";
 import { StoreBadges } from "@/components/home/StoreBadges";
 import { Starfield } from "@/components/home/Starfield";
 import { TeamGlobe } from "@/components/home/TeamGlobe";
@@ -131,7 +131,7 @@ function Film({ active }: { active: boolean }) {
 function Heading({ night = false }) {
   return (
     <div className={cn("mx-auto max-w-4xl text-center", night && "bg-[radial-gradient(closest-side,#03050a_55%,transparent)]")}>
-      <Eyebrow dark={night} className="flex justify-center">Everywhere you work</Eyebrow>
+      <Eyebrow icon={Globe} dark={night} className="flex justify-center">Everywhere you work</Eyebrow>
       <h2 className={cn("heading-display mt-2 text-3xl leading-[1.08] font-bold text-balance sm:text-5xl", night ? "text-[#fff]" : "text-navy")}>
         Stay connected with your team, <span className={cn("sm:block", night ? "text-[#7cc8f5]" : "text-orange-500")}>wherever you are</span>
       </h2>

@@ -11,7 +11,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { SecurityVault } from "@/components/home/SecurityVault";
 import { lockAt, LOCKS } from "@/components/home/securityLocks";
 import { MagneticButton } from "@/components/motion/MagneticButton";
@@ -92,7 +92,7 @@ function LockText({ index }: { index: number }) {
 function Heading() {
   return (
     <div className="text-center">
-      <Eyebrow className="flex justify-center">Security &amp; Trust</Eyebrow>
+      <Eyebrow icon={ShieldCheck} className="flex justify-center">Security &amp; Trust</Eyebrow>
       <h2 className="heading-display mt-2 text-3xl leading-[1.08] font-bold text-balance text-navy sm:text-5xl">
         Workplace chat that stays <span className="text-orange-500">under your control</span>
       </h2>

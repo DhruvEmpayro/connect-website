@@ -1,5 +1,6 @@
 "use client";
 
+import { Route } from "lucide-react";
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { StepsJourney } from "@/components/features/detail/StepsJourney";
@@ -17,7 +18,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 export function HowItWorks({ story, slug }: { story: Story; slug: FeatureDetailSlug }) {
   const wide = useIsDesktop(1024);
   const reduce = useReducedMotion();
-  return wide && !reduce ? <StepsJourney steps={story.flow} accent={tourPages.find((page) => page.slug === slug)!.accent} /> : <StepList story={story} />;
+  return wide && !reduce ? <StepsJourney title={story.flowTitle} steps={story.flow} accent={tourPages.find((page) => page.slug === slug)!.accent} /> : <StepList story={story} />;
 }
 
 function StepList({ story }: { story: Story }) {
@@ -37,23 +38,23 @@ function StepList({ story }: { story: Story }) {
     <section className="relative overflow-hidden border-y border-line py-10 sm:py-14">
       <Container>
         <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow>How it works</Eyebrow>
-          <h2 className="heading-display mt-4 text-3xl font-bold text-navy sm:text-4xl">From first message to done.</h2>
+          <Eyebrow icon={Route}>How it works</Eyebrow>
+          <h2 className="heading-display mt-4 text-3xl font-bold text-navy sm:text-4xl">{story.flowTitle}</h2>
         </Reveal>
 
-        <div ref={ref} className="relative mt-8 md:mt-10">
-          <div aria-hidden className="absolute top-6 bottom-6 left-6 w-0.5 bg-zinc-200 md:top-6 md:right-[12.5%] md:bottom-auto md:left-[12.5%] md:h-0.5 md:w-auto">
+        <div ref={ref} className="relative mt-8 lg:mt-10">
+          <div aria-hidden className="absolute top-6 bottom-6 left-6 w-0.5 bg-zinc-200 lg:top-6 lg:right-[8%] lg:bottom-auto lg:left-[8%] lg:h-0.5 lg:w-auto">
             <motion.div
               style={reduce ? undefined : { scaleY: progress }}
-              className="h-full origin-top bg-gradient-to-b from-orange-500 to-amber-400 md:hidden"
+              className="h-full origin-top bg-gradient-to-b from-orange-500 to-amber-400 lg:hidden"
             />
             <motion.div
               style={reduce ? undefined : { scaleX: progress }}
-              className="hidden h-full origin-left bg-gradient-to-r from-orange-500 to-amber-400 md:block"
+              className="hidden h-full origin-left bg-gradient-to-r from-orange-500 to-amber-400 lg:block"
             />
           </div>
 
-          <ol className="grid gap-6 md:grid-cols-4 md:gap-4">
+          <ol className="grid gap-6 lg:auto-cols-fr lg:grid-flow-col lg:gap-4">
             {steps.map((step, i) => {
               const on = i <= active;
               const current = i === active;
@@ -64,9 +65,9 @@ function StepList({ story }: { story: Story }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.4 }}
                   transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
-                  className="relative flex gap-4 md:flex-col md:text-center"
+                  className="relative flex gap-4 lg:flex-col lg:text-center"
                 >
-                  <span className="relative z-10 inline-flex h-12 w-12 shrink-0 md:mx-auto">
+                  <span className="relative z-10 inline-flex h-12 w-12 shrink-0 lg:mx-auto">
                     {current ? <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-orange-400/40" /> : null}
                     <span
                       className={cn(
@@ -81,9 +82,9 @@ function StepList({ story }: { story: Story }) {
                   </span>
                   <div
                     className={cn(
-                      "flex-1 rounded-2xl border px-4 py-3 transition-all duration-500 md:mt-4",
+                      "flex-1 rounded-2xl border px-4 py-3 transition-all duration-500 lg:mt-4",
                       on ? "border-orange-200/80 bg-white shadow-[var(--shadow-lift)]" : "border-transparent opacity-60",
-                      current && "md:-translate-y-1",
+                      current && "lg:-translate-y-1",
                     )}
                   >
                     <h3 className="font-semibold text-navy">{step.title}</h3>

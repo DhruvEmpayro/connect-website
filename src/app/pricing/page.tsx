@@ -1,3 +1,4 @@
+import { Tag } from "lucide-react";
 import Link from "next/link";
 import { CTASection } from "@/components/home/CTASection";
 import { Aurora } from "@/components/motion/Aurora";
@@ -27,9 +28,9 @@ export default async function PricingPage() {
         <Aurora />
         <Container className="relative max-w-3xl text-center">
           <Reveal>
-            <Eyebrow>Pricing</Eyebrow>
+            <Eyebrow icon={Tag}>Pricing</Eyebrow>
             <h1 className="heading-display mt-5 text-4xl font-bold text-navy sm:text-6xl">
-              Plans for every <span className="text-shimmer">team.</span>
+              Plans for every team.
             </h1>
             <p className="mt-5 text-lg text-muted">
               Choose the plan that fits your business today — and scales with you tomorrow.

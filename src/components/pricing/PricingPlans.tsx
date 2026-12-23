@@ -3,7 +3,7 @@
 import { Fragment, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check, ChevronDown, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, X, Building2, Scale } from "lucide-react";
 import type { BillingCycle } from "@/config/pricing";
 import { PLAN_ICONS } from "@/lib/planIcons";
 import { priceLabel, yearlySavingPct, type ConnectPricing, type PlanView } from "@/lib/planData";
@@ -270,9 +270,9 @@ export function PricingPlans({ pricing }: { pricing: Pricing }) {
           <div aria-hidden className="absolute top-1/4 right-[-10%] -z-10 h-[420px] w-[620px] rounded-full bg-orange-500/25 blur-[140px]" />
           <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
             <div className="min-w-0">
-              <Eyebrow dark>For large organizations</Eyebrow>
+              <Eyebrow icon={Building2} dark>For large organizations</Eyebrow>
               <h2 id="enterprise-title" className="heading-display mt-4 text-4xl font-extrabold sm:text-5xl">
-                <span className="text-shimmer">{enterprise.name}</span>
+                {enterprise.name}
               </h2>
               {enterprise.description ? <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-white/65">{enterprise.description}</p> : null}
               {enterprise.featureGroups.length ? (
@@ -312,7 +312,7 @@ export function PricingPlans({ pricing }: { pricing: Pricing }) {
       {comparison.length ? (
         <section aria-labelledby="compare-title" className="mx-auto mt-24 max-w-[1400px]">
           <div className="text-center">
-            <Eyebrow>Compare</Eyebrow>
+            <Eyebrow icon={Scale}>Compare</Eyebrow>
             <h2 id="compare-title" className="heading-display mt-3 text-3xl font-bold text-navy sm:text-5xl">
               Compare <span className="text-orange-500">plans.</span>
             </h2>

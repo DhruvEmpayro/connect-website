@@ -83,7 +83,7 @@ export const mainNav: NavItem[] = [
       {
         label: "To-dos & Reminders",
         href: "/features/productivity",
-        description: "To-dos, drafts, reminders, and inbox tools",
+        description: "Reminders, to-dos, and scheduled messages",
         icon: ListTodo,
         accent: "#DB2777",
         soft: "#FCE7F3",

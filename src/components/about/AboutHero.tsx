@@ -11,7 +11,7 @@ import {
 } from "framer-motion";
 import { Icon } from "@iconify/react";
 import { avatarInitial } from "@/lib/avatar";
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, Info } from "lucide-react";
 import { StageScaler } from "@/components/connect-ui/ConnectStoryScenes";
 import { EASE } from "@/components/motion/tokens";
 import { Container } from "@/components/ui/Container";
@@ -95,7 +95,7 @@ export function AboutHero() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.7, ease: EASE }}
           >
-            <Eyebrow>About Empayro Connect</Eyebrow>
+            <Eyebrow icon={Info}>About Empayro Connect</Eyebrow>
           </motion.span>
 
           <h1 className="heading-display mt-6 text-[2.6rem] leading-[1.04] font-extrabold text-navy sm:text-6xl lg:text-[4.1rem]">
@@ -106,7 +106,7 @@ export function AboutHero() {
             ))}
             <span className="block">
               {ACCENT.map((w, i) => (
-                <HeadWord key={w} delay={0.42 + i * 0.1} reduce={!!reduce} accent>
+                <HeadWord key={w} delay={0.42 + i * 0.1} reduce={!!reduce}>
                   {w}
                 </HeadWord>
               ))}
@@ -176,12 +176,12 @@ export function AboutHero() {
 
 /* ------------------------------------------------------------------ */
 
-function HeadWord({ children, delay, reduce, accent = false }: { children: ReactNode; delay: number; reduce: boolean; accent?: boolean }) {
+function HeadWord({ children, delay, reduce }: { children: ReactNode; delay: number; reduce: boolean }) {
   return (
     // Bottom padding keeps descenders (g, y) inside the reveal mask.
     <span className="-mb-[0.16em] inline-block overflow-hidden align-bottom">
       <motion.span
-        className={`mr-[0.22em] inline-block pb-[0.16em] ${accent ? "text-shimmer mb-0!" : ""}`}
+        className="mr-[0.22em] inline-block pb-[0.16em]"
         initial={reduce ? false : { y: "110%", rotate: 6, opacity: 0, filter: "blur(8px)" }}
         animate={{ y: "0%", rotate: 0, opacity: 1, filter: "blur(0px)" }}
         transition={{ duration: 0.9, delay, ease: EASE }}

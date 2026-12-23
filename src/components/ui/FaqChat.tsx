@@ -1,17 +1,18 @@
 "use client";
 
-import { useId, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { MessageCircleQuestion, Plus } from "lucide-react";
+import { createElement, useId, useState } from "react";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, MessageCircleQuestion, Plus } from "lucide-react";
 import type { AccordionItem } from "@/components/ui/Accordion";
 import { EASE } from "@/components/motion/tokens";
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { faqIconFor } from "./faqIcons";
 
 /**
- * FAQ: questions and answers only. Cards spring in one by one; opening one slides its answer down
- * with the words rising in, a glowing orange edge marks the open question and the plus turns into
- * a cross. One answer is open at a time.
+ * FAQ: a stack of cards that fold up into place one by one. The open question turns into a dark,
+ * glowing card with its answer in large type. One answer is open at a time.
  */
 export function FaqChat({
   items,
@@ -28,137 +29,84 @@ export function FaqChat({
 
   return (
     <div className="relative">
-      {/* Heading */}
-      <div className="mx-auto max-w-2xl text-center">
-        <motion.span
-          className="block"
-          initial={reduce ? false : { opacity: 0, y: 14, scale: 0.9 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: EASE }}
-        >
-          <Eyebrow icon={MessageCircleQuestion}>{eyebrow}</Eyebrow>
-        </motion.span>
-        <motion.h2
-          initial={reduce ? false : { opacity: 0, y: 24, filter: "blur(8px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.05, ease: EASE }}
-          className="heading-display mt-4 text-3xl font-bold text-navy sm:text-4xl"
-        >
-          {title.split(" ").slice(0, -1).join(" ")}{" "}
-          <span className="text-shimmer">{title.split(" ").slice(-1)}</span>
-        </motion.h2>
-      </div>
+      <motion.div
+        className="mx-auto max-w-4xl text-center"
+        initial={reduce ? false : { opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7, ease: EASE }}
+      >
+        <Eyebrow icon={MessageCircleQuestion}>{eyebrow}</Eyebrow>
+        <h2 className="heading-display mt-4 text-3xl font-bold text-navy sm:text-4xl">
+          {title}
+        </h2>
+      </motion.div>
 
-      <ul className="mx-auto mt-10 max-w-5xl space-y-3">
-        {items.map((it, i) => {
-          const on = open === it.id;
-          const panelId = `${uid}-a-${i}`;
-          const btnId = `${uid}-q-${i}`;
-          return (
-            <motion.li
-              key={it.id}
-              initial={reduce ? false : { opacity: 0, y: 34, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ type: "spring", stiffness: 150, damping: 19, delay: i * 0.06 }}
-              className={cn(
-                "group relative overflow-hidden rounded-2xl border bg-white transition-[border-color,box-shadow] duration-500",
-                on
-                  ? "border-orange-200 shadow-[0_22px_50px_-28px_rgba(31,29,26,0.55)]"
-                  : "border-slate-200/90 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.25)] hover:border-orange-200/70",
-              )}
-            >
-              {/* Glowing edge on the open question */}
-              <motion.span
-                aria-hidden
-                className="absolute top-0 bottom-0 left-0 w-[3px] origin-top bg-gradient-to-b from-orange-500 to-amber-400"
-                initial={false}
-                animate={{ scaleY: on ? 1 : 0 }}
-                transition={{ duration: 0.45, ease: EASE }}
-              />
-              <h3>
-                <button
-                  id={btnId}
-                  type="button"
-                  aria-expanded={on}
-                  aria-controls={panelId}
-                  onClick={() => setOpen(on ? null : it.id)}
-                  className="focus-ring flex w-full items-center gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
-                >
-                  <span
-                    className={cn(
-                      "font-mono text-xs font-bold tabular-nums transition-colors duration-300",
-                      on ? "text-orange-500" : "text-slate-400",
-                    )}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span
-                    className={cn(
-                      "flex-1 text-[15px] font-semibold transition-colors duration-300 sm:text-base",
-                      on ? "text-navy" : "text-slate-700 group-hover:text-navy",
-                    )}
-                  >
-                    {it.question}
-                  </span>
-                  <motion.span
-                    aria-hidden
-                    className={cn(
-                      "flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-300",
-                      on
-                        ? "bg-orange-500 text-white"
-                        : "bg-slate-100 text-slate-500 group-hover:bg-orange-50 group-hover:text-orange-500",
-                    )}
-                    animate={{ rotate: on ? 135 : 0 }}
-                    transition={{ type: "spring", stiffness: 260, damping: 18 }}
-                  >
-                    <Plus className="h-4 w-4" />
-                  </motion.span>
-                </button>
-              </h3>
-              <AnimatePresence initial={false}>
-                {on ? (
-                  <motion.div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={btnId}
-                    key="a"
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
-                    className="overflow-hidden"
-                  >
-                    <p className="px-5 pb-5 pl-[3.25rem] text-[15px] leading-relaxed text-muted sm:px-6 sm:pl-[3.6rem]">
-                      {reduce
-                        ? it.answer
-                        : it.answer.split(" ").map((w, j) => (
-                            <motion.span
-                              key={j}
-                              className="inline-block"
-                              initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
-                              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                              transition={{ duration: 0.35, delay: 0.08 + Math.min(j, 40) * 0.012, ease: EASE }}
-                            >
-                              {w}&nbsp;
-                            </motion.span>
-                          ))}
-                    </p>
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
-              {/* Closed answers stay in the HTML (hidden) so search engines and the FAQ schema see them. */}
-              {on ? null : (
-                <div hidden>
-                  <p>{it.answer}</p>
-                </div>
-              )}
-            </motion.li>
-          );
-        })}
+      <ul className="mx-auto mt-10 max-w-4xl space-y-3">
+        {items.map((it, i) => (
+          <motion.li
+            key={it.id}
+            className="origin-top"
+            initial={reduce ? false : { opacity: 0, transform: "perspective(1100px) rotateX(-70deg)" }}
+            whileInView={{ opacity: 1, transform: "perspective(1100px) rotateX(0deg)", transitionEnd: { transform: "none" } }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ type: "spring", stiffness: 120, damping: 15, delay: Math.min(i, 4) * 0.08 }}
+          >
+            <Question item={it} id={`${uid}-${i}`} on={open === it.id} still={!!reduce} onToggle={() => setOpen(open === it.id ? null : it.id)} />
+          </motion.li>
+        ))}
       </ul>
+
+      <p className="mt-10 text-center text-muted">
+        Still have a question?{" "}
+        <Link href="/contact" className="focus-ring inline-flex items-center gap-1 font-semibold text-orange-600 underline-offset-4 hover:underline">
+          Ask our team <ArrowRight className="h-4 w-4" aria-hidden />
+        </Link>
+      </p>
+    </div>
+  );
+}
+
+function Question({ item, id, on, still, onToggle }: { item: AccordionItem; id: string; on: boolean; still: boolean; onToggle: () => void }) {
+  return (
+    <div
+      className={cn(
+        "group relative overflow-hidden rounded-[1.75rem] border transition-[background-color,border-color,box-shadow] duration-500",
+        on ? "border-transparent bg-[#12222c] shadow-[0_40px_80px_-40px_rgba(10,45,65,0.8)]" : "border-border bg-[#fff] shadow-[0_14px_34px_-28px_rgba(31,29,26,0.5)] hover:border-[#3f8cb5]/50 hover:shadow-[0_24px_44px_-28px_rgba(31,29,26,0.55)]",
+      )}
+    >
+      <span aria-hidden className={cn("absolute inset-0 bg-[radial-gradient(60%_120%_at_0%_0%,rgba(63,140,181,0.6),transparent)] transition-opacity duration-500", !on && "opacity-0")} />
+      <h3 className="relative">
+        <button
+          id={`${id}-q`}
+          type="button"
+          aria-expanded={on}
+          aria-controls={`${id}-a`}
+          onClick={onToggle}
+          className="focus-ring flex w-full cursor-pointer items-center gap-4 rounded-[1.75rem] p-3.5 text-left sm:gap-5 sm:p-4 sm:pl-5"
+        >
+          <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-2xl transition-all duration-500 sm:h-12 sm:w-12", on ? "scale-105 -rotate-6 bg-[#8fcbe8] text-[#12222c]" : "bg-[#e3f0f7] text-[#17607f] group-hover:-rotate-6")}>
+            {createElement(faqIconFor(item.question), { className: "h-5 w-5 sm:h-6 sm:w-6", strokeWidth: 1.9, "aria-hidden": true })}
+          </span>
+          <span className={cn("flex-1 text-[15px] leading-snug font-semibold transition-colors duration-500 sm:text-lg", on ? "text-[#fff]" : "text-navy")}>{item.question}</span>
+          <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-full transition-all duration-500", on ? "rotate-[135deg] bg-[#fff]/15 text-[#fff]" : "bg-ink/5 text-navy group-hover:bg-[#e3f0f7]")} aria-hidden>
+            <Plus className="h-5 w-5" />
+          </span>
+        </button>
+      </h3>
+      {/* Closed answers stay in the page, so search engines and the FAQ schema see them. */}
+      <motion.div
+        id={`${id}-a`}
+        role="region"
+        aria-labelledby={`${id}-q`}
+        inert={!on}
+        className="relative overflow-hidden"
+        initial={false}
+        animate={{ height: on ? "auto" : 0, opacity: on ? 1 : 0 }}
+        transition={{ duration: still ? 0 : 0.5, ease: EASE }}
+      >
+        <p className="px-5 pb-5 text-sm leading-relaxed text-[#fff]/85 sm:pr-20 sm:pb-6 sm:pl-[5.5rem] sm:text-[15px]">{item.answer}</p>
+      </motion.div>
     </div>
   );
 }

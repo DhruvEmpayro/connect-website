@@ -3,6 +3,8 @@
  * (Empayro-Home-Page/frontend/src/features/contact/ContactForm.jsx), because
  * POST /api/v1/website/contact maps them onto Sales lead fields.
  */
+import { DEFAULT_COUNTRY, phoneError, type CountryCode } from "@/lib/phone";
+
 export type Option = { label: string; value: string };
 
 export const COMPANY_SIZES: Option[] = [
@@ -74,6 +76,8 @@ export type ContactFields = {
   fullName: string;
   workEmail: string;
   phone: string;
+  /** The country the number belongs to. It decides which numbers are valid. */
+  phoneCountry: CountryCode;
   companyName: string;
   companySize: string;
   designation: string;
@@ -89,6 +93,7 @@ export const EMPTY_CONTACT: ContactFields = {
   fullName: "",
   workEmail: "",
   phone: "",
+  phoneCountry: DEFAULT_COUNTRY,
   companyName: "",
   companySize: "",
   designation: "",
@@ -123,7 +128,7 @@ export function isPastSlot(date: string, time: string, now = new Date()) {
 
 export type ContactErrors = Partial<Record<keyof ContactFields, string>>;
 
-/** Same rules as the main site + backend (website.service.js validateContact). */
+/** Same rules as the main site + backend (website.service.js validateContact), but stricter for phone numbers. */
 export function validateContact(f: ContactFields): ContactErrors {
   const e: ContactErrors = {};
   const name = f.fullName.trim();
@@ -131,8 +136,8 @@ export function validateContact(f: ContactFields): ContactErrors {
   else if (name.length < 2) e.fullName = "Please enter your full name.";
   if (!f.workEmail.trim()) e.workEmail = "Work email is required.";
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.workEmail.trim())) e.workEmail = "Enter a valid company email.";
-  if (!f.phone.trim()) e.phone = "Phone number is required.";
-  else if (!/^[\d\s+\-()]{7,15}$/.test(f.phone.trim())) e.phone = "Enter a valid phone number.";
+  const phone = phoneError(f.phone, f.phoneCountry);
+  if (phone) e.phone = phone;
   const company = f.companyName.trim();
   if (!company) e.companyName = "Company name is required.";
   else if (company.length < 2) e.companyName = "Company name must be at least 2 characters.";

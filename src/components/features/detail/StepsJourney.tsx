@@ -1,11 +1,12 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
-import { Check } from "lucide-react";
+import { motion, useMotionValueEvent, useTransform, type MotionValue } from "framer-motion";
+import { Check, Route } from "lucide-react";
 import { between, clamp } from "@/components/features/overview/tourTimeline";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { Story } from "@/config/featureStories";
+import { usePinnedProgress } from "@/hooks/usePinnedProgress";
 import { cn } from "@/lib/utils";
 
 /** From one step to the next, in vw. */
@@ -21,11 +22,10 @@ const road = (from: number, to: number) =>
     .join("");
 
 /** Pinned: a ball of light runs along a winding road, and each step opens as it gets there. */
-export function StepsJourney({ steps, accent }: { steps: Story["flow"]; accent: string }) {
+export function StepsJourney({ title, steps, accent }: { title: string; steps: Story["flow"]; accent: string }) {
   const ref = useRef<HTMLElement>(null);
   const last = steps.length - 1;
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const eased = useSpring(scrollYProgress, { stiffness: 170, damping: 34, mass: 0.35 });
+  const eased = usePinnedProgress(ref);
   // Slows down at every step, so there is time to read it.
   const u = useTransform(eased, (v) => {
     const at = clamp((v - 0.06) / 0.86) * last;
@@ -52,8 +52,8 @@ export function StepsJourney({ steps, accent }: { steps: Story["flow"]; accent: 
     <section ref={ref} className="relative border-y border-line" style={{ height: `${100 + last * 75}svh` }}>
       <div className="sticky top-0 h-svh overflow-hidden">
         <div className="absolute inset-x-0 top-[6.75rem] px-4 text-center">
-          <Eyebrow>How it works</Eyebrow>
-          <h2 className="heading-display mt-4 text-3xl font-bold text-navy sm:text-5xl lg:[@media(max-height:800px)]:text-4xl">From first message to done.</h2>
+          <Eyebrow icon={Route}>How it works</Eyebrow>
+          <h2 className="heading-display mt-4 text-3xl font-bold text-navy sm:text-5xl lg:[@media(max-height:800px)]:text-4xl">{title}</h2>
         </div>
 
         <div className="absolute inset-x-0 top-[calc(50%+4rem)]">

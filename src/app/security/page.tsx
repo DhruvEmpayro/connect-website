@@ -97,7 +97,7 @@ export default function SecurityPage() {
           <Reveal>
             <Eyebrow icon={Lock}>Encrypted &amp; isolated</Eyebrow>
             <h1 className="heading-display mt-5 text-4xl font-extrabold text-navy sm:text-6xl">
-              Your conversations, <span className="text-shimmer">encrypted and under your control.</span>
+              Your conversations, encrypted and under your control.
             </h1>
             <p className="mt-5 text-lg text-muted">
               Empayro Connect keeps company conversations, calls, and files encrypted in transit and at rest, inside a
