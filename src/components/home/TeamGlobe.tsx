@@ -41,7 +41,7 @@ export function TeamGlobe({ progress, dive }: { progress: MotionValue<number>; d
     if (!box || !earthCanvas || !canvas || !ctx) return;
 
     const earth = createEarth(earthCanvas);
-    let dpr = 1;
+    let grain = 1; // Earth pixels per CSS pixel
     let w = 0;
     let h = 0;
     let frame = 0;
@@ -62,7 +62,7 @@ export function TeamGlobe({ progress, dive }: { progress: MotionValue<number>; d
       const view = turn(lon, lat);
 
       if (earth) {
-        earth.draw(cx * dpr, cy * dpr, radius * dpr, lon, lat, 1 - d * 0.75);
+        earth.draw(cx * grain, cy * grain, radius * grain, lon, lat, 1 - d * 0.75);
       } else {
         ctx.fillStyle = "#1c4f7a";
         ctx.beginPath();
@@ -82,13 +82,15 @@ export function TeamGlobe({ progress, dive }: { progress: MotionValue<number>; d
     };
 
     const ro = new ResizeObserver(() => {
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
       w = box.clientWidth;
       h = box.clientHeight;
-      for (const c of [earthCanvas, canvas]) {
-        c.width = w * dpr;
-        c.height = h * dpr;
-      }
+      // The Earth is worked out pixel by pixel, so its count is capped for modest graphics chips.
+      grain = Math.min(dpr, Math.sqrt(1.25e6 / (w * h)));
+      earthCanvas.width = w * grain;
+      earthCanvas.height = h * grain;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     });
     ro.observe(box);

@@ -85,7 +85,7 @@ function Film({ active }: { active: boolean }) {
     const el = videoRef.current;
     if (!el) return;
     if (active) {
-      el.currentTime = 0;
+      if (el.currentTime) el.currentTime = 0;
       void el.play().catch(() => {}); // autoplay can be blocked; the Play button still works
     } else {
       el.pause();
