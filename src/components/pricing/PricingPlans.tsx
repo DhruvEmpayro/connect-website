@@ -14,17 +14,17 @@ type Pricing = Extract<ConnectPricing, { ok: true }>;
 
 /** Icon tile tones — same order as the main site's PlanCard ICON_TONES. */
 const ICON_TONES = [
-  "from-[#E84311]/12 to-[#E84311]/5 text-[#E84311] ring-[#E84311]/15",
-  "from-[#F18F10]/14 to-[#F18F10]/5 text-[#D97706] ring-[#F18F10]/20",
+  "from-[#1f1d1a]/12 to-[#1f1d1a]/5 text-[#1f1d1a] ring-[#1f1d1a]/15",
+  "from-[#5e574c]/14 to-[#5e574c]/5 text-[#48423a] ring-[#5e574c]/20",
   "from-[#3AB54A]/12 to-[#3AB54A]/5 text-[#2F9E3F] ring-[#3AB54A]/18",
   "from-[#00BCD4]/12 to-[#00BCD4]/5 text-[#0097A7] ring-[#00BCD4]/18",
-  "from-[#F97316]/12 to-[#FBBF24]/10 text-[#EA580C] ring-[#F97316]/18",
+  "from-[#7c7365]/12 to-[#7c7365]/5 text-[#5e574c] ring-[#7c7365]/18",
 ];
 
 const PREVIEW_COUNT = 6;
 
-/** Main site subtitle text: monthly "Per User", yearly "/User /Month". */
-const subtitleFor = (cycle: BillingCycle) => (cycle === "monthly" ? "Per User" : "/User /Month");
+/** Both cycles show a per-user monthly price; yearly is the discounted rate. */
+const PRICE_SUBTITLE = "per user / month";
 
 function PlanCard({
   plan,
@@ -59,7 +59,7 @@ function PlanCard({
     >
       {plan.popular ? (
         <div className="absolute inset-x-0 top-1.5 z-20 flex justify-center">
-          <span className="inline-flex h-8 items-center rounded-full bg-white px-4 text-[11px] font-bold tracking-[0.12em] text-orange-600 uppercase shadow-[0_8px_20px_-8px_rgba(249,115,22,0.55)] ring-1 ring-orange-500/25">
+          <span className="inline-flex h-8 items-center rounded-full bg-white px-4 text-[11px] font-bold tracking-[0.12em] text-orange-600 uppercase shadow-[0_8px_20px_-8px_rgba(31,29,26,0.55)] ring-1 ring-orange-500/25">
             Most Popular
           </span>
         </div>
@@ -69,8 +69,8 @@ function PlanCard({
         className={cn(
           "relative flex h-full flex-col overflow-hidden rounded-2xl bg-white transition-all duration-300",
           plan.popular
-            ? "border-2 border-orange-500/40 shadow-[0_28px_56px_-28px_rgba(249,115,22,0.45)]"
-            : "border border-zinc-200/90 shadow-[0_18px_40px_-28px_rgba(9,9,11,0.28)] hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_28px_50px_-30px_rgba(249,115,22,0.32)]",
+            ? "border-2 border-orange-500/40 shadow-[0_28px_56px_-28px_rgba(31,29,26,0.45)]"
+            : "border border-zinc-200/90 shadow-[0_18px_40px_-28px_rgba(9,9,11,0.28)] hover:-translate-y-1 hover:border-orange-300 hover:shadow-[0_28px_50px_-30px_rgba(31,29,26,0.32)]",
         )}
       >
         <div className="flex flex-1 flex-col p-5 pt-7 sm:p-6">
@@ -181,7 +181,7 @@ export function PricingPlans({ pricing }: { pricing: Pricing }) {
   const [cycle, setCycle] = useState<BillingCycle>("yearly");
   const [showAll, setShowAll] = useState(false);
   const off = yearlySavingPct(plans);
-  const subtitle = showPricing ? subtitleFor(cycle) : undefined;
+  const subtitle = showPricing ? PRICE_SUBTITLE : undefined;
 
   return (
     <div>
@@ -221,7 +221,7 @@ export function PricingPlans({ pricing }: { pricing: Pricing }) {
                 aria-hidden="true"
                 className="mt-3 h-2.5 w-auto shrink-0 sm:h-5"
               />
-              <span className="inline-flex shrink-0 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-2 py-0.5 text-[9px] font-bold tracking-wide whitespace-nowrap text-white uppercase shadow-[0_8px_20px_-8px_rgba(249,115,22,0.7)] sm:px-2.5 sm:py-1 sm:text-[10px] md:text-sm">
+              <span className="inline-flex shrink-0 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-2 py-0.5 text-[9px] font-bold tracking-wide whitespace-nowrap text-white uppercase shadow-[0_8px_20px_-8px_rgba(31,29,26,0.7)] sm:px-2.5 sm:py-1 sm:text-[10px] md:text-sm">
                 {off}% OFF
               </span>
             </motion.div>
@@ -285,13 +285,13 @@ export function PricingPlans({ pricing }: { pricing: Pricing }) {
               ) : null}
             </div>
             <div className="rounded-[28px] bg-white/[0.04] p-7 ring-1 ring-white/10 ring-inset backdrop-blur sm:p-9">
-              {showPricing ? <p className="text-[13px] font-medium text-white/55">Starting From</p> : null}
+              {showPricing ? <p className="text-[13px] font-medium text-white/55">Starting from</p> : null}
               <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <span className="text-[clamp(2.4rem,2rem+1.5vw,3.25rem)] font-semibold tracking-[-0.03em]">
                   {priceLabel(enterprise, showPricing, cycle)}
                 </span>
                 {showPricing ? (
-                  <span className="text-[15px] font-medium text-white/65">{cycle === "monthly" ? "/Per User" : "/User /Month"}</span>
+                  <span className="text-[15px] font-medium text-white/65">{PRICE_SUBTITLE}</span>
                 ) : null}
               </div>
               {enterprise.empdes ? <p className="mt-2 text-[14px] text-white/60">{enterprise.empdes}</p> : null}

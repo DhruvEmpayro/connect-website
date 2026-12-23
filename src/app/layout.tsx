@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Plus_Jakarta_Sans, Poppins } from "next/font/google";
+import { PaperBackdrop } from "@/components/motion/PaperBackdrop";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -92,6 +93,7 @@ export default function RootLayout({
       <body
         className={`${plusJakarta.variable} ${manrope.variable} ${poppins.variable} flex min-h-full flex-col antialiased`}
       >
+        <PaperBackdrop />
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
         <JsonLd data={softwareApplicationJsonLd()} />

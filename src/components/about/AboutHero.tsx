@@ -83,7 +83,7 @@ export function AboutHero() {
     <section
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="relative overflow-hidden bg-[#fffaf5] pt-10 pb-20 sm:pt-16 sm:pb-28"
+      className="relative overflow-hidden pt-10 pb-20 sm:pt-16 sm:pb-28"
     >
       <HeroBackdrop />
 
@@ -93,7 +93,7 @@ export function AboutHero() {
             initial={reduce ? false : { opacity: 0, y: 14, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.7, ease: EASE }}
-            className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-white/80 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase shadow-[0_8px_24px_-14px_rgba(249,115,22,0.6)] backdrop-blur"
+            className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-white/80 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase shadow-[0_8px_24px_-14px_rgba(31,29,26,0.6)] backdrop-blur"
           >
             <span className="relative flex h-2 w-2">
               <span className="absolute inset-0 animate-ping rounded-full bg-orange-400 opacity-60" />
@@ -133,7 +133,7 @@ export function AboutHero() {
             variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.85 } } }}
             className="mt-8 flex flex-wrap gap-2"
           >
-            {["DPIIT recognised", "ISO 9001:2015", "ISO 27001"].map((b) => (
+            {["DPIIT recognized", "ISO 9001:2015", "ISO 27001"].map((b) => (
               <motion.li
                 key={b}
                 variants={{
@@ -198,21 +198,35 @@ function HeadWord({ children, delay, reduce, accent = false }: { children: React
 
 function HeroBackdrop() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0">
-      <div className="absolute inset-0 soft-grid opacity-50" />
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0"
+      style={{
+        maskImage: "linear-gradient(180deg, black 60%, transparent 100%)",
+        WebkitMaskImage: "linear-gradient(180deg, black 60%, transparent 100%)",
+      }}
+    >
+      {/* Column guides, as in the paper theme hero */}
+      <div
+        className="absolute inset-0 mx-auto hidden w-[min(100%-2rem,1600px)] opacity-70 md:block"
+        style={{
+          backgroundImage: "linear-gradient(90deg, var(--line) 1px, transparent 1px)",
+          backgroundSize: "calc(100% / 6) 100%",
+          borderRight: "1px solid var(--line)",
+        }}
+      />
       <motion.div
         className="absolute -top-40 right-[-10%] h-[40rem] w-[40rem] rounded-full blur-3xl"
-        style={{ background: "radial-gradient(circle, rgba(251,146,60,0.22), transparent 62%)" }}
-              />
+        style={{ background: "radial-gradient(circle, rgba(196,170,128,0.2), transparent 62%)" }}
+      />
       <motion.div
         className="absolute top-1/3 right-[22%] h-[26rem] w-[26rem] rounded-full blur-3xl"
-        style={{ background: "radial-gradient(circle, rgba(56,189,248,0.16), transparent 64%)" }}
-              />
+        style={{ background: "radial-gradient(circle, rgba(214,170,96,0.22), transparent 64%)" }}
+      />
       <motion.div
         className="absolute -bottom-32 -left-20 h-[30rem] w-[30rem] rounded-full blur-3xl"
-        style={{ background: "radial-gradient(circle, rgba(251,191,36,0.18), transparent 62%)" }}
-              />
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-white" />
+        style={{ background: "radial-gradient(circle, rgba(214,190,150,0.14), transparent 62%)" }}
+      />
     </div>
   );
 }
@@ -236,7 +250,7 @@ function Orbit({ sx, sy, reduce }: { sx: MotionValue<number>; sy: MotionValue<nu
             top: HUB.y - r,
             width: r * 2,
             height: r * 2,
-            borderColor: i === 0 ? "rgba(249,115,22,0.28)" : i === 1 ? "rgba(0,120,212,0.18)" : "rgba(249,115,22,0.12)",
+            borderColor: i === 0 ? "rgba(31,29,26,0.28)" : i === 1 ? "rgba(0,120,212,0.18)" : "rgba(31,29,26,0.12)",
           }}
           initial={reduce ? false : { scale: 0.2, opacity: 0 }}
           animate={{ scale: 1, opacity: 1, rotate: reduce ? 0 : i % 2 ? -360 : 360 }}
@@ -249,8 +263,8 @@ function Orbit({ sx, sy, reduce }: { sx: MotionValue<number>; sy: MotionValue<nu
           <span
             className="absolute -top-[5px] left-1/2 h-[9px] w-[9px] -translate-x-1/2 rounded-full"
             style={{
-              background: i === 1 ? "#0078d4" : "#f97316",
-              boxShadow: `0 0 14px 3px ${i === 1 ? "rgba(0,120,212,0.45)" : "rgba(249,115,22,0.5)"}`,
+              background: i === 1 ? "#0078d4" : "#1f1d1a",
+              boxShadow: `0 0 14px 3px ${i === 1 ? "rgba(0,120,212,0.45)" : "rgba(31,29,26,0.5)"}`,
             }}
           />
         </motion.div>
@@ -260,7 +274,7 @@ function Orbit({ sx, sy, reduce }: { sx: MotionValue<number>; sy: MotionValue<nu
       <svg className="absolute inset-0" width={STAGE_W} height={STAGE_H} viewBox={`0 0 ${STAGE_W} ${STAGE_H}`} fill="none">
         <defs>
           <linearGradient id="ah-beam" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#f97316" />
+            <stop offset="0%" stopColor="#1f1d1a" />
             <stop offset="100%" stopColor="#0078d4" />
           </linearGradient>
         </defs>
@@ -322,7 +336,7 @@ function Orbit({ sx, sy, reduce }: { sx: MotionValue<number>; sy: MotionValue<nu
             />
           </>
         )}
-        <div className="relative flex h-[108px] w-[108px] items-center justify-center rounded-[30px] bg-gradient-to-br from-orange-500 via-orange-400 to-amber-400 shadow-[0_24px_50px_-16px_rgba(249,115,22,0.75),inset_0_1px_0_rgba(255,255,255,0.4)]">
+        <div className="relative flex h-[108px] w-[108px] items-center justify-center rounded-[30px] bg-gradient-to-br from-orange-500 via-orange-400 to-amber-400 shadow-[0_24px_50px_-16px_rgba(31,29,26,0.75),inset_0_1px_0_rgba(255,255,255,0.4)]">
           <span className="flex h-[74px] w-[74px] items-center justify-center rounded-[22px] bg-white shadow-[0_10px_24px_-12px_rgba(124,45,18,0.55)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={siteConfig.logo} alt="Empayro Connect" className="h-[54px] w-[54px] object-contain" />

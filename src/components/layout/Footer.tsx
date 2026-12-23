@@ -70,7 +70,7 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#07070a] text-white">
+    <footer className="relative overflow-hidden bg-[#171512] text-[#f5f1e5]">
       <FooterFx className="group/footer relative">
         {/* ── Background: grid, pointer spotlight (hover only) ── */}
         <div aria-hidden className="stage-grid pointer-events-none absolute inset-0 opacity-70" />
@@ -79,10 +79,10 @@ export function Footer() {
           className="pointer-events-none absolute inset-0 transition-opacity duration-500"
           style={{
             opacity: "var(--fo, 0)",
-            background: "radial-gradient(520px circle at var(--fx, 50%) var(--fy, 50%), rgba(249,115,22,0.16), transparent 65%)",
+            background: "radial-gradient(520px circle at var(--fx, 50%) var(--fy, 50%), rgba(245,241,229,0.07), transparent 65%)",
           }}
         />
-        <div aria-hidden className="animate-gradient-pan absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#f97316,#fbbf24,#f97316,transparent)] bg-[length:200%_100%]" />
+        <div aria-hidden className="animate-gradient-pan absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#1f1d1a,#5e574c,#1f1d1a,transparent)] bg-[length:200%_100%]" />
 
         {/* ── Links ── */}
         <Container className="relative py-14">
@@ -146,7 +146,7 @@ export function Footer() {
         </div>
 
         {/* ── Bottom bar ── */}
-        <div className="relative border-t border-white/10 bg-black/40 backdrop-blur">
+        <div className="relative border-t border-white/10 bg-black/25 backdrop-blur">
           <Container className="flex flex-col items-center justify-between gap-4 py-5 text-sm text-zinc-400 sm:flex-row">
             <p>
               © {siteConfig.copyrightYear} {siteConfig.brand}. All rights reserved.
@@ -162,7 +162,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={item.label}
-                  className="focus-ring flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-300 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:bg-gradient-to-br hover:from-orange-500 hover:to-amber-400 hover:text-white hover:shadow-[0_12px_24px_-10px_rgba(249,115,22,0.9)]"
+                  className="focus-ring flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-300 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:bg-gradient-to-br hover:from-orange-500 hover:to-amber-400 hover:text-ink hover:shadow-[0_12px_24px_-10px_rgba(31,29,26,0.9)]"
                 >
                   {item.icon}
                 </a>

@@ -44,7 +44,7 @@ export default function CookiePolicyPage() {
         {
           title: "Managing cookies in your browser",
           paragraphs: [
-            "You can clear or block cookies and site storage anytime through your browser settings. Please note that disabling essential storage will prevent authenticated Connect sessions and local workspace preferences from functioning.",
+            "You can clear or block cookies and site storage at any time in your browser settings. If you disable essential storage, you won't be able to sign in to Connect, and your local preferences won't be saved.",
           ],
         },
         {

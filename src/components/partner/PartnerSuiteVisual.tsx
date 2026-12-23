@@ -27,14 +27,14 @@ const CONNECT: Product = {
   title: "Empayro Connect",
   href: "/",
   description: "Keep every conversation connected to your workplace.",
-  accent: "#F97316",
+  accent: "#1f1d1a",
   logo: "https://empayro-assets.s3.ap-south-1.amazonaws.com/assets/CONNECT/512-by-512.png",
 };
 
 const PRODUCTS: Product[] = [
   { title: "EMPAYRO HRMS", href: `${EMPAYRO_URL}/hrms`, description: "Manage employees, attendance, leave, onboarding, and HR operations.", accent: "#0078D4", icon: Users, from: "#0078D4", to: "#4DA2E8" },
   { title: "EMPAYRO Payroll", href: `${EMPAYRO_URL}/payroll`, description: "Run compliant payroll with automated salary processing.", accent: "#059669", icon: Wallet, from: "#059669", to: "#34D399" },
-  { title: "EMPAYRO Projects", href: `${EMPAYRO_URL}/pms`, description: "Plan projects, assign tasks, and track progress from one workspace.", accent: "#EA580C", icon: ClipboardCheck, from: "#EA580C", to: "#FB923C" },
+  { title: "EMPAYRO Projects", href: `${EMPAYRO_URL}/pms`, description: "Plan projects, assign tasks, and track progress from one workspace.", accent: "#141210", icon: ClipboardCheck, from: "#141210", to: "#48423a" },
   { title: "EMPAYRO Performance", href: `${EMPAYRO_URL}/performance`, description: "Set goals, run continuous reviews, and track team performance in one workspace.", accent: "#4F46E5", icon: ChartLine, from: "#4F46E5", to: "#818CF8" },
   { title: "EMPAYRO Assets", href: `${EMPAYRO_URL}/asset`, description: "Track company assets, ownership, maintenance, and lifecycle.", accent: "#7C3AED", icon: Package, from: "#7C3AED", to: "#A78BFA" },
   { title: "EMPAYRO Hiring", href: `${EMPAYRO_URL}/hiring`, description: "Hire faster with candidate tracking, interview scheduling, and automated recruitment workflows.", accent: "#DB2777", logo: hiringMarkUrl },
@@ -80,7 +80,7 @@ export function PartnerSuiteVisual() {
       <li
         key={p.title}
         className={cn(
-          "group relative flex items-start gap-3 overflow-hidden rounded-2xl border p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:!border-orange-500/70 hover:shadow-[0_0_0_1px_rgba(249,115,22,0.25),0_14px_30px_-18px_rgba(249,115,22,0.55)]",
+          "group relative flex items-start gap-3 overflow-hidden rounded-2xl border p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:!border-orange-500/70 hover:shadow-[0_0_0_1px_rgba(31,29,26,0.25),0_14px_30px_-18px_rgba(31,29,26,0.55)]",
           featured && "sm:col-span-2 sm:items-center sm:p-4",
           on ? "border-transparent" : "border-white/[0.07] bg-white/[0.03]",
         )}

@@ -95,9 +95,8 @@ export function smoothScrollTo(target: HTMLElement | number) {
   window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: reduce ? "auto" : "smooth" });
 }
 
-/** Same Empayro Home Page scroll bar (orange → gold → green → blue). */
-const EMPAYRO_PROGRESS_GRADIENT =
-  "linear-gradient(90deg, #E85A1C 0%, #F28C28 16%, #E8C547 34%, #3BB273 52%, #3B9BE8 74%, #1E5BB8 100%)";
+/** Reading-progress bar: black ink running into the petrol / sky accent. */
+const EMPAYRO_PROGRESS_GRADIENT = "linear-gradient(90deg, #1f1d1a 0%, #17607f 55%, #5fb0da 100%)";
 
 export function ScrollProgress() {
   const reduce = useReducedMotion();

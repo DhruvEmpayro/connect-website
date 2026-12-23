@@ -78,7 +78,7 @@ export function PartnerTypes() {
               <span
                 className={cn(
                   "relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors duration-300",
-                  on ? "bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-[0_8px_20px_-8px_rgba(249,115,22,0.8)]" : "bg-zinc-100 text-zinc-500",
+                  on ? "bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-[0_8px_20px_-8px_rgba(31,29,26,0.8)]" : "bg-zinc-100 text-zinc-500",
                 )}
               >
                 <Icon className="h-5 w-5" />
@@ -132,7 +132,7 @@ export function PartnerTypes() {
               node: (
                 <>
                   <div className="flex items-center justify-between gap-4">
-                    <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-[0_18px_40px_-14px_rgba(249,115,22,0.9)]">
+                    <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-[0_18px_40px_-14px_rgba(31,29,26,0.9)]">
                       <Icon className="h-8 w-8" />
                     </span>
                     <span className="heading-display text-5xl font-bold text-white/10 tabular-nums">

@@ -110,7 +110,7 @@ export const PARTNER_FAQS = [
   {
     question: "How and when is commission paid?",
     answer:
-      "Commission is calculated on collected revenue and paid via bank transfer on your tier schedule—quarterly for Silver, monthly for Gold and Platinum.",
+      "Commission is calculated on collected revenue and paid by bank transfer according to your tier: quarterly for Silver, and monthly for Gold and Platinum.",
   },
   {
     question: "Is there a cost to join the Referral Program?",
@@ -124,6 +124,6 @@ export const PARTNER_FAQS = [
   {
     question: "Do I need to handle client support myself?",
     answer:
-      "No. EMPAYRO’s team handles demos, onboarding, and ongoing support. Your role is to refer - we take care of everything after that.",
+      "No. EMPAYRO’s team handles demos, onboarding, and ongoing support. You make the referral, and we take care of everything after that.",
   },
 ] as const;

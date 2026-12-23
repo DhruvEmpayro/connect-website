@@ -8,7 +8,7 @@ import { pic } from "./ConnectWindowPicture";
 import { FilesPageVisual } from "./FilesPageVisual";
 import { MeetingFlowVisual } from "./MeetingFlowVisual";
 import { DirectScreenShareVisual } from "./ScreenShareVisual";
-import { FollowUpsVisual } from "./FollowUpsVisual";
+import { RemindersVisual } from "./RemindersVisual";
 
 /**
  * The real Empayro Connect desktop app (same replica as empayro.com/chat), held on one "moment"
@@ -72,7 +72,7 @@ export function BentoPicture({ children, className = "" }: { children: React.Rea
 const FilesPicture = pic("Files", FilesPageVisual, 1, true);
 const MeetingFlowPicture = pic("Schedule meeting", MeetingFlowVisual, 1, true);
 const DirectCallPicture = pic("Direct call", DirectScreenShareVisual, 0.86);
-const FollowUpsPicture = pic("Follow-ups", FollowUpsVisual);
+const RemindersPicture = pic("Reminders", RemindersVisual, 1, true);
 
 /** Feature-spotlight picture for each tab of the home page spotlight. */
 export function SpotlightScene({ id, active = true }: { id: string; active?: boolean }) {
@@ -86,7 +86,7 @@ export function SpotlightScene({ id, active = true }: { id: string; active?: boo
     case "files":
       return <FilesPicture />;
     case "reminders":
-      return <FollowUpsPicture />;
+      return <RemindersPicture />;
     case "vc":
       return <DirectCallPicture />;
     case "todos":

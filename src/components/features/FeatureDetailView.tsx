@@ -241,8 +241,8 @@ export function FeatureDetailView({ slug }: { slug: FeatureDetailSlug }) {
       </section>
 
       {faqs.length ? (
-        <section className="section-shell relative overflow-hidden bg-white/70">
-          <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: "radial-gradient(ellipse 40% 35% at 85% 45%, rgba(249,115,22,0.1), transparent 65%), radial-gradient(ellipse 35% 30% at 10% 60%, rgba(0,120,212,0.06), transparent 65%)" }} />
+        <section className="section-shell relative overflow-hidden border-t border-line">
+          <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: "radial-gradient(ellipse 40% 35% at 85% 45%, rgba(31,29,26,0.1), transparent 65%), radial-gradient(ellipse 35% 30% at 10% 60%, rgba(0,120,212,0.06), transparent 65%)" }} />
           <Container className="relative max-w-6xl">
             <FaqChat items={faqs} />
           </Container>

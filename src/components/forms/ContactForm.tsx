@@ -46,7 +46,7 @@ import { cn } from "@/lib/utils";
 type Key = keyof ContactFields;
 
 export const fieldBase =
-  "h-12 w-full rounded-xl border bg-white pl-10 pr-3.5 text-sm text-text outline-none transition-all duration-200 placeholder:text-zinc-400 hover:border-orange-300 focus:border-orange-500 focus:shadow-[0_0_0_4px_rgba(249,115,22,0.15)] focus-visible:outline-none aria-expanded:border-orange-500 aria-expanded:shadow-[0_0_0_4px_rgba(249,115,22,0.15)]";
+  "h-12 w-full rounded-xl border bg-white pl-10 pr-3.5 text-sm text-text outline-none transition-all duration-200 placeholder:text-zinc-400 hover:border-orange-300 focus:border-orange-500 focus:shadow-[0_0_0_4px_rgba(31,29,26,0.15)] focus-visible:outline-none aria-expanded:border-orange-500 aria-expanded:shadow-[0_0_0_4px_rgba(31,29,26,0.15)]";
 
 export function Field({
   label,
@@ -200,7 +200,7 @@ export function SuccessState({
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.1 }}
-          className="relative inline-flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-[0_20px_40px_-15px_rgba(249,115,22,0.8)]"
+          className="relative inline-flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-[0_20px_40px_-15px_rgba(31,29,26,0.8)]"
         >
           <svg viewBox="0 0 24 24" className="h-10 w-10" fill="none" stroke="currentColor" strokeWidth={3}>
             <motion.path
@@ -377,7 +377,7 @@ export function ContactForm() {
                 className={cn(
                   "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200",
                   on
-                    ? "border-orange-500 bg-orange-500 text-white shadow-[0_8px_18px_-10px_rgba(249,115,22,0.9)]"
+                    ? "border-orange-500 bg-orange-500 text-white shadow-[0_8px_18px_-10px_rgba(31,29,26,0.9)]"
                     : "border-border bg-white text-zinc-600 hover:border-orange-300 hover:text-orange-600",
                 )}
               >
@@ -434,7 +434,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={loading}
-        className="group focus-ring relative inline-flex h-13 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-500 bg-[length:200%_100%] py-3.5 text-[15px] font-semibold text-white shadow-[0_18px_40px_-16px_rgba(249,115,22,0.9)] transition-all duration-500 hover:bg-[position:100%_0] disabled:cursor-wait disabled:opacity-80"
+        className="group focus-ring relative inline-flex h-13 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-500 bg-[length:200%_100%] py-3.5 text-[15px] font-semibold text-white shadow-[0_18px_40px_-16px_rgba(31,29,26,0.9)] transition-all duration-500 hover:bg-[position:100%_0] disabled:cursor-wait disabled:opacity-80"
       >
         {loading ? (
           <>

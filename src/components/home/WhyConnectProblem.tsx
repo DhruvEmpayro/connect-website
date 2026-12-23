@@ -1,159 +1,162 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
-import { FileText, MessageCircle, PhoneMissed, Sparkles } from "lucide-react";
-import { Reveal } from "@/components/motion/Reveal";
-import { WhyConnectStory } from "@/components/home/WhyConnectStory";
+import { useRef, useState } from "react";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { CheckCircle2, XCircle } from "lucide-react";
+import { SOLVED_AT, WhyConnectChapter } from "@/components/home/WhyConnectChapter";
+import { CHAPTERS } from "@/components/home/whyConnectChapters";
+import { getLenis } from "@/components/motion/ScrollChrome";
+import { EASE } from "@/components/motion/tokens";
 import { Container } from "@/components/ui/Container";
+import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { cn } from "@/lib/utils";
 
-const PAIN_POINTS = [
-  {
-    icon: MessageCircle,
-    label: "Important decisions get buried in personal chats",
-  },
-  {
-    icon: PhoneMissed,
-    label: "Verbal & phone calls leave zero shared history",
-  },
-  {
-    icon: FileText,
-    label: "Teams waste hours chasing the latest file version",
-  },
-] as const;
+const N = CHAPTERS.length;
+/** The story starts when the section's top is this far down the screen, so pieces fly in before it pins. */
+const LEAD = 0.35;
+/** Where the chapter buttons land: the problem fully on screen. */
+const LANDING = 0.3;
+
+function Heading() {
+  return (
+    <div className="text-center">
+      <span className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase [@media(max-height:740px)]:hidden">
+        <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
+        Why Connect
+      </span>
+      <h2 className="heading-display mt-2 text-xl font-bold tracking-tight text-navy sm:text-4xl">
+        Manual talking{" "}
+        <span className="bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent">slows teams down.</span>
+      </h2>
+    </div>
+  );
+}
 
 export function WhyConnectProblem() {
-  const reduce = useReducedMotion();
-  const stageRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(stageRef, { once: true, amount: 0.25 });
-  const [unified, setUnified] = useState(false);
-  const [userClicked, setUserClicked] = useState(false);
+  return useReducedMotion() ? <StillStory /> : <ScrollStory />;
+}
 
-  // Play the old-way story, then the Connect story, on a loop (stops once the visitor picks one)
-  useEffect(() => {
-    if (!inView || userClicked || reduce) return;
-    const timer = window.setInterval(() => {
-      setUnified((prev) => !prev);
-    }, 9500);
-    return () => window.clearInterval(timer);
-  }, [inView, userClicked, reduce]);
+/** Pinned full-screen story: scrolling breaks work apart, then pulls it together in Connect. */
+function ScrollStory() {
+  const ref = useRef<HTMLElement>(null);
+  const wide = useIsDesktop(768);
+  const { scrollYProgress } = useScroll({ target: ref, offset: [`start ${LEAD}`, "end end"] });
+  const smooth = useSpring(scrollYProgress, { stiffness: 170, damping: 34, mass: 0.35 });
+  const progress = useTransform(smooth, (v) => v * N);
+  const [at, setAt] = useState({ chapter: 0, solved: false });
 
-  const selectState = (next: boolean) => {
-    setUserClicked(true);
-    setUnified(next);
+  useMotionValueEvent(progress, "change", (v) => {
+    const chapter = Math.min(N - 1, Math.max(0, Math.floor(v)));
+    const solved = v - chapter > SOLVED_AT;
+    setAt((prev) => (prev.chapter === chapter && prev.solved === solved ? prev : { chapter, solved }));
+  });
+
+  const jump = (i: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const lead = window.innerHeight * LEAD;
+    const start = el.getBoundingClientRect().top + window.scrollY - lead;
+    const length = el.offsetHeight - window.innerHeight + lead;
+    const top = start + (length * (i + LANDING)) / N;
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(top);
+    else window.scrollTo({ top, behavior: "smooth" });
   };
 
+  const current = CHAPTERS[at.chapter];
+  const Status = at.solved ? CheckCircle2 : XCircle;
+
   return (
-    <section className="section-shell relative overflow-hidden bg-gradient-to-b from-white via-secondary/35 to-white">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 60% 45% at 18% 25%, rgba(249,115,22,0.12), transparent 55%), radial-gradient(ellipse 50% 45% at 85% 70%, rgba(251,191,36,0.12), transparent 55%)",
-        }}
-      />
-
-      <Container className="relative">
-        <div className="grid items-center gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:gap-14">
-          {/* LEFT: Simple, punchy, scannable problem explanation */}
-          <div>
-            <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
-                Why Connect
-              </span>
-              <h2 className="heading-display mt-4 text-3xl font-bold tracking-tight text-navy sm:text-4xl lg:text-5xl">
-                Manual talking
-                <span className="mt-1 block bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent">
-                  slows teams down.
-                </span>
-              </h2>
-              <p className="mt-4 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-                When work is split across personal chats, phone calls, and
-                endless email threads, nobody has the full picture. EMPAYRO
-                Connect brings everything together automatically.
-              </p>
-            </Reveal>
-
-            {/* 3 Clean One-Line Pain Points */}
-            <Reveal delay={0.1} className="mt-7 space-y-3">
-              {PAIN_POINTS.map((point) => {
-                const Icon = point.icon;
-                return (
-                  <div
-                    key={point.label}
-                    className="flex items-center gap-3 rounded-2xl border border-border/80 bg-white/90 px-4 py-3 shadow-xs"
-                  >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <span className="text-sm font-medium text-navy">
-                      {point.label}
-                    </span>
-                  </div>
-                );
-              })}
-            </Reveal>
-
-            {/* Interactive State Switcher */}
-            <Reveal delay={0.16} className="mt-7">
-              <div className="inline-flex rounded-2xl border border-border bg-white p-1.5 shadow-sm">
-                <button
-                  type="button"
-                  onClick={() => selectState(false)}
-                  className={cn(
-                    "cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold transition-all sm:text-sm",
-                    !unified
-                      ? "bg-rose-500 text-white shadow-sm"
-                      : "text-muted hover:text-navy",
-                  )}
-                >
-                  Manual Talking (Problem)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => selectState(true)}
-                  className={cn(
-                    "inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-all sm:text-sm",
-                    unified
-                      ? "bg-zinc-900 text-white shadow-sm"
-                      : "text-muted hover:text-navy",
-                  )}
-                >
-                  <Sparkles className="h-3.5 w-3.5 text-orange-400" />
-                  With Connect (Solved)
-                </button>
-              </div>
-            </Reveal>
-          </div>
-
-          {/* RIGHT: one relatable story, told the old way and the Connect way */}
-          <div ref={stageRef} className="relative mx-auto w-full max-w-xl lg:max-w-none">
-            <div
-              aria-hidden
-              className={cn(
-                "pointer-events-none absolute -inset-4 rounded-[2.5rem] blur-3xl transition-colors duration-700",
-                unified
-                  ? "bg-gradient-to-br from-orange-500/20 via-amber-400/15 to-emerald-400/10"
-                  : "bg-gradient-to-br from-rose-500/15 via-orange-400/10 to-transparent",
-              )}
-            />
-            {/* Invisible finished copies of both stories hold the tallest height, so the
-                live card never grows while steps reveal or when the mode switches */}
-            <div className="relative grid">
-              {[false, true].map((mode) => (
-                <div key={String(mode)} aria-hidden inert className="invisible [grid-area:1/1]">
-                  <WhyConnectStory unified={mode} reduce onFix={() => {}} />
-                </div>
-              ))}
-              <div className="[grid-area:1/1]">
-                <WhyConnectStory key={unified ? "connect" : "old"} unified={unified} reduce={Boolean(reduce)} onFix={() => selectState(true)} />
-              </div>
-            </div>
-          </div>
+    <section ref={ref} className="relative" style={{ height: `${100 + N * 125}svh` }}>
+      <div className="sticky top-0 h-svh overflow-hidden">
+        {/* The pieces are decoration; the same story is in the list for screen readers */}
+        <ul className="sr-only">
+          {CHAPTERS.map((c) => (
+            <li key={c.id}>
+              {c.issue} {c.before} With Connect: {c.fix}
+            </li>
+          ))}
+        </ul>
+        <div aria-hidden className="absolute inset-0">
+          {CHAPTERS.map((c, i) => (
+            <WhyConnectChapter key={c.id} chapter={c} index={i} last={i === N - 1} progress={progress} wide={wide} />
+          ))}
         </div>
+
+        <div className="pointer-events-none absolute inset-x-0 top-[5.5rem] px-4 sm:top-[6.75rem]">
+          <Heading />
+        </div>
+
+        <div className="absolute inset-x-0 bottom-8 px-4 sm:bottom-6">
+          <div aria-hidden className="flex h-11 items-end justify-center">
+            <motion.p
+              key={`${current.id}-${at.solved}`}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22, ease: EASE }}
+              className={cn(
+                "inline-flex items-center gap-2 rounded-2xl border px-4 py-2 text-[13px] font-semibold shadow-sm sm:text-sm",
+                at.solved ? "border-emerald-200 bg-emerald-50 text-emerald-900" : "border-rose-200 bg-rose-50 text-rose-800",
+              )}
+            >
+              <Status className="h-4 w-4 shrink-0" />
+              {at.solved ? current.fix : current.before}
+            </motion.p>
+          </div>
+          <div className="mx-auto mt-1 flex max-w-[13rem] gap-2 sm:max-w-xs">
+            {CHAPTERS.map((c, i) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => jump(i)}
+                aria-label={`Go to: ${c.issue}`}
+                aria-current={i === at.chapter ? "step" : undefined}
+                className="focus-ring flex h-8 flex-1 cursor-pointer items-center rounded-full"
+              >
+                <Track progress={progress} index={i} solved={i < at.chapter || at.solved} />
+              </button>
+            ))}
+          </div>
+          <p className="text-center text-xs text-zinc-500 [@media(max-height:740px)]:hidden">Example scenarios</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Track({ progress, index, solved }: { progress: MotionValue<number>; index: number; solved: boolean }) {
+  const scaleX = useTransform(progress, [index, index + 1], [0, 1]);
+  return (
+    <span className="block h-1.5 w-full overflow-hidden rounded-full bg-zinc-300">
+      <motion.span
+        className={cn("block h-full origin-left rounded-full transition-colors duration-500", solved ? "bg-emerald-600" : "bg-rose-500")}
+        style={{ scaleX }}
+      />
+    </span>
+  );
+}
+
+/** Reduced motion: every problem and its solution, simply listed. */
+function StillStory() {
+  return (
+    <section className="section-shell">
+      <Container>
+        <Heading />
+        <div className="mt-10 grid gap-10 md:grid-cols-2">
+          {CHAPTERS.map(({ id, issue, before, fix, After }) => (
+            <article key={id}>
+              <h3 className="heading-display text-2xl font-bold text-rose-700">{issue}</h3>
+              <p className="mt-1 text-base text-muted">{before}</p>
+              <div aria-hidden className="mt-5 h-[24rem]">
+                <After still />
+              </div>
+              <p className="mt-4 flex items-center gap-2 text-base font-semibold text-emerald-900">
+                <CheckCircle2 className="h-5 w-5 shrink-0" /> {fix}
+              </p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-8 text-center text-xs text-zinc-500">Example scenarios</p>
       </Container>
     </section>
   );

@@ -70,7 +70,7 @@ export function EverythingIncluded({ features }: { features: IncludedFeature[] }
 
   const sx = useMotionValue(-400);
   const sy = useMotionValue(-400);
-  const spot = useMotionTemplate`radial-gradient(520px circle at ${sx}px ${sy}px, rgba(249,115,22,0.16), transparent 62%)`;
+  const spot = useMotionTemplate`radial-gradient(520px circle at ${sx}px ${sy}px, rgba(31,29,26,0.16), transparent 62%)`;
 
   const current = features[active];
   const multi = features.length > 1;
@@ -120,7 +120,7 @@ export function EverythingIncluded({ features }: { features: IncludedFeature[] }
             sx.set(e.clientX - r.left);
             sy.set(e.clientY - r.top);
           }}
-          className="relative overflow-hidden rounded-[2rem] bg-zinc-950 px-5 py-10 text-white shadow-[0_50px_110px_-50px_rgba(234,88,12,0.55)] sm:rounded-[2.5rem] sm:px-10 sm:py-14"
+          className="relative overflow-hidden rounded-[2rem] bg-zinc-950 px-5 py-10 text-white shadow-[0_50px_110px_-50px_rgba(20,18,16,0.55)] sm:rounded-[2.5rem] sm:px-10 sm:py-14"
         >
           <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_78%)] [background-image:linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:44px_44px]" />
           <motion.div
@@ -221,7 +221,7 @@ export function EverythingIncluded({ features }: { features: IncludedFeature[] }
                   <motion.span
                     aria-hidden
                     className="absolute inset-0 rounded-full"
-                    style={{ background: "conic-gradient(from 0deg, #f97316, transparent 38%, #fbbf24, transparent 78%, #f97316)" }}
+                    style={{ background: "conic-gradient(from 0deg, #1f1d1a, transparent 38%, #5e574c, transparent 78%, #1f1d1a)" }}
                     animate={reduce ? undefined : { rotate: 360 }}
                     transition={{ duration: 7, repeat: Infinity, ease: "linear" }}
                   />
@@ -232,7 +232,7 @@ export function EverythingIncluded({ features }: { features: IncludedFeature[] }
                     animate={reduce ? undefined : { rotate: -360 }}
                     transition={{ duration: 11, repeat: Infinity, ease: "linear" }}
                   >
-                    <span className="absolute top-[-3px] left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-amber-300 shadow-[0_0_12px_3px_rgba(251,191,36,0.7)]" />
+                    <span className="absolute top-[-3px] left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-amber-300 shadow-[0_0_12px_3px_rgba(214,190,150,0.7)]" />
                   </motion.span>
                   <AnimatePresence mode="popLayout" initial={false}>
                     <motion.span

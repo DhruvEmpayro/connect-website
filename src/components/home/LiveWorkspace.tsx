@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Reveal } from "@/components/motion/Reveal";
+import { useReducedMotion } from "framer-motion";
+import { TourStage } from "@/components/home/TourStage";
 import { Container } from "@/components/ui/Container";
 import {
   FilesVisual,
@@ -19,6 +18,7 @@ const TILES = [
   {
     Visual: DirectCallTourVisual,
     className: "md:col-span-2 lg:col-span-7 lg:row-span-2",
+    wideClass: "row-span-2",
     visualClassName: "",
     icon: "mdi:headphones",
     title: "Calls, video and screen sharing",
@@ -27,6 +27,7 @@ const TILES = [
   {
     Visual: MeetingsVisual,
     className: "lg:col-span-5",
+    wideClass: "col-span-3",
     visualClassName: "",
     icon: "mdi:video-outline",
     title: "Meetings with RSVPs",
@@ -35,6 +36,7 @@ const TILES = [
   {
     Visual: ScheduledTourVisual,
     className: "lg:col-span-5",
+    wideClass: "col-span-3",
     visualClassName: "",
     icon: "mdi:calendar-clock-outline",
     title: "Scheduled messages, to-dos & reminders",
@@ -43,6 +45,7 @@ const TILES = [
   {
     Visual: SearchVisual,
     className: "lg:col-span-4",
+    wideClass: "col-span-2",
     visualClassName: "min-h-[236px]",
     icon: "mdi:magnify",
     title: "Search with filters",
@@ -51,6 +54,7 @@ const TILES = [
   {
     Visual: FilesVisual,
     className: "lg:col-span-4",
+    wideClass: "col-span-2",
     visualClassName: "min-h-[236px]",
     icon: "mdi:file-document-multiple-outline",
     title: "Files in every chat",
@@ -59,6 +63,7 @@ const TILES = [
   {
     Visual: ThreadsVisual,
     className: "md:col-span-2 lg:col-span-4",
+    wideClass: "col-span-2",
     visualClassName: "min-h-[236px]",
     icon: "mdi:message-reply-text-outline",
     title: "Threads, pins & Saved",
@@ -66,56 +71,53 @@ const TILES = [
   },
 ];
 
-const LINKS = [
-  { label: "Messaging", href: "/features/messaging" },
-  { label: "Voice & Video", href: "/features/voice-video" },
-  { label: "Group Calls", href: "/features/group-calls" },
-  { label: "Meetings", href: "/features/meetings" },
-  { label: "File Sharing", href: "/features/file-sharing" },
-  { label: "Productivity", href: "/features/productivity" },
-];
-
 export function LiveWorkspace() {
+  const reduce = useReducedMotion();
+
   return (
-    <section className="section-shell relative overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 soft-grid opacity-60" />
-        <div className="absolute left-1/2 top-1/2 h-[42rem] w-[70rem] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl" style={{ background: "radial-gradient(closest-side, rgba(249,115,22,0.12), transparent)" }} />
-      </div>
-      <Container className="relative">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-orange-500" /> Live product tour
-          </span>
-          <h2 className="heading-display mt-5 text-3xl font-bold text-navy sm:text-5xl">
-            One app. <span className="text-shimmer">Every way your team works.</span>
-          </h2>
-          <p className="mt-4 text-lg text-muted">
-            The real Empayro Connect interface — the same screens your team uses every day.
-          </p>
-        </Reveal>
+    <div className="relative">
+      <div aria-hidden className="soft-grid pointer-events-none absolute inset-0 opacity-60" />
+      {reduce ? (
+        <section className="section-shell relative">
+          <Container>
+            <Heading />
+            <div className="connect-ui lw-grid mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
+              {TILES.map(({ Visual, title, icon, desc, className, visualClassName }, i) => (
+                <Tile key={title} index={i} title={title} icon={icon} desc={desc} className={className} visualClassName={visualClassName}>
+                  <Visual />
+                </Tile>
+              ))}
+            </div>
+          </Container>
+        </section>
+      ) : (
+        <TourStage
+          heading={<Heading />}
+          tiles={TILES.map(({ Visual, wideClass, title, icon, desc, visualClassName }, i) => ({
+            title,
+            wideClass,
+            node: (
+              <Tile index={i} icon={icon} title={title} desc={desc} visualClassName={visualClassName}>
+                <Visual />
+              </Tile>
+            ),
+          }))}
+        />
+      )}
+    </div>
+  );
+}
 
-        <div className="connect-ui lw-grid mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
-          {TILES.map(({ Visual, ...tile }, i) => (
-            <Tile key={tile.title} index={i} {...tile}>
-              <Visual />
-            </Tile>
-          ))}
-        </div>
-
-        <nav aria-label="Explore features" className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-semibold">
-          {LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="focus-ring group inline-flex items-center gap-1.5 rounded text-navy transition-colors hover:text-orange-600"
-            >
-              {l.label}
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          ))}
-        </nav>
-      </Container>
-    </section>
+function Heading() {
+  return (
+    <div className="mx-auto max-w-4xl text-center">
+      <p className="text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">Live product tour</p>
+      <h2 className="heading-display mt-2 text-3xl font-bold text-navy sm:text-5xl">
+        One app. <span className="text-shimmer">Every way your team works.</span>
+      </h2>
+      <p className="mt-3 hidden text-lg text-muted sm:block [@media(max-height:740px)]:hidden">
+        The real Empayro Connect interface — the same screens your team uses every day.
+      </p>
+    </div>
   );
 }

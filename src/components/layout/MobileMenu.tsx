@@ -62,7 +62,7 @@ export function MobileMenu({
             onClick={onClose}
           />
           <motion.aside
-            className="fixed inset-y-0 right-0 z-[120] flex h-dvh w-[min(100%,20rem)] flex-col overflow-hidden rounded-l-2xl border-y-0 border-r-0 border-l border-slate-200/80 bg-white shadow-[0_30px_80px_-20px_rgba(15,23,42,0.45)] lg:hidden"
+            className="fixed inset-y-0 right-0 z-[120] flex h-dvh w-[min(100%,20rem)] flex-col overflow-hidden rounded-l-2xl border-y-0 border-r-0 paper-grain border-l border-line bg-paper shadow-[0_30px_80px_-20px_rgba(64,46,22,0.45)] lg:hidden"
             initial={reduceMotion ? false : { x: "105%" }}
             animate={{ x: 0 }}
             exit={{ x: "105%" }}

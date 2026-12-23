@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
-import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { HF_EASE } from "./tokens";
 import { MeetingListCards } from "./MeetingListCards";
 import { avatarInitial } from "@/lib/avatar";
@@ -64,15 +64,11 @@ export function useAfter(on, delay, reduce) {
   return done || Boolean(reduce);
 }
 
-/** House bento tile; the product picture drifts a few pixels slower than the page (depth). */
+/** House bento tile: a product picture with its title and description. */
 export function Tile({ className = "", index, icon, title, desc, children, visualClassName = "" }) {
   const reduce = useReducedMotion();
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const drift = useTransform(scrollYProgress, [0, 1], [10, -10]);
   return (
     <motion.article
-      ref={ref}
       initial={reduce ? false : { opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
@@ -80,9 +76,7 @@ export function Tile({ className = "", index, icon, title, desc, children, visua
       className={`group flex flex-col overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-[border-color,box-shadow] duration-300 hover:border-sky-200 hover:shadow-[0_30px_60px_-44px_rgba(15,42,92,0.5)] ${className}`}
     >
       <div className={`hf-bento-visual relative flex flex-1 flex-col overflow-hidden border-b border-slate-100 p-4 sm:p-5 ${visualClassName}`}>
-        <motion.div style={reduce ? undefined : { y: drift }} className="flex flex-1 flex-col">
-          {children}
-        </motion.div>
+        <div className="flex flex-1 flex-col">{children}</div>
       </div>
       <div className="p-5 pt-4">
         <p className="flex items-center gap-2.5 text-[15px] font-semibold text-slate-900">

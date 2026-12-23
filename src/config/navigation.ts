@@ -59,7 +59,7 @@ export const mainNav: NavItem[] = [
       {
         label: "Group Calls",
         href: "/features/group-calls",
-        description: "Multi-user collaborative sessions",
+        description: "Live calls for the whole team",
         icon: Video,
         accent: "#7C3AED",
         soft: "#F1E9FE",
@@ -69,7 +69,7 @@ export const mainNav: NavItem[] = [
         href: "/features/meetings",
         description: "Schedule, invite, and manage RSVPs",
         icon: CalendarDays,
-        accent: "#E85A1C",
+        accent: "#2F86B3",
         soft: "#FFF0E8",
       },
       {
@@ -77,13 +77,13 @@ export const mainNav: NavItem[] = [
         href: "/features/file-sharing",
         description: "Secure sharing with smart search",
         icon: FolderOpen,
-        accent: "#DB6B1A",
+        accent: "#0F4155",
         soft: "#FFF4E8",
       },
       {
         label: "Tasks & Reminders",
         href: "/features/productivity",
-        description: "Todos, drafts, reminders, and inbox tools",
+        description: "To-dos, drafts, reminders, and inbox tools",
         icon: ListTodo,
         accent: "#DB2777",
         soft: "#FCE7F3",

@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
       </header>
 
       {/* Body */}
-      <section aria-label="Privacy policy" className="relative bg-white/80">
+      <section aria-label="Privacy policy" className="relative border-t border-line">
         <Container>
           <article className="mx-auto max-w-6xl space-y-14 py-12 sm:py-16">
             <PrivacyPolicyBody />

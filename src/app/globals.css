@@ -1,32 +1,156 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
+/* ─────────────────────────────────────────────────────────────
+   Connect "paper" theme
+   A warm, quiet paper ground (after Norm Architects' #f5f1e5) with charcoal
+   ink and sand hairlines, so Connect sits in the same family as EMPAYRO,
+   EMPAYRO Hiring and EXALRON: textured page, large tight headings, one
+   accent, slow light. Black ink leads; petrol + sky are the accent (no
+   orange); only the product UI replicas keep the real app's colours.
+   ───────────────────────────────────────────────────────────── */
 :root {
-  --brand-gradient: linear-gradient(
-    90deg,
-    #0f2747 0%,
-    #1e5bb8 45%,
-    #3b9be8 100%
-  );
+  /* Paper + ink */
+  --paper: #f5f1e5;
+  --paper-2: #ede7d8;
+  --paper-3: #e4dcca;
+  --ivory: #fbf9f3;
+  --ink: #1f1d1a;
+  --ink-2: #2f2c28;
+  --line: #e1dbd0;
+  --line-2: #d3cbbc;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --color-primary: #18181b;
-  --color-secondary: #ffedd5;
-  --color-navy: #09090b;
-  --color-purple: #f97316;
-  --color-teal: #fbbf24;
-  --color-background: #ffffff;
-  --color-surface: #ffffff;
-  --color-text: #18181b;
-  --color-muted: #71717a;
-  --color-border: #e4e4e7;
-  --theme-wash-a: rgba(255, 237, 213, 0.75);
-  --theme-wash-b: rgba(249, 115, 22, 0.08);
-  --theme-wash-c: rgba(251, 191, 36, 0.08);
-  --theme-selection: rgba(249, 115, 22, 0.18);
-  --shadow-soft: 0 14px 44px rgba(9, 9, 11, 0.06);
-  --shadow-lift: 0 24px 60px rgba(9, 9, 11, 0.12);
+  --brand-gradient: linear-gradient(90deg, #0f445a 0%, #17607f 50%, #3d93c2 100%);
+
+  --color-primary: #1f1d1a;
+  --color-secondary: #ebe5d8;
+  --color-navy: #1f1d1a;
+  --color-purple: #17607f;
+  --color-teal: #3d93c2;
+  --color-background: #f5f1e5;
+  --color-surface: #fbf9f3;
+  --color-text: #2f2c28;
+  --color-muted: #72695c;
+  --color-border: #e1dbd0;
+  --theme-wash-a: rgba(244, 228, 207, 0.7);
+  --theme-wash-b: rgba(31,29,26, 0.07);
+  --theme-wash-c: rgba(214,190,150, 0.07);
+  --theme-selection: rgba(23, 96, 127, 0.18);
+  --shadow-soft: 0 14px 44px -18px rgba(64, 46, 22, 0.16);
+  --shadow-lift: 0 26px 60px -24px rgba(64, 46, 22, 0.32);
   --radius-card: 1.35rem;
   --container: 1600px;
+}
+
+/* Re-tint Tailwind's white + zinc scale into paper tones for the whole site.
+   Utilities read these variables, so every page follows without per-file edits. */
+body {
+  --color-white: #fbf9f3;
+  --color-zinc-50: #faf7f0;
+  --color-zinc-100: #f1ece1;
+  --color-zinc-200: #e4ddcf;
+  --color-zinc-300: #d2c9b8;
+  --color-zinc-400: #a79d8b;
+  --color-zinc-500: #7c7365;
+  --color-zinc-600: #5e574c;
+  --color-zinc-700: #48423a;
+  --color-zinc-800: #2e2a25;
+  --color-zinc-900: #201d19;
+  --color-zinc-950: #151310;
+
+  /* Accent colour: petrol (EXALRON's #17607f) with a sky-blue partner.
+     Every orange-* utility on the site becomes the petrol scale and every
+     amber-* the sky scale, so old orange→amber gradients now run petrol→sky.
+     Black ink stays the main colour (buttons, navigation, footer). */
+  --color-orange-50: #eaf2f3;
+  --color-orange-100: #d5e6ea;
+  --color-orange-200: #abcdd5;
+  --color-orange-300: #7cafbd;
+  --color-orange-400: #3f8a9f;
+  --color-orange-500: #17607f;
+  --color-orange-600: #13526d;
+  --color-orange-700: #0f445a;
+  --color-orange-800: #0c3646;
+  --color-orange-900: #092a37;
+  --color-orange-950: #061b24;
+  --color-amber-50: #ecf5fa;
+  --color-amber-100: #d6eaf5;
+  --color-amber-200: #b5def2;
+  --color-amber-300: #8fcbe8;
+  --color-amber-400: #5fb0da;
+  --color-amber-500: #3d93c2;
+  --color-amber-600: #2f7faa;
+  --color-amber-700: #256a8f;
+  --color-amber-800: #1d5573;
+  --color-amber-900: #16425a;
+  --color-amber-950: #0d2a3a;
+}
+
+/* On dark ink surfaces the accent lightens (sky tints), so it stays visible
+   (footer, CTA panels, dark sections, dark buttons). */
+:where(footer, .on-dark, .bg-zinc-950, .bg-zinc-900, [class*="from-zinc-900"], [class*="from-[#2a2621]"]):not(:where(.connect-ui, .ui-true) *) {
+  --color-orange-50: #10303d;
+  --color-orange-100: #15404f;
+  --color-orange-200: #1d5568;
+  --color-orange-300: #b5def2;
+  --color-orange-400: #8fcbe8;
+  --color-orange-500: #5fb0da;
+  --color-orange-600: #8fcbe8;
+  --color-orange-700: #b5def2;
+  --color-orange-800: #d6eaf5;
+  --color-orange-900: #ecf5fa;
+  --color-orange-950: #ecf5fa;
+  --color-amber-300: #d6eaf5;
+  --color-amber-400: #b5def2;
+  --color-amber-500: #8fcbe8;
+  --color-amber-600: #5fb0da;
+  --color-purple: #5fb0da;
+  --color-teal: #8fcbe8;
+}
+
+/* Product UI replicas keep the real app's pure white, cool greys and its
+   own orange / amber. */
+.connect-ui,
+.ui-true {
+  --color-white: #fff;
+  --color-zinc-50: oklch(98.5% 0 none);
+  --color-zinc-100: oklch(96.7% 0.001 286.375);
+  --color-zinc-200: oklch(92% 0.004 286.32);
+  --color-zinc-300: oklch(87.1% 0.006 286.286);
+  --color-zinc-400: oklch(70.5% 0.015 286.067);
+  --color-zinc-500: oklch(55.2% 0.016 285.938);
+  --color-zinc-600: oklch(44.2% 0.017 285.786);
+  --color-zinc-700: oklch(37% 0.013 285.805);
+  --color-zinc-800: oklch(27.4% 0.006 286.033);
+  --color-zinc-900: oklch(21% 0.006 285.885);
+  --color-zinc-950: oklch(14.1% 0.005 285.823);
+  --color-orange-50: oklch(98% 0.016 73.684);
+  --color-orange-100: oklch(95.4% 0.038 75.164);
+  --color-orange-200: oklch(90.1% 0.076 70.697);
+  --color-orange-300: oklch(83.7% 0.128 66.29);
+  --color-orange-400: oklch(75% 0.183 55.934);
+  --color-orange-500: oklch(70.5% 0.213 47.604);
+  --color-orange-600: oklch(64.6% 0.222 41.116);
+  --color-orange-700: oklch(55.3% 0.195 38.402);
+  --color-orange-800: oklch(47% 0.157 37.304);
+  --color-orange-900: oklch(40.8% 0.123 38.172);
+  --color-orange-950: oklch(26.6% 0.079 36.259);
+  --color-amber-50: oklch(98.7% 0.022 95.277);
+  --color-amber-100: oklch(96.2% 0.059 95.617);
+  --color-amber-200: oklch(92.4% 0.12 95.746);
+  --color-amber-300: oklch(87.9% 0.169 91.605);
+  --color-amber-400: oklch(82.8% 0.189 84.429);
+  --color-amber-500: oklch(76.9% 0.188 70.08);
+  --color-amber-600: oklch(66.6% 0.179 58.318);
+  --color-amber-700: oklch(55.5% 0.163 48.998);
+  --color-amber-800: oklch(47.3% 0.137 46.201);
+  --color-amber-900: oklch(41.4% 0.112 45.904);
+  --color-amber-950: oklch(27.9% 0.077 45.635);
+  --color-purple: #f97316;
+  --color-teal: #f59e0b;
+  --color-border: #e4e4e7;
 }
 
 @theme inline {
@@ -40,6 +164,13 @@
   --color-text: var(--color-text);
   --color-muted: var(--color-muted);
   --color-border: var(--color-border);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ivory: var(--ivory);
+  --color-ink: var(--ink);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
   --font-sans: var(--font-plus-jakarta);
   --font-display: var(--font-manrope);
 }
@@ -65,26 +196,29 @@ html::-webkit-scrollbar-track {
 html::-webkit-scrollbar-thumb {
   border: 3px solid transparent;
   border-radius: 999px;
-  background: linear-gradient(180deg, #fbbf24, #f97316) padding-box;
+  background: linear-gradient(180deg, #3a352f, #141210) padding-box;
 }
 html::-webkit-scrollbar-thumb:hover {
   border-width: 2px;
-  background: linear-gradient(180deg, #f59e0b, #ea580c) padding-box;
+  background: linear-gradient(180deg, #1f1d1a, #0b0a09) padding-box;
 }
 html::-webkit-scrollbar-corner {
   background: transparent;
 }
+html {
+  background: var(--paper);
+}
 @supports not selector(::-webkit-scrollbar) {
   html {
     scrollbar-width: thin;
-    scrollbar-color: #f97316 transparent;
+    scrollbar-color: #1f1d1a transparent;
   }
 }
 
 /* Thin themed scroll bar for inner scroll areas (lists, menus, tables). */
 .theme-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #fdba74 transparent;
+  scrollbar-color: #a79d8b transparent;
 }
 .theme-scroll::-webkit-scrollbar {
   width: 6px;
@@ -95,10 +229,10 @@ html::-webkit-scrollbar-corner {
 }
 .theme-scroll::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: #fdba74;
+  background: #a79d8b;
 }
 .theme-scroll::-webkit-scrollbar-thumb:hover {
-  background: #f97316;
+  background: #1f1d1a;
 }
 @supports selector(::-webkit-scrollbar) {
   .theme-scroll {
@@ -121,11 +255,9 @@ html::-webkit-scrollbar-corner {
 body {
   margin: 0;
   min-height: 100%;
-  background:
-    radial-gradient(ellipse 85% 50% at 12% -8%, var(--theme-wash-a), transparent 52%),
-    radial-gradient(ellipse 70% 45% at 50% -12%, var(--theme-wash-b), transparent 55%),
-    radial-gradient(ellipse 80% 48% at 88% -6%, var(--theme-wash-c), transparent 52%),
-    linear-gradient(180deg, var(--color-background) 0%, #fbfcfe 48%, var(--color-background) 100%);
+  /* Transparent so the fixed <PaperBackdrop/> (paper, grain, drifting light)
+     shows through; <html> carries the flat paper colour underneath it. */
+  background: transparent;
   color: var(--color-text);
   font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;
@@ -133,6 +265,107 @@ body {
 
 ::selection {
   background: var(--theme-selection);
+  color: var(--ink);
+}
+
+/* ── Paper backdrop: fixed behind every page ── */
+.paper-backdrop {
+  --page: 0;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--paper);
+}
+.paper-backdrop__glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 72vmax;
+  height: 72vmax;
+  border-radius: 50%;
+  will-change: transform;
+}
+/* Each light keeps to its own edge (left drifts down, right drifts up) */
+.paper-backdrop__glow--a {
+  background: radial-gradient(closest-side, rgba(196,170,128, 0.16), rgba(196,170,128, 0.05) 55%, transparent);
+  transform: translate3d(calc(-40vmax + var(--page) * 8vw), calc(4vh - 36vmax + var(--page) * 70vh), 0);
+}
+.paper-backdrop__glow--b {
+  background: radial-gradient(closest-side, rgba(214, 170, 96, 0.2), rgba(214, 170, 96, 0.06) 55%, transparent);
+  transform: translate3d(calc(100vw - 30vmax - var(--page) * 8vw), calc(82vh - 36vmax - var(--page) * 70vh), 0);
+}
+/* A soft vignette, like light falling on a sheet of paper */
+.paper-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 120% 90% at 50% 35%, transparent 55%, rgba(120, 96, 60, 0.08) 100%);
+}
+/* Fine paper grain */
+.paper-backdrop::after,
+.paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.35 0 0 0 0 0.24 0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  pointer-events: none;
+}
+/* Grain on an opaque paper panel: painted over the panel's own background
+   (z-index -1 inside its isolated stacking context), under its content. */
+/* The element must be positioned (relative / fixed / absolute) itself. */
+.paper-grain {
+  isolation: isolate;
+}
+.paper-grain::before {
+  z-index: -1;
+  border-radius: inherit;
+}
+
+/* ── Editorial type helpers (after Norm’s spaced capitals) ── */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.hairline {
+  height: 1px;
+  background: var(--line);
+}
+/* Vertical side label, as on Norm's project pages */
+.side-label {
+  writing-mode: vertical-rl;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+/* Underline that draws in from the left on hover */
+.link-draw {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
+  transition: background-size 0.45s var(--ease-out);
+}
+.link-draw:hover,
+.group:hover .link-draw {
+  background-size: 100% 1px;
 }
 
 a {
@@ -255,7 +488,7 @@ a {
 }
 
 .text-shimmer {
-  background-image: linear-gradient(90deg, #f97316 0%, #fbbf24 25%, #fb923c 50%, #f97316 75%, #fbbf24 100%);
+  background-image: linear-gradient(90deg, #1f1d1a 0%, #5e574c 25%, #48423a 50%, #1f1d1a 75%, #5e574c 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -274,9 +507,9 @@ a {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(ellipse 55% 40% at 50% 42%, rgba(249, 115, 22, 0.12), transparent 70%),
-    radial-gradient(ellipse 45% 35% at 62% 62%, rgba(14, 165, 233, 0.08), transparent 70%),
-    #ffffff;
+    radial-gradient(ellipse 55% 40% at 50% 42%, rgba(196,170,128, 0.12), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 62% 62%, rgba(214, 170, 96, 0.14), transparent 70%),
+    #f5f1e5;
   clip-path: inset(0 0 0 0);
   transition: clip-path 0.7s cubic-bezier(0.76, 0, 0.24, 1);
   animation: splash-failsafe 0.4s ease 5s forwards;
@@ -307,7 +540,7 @@ html.splash-done .splash-mark {
   width: 9.5rem;
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 14px 22px rgba(249, 115, 22, 0.28));
+  filter: drop-shadow(0 14px 22px rgba(31,29,26, 0.28));
   animation: splash-pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .splash-infinity path {
@@ -371,7 +604,7 @@ html.splash-done .splash-mark {
   width: 5px;
   height: 5px;
   border-radius: 999px;
-  background: #f97316;
+  background: #1f1d1a;
 }
 
 @keyframes splash-pop {
@@ -413,11 +646,11 @@ html.splash-done .splash-mark {
 }
 .footer-wordmark-stroke {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+  -webkit-text-stroke: 1px rgba(245, 241, 229, 0.16);
 }
 .footer-wordmark-fill {
   color: transparent;
-  background-image: linear-gradient(90deg, #f97316, #fbbf24, #fb923c, #f97316);
+  background-image: linear-gradient(90deg, #f5f1e5, #bdb3a2, #e9e2d5, #f5f1e5);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -480,4 +713,32 @@ html.splash-done .splash-mark {
     scrollbar-width: auto;
     scrollbar-color: auto;
   }
+}
+
+/* ── Hero message journey (MessageJourney.tsx) ── */
+/* Dashed track that slowly flows, like a live connection */
+.journey-track {
+  stroke-dasharray: 2 7;
+  animation: journey-flow 1.4s linear infinite;
+}
+@keyframes journey-flow {
+  to { stroke-dashoffset: -18; }
+}
+/* Tiny packets drifting along the tracks (CSS motion path) */
+.journey-packet {
+  offset-rotate: 0deg;
+  animation: journey-packet 3.6s linear infinite;
+}
+@keyframes journey-packet {
+  0% { offset-distance: 0%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+.typing-dot {
+  animation: typing-dot 1s ease-in-out infinite;
+}
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+  30% { transform: translateY(-3px); opacity: 1; }
 }

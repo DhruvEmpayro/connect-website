@@ -78,7 +78,7 @@ export default function PartnerPage() {
       </section>
 
       {/* Who can partner */}
-      <section className="section-shell bg-gradient-to-b from-white via-secondary/30 to-white">
+      <section className="section-shell border-t border-line">
         <Container>
           <Reveal className="mx-auto max-w-3xl text-center">
             <Eyebrow>Who it&apos;s for</Eyebrow>
@@ -142,8 +142,8 @@ export default function PartnerPage() {
       </section>
 
       {/* FAQs */}
-      <section className="section-shell relative overflow-hidden bg-white/70">
-        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: "radial-gradient(ellipse 40% 35% at 85% 45%, rgba(249,115,22,0.1), transparent 65%), radial-gradient(ellipse 35% 30% at 10% 60%, rgba(0,120,212,0.06), transparent 65%)" }} />
+      <section className="section-shell relative overflow-hidden border-t border-line">
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: "radial-gradient(ellipse 40% 35% at 85% 45%, rgba(31,29,26,0.1), transparent 65%), radial-gradient(ellipse 35% 30% at 10% 60%, rgba(0,120,212,0.06), transparent 65%)" }} />
         <Container className="relative max-w-6xl">
           <FaqChat items={faqs} />
         </Container>
@@ -169,7 +169,7 @@ export default function PartnerPage() {
               </ul>
               <a
                 href="#partner-form"
-                className="group relative mt-9 inline-flex h-12 items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-7 text-sm font-semibold text-white shadow-[0_18px_40px_-16px_rgba(249,115,22,0.9)] transition hover:brightness-105"
+                className="group relative mt-9 inline-flex h-12 items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-7 text-sm font-semibold text-white shadow-[0_18px_40px_-16px_rgba(31,29,26,0.9)] transition hover:brightness-105"
               >
                 Become a partner today
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

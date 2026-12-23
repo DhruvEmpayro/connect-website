@@ -26,8 +26,6 @@ export type SpotlightFeature = {
   title: string;
   description: string;
   highlights: string[];
-  primaryCta: { label: string; href: string };
-  secondaryCta: { label: string; href: string };
 };
 
 /** Order: talk → organize → meet → share → follow up */
@@ -39,15 +37,13 @@ export const spotlightFeatures: SpotlightFeature[] = [
     eyebrow: "Messaging",
     title: "Messages that keep every conversation clear",
     description:
-      "Direct messages, channels, and threads in one place — so teams can talk fast without losing context.",
+      "Direct messages, groups, and threads in one place, so teams can talk fast without losing context.",
     highlights: [
       "Direct & group messaging with live presence",
-      "Threads that keep channels readable",
+      "Threads that keep groups readable",
       "Rich messages, reactions, and mentions",
       "Smart search across chats and files",
     ],
-    primaryCta: { label: "Explore Messages", href: "/features/messaging" },
-    secondaryCta: { label: "All Features", href: "/features" },
   },
   {
     id: "groups",
@@ -56,15 +52,13 @@ export const spotlightFeatures: SpotlightFeature[] = [
     eyebrow: "Team spaces",
     title: "Groups built for every team and project",
     description:
-      "Create focused spaces with the right people, permissions, and channels — without messy email threads.",
+      "Create focused spaces with the right people and permissions — without messy email threads.",
     highlights: [
-      "One-click group creation",
-      "Role-based permissions",
-      "Broadcast and project groups",
+      "Groups for teams, projects, and announcements",
+      "Group admin roles and permissions",
+      "Limit who can post in a group",
       "Live presence across the team",
     ],
-    primaryCta: { label: "Explore Groups", href: "/features/messaging" },
-    secondaryCta: { label: "All Features", href: "/features" },
   },
   {
     id: "vc",
@@ -75,13 +69,11 @@ export const spotlightFeatures: SpotlightFeature[] = [
     description:
       "Start voice or video calls instantly with screen sharing, in-call chat, and controls built for work.",
     highlights: [
-      "One-click voice & video Connect calls",
+      "One-click voice & video calls",
       "Screen sharing for faster walkthroughs",
       "Group calls for team syncs",
       "In-call messaging without leaving the session",
     ],
-    primaryCta: { label: "Explore Calls", href: "/features/voice-video" },
-    secondaryCta: { label: "Group Calls", href: "/features/group-calls" },
   },
   {
     id: "meetings",
@@ -90,15 +82,13 @@ export const spotlightFeatures: SpotlightFeature[] = [
     eyebrow: "Scheduling",
     title: "Plan meetings without leaving Connect",
     description:
-      "Schedule syncs, share invite links, track RSVPs, and keep every meeting tied to the conversation.",
+      "Schedule meetings, share invite links, track RSVPs, and invite guests from outside your company.",
     highlights: [
       "In-app calendar scheduling",
       "Meeting links and guest invites",
       "RSVP tracking for the whole team",
-      "Reminders before the session starts",
+      "A reminder 10 minutes before the start",
     ],
-    primaryCta: { label: "Explore Meetings", href: "/features/meetings" },
-    secondaryCta: { label: "Book a Demo", href: "/contact" },
   },
   {
     id: "files",
@@ -112,43 +102,37 @@ export const spotlightFeatures: SpotlightFeature[] = [
       "Drag-and-drop secure file sharing",
       "In-app previews for common formats",
       "Smart search across chats and files",
-      "Pinned and saved documents per channel",
+      "A Files & links panel in every chat",
     ],
-    primaryCta: { label: "Explore Files", href: "/features/file-sharing" },
-    secondaryCta: { label: "All Features", href: "/features" },
   },
   {
     id: "todos",
     label: "Tasks",
     icon: CheckSquare,
     eyebrow: "Productivity",
-    title: "Turn conversations into clear next steps",
+    title: "Keep your next steps next to your chats",
     description:
-      "Capture tasks from chat, assign owners, and keep follow-ups visible so work doesn’t get lost in the feed.",
+      "Keep a personal to-do list beside your conversations, with due dates and reminders so nothing gets lost in the feed.",
     highlights: [
-      "Create tasks from any conversation",
-      "Assign owners and due dates",
-      "Track progress in one workspace view",
-      "Link tasks back to the original message",
+      "Personal to-dos with rich text",
+      "Due dates and reminders",
+      "Status tracking in one view",
+      "Search and filter your list",
     ],
-    primaryCta: { label: "Explore Tasks", href: "/features/productivity" },
-    secondaryCta: { label: "Book a Demo", href: "/contact" },
   },
   {
     id: "reminders",
     label: "Reminders",
     icon: BellRing,
-    eyebrow: "Follow-ups",
-    title: "Never miss a follow-up that matters",
+    eyebrow: "Reminders",
+    title: "Get reminded before anything slips by",
     description:
-      "Set reminders on messages and meetings so important replies and syncs stay on your radar.",
+      "Set a reminder on any message, or create your own with a title, notes, date and time. See what is due today, overdue or done.",
     highlights: [
-      "Reminders on messages that need a reply",
-      "Meeting nudges before the session starts",
-      "Drafts and scheduled sends when timing matters",
-      "Inbox tools that surface what needs action",
+      "Remind me on any message",
+      "Overdue, due today and upcoming filters",
+      "Card and list view with search",
+      "Mark complete and track progress",
     ],
-    primaryCta: { label: "Explore Reminders", href: "/features/productivity" },
-    secondaryCta: { label: "View Security", href: "/security" },
   },
 ];

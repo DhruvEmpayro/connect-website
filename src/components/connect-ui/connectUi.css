@@ -251,7 +251,7 @@
 }
 
 /* Home "Live product tour" bento: warm orange depth and a clearer dot matrix. */
-.lw-grid > article {
+.lw-grid article {
   border-color: rgba(253, 186, 116, 0.55);
   box-shadow:
     0 30px 60px -38px rgba(249, 115, 22, 0.55),
@@ -260,7 +260,7 @@
   transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
-.lw-grid > article:hover {
+.lw-grid article:hover {
   border-color: rgba(251, 146, 60, 0.75);
   box-shadow:
     0 40px 80px -36px rgba(249, 115, 22, 0.7),

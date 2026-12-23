@@ -27,7 +27,7 @@ export function CapabilityTile({ point, index, wide, still }: { point: string; i
   const rotateY = useSpring(useTransform(mx, [0, 1], [-9, 9]), { stiffness: 220, damping: 18 });
   const gx = useTransform(mx, (v) => `${v * 100}%`);
   const gy = useTransform(my, (v) => `${v * 100}%`);
-  const glow = useMotionTemplate`radial-gradient(170px circle at ${gx} ${gy}, rgba(249,115,22,0.38), transparent 70%)`;
+  const glow = useMotionTemplate`radial-gradient(170px circle at ${gx} ${gy}, rgba(31,29,26,0.38), transparent 70%)`;
 
   const track = (e: PointerEvent<HTMLLIElement>) => {
     if (still || e.pointerType !== "mouse") return;

@@ -14,7 +14,7 @@ export async function GET() {
           justifyContent: "space-between",
           padding: "72px 80px",
           background:
-            "radial-gradient(circle at 85% 10%, rgba(249,115,22,0.35), transparent 45%), radial-gradient(circle at 10% 100%, rgba(251,191,36,0.25), transparent 45%), #09090b",
+            "radial-gradient(circle at 85% 10%, rgba(31,29,26,0.35), transparent 45%), radial-gradient(circle at 10% 100%, rgba(214,190,150,0.25), transparent 45%), #09090b",
           color: "#ffffff",
           fontFamily: "sans-serif",
         }}
@@ -38,7 +38,7 @@ export async function GET() {
         </div>
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <span style={{ fontSize: 24, color: "#fb923c", fontWeight: 700 }}>
+          <span style={{ fontSize: 24, color: "#48423a", fontWeight: 700 }}>
             {siteConfig.url.replace(/^https?:\/\//, "")}
           </span>
           <span style={{ fontSize: 22, color: "#a1a1aa" }}>Web · Windows · Android · iOS</span>

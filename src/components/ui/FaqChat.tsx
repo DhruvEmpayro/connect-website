@@ -65,7 +65,7 @@ export function FaqChat({
               className={cn(
                 "group relative overflow-hidden rounded-2xl border bg-white transition-[border-color,box-shadow] duration-500",
                 on
-                  ? "border-orange-200 shadow-[0_22px_50px_-28px_rgba(249,115,22,0.55)]"
+                  ? "border-orange-200 shadow-[0_22px_50px_-28px_rgba(31,29,26,0.55)]"
                   : "border-slate-200/90 shadow-[0_8px_24px_-20px_rgba(15,23,42,0.25)] hover:border-orange-200/70",
               )}
             >

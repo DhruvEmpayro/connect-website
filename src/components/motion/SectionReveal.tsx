@@ -56,11 +56,11 @@ function SectionRevealInner({
     damping: 26,
     mass: 0.35,
   });
-  const y = useTransform(p, [0, 1], [88, 0]);
-  const scale = useTransform(p, [0, 1], [0.94, 1]);
+  const y = useTransform(p, [0, 1], [64, 0]);
+  const scale = useTransform(p, [0, 1], [0.965, 1]);
   const opacity = useTransform(p, [0, 0.55], [0.15, 1]);
   const radius = useTransform(p, [0, 1], [42, 0]);
-  const filter = useTransform(p, (v) => (v > 0.995 ? "none" : `blur(${(1 - Math.min(1, v)) * 8}px)`));
+  const filter = useTransform(p, (v) => (v > 0.995 ? "none" : `blur(${(1 - Math.min(1, v)) * 6}px)`));
   const willChange = useTransform(p, (v) => (v > 0.995 ? "auto" : "transform, opacity, filter"));
 
   return (

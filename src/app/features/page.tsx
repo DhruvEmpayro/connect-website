@@ -60,7 +60,7 @@ export default function FeaturesPage() {
         const story = featureStories[slug];
         const flip = i % 2 === 1;
         return (
-          <section key={slug} id={slug} className={cn("section-shell scroll-mt-24", i % 2 === 0 ? "bg-white/70" : "")}>
+          <section key={slug} id={slug} className={cn("section-shell scroll-mt-24", "border-t border-line")}>
             <Container className="grid items-center gap-12 lg:grid-cols-2">
               <Reveal direction={flip ? "right" : "left"} className={cn("relative z-10", flip && "lg:order-2")}>
                 <span className="text-xs font-bold tracking-[0.14em] text-orange-500 uppercase">
@@ -104,7 +104,7 @@ export default function FeaturesPage() {
         <Container className="relative">
           <Reveal className="mx-auto max-w-3xl text-center">
             <h2 className="heading-display text-3xl font-bold sm:text-5xl">
-              And <span className="text-shimmer">{total}+ more</span> inside Connect
+              And <span className="text-shimmer">{total} more features</span> inside Connect
             </h2>
             <p className="mt-4 text-zinc-400">The small things that make a big difference, every single day.</p>
           </Reveal>

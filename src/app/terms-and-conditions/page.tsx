@@ -15,7 +15,7 @@ export default function TermsPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Terms & Conditions", path: "/terms-and-conditions" }])} />
       <LegalPage
       title="Terms & Conditions"
-      intro="These Terms & Conditions govern access to the Empayro Connect website and workplace communication platform (operated by EMPAYRO - By Exalron)."
+      intro="These Terms & Conditions govern access to the Empayro Connect website and workplace communication platform, operated by Exalron LLP, provider of EMPAYRO."
       sections={[
         {
           title: "Acceptance of terms",
@@ -44,7 +44,7 @@ export default function TermsPage() {
         {
           title: "Intellectual property",
           paragraphs: [
-            "Empayro Connect branding, software, interfaces, and website content remain the intellectual property of EMPAYRO - By Exalron. Customer organizations retain ownership of all messages, files, and content created within their workspace.",
+            "Empayro Connect branding, software, interfaces, and website content remain the intellectual property of Exalron LLP. Customer organizations retain ownership of all messages, files, and content created within their workspace.",
           ],
         },
         {
@@ -62,7 +62,7 @@ export default function TermsPage() {
         {
           title: "Suspension & termination",
           paragraphs: [
-            "Organization administrators may restrict or revoke employee access at any time. EMPAYRO may suspend accounts that violate these terms or fail to maintain active commercial subscription standing.",
+            "Organization administrators may restrict or revoke employee access at any time. EMPAYRO may suspend accounts that violate these terms or do not have an active, paid subscription.",
           ],
         },
         {

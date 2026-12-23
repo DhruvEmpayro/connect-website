@@ -131,7 +131,7 @@ function Mailto() {
 export function PrivacyPolicyBody() {
   return (
     <>
-      <p className="text-lg font-semibold text-navy">Prioritizing Your Privacy!</p>
+      <p className="text-lg font-semibold text-navy">Your privacy matters to us.</p>
 
       <Section id="intro">
         <p>
@@ -252,7 +252,7 @@ export function PrivacyPolicyBody() {
         <H3>3.5 Device &amp; technical information</H3>
         <p>
           Device type, operating system, app version, browser user agent, IP address, signed-in sessions and
-          devices, presence (online, away, busy), push notification tokens, and security and error logs needed to
+          devices, presence (active, away, or in a call), push notification tokens, and security and error logs needed to
           keep the service reliable and to prevent abuse.
         </p>
 
@@ -371,6 +371,12 @@ export function PrivacyPolicyBody() {
               "Secure media servers",
             ],
             [
+              "OpenAI",
+              "Rewrites a message when you choose Improve with AI. It is not used unless you select it.",
+              "The text you ask it to improve",
+              "OpenAI’s servers, which may be outside India",
+            ],
+            [
               "Push notification services",
               "Delivers message, call, and meeting alerts to mobile and desktop devices (e.g. Google Firebase Cloud Messaging, Apple Push Notification service).",
               "Device token and notification content",
@@ -420,7 +426,7 @@ export function PrivacyPolicyBody() {
           <li>Add, suspend, or remove members, and choose which platforms (web, desktop, mobile) each member may use.</li>
           <li>Set how many devices a member may be signed in on for each platform.</li>
           <li>Set message edit and delete windows (from 0.5 to 24 hours) for direct and group chats.</li>
-          <li>Set read-receipt policy, view-once media expiry, and chat history retention.</li>
+          <li>Set the read-receipt policy for direct and group chats.</li>
           <li>Allow or restrict group creation, group deletion, and inviting external meeting guests.</li>
         </ul>
         <div className="flex gap-3 rounded-xl border border-border bg-zinc-50 p-4 text-sm text-zinc-700">
@@ -437,8 +443,8 @@ export function PrivacyPolicyBody() {
         <ul className={list}>
           <li>
             <strong className={strong}>Workspace content:</strong> for as long as your organization’s Connect
-            subscription is active, or until it is deleted by you, an administrator, or a retention rule your
-            organization sets.
+            subscription is active, or until it is deleted by you, by an administrator, or under Connect’s
+            retention rules. View-once media expires after 14 days.
           </li>
           <li>
             <strong className={strong}>Account data:</strong> until your organization removes your account, after
@@ -510,7 +516,7 @@ export function PrivacyPolicyBody() {
         </p>
         <p>
           If you use Connect from outside India, your information is transferred to and stored in India. Some
-          providers, such as push notification services, may process limited data in other countries. Where this
+          providers, such as OpenAI and push notification services, may process limited data in other countries. Where this
           happens, we rely on appropriate safeguards required by applicable law.
         </p>
       </Section>

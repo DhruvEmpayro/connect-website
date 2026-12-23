@@ -17,7 +17,7 @@ export const siteConfig = {
   url: (envUrl || (process.env.NODE_ENV === "production" ? PRODUCTION_URL : "http://localhost:3000")).replace(/\/$/, ""),
   locale: "en_IN",
   language: "en-IN",
-  themeColor: "#f97316",
+  themeColor: "#f5f1e5",
   logo: "https://empayro-assets.s3.ap-south-1.amazonaws.com/assets/CONNECT/512-by-512.png",
   twitterHandle: "@empayro",
   email: "sales@empayro.com",

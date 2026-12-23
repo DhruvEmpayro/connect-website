@@ -9,16 +9,19 @@ type Props = {
   href: string;
   children: React.ReactNode;
   className?: string;
-  variant?: "primary" | "outline" | "light";
+  variant?: "primary" | "outline" | "light" | "accent";
 };
 
 const variants = {
   primary:
-    "!bg-primary !text-white shadow-[var(--shadow-lift)] hover:brightness-110 hover:!text-white",
+    "!bg-primary !text-ivory shadow-[0_18px_36px_-16px_rgba(31,29,26,0.65)] hover:!bg-[#3a352f] hover:!text-ivory",
   outline:
-    "border border-white/50 !bg-white/10 !text-white backdrop-blur-md hover:!bg-white/20 hover:!text-white",
+    "border border-ivory/35 !bg-ivory/5 !text-ivory backdrop-blur-md hover:!bg-ivory/15 hover:!text-ivory",
   light:
-    "border border-border !bg-white !text-navy shadow-[var(--shadow-soft)] hover:border-primary/35",
+    "border border-line-2 !bg-ivory/70 !text-navy backdrop-blur hover:border-ink/40 hover:!bg-ivory",
+  /** Petrol accent: the colour button, for dark panels and key calls to action. */
+  accent:
+    "!bg-[#17607f] !text-ivory shadow-[0_18px_40px_-16px_rgba(23,96,127,0.8)] hover:!bg-[#1d7396] hover:!text-ivory",
 };
 
 export function MagneticButton({
@@ -56,7 +59,7 @@ export function MagneticButton({
         onMouseMove={onMove}
         onMouseLeave={onLeave}
         className={cn(
-          "focus-ring group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-2xl px-6 text-base font-semibold transition-colors",
+          "focus-ring group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-full px-7 text-[15px] font-semibold transition-colors duration-300",
           variants[variant],
           className,
         )}
@@ -64,7 +67,7 @@ export function MagneticButton({
         <span className="relative z-10">{children}</span>
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-orange-200/25 to-transparent transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-full"
         />
       </Link>
     </motion.div>

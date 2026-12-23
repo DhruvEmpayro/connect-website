@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Contact Sales & Book a Free Demo",
   description:
-    "Talk to the Empayro Connect team: book a free personalised demo, ask about pricing, or plan a secure team chat and video meeting rollout for your company.",
+    "Talk to the Empayro Connect team: book a free personalized demo, ask about pricing, or plan a secure team chat and video meeting rollout for your company.",
   path: "/contact",
   keywords: ["Empayro Connect demo", "business chat demo", "contact EMPAYRO"],
 });
@@ -17,7 +17,7 @@ export const metadata = buildMetadata({
 const STEPS = [
   { icon: Mail, title: "Instant confirmation", text: "You get a confirmation email the moment you submit." },
   { icon: PhoneCall, title: "A specialist reaches out", text: "Our team reviews your needs and contacts you within 1–2 business days." },
-  { icon: CalendarCheck2, title: "Live tailored demo", text: "We walk through Connect on your preferred date and time." },
+  { icon: CalendarCheck2, title: "A live demo, tailored to you", text: "We walk through Connect on your preferred date and time." },
   { icon: Rocket, title: "Go live with your team", text: "Bulk invites, admin setup, and guided onboarding." },
 ];
 

@@ -77,7 +77,7 @@ function ProblemCard({ problem, index }: { problem: Problem; index: number }) {
 
 export function WhyConnectExists({ problems }: { problems: Problem[] }) {
   return (
-    <section className="section-shell bg-white/70">
+    <section className="section-shell border-t border-line">
       <Container>
         <Reveal className="mx-auto max-w-3xl text-center">
           <span className="text-xs font-bold tracking-[0.14em] text-orange-500 uppercase">Why Connect exists</span>

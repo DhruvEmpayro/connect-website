@@ -10,7 +10,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-[var(--radius-card)] border border-border/80 bg-white/90 shadow-[var(--shadow-soft)] backdrop-blur-sm",
+        "rounded-[var(--radius-card)] border border-line bg-ivory/80 shadow-[var(--shadow-soft)] backdrop-blur-sm",
         className,
       )}
     >

@@ -6,6 +6,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { E2E_RELEASED } from "@/config/release";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -24,6 +25,20 @@ const pillars = [
 ];
 
 const topics = [
+  ...(E2E_RELEASED
+    ? [
+        {
+          title: "End-to-end encryption",
+          description:
+            "In direct and group chats, messages, files, and calls are encrypted on your device, and only the people in the chat can open them. Connect and your company's admins cannot. Chats switch to end-to-end encryption once everyone in them uses a supported app version. Reactions, polls, and scheduled meetings are protected in transit but are not end-to-end encrypted.",
+        },
+        {
+          title: "Encrypted chat backup",
+          description:
+            "Your backup is locked with a password or a 64-digit key that only you know, so you can restore your messages on a new device without giving anyone else access to them.",
+        },
+      ]
+    : []),
   {
     title: "AES-256-GCM message encryption",
     description:
@@ -32,42 +47,42 @@ const topics = [
   {
     title: "Two-factor authentication & sign-in PIN",
     description:
-      "Protect accounts with two-factor authentication, lock the desktop app with a 6-digit sign-in PIN, and review or sign out of active devices at any time.",
+      "Protect accounts with two-factor authentication, lock the desktop app with a 6-digit PIN, and review signed-in devices or sign them out at any time.",
   },
   {
     title: "Device limits per platform",
     description:
-      "Administrators can cap how many devices each member may be signed in on, per platform, to stop uncontrolled account sharing.",
+      "Administrators can limit how many devices each member can be signed in on, per platform, to prevent account sharing.",
   },
   {
     title: "Multi-tenant database isolation",
     description:
-      "Every organization’s Connect messages, channels, call logs, meetings, and tasks are stored in its own isolated tenant database—preventing cross-company data access.",
+      "Every organization’s messages, groups, call logs, meetings, and to-dos are stored in its own isolated database, which prevents one company from reaching another company’s data.",
   },
   {
     title: "Tenant-bound authentication",
     description:
-      "Access requires an authenticated Empayro Connect session bound to your organization tenant. External meeting guests verify their identity via email OTP before joining.",
+      "Every session must be authenticated and is tied to your organization. Outside meeting guests confirm a one-time code sent to their email before joining.",
   },
   {
     title: "Platform & employee access control",
     description:
-      "Administrators can allow or restrict employee Connect access across web, desktop, and mobile platforms, as well as manage group membership and broadcast permissions.",
+      "Administrators can allow or restrict each person's access on web, desktop, and mobile, and decide who can create or delete groups and invite outside guests.",
   },
   {
-    title: "Org governance & retention controls",
+    title: "Message policies & view-once media",
     description:
-      "Organizations can configure message edit/delete time windows (0.5 to 24 hours), read-receipt policies, view-once media expiration, and automated chat history retention.",
+      "Administrators set how long messages can be edited or deleted (from 30 minutes to 24 hours) and whether read receipts are shown. View-once media opens a single time and expires after 14 days.",
   },
   {
     title: "Encrypted media & file infrastructure",
     description:
-      "Shared files and media attachments are stored using AWS S3, while live voice and video calls run over encrypted WebRTC media rooms powered by LiveKit.",
+      "Shared files are stored on AWS S3, while voice and video calls run over encrypted WebRTC connections powered by LiveKit.",
   },
   {
     title: "Mobile Chat Lock",
     description:
-      "On iOS and Android apps, users can lock sensitive conversations behind their device PIN or biometric authentication.",
+      "On iOS and Android, people can lock sensitive chats behind their device PIN or biometrics.",
   },
 ];
 
@@ -131,7 +146,7 @@ export default function SecurityPage() {
           <Reveal className="mt-10">
             <Card className="border-orange-200 bg-orange-50/70 p-5">
               <h2 className="text-base font-semibold text-navy">
-                Enterprise security &amp; compliance inquiries
+                Enterprise security &amp; compliance enquiries
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 EMPAYRO operates under DPIIT recognition and ISO 9001:2015 / ISO

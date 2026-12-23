@@ -32,7 +32,7 @@ const TERMS: { icon: LucideIcon; text: string; key?: boolean }[] = [
   },
   {
     icon: Banknote,
-    text: "Subscription fees are payable in advance and are Non Refundable.",
+    text: "Subscription fees are payable in advance and are non-refundable.",
   },
   {
     icon: Lock,

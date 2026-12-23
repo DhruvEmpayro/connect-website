@@ -54,7 +54,7 @@ const EMPAYRO_URL = "https://empayro.com";
 const FAMILY = [
   { icon: Users, from: "#0078D4", to: "#4DA2E8", name: "EMPAYRO HRMS", href: "/hrms", text: "Employees, attendance, leave, onboarding" },
   { icon: Wallet, from: "#059669", to: "#34D399", name: "EMPAYRO Payroll", href: "/payroll", text: "Compliant, automated salary processing" },
-  { icon: ClipboardCheck, from: "#EA580C", to: "#FB923C", name: "EMPAYRO Projects", href: "/pms", text: "Plan projects, assign and track tasks" },
+  { icon: ClipboardCheck, from: "#141210", to: "#48423a", name: "EMPAYRO Projects", href: "/pms", text: "Plan projects, assign and track tasks" },
   { icon: ChartLine, from: "#4F46E5", to: "#818CF8", name: "EMPAYRO Performance", href: "/performance", text: "Goals, reviews, team performance" },
   { icon: Package, from: "#7C3AED", to: "#A78BFA", name: "EMPAYRO Assets", href: "/asset", text: "Ownership, maintenance, lifecycle" },
   { logo: hiringMarkUrl, name: "EMPAYRO Hiring", href: "/hiring", text: "Tracking, scheduling, workflows" },
@@ -96,7 +96,7 @@ export default function AboutPage() {
         <Container>
           <div className="grid gap-5 md:grid-cols-2">
             <Reveal>
-              <div className="group relative h-full overflow-hidden rounded-[2rem] border border-orange-200 bg-white p-8 shadow-[0_10px_30px_-18px_rgba(249,115,22,0.45)] transition-all duration-300 hover:border-orange-400 hover:shadow-[0_18px_40px_-18px_rgba(249,115,22,0.5)] sm:p-10">
+              <div className="group relative h-full overflow-hidden rounded-[2rem] border border-orange-200 bg-white p-8 shadow-[0_10px_30px_-18px_rgba(31,29,26,0.45)] transition-all duration-300 hover:border-orange-400 hover:shadow-[0_18px_40px_-18px_rgba(31,29,26,0.5)] sm:p-10">
                 <div aria-hidden className="absolute -top-16 -right-10 h-52 w-52 rounded-full bg-orange-100/70 blur-3xl" />
                 <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-600 ring-1 ring-orange-100">
                   <Target className="h-6 w-6" />
@@ -109,7 +109,7 @@ export default function AboutPage() {
               </div>
             </Reveal>
             <Reveal delay={0.08}>
-              <div className="group relative h-full overflow-hidden rounded-[2rem] border border-orange-200 bg-white p-8 shadow-[0_10px_30px_-18px_rgba(249,115,22,0.45)] transition-all duration-300 hover:border-orange-400 hover:shadow-[0_18px_40px_-18px_rgba(249,115,22,0.5)] sm:p-10">
+              <div className="group relative h-full overflow-hidden rounded-[2rem] border border-orange-200 bg-white p-8 shadow-[0_10px_30px_-18px_rgba(31,29,26,0.45)] transition-all duration-300 hover:border-orange-400 hover:shadow-[0_18px_40px_-18px_rgba(31,29,26,0.5)] sm:p-10">
                 <div aria-hidden className="absolute -bottom-16 -left-10 h-52 w-52 rounded-full bg-amber-100/70 blur-3xl" />
                 <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-600 ring-1 ring-orange-100">
                   <Eye className="h-6 w-6" />
@@ -141,7 +141,7 @@ export default function AboutPage() {
                 <StaggerItem key={j.title}>
                   <div className={`relative flex gap-6 sm:w-1/2 ${i % 2 ? "sm:ml-auto sm:pl-10" : "sm:flex-row-reverse sm:pr-10 sm:text-right"}`}>
                     <span
-                      className={`relative z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-amber-400 text-sm font-bold text-white shadow-[0_10px_25px_-10px_rgba(249,115,22,0.8)] sm:absolute sm:top-0 ${i % 2 ? "sm:-left-5" : "sm:-right-5"}`}
+                      className={`relative z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-amber-400 text-sm font-bold text-white shadow-[0_10px_25px_-10px_rgba(31,29,26,0.8)] sm:absolute sm:top-0 ${i % 2 ? "sm:-left-5" : "sm:-right-5"}`}
                     >
                       {i + 1}
                     </span>

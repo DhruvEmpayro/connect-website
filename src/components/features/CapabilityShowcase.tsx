@@ -30,7 +30,7 @@ import { cn } from "@/lib/utils";
  */
 
 /** One glow colour per chapter, cycling. */
-const HUES = ["#f97316", "#0ea5e9", "#8b5cf6", "#10b981", "#f59e0b", "#ec4899", "#6366f1", "#14b8a6"];
+const HUES = ["#1f1d1a", "#0ea5e9", "#8b5cf6", "#10b981", "#3a352f", "#ec4899", "#6366f1", "#14b8a6"];
 const NAV_H = 112;
 
 export function CapabilityShowcase({ story }: { story: Story }) {

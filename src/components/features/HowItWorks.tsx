@@ -23,7 +23,7 @@ export function HowItWorks({ story }: { story: Story }) {
   });
 
   return (
-    <section className="relative overflow-hidden bg-white/70 py-10 sm:py-14">
+    <section className="relative overflow-hidden border-y border-line py-10 sm:py-14">
       <Container>
         <Reveal className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">
@@ -63,7 +63,7 @@ export function HowItWorks({ story }: { story: Story }) {
                       className={cn(
                         "relative inline-flex h-12 w-12 items-center justify-center rounded-full border-4 border-white text-base font-bold transition-all duration-500",
                         on
-                          ? "scale-100 bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-[0_10px_25px_-10px_rgba(249,115,22,0.8)]"
+                          ? "scale-100 bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-[0_10px_25px_-10px_rgba(31,29,26,0.8)]"
                           : "scale-90 bg-zinc-100 text-zinc-400",
                       )}
                     >

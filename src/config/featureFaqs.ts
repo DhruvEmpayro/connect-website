@@ -1,4 +1,5 @@
 import type { FeatureDetailSlug } from "@/config/features";
+import { E2E_ANSWER, E2E_RELEASED } from "@/config/release";
 
 export type Faq = { question: string; answer: string };
 
@@ -20,7 +21,7 @@ export const featureFaqs: Record<FeatureDetailSlug, FiveFaqs> = {
     {
       question: "Do broadcasts create a group chat?",
       answer:
-        "No. A broadcast list delivers your message privately to each person, and any reply comes back to you one-to-one — nobody sees the others.",
+        "No. A broadcast list delivers your message privately to up to 100 people, and any reply comes back to you one-to-one — nobody sees who else received it.",
     },
     {
       question: "Does Connect support polls and snippets?",
@@ -29,15 +30,16 @@ export const featureFaqs: Record<FeatureDetailSlug, FiveFaqs> = {
     },
     {
       question: "Are my messages encrypted?",
-      answer:
-        "Messages travel over encrypted connections, and message content is stored encrypted with AES-256-GCM inside your organization's isolated workspace.",
+      answer: E2E_RELEASED
+        ? E2E_ANSWER
+        : "Messages travel over encrypted connections, and message content is stored encrypted with AES-256-GCM inside your organization's isolated workspace.",
     },
   ],
   "voice-video": [
     {
       question: "Can I share my screen during a direct call?",
       answer:
-        "Yes. Share your screen in any call, and on the desktop app you can draw on it with annotation to point at exactly what matters.",
+        "Yes. Share your screen in any call and draw on it to point at exactly what matters. You can let others in the call draw too.",
     },
     {
       question: "Can I check my camera and mic before joining?",
@@ -84,7 +86,7 @@ export const featureFaqs: Record<FeatureDetailSlug, FiveFaqs> = {
     {
       question: "Can someone present their screen to the group?",
       answer:
-        "Yes. Share a screen with the whole call, and on desktop annotate it while everyone watches.",
+        "Yes. Share a screen with the whole call and draw on it while everyone watches. The presenter decides whether others can draw too.",
     },
   ],
   meetings: [
@@ -96,7 +98,7 @@ export const featureFaqs: Record<FeatureDetailSlug, FiveFaqs> = {
     {
       question: "How do I schedule a meeting?",
       answer:
-        "Use the three-step wizard — Details, Participants, Review. Add a title, agenda, date, time and duration, then invite teammates and outside guests.",
+        "Use the three-step wizard — Details, Participants, Review. Add a title, agenda, date, time, and duration (up to 60 minutes), then invite teammates and outside guests — up to 100 people in all. Everyone gets a reminder 10 minutes before the start.",
     },
     {
       question: "Can I see who is attending?",
@@ -128,7 +130,7 @@ export const featureFaqs: Record<FeatureDetailSlug, FiveFaqs> = {
     {
       question: "How do I find an old file?",
       answer:
-        "Use the Files hub or each chat's Files & Links panel, or search with filters such as from, in, has-file, and date range.",
+        "Open the Files hub or the chat's Files & links panel, or search with filters such as sender, chat, attachment, and date range.",
     },
     {
       question: "Can I edit an image before sending it?",
@@ -136,9 +138,9 @@ export const featureFaqs: Record<FeatureDetailSlug, FiveFaqs> = {
         "Yes. Crop, rotate, and draw on images in the attachment review screen before you send.",
     },
     {
-      question: "Can I download all the attachments in a chat?",
+      question: "Can I download several attachments at once?",
       answer:
-        "Yes. Download all attachments together as a single ZIP file.",
+        "Yes. When a message has several files, Download all saves them together as a single ZIP.",
     },
   ],
   productivity: [
@@ -160,7 +162,7 @@ export const featureFaqs: Record<FeatureDetailSlug, FiveFaqs> = {
     {
       question: "Does Connect have a to-do list?",
       answer:
-        "Yes. Keep personal to-dos with due dates, status, and reminders right next to your chats — and turn any message into a to-do.",
+        "Yes. Keep personal to-dos with due dates, status, and reminders right next to your chats. To follow up on a specific message, use Remind me on that message.",
     },
     {
       question: "Can I archive conversations?",
@@ -177,7 +179,7 @@ export const featureFaqs: Record<FeatureDetailSlug, FiveFaqs> = {
     {
       question: "Can I set a custom chat wallpaper?",
       answer:
-        "Yes. Pick a colour, a pattern, or upload your own image, then adjust dimming from 0% (clear) to 80% (high contrast).",
+        "Yes. Pick a colour or pattern, or upload your own image, then adjust dimming from 0% (clear) to 80% (high contrast).",
     },
     {
       question: "Can admins limit who creates groups?",

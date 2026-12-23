@@ -81,7 +81,7 @@ export function Navbar() {
         className="fixed top-2 right-0 left-0 z-[101] px-2 sm:top-4 sm:px-4"
       >
         <nav
-          className="relative mx-auto flex w-full max-w-[1600px] items-center justify-between gap-2 rounded-2xl border border-border/80 bg-white/95 px-3 py-2 shadow-[0_8px_30px_rgba(15,23,42,0.12),0_2px_8px_rgba(15,23,42,0.06)] backdrop-blur-xl backdrop-saturate-150 sm:gap-3 sm:px-5 sm:py-3 lg:px-6"
+          className="relative mx-auto flex w-full max-w-[1600px] items-center justify-between gap-2 rounded-2xl border border-line bg-paper/80 px-3 py-2 shadow-[0_18px_40px_-28px_rgba(64,46,22,0.45),inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-xl backdrop-saturate-150 sm:gap-3 sm:px-5 sm:py-3 lg:px-6"
           aria-label="Primary"
         >
           <BrandLogo className="min-w-0 flex-1 lg:flex-none" />
@@ -97,10 +97,10 @@ export function Navbar() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "focus-ring inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-all xl:px-3 xl:text-base",
+                      "focus-ring relative inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-[11.5px] font-semibold tracking-[0.2em] uppercase transition-colors duration-300 xl:px-3.5 xl:text-xs",
                       active
-                        ? "font-semibold text-orange-600"
-                        : "text-slate-600 hover:text-primary",
+                        ? "text-ink after:absolute after:bottom-0.5 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:rounded-full after:bg-orange-500"
+                        : "text-ink/60 hover:text-ink",
                     )}
                   >
                     {item.label}
@@ -123,12 +123,12 @@ export function Navbar() {
                   <button
                     type="button"
                     className={cn(
-                      "focus-ring flex items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-medium xl:px-3 xl:text-base",
+                      "focus-ring relative flex items-center gap-1 rounded-lg px-2.5 py-2 text-[11.5px] font-semibold tracking-[0.2em] uppercase transition-colors duration-300 xl:px-3.5 xl:text-xs",
                       groupActive
-                        ? "font-semibold text-orange-600"
+                        ? "text-ink after:absolute after:bottom-0.5 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:rounded-full after:bg-orange-500"
                         : isOpen
-                        ? "text-primary"
-                        : "text-slate-600 hover:bg-slate-50 hover:text-primary",
+                        ? "text-ink"
+                        : "text-ink/60 hover:text-ink",
                     )}
                     aria-expanded={isOpen}
                     aria-haspopup="true"
@@ -168,7 +168,7 @@ export function Navbar() {
                     const LeadIcon = lead.icon;
                     const close = () => requestAnimationFrame(() => setOpenDropdown(null));
                     return (
-                      <div className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_30px_70px_-20px_rgba(15,23,42,0.4),0_4px_12px_rgba(15,23,42,0.08)] ring-1 ring-black/[0.03]">
+                      <div className="flex gap-3 rounded-2xl border border-line bg-ivory p-3 shadow-[0_30px_70px_-24px_rgba(64,46,22,0.45),0_4px_12px_rgba(64,46,22,0.06)]">
                         {/* Lead tile: the overview page */}
                         <Link
                           href={lead.href}
@@ -189,7 +189,7 @@ export function Navbar() {
                             }}
                           />
                           {LeadIcon ? (
-                            <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 shadow-[0_8px_20px_-8px_rgba(249,115,22,0.9)]">
+                            <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 text-ink shadow-[0_8px_20px_-8px_rgba(0,0,0,0.6)]">
                               <LeadIcon className="h-4 w-4" />
                             </span>
                           ) : null}
@@ -225,7 +225,7 @@ export function Navbar() {
                                     "focus-ring group flex h-full items-start gap-3 rounded-xl border px-3 py-2.5 transition-colors duration-150",
                                     active
                                       ? "border-orange-200 bg-orange-50"
-                                      : "border-transparent hover:border-slate-200 hover:bg-slate-50",
+                                      : "border-transparent hover:border-line hover:bg-paper",
                                   )}
                                 >
                                   {Icon ? (
@@ -275,7 +275,7 @@ export function Navbar() {
 
             <button
               type="button"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-white text-navy transition active:bg-slate-100 lg:hidden"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-ivory text-navy transition active:bg-paper-2 lg:hidden"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((prev) => !prev)}

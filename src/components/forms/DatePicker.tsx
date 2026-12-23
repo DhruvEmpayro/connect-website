@@ -312,7 +312,7 @@ export function DatePicker({
                           "relative h-9 rounded-xl text-sm font-medium tabular-nums transition-all duration-150 outline-none",
                           isEnabled && !isSel && "cursor-pointer text-navy hover:bg-orange-50 hover:text-orange-700 focus-visible:ring-2 focus-visible:ring-orange-400",
                           !isEnabled && "cursor-not-allowed text-zinc-300 line-through decoration-zinc-300/70",
-                          isSel && "cursor-pointer bg-gradient-to-br from-orange-500 to-amber-400 font-bold text-white shadow-[0_8px_18px_-8px_rgba(249,115,22,0.9)] focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2",
+                          isSel && "cursor-pointer bg-gradient-to-br from-orange-500 to-amber-400 font-bold text-white shadow-[0_8px_18px_-8px_rgba(31,29,26,0.9)] focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2",
                           isToday && !isSel && isEnabled && "ring-1 ring-orange-300 ring-inset",
                         )}
                       >

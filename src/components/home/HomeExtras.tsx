@@ -7,35 +7,7 @@ import {
 } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
-import { PlatformSyncVisual } from "@/components/home/PlatformSyncVisual";
 import { getConnectPricing, rupees } from "@/lib/plans";
-
-export function PlatformsSection() {
-  return (
-    <section className="section-shell bg-white/70">
-      <Container>
-        <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <Reveal>
-            <span className="text-xs font-bold tracking-[0.14em] text-orange-500 uppercase">Every device</span>
-            <h2 className="heading-display mt-3 text-3xl font-bold text-navy sm:text-5xl">
-              Start on your phone. <span className="text-orange-500">Finish on your desktop.</span>
-            </h2>
-            <p className="mt-4 text-muted">
-              Messages, calls, drafts, and notifications stay in sync everywhere. Admins decide which platforms each
-              member can use, and can cap signed-in devices per platform.
-            </p>
-            <ul className="mt-6 space-y-2 text-sm text-navy">
-              <li>• Push, desktop, and badge notifications with Do Not Disturb sync</li>
-              <li>• Desktop deep links that open chats and calls straight in the app</li>
-              <li>• Switch between multiple companies in one click</li>
-            </ul>
-          </Reveal>
-          <PlatformSyncVisual />
-        </div>
-      </Container>
-    </section>
-  );
-}
 
 const ROLLOUT = [
   { icon: UserPlus, title: "Invite everyone", text: "Bulk-invite your organization in minutes, or add people one by one." },
@@ -58,7 +30,7 @@ export function RolloutSection() {
                 <span aria-hidden className="heading-display absolute -top-6 -right-1 text-[7rem] font-extrabold text-orange-500/[0.07]">
                   {i + 1}
                 </span>
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-[0_12px_28px_-12px_rgba(249,115,22,0.9)]">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 text-white shadow-[0_12px_28px_-12px_rgba(31,29,26,0.9)]">
                   <Icon className="h-5 w-5" />
                 </span>
                 <h3 className="mt-5 text-lg font-semibold text-navy">{title}</h3>
@@ -91,7 +63,7 @@ export async function PricingTeaser() {
               <div>
                 <p className="text-sm font-semibold tracking-[0.14em] text-white/80 uppercase">Simple pricing</p>
                 <h2 className="heading-display mt-2 text-3xl font-extrabold sm:text-5xl">
-                  {showPricing && from > 0 ? <>Plans from {rupees(from)} /User /Month</> : <>Plans for every team size</>}
+                  {showPricing && from > 0 ? <>Plans from {rupees(from)} per user / month</> : <>Plans for every team size</>}
                 </h2>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {plans.map((p) => (

@@ -1,14 +1,12 @@
 import { ConnectPlatformVideo } from "@/components/home/ConnectPlatformVideo";
 import { CTASection } from "@/components/home/CTASection";
 import { Hero } from "@/components/home/Hero";
-import { PlatformsSection, PricingTeaser, RolloutSection } from "@/components/home/HomeExtras";
+import { PricingTeaser, RolloutSection } from "@/components/home/HomeExtras";
 import { LiveWorkspace } from "@/components/home/LiveWorkspace";
 import { ProductShowcase } from "@/components/home/ProductShowcase";
 import { SecurityTrust } from "@/components/home/SecurityTrust";
-import { TrustSection } from "@/components/home/TrustSection";
 import { WhyConnectProblem } from "@/components/home/WhyConnectProblem";
 import { SectionReveal } from "@/components/motion/SectionReveal";
-import { StickyCover } from "@/components/motion/StickyCover";
 import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
 
@@ -29,12 +27,8 @@ export const metadata = buildMetadata({
 export default function HomePage() {
   return (
     <>
-      <StickyCover hero={<Hero />}>
-        <WhyConnectProblem />
-      </StickyCover>
-      <SectionReveal>
-        <TrustSection />
-      </SectionReveal>
+      <Hero />
+      <WhyConnectProblem />
       <SectionReveal>
         <ProductShowcase />
       </SectionReveal>
@@ -43,9 +37,6 @@ export default function HomePage() {
       </SectionReveal>
       <SectionReveal>
         <ConnectPlatformVideo />
-      </SectionReveal>
-      <SectionReveal>
-        <PlatformsSection />
       </SectionReveal>
       <SectionReveal>
         <SecurityTrust />

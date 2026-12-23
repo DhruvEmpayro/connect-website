@@ -19,7 +19,7 @@ export function CTASection({
     <section className="section-shell">
       <Container>
         <Reveal direction="scale">
-          <div className="relative overflow-hidden rounded-[2.25rem] border border-white/10 bg-gradient-to-b from-zinc-900 via-[#09090b] to-[#09090b] px-6 py-14 text-center text-white shadow-[var(--shadow-lift)] sm:px-10 sm:py-20">
+          <div className="relative overflow-hidden paper-grain rounded-[2.25rem] border border-white/10 bg-gradient-to-b from-[#2a2621] via-[#1b1916] to-[#151310] px-6 py-14 text-center text-white shadow-[var(--shadow-lift)] sm:px-10 sm:py-20">
             {/* Subtle dark grid pattern */}
             <div
               aria-hidden
@@ -74,7 +74,7 @@ export function CTASection({
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <MagneticButton
                   href="/contact"
-                  className="!bg-gradient-to-r from-orange-500 to-amber-500 !text-white shadow-[0_18px_40px_-12px_rgba(249,115,22,0.55)] hover:brightness-110 hover:!text-white"
+                  variant="accent"
                 >
                   Request a Demo
                 </MagneticButton>

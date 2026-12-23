@@ -59,8 +59,9 @@ export const features: Feature[] = [
       "Typing indicators",
       "Live online/offline status",
       "Mute, favorite, and archive chats",
+      "Group admin roles & posting limits",
     ],
-    accent: "#F28C28",
+    accent: "#17607F",
     href: "/features/messaging",
     detailSlug: "messaging",
     benefits: [
@@ -146,24 +147,24 @@ export const features: Feature[] = [
     title: "Broadcast Lists",
     shortTitle: "Broadcast",
     summary:
-      "Send one update to many people through WhatsApp-style broadcast fan-out.",
+      "Send one update to as many as 100 people, delivered to each of them as a private message.",
     description:
-      "Create broadcast lists and deliver the same message across many direct chats at once—ideal for announcements that should land privately without creating a huge group.",
+      "Create a broadcast list and send the same message to everyone on it. Each person receives it as a direct message, so you can announce something without creating a huge group.",
     points: [
       "Broadcast list management",
       "One message to many recipients",
-      "Private DM fan-out delivery",
+      "Delivered as private DMs",
       "Send history and recipients",
-      "Reactions on broadcast sends",
+      "Reactions on broadcasts",
     ],
     accent: "#7C3AED",
     href: "/features/messaging",
     detailSlug: "messaging",
     benefits: [
       "Announce updates without flooding a single channel",
-      "Reach selected audiences with one compose action",
+      "Reach the right audience with a single message",
       "Keep replies in private DMs",
-      "Track who received a broadcast send",
+      "See who received each broadcast",
     ],
     useCases: [
       {
@@ -183,7 +184,7 @@ export const features: Feature[] = [
       {
         question: "Do broadcasts create a group chat?",
         answer:
-          "No. Broadcasts fan out as individual direct messages so replies stay private.",
+          "No. Each person gets the broadcast as a separate direct message, so replies stay private.",
       },
     ],
     related: ["messaging", "activity", "drafts"],
@@ -211,13 +212,13 @@ export const features: Feature[] = [
       "Never miss an @mention in a busy workspace",
       "Catch thread replies without hunting through chats",
       "Filter noise to the activity that matters",
-      "Clear catch-up work in bulk",
+      "Mark everything as read in one go",
     ],
     useCases: [
       {
         title: "Morning catch-up",
         description:
-          "Open Activity, filter Mentions + Threads, and clear overnight notifications.",
+          "Open Activity, filter by Mentions or Threads, and clear overnight notifications.",
       },
       {
         title: "Cross-team follow-ups",
@@ -302,7 +303,7 @@ export const features: Feature[] = [
       "Rich text formatting",
       "Link previews",
     ],
-    accent: "#E85A1C",
+    accent: "#2F86B3",
     href: "/features/messaging",
     detailSlug: "messaging",
     benefits: [
@@ -337,12 +338,12 @@ export const features: Feature[] = [
   {
     id: "voice-video",
     number: "07",
-    title: "Direct Voice & Video Connect",
+    title: "One-to-One Voice & Video Calls",
     shortTitle: "Voice & Video",
     summary:
       "Start one-to-one audio or video calls with screen sharing, in-call chat, and noise suppression.",
     description:
-      "Move from chat to conversation instantly. Direct Connect calls support audio, video, screen sharing, in-call messaging, and file sharing during the call.",
+      "Go from chat to a live conversation in one click. One-to-one calls support audio, video, screen sharing, in-call chat, and file sharing.",
     points: [
       "One-to-one audio calls",
       "One-to-one video calls",
@@ -350,6 +351,7 @@ export const features: Feature[] = [
       "In-call chat",
       "File sharing during calls",
       "Noise suppression",
+      "Blur & custom backgrounds",
     ],
     accent: "#E8C547",
     href: "/features/voice-video",
@@ -378,7 +380,7 @@ export const features: Feature[] = [
       {
         question: "Can I share my screen during a direct call?",
         answer:
-          "Yes. Direct voice and video Connect calls support screen sharing, in-call chat, and file sharing.",
+          "Yes. One-to-one voice and video calls support screen sharing, in-call chat, and file sharing.",
       },
     ],
     related: ["group-calls", "call-controls", "meetings"],
@@ -386,7 +388,7 @@ export const features: Feature[] = [
   {
     id: "group-calls",
     number: "08",
-    title: "Group Connect Calls",
+    title: "Group Calls",
     shortTitle: "Group Calls",
     summary:
       "Host multi-user calls with screen sharing and annotation, live reactions, and participant controls.",
@@ -399,7 +401,7 @@ export const features: Feature[] = [
       "Participant controls",
       "In-call thread chat",
     ],
-    accent: "#F28C28",
+    accent: "#17607F",
     href: "/features/group-calls",
     detailSlug: "group-calls",
     benefits: [
@@ -426,7 +428,7 @@ export const features: Feature[] = [
       {
         question: "Do group calls support reactions?",
         answer:
-          "Yes. Group Connect calls include live reactions and participant controls.",
+          "Yes. Group calls include live reactions and participant controls.",
       },
     ],
     related: ["voice-video", "call-controls", "meetings"],
@@ -437,9 +439,9 @@ export const features: Feature[] = [
     title: "Call History & Host Controls",
     shortTitle: "Call Controls",
     summary:
-      "Review call history, call back quickly, and manage live sessions with host tools including annotation.",
+      "Review your call history, call back quickly, and keep live sessions on track with host controls.",
     description:
-      "Stay in control of every Connect session. Review history, call people back, end a call for everyone, remove participants, raise hands, hand over hosting, and annotate shared screens on desktop.",
+      "Stay in control of every call. Review your history, call people back, remove participants, hand over hosting, end the call for everyone, and draw on shared screens.",
     points: [
       "Call history",
       "Missed-call recovery",
@@ -447,7 +449,8 @@ export const features: Feature[] = [
       "Remove participants",
       "Raise hand",
       "Host handover",
-      "Desktop screen annotation",
+      "Screen annotation",
+      "Presenter decides who can draw",
     ],
     accent: "#1E5BB8",
     href: "/features/voice-video",
@@ -476,7 +479,7 @@ export const features: Feature[] = [
       {
         question: "Is screen annotation available?",
         answer:
-          "Yes. Desktop screen annotation is available as part of Connect host collaboration tools.",
+          "Yes. Whoever is sharing can draw on the screen and can let others in the call draw too.",
       },
     ],
     related: ["voice-video", "group-calls", "meetings"],
@@ -487,9 +490,9 @@ export const features: Feature[] = [
     title: "Schedule Meetings",
     shortTitle: "Meetings",
     summary:
-      "Plan meetings with calendar tools, RSVPs, and external guest join via email OTP.",
+      "Plan meetings with a built-in calendar and RSVPs, and let outside guests join with a one-time email code.",
     description:
-      "Schedule syncs inside Connect with calendar support, shareable meeting links, RSVP tracking, and external guest invitations. Guests can join through email OTP verification and a waiting lobby.",
+      "Schedule meetings inside Connect with a calendar, shareable links, RSVP tracking, and guest invitations. Outside guests verify a one-time email code and wait in a lobby until the host lets them in.",
     points: [
       "In-app calendar",
       "Meeting links",
@@ -497,6 +500,8 @@ export const features: Feature[] = [
       "External guest email invites",
       "OTP guest verification",
       "Waiting lobby admission",
+      "Reminder 10 minutes before the start",
+      "Extend a meeting while it is live",
     ],
     accent: "#0F2747",
     href: "/features/meetings",
@@ -538,15 +543,15 @@ export const features: Feature[] = [
     summary:
       "Share files with drag-and-drop ease, preview in-app, and find anything with filters and full-text search.",
     description:
-      "Move documents through conversations securely. Search across messages and files, filter by people or media type, and preview content without leaving Connect.",
+      "Share documents securely in any conversation. Search across messages and files, filter by person or file type, and preview files without leaving Connect.",
     points: [
       "Drag-and-drop file sharing",
       "Global Files hub",
       "Full-text search",
-      "User/date/media filters",
+      "Person, date & file-type filters",
       "In-app file previews",
     ],
-    accent: "#F28C28",
+    accent: "#17607F",
     href: "/features/file-sharing",
     detailSlug: "file-sharing",
     benefits: [
@@ -584,7 +589,7 @@ export const features: Feature[] = [
     title: "Drafts & Scheduled Messages",
     shortTitle: "Drafts & Scheduled",
     summary:
-      "Never lose progress—save drafts and schedule messages for the right time.",
+      "Drafts save themselves, and messages go out at the time you choose.",
     description:
       "Write with confidence using automatic drafts, then send messages when the timing is right for every timezone and workday rhythm.",
     points: [
@@ -632,17 +637,17 @@ export const features: Feature[] = [
     title: "Reminders & To-dos",
     shortTitle: "Reminders & To-dos",
     summary:
-      "Set message Later reminders and personal to-dos with task reminders.",
+      "Set reminders on messages and keep personal to-dos with due dates and reminders.",
     description:
       "Turn conversations into follow-through. Remind yourself about important messages, create personal to-dos, track status, and attach reminders so nothing slips.",
     points: [
-      "Message Later reminders",
+      "Remind me on any message",
       "Personal to-do lists",
-      "Todo status tracking",
+      "To-do status tracking",
       "Task reminders",
       "Search and filter work items",
     ],
-    accent: "#DB6B1A",
+    accent: "#0F4155",
     href: "/features/productivity",
     detailSlug: "productivity",
     benefits: [
@@ -655,7 +660,7 @@ export const features: Feature[] = [
       {
         title: "Message follow-ups",
         description:
-          "Mark a message for Later and revisit it when you have time to reply.",
+          "Choose Remind me on a message and come back to it when you have time to reply.",
       },
       {
         title: "Personal task lists",
@@ -669,7 +674,7 @@ export const features: Feature[] = [
       {
         question: "Can I remind myself about a specific message?",
         answer:
-          "Yes. Connect supports Later reminders on messages plus personal to-dos with optional task reminders.",
+          "Yes. Use Remind me on any message, and add reminders to your personal to-dos too.",
       },
     ],
     related: ["drafts", "smart-inbox", "meetings"],
@@ -680,9 +685,9 @@ export const features: Feature[] = [
     title: "Saved, Pins & Smart Inbox",
     shortTitle: "Smart Inbox",
     summary:
-      "Save, pin, favorite, and archive conversations with files and links tabs.",
+      "Save and pin messages, favorite or archive chats, and browse each chat's files and links.",
     description:
-      "Organize what matters. Save messages, pin channel highlights, browse files and links tabs, favorite chats, and archive older conversations so your inbox stays focused.",
+      "Keep what matters close. Save messages, pin key ones in a chat, browse shared files and links, favorite the chats you use most, and archive the rest.",
     points: [
       "Saved messages",
       "Pinned messages",
@@ -697,7 +702,7 @@ export const features: Feature[] = [
       "Keep important messages one click away",
       "Surface channel essentials with pins",
       "Browse shared files and links without endless scrolling",
-      "Archive quiet chats while favoring daily ones",
+      "Archive quiet chats and favorite the ones you use daily",
     ],
     useCases: [
       {
@@ -730,7 +735,7 @@ export const features: Feature[] = [
     summary:
       "Status presets, Do Not Disturb, profile, chat wallpapers, bubble colours, and account security — set by each person.",
     description:
-      "Every member tunes Connect to how they work: availability and custom status with expiry, quick presets, Do Not Disturb across devices, chat themes and wallpapers, plus two-factor sign-in, a 6-digit PIN, and signed-in device management.",
+      "Every member sets up Connect to suit how they work: availability and custom status with expiry, quick presets, Do Not Disturb across devices, chat themes and wallpapers, plus two-factor sign-in, a 6-digit PIN, and signed-in device management.",
     points: [
       "Active / Away with custom status & expiry",
       "Quick presets: In a meeting, Focusing, Out for lunch…",
@@ -742,7 +747,7 @@ export const features: Feature[] = [
       "Two-factor authentication & 6-digit sign-in PIN",
       "Trusted devices & where you're signed in",
     ],
-    accent: "#F28C28",
+    accent: "#17607F",
     href: "/features/settings",
     detailSlug: "settings",
     benefits: [
@@ -785,7 +790,7 @@ export const features: Feature[] = [
     title: "Admin Controls & Policies",
     shortTitle: "Admin Controls",
     summary:
-      "Member permissions, message edit/delete windows, read-receipt rules, platform access, device limits, and password policy for the whole organisation.",
+      "Member permissions, message edit/delete windows, read-receipt rules, platform access, device limits, and password policy for the whole organization.",
     description:
       "Admins decide how Connect runs across the company: who can create or delete groups and invite guests, how long messages stay editable, whether read receipts show, which platforms and how many devices each member can use, and how strong passwords must be.",
     points: [
@@ -799,7 +804,7 @@ export const features: Feature[] = [
       "Browser, desktop & mobile login limits",
       "Password policy & per-module notifications",
     ],
-    accent: "#E85A1C",
+    accent: "#2F86B3",
     href: "/features/settings",
     detailSlug: "settings",
     benefits: [
@@ -874,7 +879,7 @@ export const featureDetailPages: Record<
   },
   "voice-video": {
     title: "Voice & Video",
-    headline: "Instant Connect calls with clarity and control",
+    headline: "Instant calls with clarity and control",
     description:
       "Move from chat to one-to-one audio or video with screen sharing, in-call collaboration, call history, and host controls.",
     featureIds: ["voice-video", "call-controls"],
@@ -882,7 +887,7 @@ export const featureDetailPages: Record<
   },
   "group-calls": {
     title: "Group Calls",
-    headline: "Multi-user Connect sessions built for teamwork",
+    headline: "Group calls built for teamwork",
     description:
       "Bring the whole team into a live session with screen sharing, reactions, and participant controls.",
     featureIds: ["group-calls"],
@@ -892,7 +897,7 @@ export const featureDetailPages: Record<
     title: "Meetings",
     headline: "Schedule, invite, and meet with guests securely",
     description:
-      "Plan syncs with an in-app calendar, shareable links, RSVP tracking, and external guest OTP join.",
+      "Plan syncs with an in-app calendar, shareable links, RSVP tracking, and verified guest access.",
     featureIds: ["meetings"],
     mockupVariant: "meetings",
   },
@@ -908,7 +913,7 @@ export const featureDetailPages: Record<
     title: "Productivity",
     headline: "Drafts, reminders, to-dos, and a smarter inbox",
     description:
-      "Stay organized with drafts, scheduled messages, Later reminders, to-dos, saved items, and pins.",
+      "Stay organized with drafts, scheduled messages, message reminders, to-dos, saved items, and pins.",
     featureIds: ["drafts", "todos", "smart-inbox"],
     mockupVariant: "productivity",
   },
@@ -921,34 +926,3 @@ export const featureDetailPages: Record<
     mockupVariant: "settings",
   },
 };
-
-export const trustHighlights = [
-  {
-    title: "Chat that keeps context",
-    description:
-      "DMs, groups, and threads stay tied to the work—so the next person never starts from zero.",
-    icon: "messages",
-    tag: "Messages",
-  },
-  {
-    title: "Talk & decide live",
-    description:
-      "Jump into voice, video, or screen share without leaving the conversation mid-decision.",
-    icon: "users",
-    tag: "Collaboration",
-  },
-  {
-    title: "Files where work happens",
-    description:
-      "Share decks and docs inside the chat, then find them later with search, filters, and previews.",
-    icon: "shield",
-    tag: "Files",
-  },
-  {
-    title: "Meetings in the same flow",
-    description:
-      "Schedule, manage RSVPs, and join Connect sessions from the workspace your team already uses.",
-    icon: "video",
-    tag: "Meetings",
-  },
-] as const;

@@ -12,7 +12,7 @@ import { Aurora } from "@/components/motion/Aurora";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { EASE } from "@/components/motion/tokens";
-import { ConnectLive } from "@/components/connect-ui/ConnectLive";
+import { MessageJourney } from "@/components/home/MessageJourney";
 import { Container } from "@/components/ui/Container";
 
 const trustItems = [
@@ -29,26 +29,45 @@ export function Hero() {
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const mockupY = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const mockupScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.55], [1, 0.35]);
 
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden pt-8 pb-16 sm:pt-12 sm:pb-24"
+      className="relative overflow-hidden pt-6 pb-16 sm:pt-8 sm:pb-20"
     >
       <Aurora />
+
+      {/* Vertical side labels, as on Norm's pages (wide screens only) */}
+      <motion.span
+        aria-hidden
+        className="side-label absolute top-40 left-5 hidden rotate-180 2xl:block"
+        initial={reduce ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.2, delay: 1, ease: EASE }}
+      >
+        Messaging · Meetings · Files
+      </motion.span>
+      <motion.span
+        aria-hidden
+        className="side-label absolute top-40 right-5 hidden 2xl:block"
+        initial={reduce ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.2, delay: 1.1, ease: EASE }}
+      >
+        Chat · Collaborate · Meet
+      </motion.span>
+
       <Container className="relative">
-        <motion.div style={{ opacity: contentOpacity }} className="mx-auto max-w-4xl text-center">
+        <motion.div style={{ opacity: contentOpacity }} className="mx-auto max-w-5xl text-center">
           <motion.div
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-white/85 px-3 py-1.5 text-xs font-semibold text-navy shadow-sm backdrop-blur"
-            initial={reduce ? false : { opacity: 0, y: 16, scale: 0.92 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.7, ease: EASE }}
+            className="eyebrow mb-5 justify-center whitespace-nowrap text-ink/70 after:h-px after:w-7 after:bg-current after:opacity-60 after:content-['']"
+            initial={reduce ? false : { opacity: 0, y: 12, letterSpacing: "0.6em" }}
+            animate={{ opacity: 1, y: 0, letterSpacing: "0.26em" }}
+            transition={{ duration: 1.1, ease: EASE }}
           >
-            <Sparkles className="h-3.5 w-3.5 text-purple" />
-            Connect · Workplace communication
+            <Sparkles className="h-3.5 w-3.5 text-orange-500" aria-hidden />
+            Workplace communication
           </motion.div>
 
           {/* One h1 holds both lines, so the page's main heading is the full message. */}
@@ -56,23 +75,27 @@ export function Hero() {
             <TextReveal
               as="span"
               text="Unite your team."
-              className="heading-display text-4xl font-bold leading-[1.05] text-navy sm:text-5xl lg:text-6xl"
+              className="heading-display text-4xl font-bold leading-[1.05] text-ink sm:text-5xl lg:text-6xl xl:text-7xl"
               delay={0.08}
             />
             <motion.span
-              className="mt-2 block"
+              className="mt-1 block"
               initial={reduce ? false : { opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.45, ease: EASE }}
+              transition={{ duration: 1.1, delay: 0.45, ease: EASE }}
             >
-              <span className="heading-display block bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-4xl font-bold text-transparent sm:text-5xl lg:text-6xl">
-                One connected workspace.
+              <span className="heading-display block text-4xl font-bold leading-[1.08] text-ink/45 sm:text-5xl lg:text-6xl xl:text-7xl">
+                One{" "}
+                <span className="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 bg-clip-text text-transparent">
+                  connected
+                </span>{" "}
+                workspace.
               </span>
             </motion.span>
           </h1>
 
           <motion.p
-            className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
+            className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
             initial={reduce ? false : { opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.55, ease: EASE }}
@@ -81,7 +104,7 @@ export function Hero() {
           </motion.p>
 
           <motion.div
-            className="mt-8 flex flex-wrap items-center justify-center gap-3"
+            className="mt-7 flex flex-wrap items-center justify-center gap-3"
             initial={reduce ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.68, ease: EASE }}
@@ -94,50 +117,45 @@ export function Hero() {
             </MagneticButton>
           </motion.div>
 
-          <motion.ul
-            className="mt-8 flex flex-wrap items-center justify-center gap-2.5"
-            initial="hidden"
-            animate="show"
-            variants={{
-              hidden: {},
-              show: { transition: { staggerChildren: 0.08, delayChildren: 0.8 } },
-            }}
-          >
-            {trustItems.map((item) => (
-              <motion.li
-                key={item.label}
-                variants={{
-                  hidden: { opacity: 0, y: 14, scale: 0.92 },
-                  show: {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    transition: { duration: 0.55, ease: EASE },
-                  },
-                }}
-                whileHover={reduce ? undefined : { y: -3, scale: 1.03 }}
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-white/85 px-3 py-1.5 text-xs font-semibold text-navy shadow-sm backdrop-blur"
-              >
-                <item.icon className="h-3.5 w-3.5 text-primary" aria-hidden />
-                {item.label}
-              </motion.li>
-            ))}
-          </motion.ul>
         </motion.div>
 
-        <motion.div
-          className="mt-12 sm:mt-16"
-          style={{ y: mockupY, scale: mockupScale }}
-          initial={reduce ? false : { opacity: 0, y: 64, rotateX: 12 }}
-          animate={{ opacity: 1, y: 0, rotateX: 0 }}
-          transition={{ duration: 1.1, delay: 0.35, ease: EASE }}
+        {/* Index of what's inside: spaced capitals between hairlines */}
+        <motion.ul
+          className="mx-auto mt-9 flex w-fit max-w-full flex-wrap items-center justify-center border-y border-line py-3"
+          initial="hidden"
+          animate="show"
+          variants={{
+            hidden: {},
+            show: { transition: { staggerChildren: 0.08, delayChildren: 0.8 } },
+          }}
         >
-          <div className="mx-auto max-w-[1100px]">
-            {/* The whole app UI at 86%: smaller type, avatars and spacing, same width */}
-            <div style={{ zoom: 0.86 }}>
-              <ConnectLive reveal={false} frame="app" />
-            </div>
-          </div>
+          {trustItems.map((item) => (
+            <motion.li
+              key={item.label}
+              variants={{
+                hidden: { opacity: 0, y: 10 },
+                show: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.7, ease: EASE },
+                },
+              }}
+              className="group inline-flex items-center gap-2 px-3 py-1 text-[10.5px] font-semibold tracking-[0.2em] text-ink/65 uppercase transition-colors duration-300 hover:text-ink sm:px-4 sm:not-last:border-r sm:not-last:border-line"
+            >
+              <item.icon className="h-3.5 w-3.5 text-orange-500 transition-transform duration-500 group-hover:-rotate-12" aria-hidden />
+              {item.label}
+            </motion.li>
+          ))}
+        </motion.ul>
+
+        {/* The story: a message packet travels laptop → Connect server → phone */}
+        <motion.div
+          className="mt-12 sm:mt-14"
+          initial={reduce ? false : { opacity: 0, y: 56 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.1, delay: 0.5, ease: EASE }}
+        >
+          <MessageJourney />
         </motion.div>
       </Container>
     </section>
