@@ -28,13 +28,14 @@ export function ScatteredTools({ progress }: { progress: MotionValue<number> }) 
   return (
     <div aria-hidden className="absolute inset-0">
       <div className="absolute inset-0 flex items-center justify-center px-6">
-        <motion.p className="heading-display text-center text-3xl leading-[1.15] font-bold text-navy sm:text-6xl" style={{ transform: line }}>
-          Chats here.
-          <br />
-          Calls there.
-          <br />
-          Files somewhere.
-        </motion.p>
+        <motion.div className="text-center" style={{ transform: line }}>
+          <p className="heading-display text-4xl leading-[1.08] font-bold text-navy sm:text-6xl lg:text-7xl">
+            One team.
+            <br />
+            <span className="text-orange-600">Too many apps.</span>
+          </p>
+          <p className="mx-auto mt-4 max-w-md text-base text-balance text-muted sm:text-xl">Your messages, calls, and files are all in different places.</p>
+        </motion.div>
       </div>
       {TILES.map((tile, i) => (
         <ToolTile key={tile.title} tile={tile} index={i} progress={progress} />

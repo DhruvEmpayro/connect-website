@@ -2,172 +2,111 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, X } from "lucide-react";
-import { mainNav } from "@/config/navigation";
-import { BrandLogo } from "@/components/layout/BrandLogo";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { isNavItemActive } from "@/components/layout/navActive";
 import { Button } from "@/components/ui/Button";
+import { mainNav } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 
-/**
- * Mobile navigation: a floating drawer. Features are a compact two-column grid of tiles, the other
- * pages a short list; everything staggers in as the drawer slides open.
- */
-export function MobileMenu({
-  open,
-  onClose,
-}: {
-  open: boolean;
-  onClose: () => void;
-}) {
-  const pathname = usePathname();
-  const reduceMotion = useReducedMotion();
+/** Where the menu opens from: the button in the top right corner. */
+const CLOSED = "circle(0% at calc(100% - 2.5rem) 2.5rem)";
+const OPEN = "circle(150% at calc(100% - 2.5rem) 2.5rem)";
 
+/** Full-screen menu for phones and tablets. It spreads out of the menu button, under the bar, which stays usable. */
+export function MobileMenu({ open, pathname, onClose }: { open: boolean; pathname: string; onClose: () => void }) {
   useEffect(() => {
     if (!open) return;
+    // Turning a tablet or widening the window brings the desktop bar back, so the menu has to go.
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => desktop.matches && onClose();
+    desktop.addEventListener("change", onChange);
     document.body.style.overflow = "hidden";
     return () => {
+      desktop.removeEventListener("change", onChange);
       document.body.style.overflow = "";
     };
-  }, [open]);
+  }, [open, onClose]);
 
-  // Stagger index across the whole drawer.
-  let order = 0;
-  const rise = () => {
-    const i = order++;
-    return reduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, x: 18 },
-          animate: { opacity: 1, x: 0 },
-          transition: { duration: 0.32, delay: 0.08 + Math.min(i, 14) * 0.03, ease: [0.16, 1, 0.3, 1] as const },
-        };
-  };
-
-  const links = mainNav.filter((item) => item.type === "link");
-  const groups = mainNav.flatMap((item) => (item.type === "dropdown" ? [item] : []));
+  const flip = (i: number) => ({
+    initial: { opacity: 0, y: 40, rotateX: -50 },
+    animate: { opacity: 1, y: 0, rotateX: 0 },
+    transition: { type: "spring" as const, stiffness: 260, damping: 24, delay: 0.14 + i * 0.035 },
+  });
 
   return (
     <AnimatePresence>
       {open ? (
-        <>
-          <motion.button
-            type="button"
-            aria-label="Close menu overlay"
-            className="fixed inset-0 z-[110] cursor-pointer bg-zinc-950/40 backdrop-blur-[2px] lg:hidden"
-            initial={reduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-          />
-          <motion.aside
-            className="fixed inset-y-0 right-0 z-[120] flex h-dvh w-[min(100%,20rem)] flex-col overflow-hidden rounded-l-2xl border-y-0 border-r-0 paper-grain border-l border-line bg-paper shadow-[0_30px_80px_-20px_rgba(64,46,22,0.45)] lg:hidden"
-            initial={reduceMotion ? false : { x: "105%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "105%" }}
-            transition={{ type: "spring", stiffness: 360, damping: 36 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile navigation"
-          >
-            {/* Header */}
-            <div className="flex items-center justify-between gap-3 px-4 py-3">
-              <BrandLogo />
-              <button
-                type="button"
-                className="focus-ring flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-slate-100 text-navy transition hover:bg-orange-50 hover:text-orange-600"
-                onClick={onClose}
-                aria-label="Close menu"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <nav className="connect-mockup-scroll flex-1 overflow-y-auto px-3 pb-3" aria-label="Mobile">
-              {groups.map((item) => (
-                  <section key={item.label} className="mb-3">
-                    <motion.p {...rise()} className="px-1.5 pb-2 text-[10.5px] font-bold tracking-[0.14em] text-slate-400 uppercase">
-                      {item.label}
-                    </motion.p>
-                    <ul className="grid grid-cols-1 gap-1.5">
-                      {item.items.map((sub, i) => {
-                        const Icon = sub.icon;
-                        const isActive = pathname === sub.href;
-                        const lead = i === 0;
-                        return (
-                          <motion.li
-                            key={sub.href}
-                            {...rise()}
-                            className={cn(
-                              !lead &&
-                                "relative ml-5 before:absolute before:top-[-0.4rem] before:bottom-[-0.4rem] before:-left-3 before:w-px before:bg-slate-200",
-                            )}
+        <motion.div
+          id="mobile-menu"
+          role="dialog"
+          aria-label="Mobile navigation"
+          data-lenis-prevent
+          className="fixed inset-0 z-[100] h-dvh overflow-y-auto overscroll-contain bg-paper lg:hidden"
+          initial={{ clipPath: CLOSED }}
+          animate={{ clipPath: OPEN }}
+          exit={{ clipPath: CLOSED, transition: { duration: 0.35, ease: [0.5, 0, 0.75, 0] } }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <nav aria-label="Mobile" className="mx-auto flex min-h-full max-w-3xl flex-col gap-5 px-4 pt-[5.5rem] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:gap-8 sm:px-6 sm:pt-28">
+            {mainNav.map((item) =>
+              item.type === "dropdown" ? (
+                <section key={item.label}>
+                  <p className="mb-2.5 text-[11px] font-bold tracking-[0.18em] text-muted uppercase">{item.label}</p>
+                  <ul className="grid grid-cols-2 gap-2 [perspective:900px] sm:gap-3">
+                    {item.items.map(({ href, label, description, icon: Icon }, i) => {
+                      const active = isNavItemActive(pathname, href);
+                      return (
+                        <motion.li key={href} {...flip(i)}>
+                          <Link
+                            href={href}
+                            onClick={onClose}
+                            aria-current={active ? "page" : undefined}
+                            className={cn("focus-ring flex h-full items-center gap-2.5 rounded-2xl border p-2.5 transition active:scale-95 sm:gap-3.5 sm:p-4", active ? "border-orange-500 bg-orange-50" : "border-line bg-ivory")}
                           >
-                            <Link
-                              href={sub.href}
-                              onClick={onClose}
-                              className={cn(
-                                "group flex h-full items-center gap-2 rounded-xl px-2.5 py-2 text-[13px] font-semibold transition-colors",
-                                lead
-                                  ? "bg-zinc-950 text-white"
-                                  : isActive
-                                    ? "bg-orange-50 text-orange-600 ring-1 ring-orange-200"
-                                    : "bg-slate-50 text-navy active:bg-orange-50",
-                              )}
-                            >
-                              {Icon ? (
-                                <span
-                                  className={cn(
-                                    "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg",
-                                    lead || isActive
-                                      ? "bg-gradient-to-br from-orange-500 to-amber-500 text-white"
-                                      : "bg-white text-orange-600 shadow-xs",
-                                  )}
-                                >
-                                  <Icon className="h-3.5 w-3.5" />
-                                </span>
-                              ) : null}
-                              <span className="min-w-0 flex-1 leading-tight">{sub.label}</span>
-                              {lead ? <ArrowUpRight className="h-4 w-4 text-orange-400" /> : null}
-                            </Link>
-                          </motion.li>
-                        );
-                      })}
-                    </ul>
-                  </section>
-              ))}
+                            {Icon ? (
+                              <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11", active ? "bg-orange-500 text-[#fff]" : "bg-orange-50 text-orange-600")}>
+                                <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                              </span>
+                            ) : null}
+                            <span className="min-w-0">
+                              <span className="block text-[13px] leading-tight font-semibold text-navy sm:text-base">{label}</span>
+                              <span className="mt-0.5 hidden text-[13px] leading-snug text-muted sm:block">{description}</span>
+                            </span>
+                          </Link>
+                        </motion.li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              ) : null,
+            )}
 
-              <ul className="space-y-1 border-t border-slate-100 pt-3">
-                {links.map((item) => {
-                  if (item.type !== "link") return null;
-                  const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
-                  return (
-                    <motion.li key={item.href} {...rise()}>
-                      <Link
-                        href={item.href}
-                        onClick={onClose}
-                        className={cn(
-                          "flex items-center justify-between rounded-xl px-3 py-2.5 text-[15px] font-semibold transition-colors",
-                          isActive ? "bg-orange-50 text-orange-600" : "text-navy active:bg-slate-50",
-                        )}
-                      >
-                        <span>{item.label}</span>
-                        <ArrowRight className="h-4 w-4 opacity-40" />
-                      </Link>
-                    </motion.li>
-                  );
-                })}
-              </ul>
-            </nav>
+            <ul className="[perspective:900px]">
+              {mainNav.map((item, i) =>
+                item.type === "link" ? (
+                  <motion.li key={item.href} {...flip(7 + i)} className="border-b border-line">
+                    <Link
+                      href={item.href}
+                      onClick={onClose}
+                      aria-current={isNavItemActive(pathname, item.href) ? "page" : undefined}
+                      className={cn("focus-ring heading-display flex items-center justify-between py-2.5 text-2xl font-bold sm:py-4 sm:text-4xl", isNavItemActive(pathname, item.href) ? "text-orange-600" : "text-navy")}
+                    >
+                      {item.label}
+                      <ArrowUpRight className="h-5 w-5 text-orange-500 sm:h-7 sm:w-7" />
+                    </Link>
+                  </motion.li>
+                ) : null,
+              )}
+            </ul>
 
-            <div className="border-t border-slate-100 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]" onClick={onClose}>
-              <Button href="/contact" className="w-full justify-center">
+            <motion.div {...flip(12)} className="mt-auto" onClick={onClose}>
+              <Button href="/contact" size="lg" className="w-full">
                 Contact Us
               </Button>
-            </div>
-          </motion.aside>
-        </>
+            </motion.div>
+          </nav>
+        </motion.div>
       ) : null}
     </AnimatePresence>
   );

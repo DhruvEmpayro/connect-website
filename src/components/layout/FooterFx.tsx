@@ -4,7 +4,7 @@ import { useRef, type ReactNode } from "react";
 
 /**
  * Tracks the pointer over the footer and exposes it as CSS variables
- * (--fx / --fy) so the spotlight glow and the giant wordmark fill can follow it.
+ * (--fx / --fy) so the spotlight glow can follow it.
  */
 export function FooterFx({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -16,13 +16,9 @@ export function FooterFx({ children, className }: { children: ReactNode; classNa
     cancelAnimationFrame(frame.current);
     const { clientX, clientY } = e;
     frame.current = requestAnimationFrame(() => {
-      // The root and every [data-fx] child get coordinates relative to themselves
-      const targets = [el, ...el.querySelectorAll<HTMLElement>("[data-fx]")];
-      for (const t of targets) {
-        const r = t.getBoundingClientRect();
-        t.style.setProperty("--fx", `${clientX - r.left}px`);
-        t.style.setProperty("--fy", `${clientY - r.top}px`);
-      }
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--fx", `${clientX - r.left}px`);
+      el.style.setProperty("--fy", `${clientY - r.top}px`);
       el.style.setProperty("--fo", "1");
     });
   };

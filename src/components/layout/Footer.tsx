@@ -6,6 +6,8 @@ import { siteConfig } from "@/config/site";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { Container } from "@/components/ui/Container";
 import { FooterFx } from "@/components/layout/FooterFx";
+import { FooterWordmark } from "@/components/layout/FooterWordmark";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 
 const CERT_LOGO_BASE =
   "https://empayro-assets.s3.ap-south-1.amazonaws.com/assets/ISO+Certificate+Logo";
@@ -71,7 +73,7 @@ const socialLinks = [
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-[#171512] text-[#f5f1e5]">
-      <FooterFx className="group/footer relative">
+      <FooterFx className="relative">
         {/* ── Background: grid, pointer spotlight (hover only) ── */}
         <div aria-hidden className="stage-grid pointer-events-none absolute inset-0 opacity-70" />
         <div
@@ -85,9 +87,9 @@ export function Footer() {
         <div aria-hidden className="animate-gradient-pan absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#1f1d1a,#5e574c,#1f1d1a,transparent)] bg-[length:200%_100%]" />
 
         {/* ── Links ── */}
-        <Container className="relative py-14">
+        <Container className="relative z-10 py-14">
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
-            <div className="lg:col-span-2">
+            <Reveal direction="left" className="lg:col-span-2">
               <BrandLogo inverted />
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">{siteConfig.description}</p>
 
@@ -104,46 +106,38 @@ export function Footer() {
                   />
                 ))}
               </div>
-            </div>
+            </Reveal>
 
-            {footerColumns.map((column) => (
-              <div key={column.title}>
-                <h3 className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-orange-300 uppercase">
-                  <span className="h-px w-5 bg-gradient-to-r from-orange-500 to-transparent" aria-hidden />
-                  {column.title}
-                </h3>
+            {footerColumns.map((column, i) => (
+              <Stagger key={column.title} delay={i * 0.12} stagger={0.05}>
+                <StaggerItem>
+                  <h3 className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-orange-300 uppercase">
+                    <span className="h-px w-5 bg-gradient-to-r from-orange-500 to-transparent" aria-hidden />
+                    {column.title}
+                  </h3>
+                </StaggerItem>
                 <ul className="mt-5 space-y-3">
                   {column.links.map((link) => (
                     <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="focus-ring group inline-flex items-center rounded text-sm text-zinc-400 transition-colors duration-300 hover:text-white"
-                      >
-                        <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
-                          {link.label}
-                        </span>
-                      </Link>
+                      <StaggerItem direction="left">
+                        <Link
+                          href={link.href}
+                          className="focus-ring group inline-flex items-center rounded text-sm text-zinc-400 transition-colors duration-300 hover:text-white"
+                        >
+                          <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
+                            {link.label}
+                          </span>
+                        </Link>
+                      </StaggerItem>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Stagger>
             ))}
           </div>
         </Container>
 
-        {/* ── Giant wordmark: outline + a gradient fill that follows the pointer ── */}
-        <div aria-hidden data-fx className="relative flex justify-center overflow-hidden select-none">
-          <span className="footer-wordmark footer-wordmark-stroke">CONNECT</span>
-          <span
-            className="footer-wordmark footer-wordmark-fill absolute inset-x-0 top-0 text-center opacity-25 transition-opacity duration-500 group-hover/footer:opacity-100"
-            style={{
-              maskImage: "radial-gradient(340px circle at var(--fx, 50%) var(--fy, 60%), black 0%, rgba(0,0,0,0.25) 55%, transparent 80%)",
-              WebkitMaskImage: "radial-gradient(340px circle at var(--fx, 50%) var(--fy, 60%), black 0%, rgba(0,0,0,0.25) 55%, transparent 80%)",
-            }}
-          >
-            CONNECT
-          </span>
-        </div>
+        <FooterWordmark />
 
         {/* ── Bottom bar ── */}
         <div className="relative border-t border-white/10 bg-black/25 backdrop-blur">
@@ -152,7 +146,7 @@ export function Footer() {
               © {siteConfig.copyrightYear} {siteConfig.brand}. All rights reserved.
             </p>
             <p className="inline-flex items-center gap-1.5 text-xs">
-              Made with <Heart className="h-3.5 w-3.5 fill-orange-500 text-orange-500" aria-label="love" /> in India
+              Made with <Heart className="footer-heart h-3.5 w-3.5 fill-orange-500 text-orange-500" aria-label="love" /> in India
             </p>
             <div className="flex items-center gap-2.5">
               {socialLinks.map((item) => (

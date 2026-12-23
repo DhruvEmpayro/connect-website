@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useContext, useEffect, useRef } from "react";
 import { animate, useInView, useMotionValue, useReducedMotion } from "framer-motion";
-import { Desktop, DESK_H, DESK_W, StageScaler } from "./ConnectStoryScenes";
+import { Desktop, DESK_H, StageScaler } from "./ConnectStoryScenes";
 import { ScheduledVisual } from "./ScheduledDraftsVisual";
-import { pic } from "./ConnectWindowPicture";
+import { pic, ScreenWidth } from "./ConnectWindowPicture";
 import { FilesPageVisual } from "./FilesPageVisual";
 import { MeetingFlowVisual } from "./MeetingFlowVisual";
 import { DirectScreenShareVisual } from "./ScreenShareVisual";
@@ -29,6 +29,7 @@ export function DesktopMoment({
   titleBar?: boolean;
   className?: string;
 }) {
+  const width = useContext(ScreenWidth);
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.3 });
@@ -53,7 +54,7 @@ export function DesktopMoment({
 
   return (
     <div ref={ref} className={`connect-ui w-full ${className}`}>
-      <StageScaler w={DESK_W * zoom} h={DESK_H * zoom} aspect max={2 / zoom}>
+      <StageScaler w={width * zoom} h={DESK_H * zoom} aspect max={2 / zoom}>
         <Desktop p={p} titleBar={titleBar} />
       </StageScaler>
     </div>
@@ -76,6 +77,7 @@ const RemindersPicture = pic("Reminders", RemindersVisual, 1, true);
 
 /** Feature-spotlight picture for each tab of the home page spotlight. */
 export function SpotlightScene({ id, active = true }: { id: string; active?: boolean }) {
+  const width = useContext(ScreenWidth);
   switch (id) {
     case "chat":
       return <DesktopMoment moment={0} playing={active} titleBar={false} />;
@@ -91,7 +93,7 @@ export function SpotlightScene({ id, active = true }: { id: string; active?: boo
       return <DirectCallPicture />;
     case "todos":
       return (
-        <StageScaler w={DESK_W} h={DESK_H} aspect max={2}>
+        <StageScaler w={width} h={DESK_H} aspect max={2}>
           <BentoPicture className="h-full">
             <ScheduledVisual />
           </BentoPicture>

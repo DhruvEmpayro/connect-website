@@ -4,11 +4,14 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, useInView, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
 import { Check } from "lucide-react";
 import { SpotlightScene } from "@/components/connect-ui/ConnectScenes";
+import { DESK_W } from "@/components/connect-ui/ConnectStoryScenes";
+import { ScreenWidth } from "@/components/connect-ui/ConnectWindowPicture";
 import { FeatureCopy, FeaturePoints, GiantWord, SpiralScreen, Wash } from "@/components/home/SpotlightParts";
 import { clamp, COUNT, INTRO, rushAt, TOTAL, turnAt } from "@/components/home/spotlightTimeline";
 import { useSpiralRide } from "@/components/home/useSpiralRide";
 import { Container } from "@/components/ui/Container";
 import { spotlightFeatures, type SpotlightFeature } from "@/config/featureSpotlight";
+import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { cn } from "@/lib/utils";
 
 /** Accent per feature, close to the tones of the real app's sidebar icons. */
@@ -31,6 +34,8 @@ export function ProductShowcase() {
 function SpiralSpotlight() {
   const ref = useRef<HTMLElement>(null);
   const { u, pull, settled, riding, rideTo } = useSpiralRide(ref);
+  /** Matches the xl: classes below, where the screens are drawn wider. */
+  const wide = useIsDesktop(1280);
   const [current, setCurrent] = useState(0);
   useMotionValueEvent(u, "change", (v) => setCurrent(Math.max(0, Math.round(turnAt(v)))));
 
@@ -55,7 +60,7 @@ function SpiralSpotlight() {
 
   return (
     <section ref={ref} className="relative" style={{ height: `${100 + TOTAL * 95}svh` }}>
-      <div className="sticky top-0 flex h-svh flex-col items-center overflow-hidden px-4 pt-[5.75rem] pb-6 [--r:calc(var(--w)*1.2)] [--w:min(92vw,calc((100svh-22.5rem)*1.27))] sm:pt-[7rem] lg:[--r:max(calc(var(--w)*1.7),46vw)] lg:[--w:min(44rem,46vw,calc((100svh-20.5rem)*1.27))] lg:[@media(max-height:800px)]:[--w:min(44rem,46vw,calc((100svh-17.5rem)*1.27))]">
+      <div className="sticky top-0 flex h-svh flex-col items-center overflow-hidden px-4 pt-[5.75rem] pb-6 [--free:calc(100svh-22.5rem)] [--r:calc(var(--w)*1.2)] [--w:min(92vw,calc(var(--free)*1.27))] sm:pt-[7rem] lg:[--free:calc(100svh-20.5rem)] lg:[--r:max(calc(var(--w)*1.7),46vw)] lg:[--w:min(44rem,46vw,calc(var(--free)*1.27))] xl:[--r:max(calc(var(--w)*1.35),46vw)] xl:[--w:min(60rem,calc(100vw-36rem),calc(var(--free)*1.63))] lg:[@media(max-height:800px)]:[--free:calc(100svh-17.5rem)]">
         {/* Backdrop: the feature's colour, its name in giant letters, and the rings the spiral turns on */}
         <div aria-hidden className="pointer-events-none absolute inset-0">
           {spotlightFeatures.map((f, i) => (
@@ -96,9 +101,11 @@ function SpiralSpotlight() {
 
         <div className="relative my-auto grid w-full place-items-center py-3">
           <motion.div aria-hidden className="pointer-events-none isolate grid place-items-center [grid-area:1/1]" style={{ transform: camera }}>
-            {spotlightFeatures.map((f, i) => (
-              <SpiralScreen key={f.id} feature={f} index={i} u={u} ready={i < ready} front={i === current && !riding} />
-            ))}
+            <ScreenWidth value={wide ? 720 : DESK_W}>
+              {spotlightFeatures.map((f, i) => (
+                <SpiralScreen key={f.id} feature={f} index={i} u={u} ready={i < ready} front={i === current && !riding} />
+              ))}
+            </ScreenWidth>
           </motion.div>
           <div className="mt-3 grid w-full max-lg:row-start-2 lg:mt-0 lg:h-full lg:[grid-area:1/1]">
             {spotlightFeatures.map((f, i) => (

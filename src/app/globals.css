@@ -496,6 +496,23 @@ a {
   animation: shimmer 4s linear infinite;
 }
 
+/* ── Hero headline: each letter flies home from its own --from once the splash lifts ── */
+.hero-letter {
+  display: inline-block;
+  opacity: 0;
+}
+html.splash-done .hero-letter {
+  animation: hero-letter 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes hero-letter {
+  from { opacity: 0; transform: perspective(900px) var(--from); }
+  25% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.splash-done .hero-letter, .hero-letter { animation: none; opacity: 1; }
+}
+
 /* ── First-load splash (hard refresh) ──
    Pure CSS + inline SVG so it paints instantly, before hydration and without any
    network request. <SplashGate> adds .splash-done to <html> as soon as the page is
@@ -641,24 +658,22 @@ html.splash-done .splash-mark {
   font-weight: 800;
   letter-spacing: -0.06em;
   line-height: 0.78;
-  font-size: clamp(5rem, 21vw, 22rem);
+  font-size: clamp(3.5rem, 20vw, 22rem);
   white-space: nowrap;
-}
-.footer-wordmark-stroke {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(245, 241, 229, 0.16);
 }
-.footer-wordmark-fill {
-  color: transparent;
-  background-image: linear-gradient(90deg, #f5f1e5, #bdb3a2, #e9e2d5, #f5f1e5);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: footer-wordmark-pan 6s linear infinite;
+/* The heart in "Made with ♥ in India" beats twice, then rests */
+.footer-heart {
+  animation: footer-heart 1.6s ease-in-out infinite;
 }
-@keyframes footer-wordmark-pan {
-  from { background-position: 0% 50%; }
-  to { background-position: 200% 50%; }
+@keyframes footer-heart {
+  0%, 45%, 100% { transform: scale(1); }
+  12% { transform: scale(1.3); }
+  22% { transform: scale(1); }
+  32% { transform: scale(1.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-heart { animation: none; }
 }
 
 /* Splash: Connect logo + "Loading..." */
@@ -715,26 +730,6 @@ html.splash-done .splash-mark {
   }
 }
 
-/* ── Hero message journey (MessageJourney.tsx) ── */
-/* Dashed track that slowly flows, like a live connection */
-.journey-track {
-  stroke-dasharray: 2 7;
-  animation: journey-flow 1.4s linear infinite;
-}
-@keyframes journey-flow {
-  to { stroke-dashoffset: -18; }
-}
-/* Tiny packets drifting along the tracks (CSS motion path) */
-.journey-packet {
-  offset-rotate: 0deg;
-  animation: journey-packet 3.6s linear infinite;
-}
-@keyframes journey-packet {
-  0% { offset-distance: 0%; opacity: 0; }
-  12% { opacity: 1; }
-  88% { opacity: 1; }
-  100% { offset-distance: 100%; opacity: 0; }
-}
 .typing-dot {
   animation: typing-dot 1s ease-in-out infinite;
 }

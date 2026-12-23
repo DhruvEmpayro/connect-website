@@ -40,7 +40,7 @@ export const SpiralScreen = memo(function SpiralScreen({
   const zIndex = useTransform(u, (v) => 10 - Math.round(Math.abs(index - turnAt(v)) * 2));
 
   return (
-    <motion.div className="relative aspect-[560/440] w-(--w) [grid-area:1/1]" style={{ transform, opacity, zIndex, willChange }}>
+    <motion.div className="relative aspect-[560/440] w-(--w) xl:aspect-[720/440] [grid-area:1/1]" style={{ transform, opacity, zIndex, willChange }}>
       {ready ? (
         <div className="absolute inset-0 flex items-center">
           <div className="relative w-full">

@@ -13,6 +13,9 @@ export const ZOOM = 1.4;
  */
 export const FillPictures = createContext(false);
 
+/** Design width of the app screens. A larger one draws a wider window with more room inside, at the same height. */
+export const ScreenWidth = createContext<number>(DESK_W);
+
 /**
  * Fills the window with the picture: a picture shorter than the window is enlarged (never past its
  * design size, i.e. at most ZOOM). The picture gets the window's exact height at that scale, so
@@ -79,8 +82,9 @@ function ConnectWindow({ title, flush, children }: { title: string; flush: boole
 /** `flush` drops the window padding for pictures that draw their own edge-to-edge tab strip. */
 export const pic = (title: string, V: ComponentType, heightScale = 1, flush = false) =>
   function RealPicture() {
+    const width = useContext(ScreenWidth);
     return (
-      <StageScaler w={DESK_W * ZOOM} h={DESK_H * ZOOM * heightScale} aspect max={2 / ZOOM}>
+      <StageScaler w={width * ZOOM} h={DESK_H * ZOOM * heightScale} aspect max={2 / ZOOM}>
         <ConnectWindow title={title} flush={flush}>
           <V />
         </ConnectWindow>
