@@ -7,10 +7,10 @@ export function IncludedHeading({ features }: { features: IncludedFeature[] }) {
   return (
     <div className="relative text-center">
       <Eyebrow dark icon={PackageCheck}>What&apos;s inside</Eyebrow>
-      <h2 className="heading-display mt-3 text-4xl font-bold xl:text-6xl lg:[@media(max-height:800px)]:text-4xl">
+      <h2 className="heading-display mt-2 text-3xl font-bold sm:text-4xl xl:text-5xl lg:[@media(max-height:800px)]:text-4xl">
         Everything included
       </h2>
-      <p className="mt-2 text-zinc-300">{features.length > 1 ? `${amount} capabilities in ${features.length} parts of Connect.` : features[0].summary}</p>
+      <p className="mt-1.5 text-sm text-zinc-300 sm:text-base">{features.length > 1 ? `${amount} capabilities in ${features.length} parts of Connect.` : features[0].summary}</p>
     </div>
   );
 }

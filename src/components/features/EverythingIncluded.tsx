@@ -15,10 +15,9 @@ import { ArrowRight, PackageCheck } from "lucide-react";
 import { EASE } from "@/components/motion/tokens";
 import { StableSwap } from "@/components/motion/StableSwap";
 import { Container } from "@/components/ui/Container";
-import { IncludedCards } from "@/components/features/detail/IncludedCards";
-import { IncludedPillars } from "@/components/features/detail/IncludedPillars";
+import { IncludedUnbox } from "@/components/features/detail/IncludedUnbox";
 import type { FeatureId } from "@/config/features";
-import { useIsDesktop } from "@/hooks/useIsDesktop";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/utils";
 import { CapabilityMarquee } from "./CapabilityMarquee";
 import { CapabilityTile } from "./CapabilityTile";
@@ -62,12 +61,11 @@ function Stat({ value, label, still }: { value: number; label: string; still: bo
   );
 }
 
-/** Wide screens get cards that are dealt (one or two modules) or pillars (more); smaller ones and reduced motion get the board with tabs. */
+/** A box that opens and shows what is in it. Very low screens and reduced motion get the board with tabs. */
 export function EverythingIncluded({ features }: { features: IncludedFeature[] }) {
-  const wide = useIsDesktop(1024);
+  const roomy = useMediaQuery("(min-height: 560px)");
   const reduce = !!useReducedMotion();
-  if (!wide || reduce) return <IncludedBoard features={features} reduce={reduce} />;
-  return features.length > 2 ? <IncludedPillars features={features} /> : <IncludedCards features={features} />;
+  return roomy && !reduce ? <IncludedUnbox features={features} /> : <IncludedBoard features={features} reduce={reduce} />;
 }
 
 function IncludedBoard({ features, reduce }: { features: IncludedFeature[]; reduce: boolean }) {
