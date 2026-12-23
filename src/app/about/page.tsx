@@ -23,6 +23,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export const metadata = buildMetadata({
   title: "About Us – Secure Workplace Communication",
@@ -131,7 +132,7 @@ export default function AboutPage() {
       <section className="section-shell">
         <Container className="max-w-4xl">
           <Reveal className="text-center">
-            <span className="text-xs font-bold tracking-[0.14em] text-orange-500 uppercase">Our journey</span>
+            <Eyebrow>Our journey</Eyebrow>
             <h2 className="heading-display mt-3 text-3xl font-bold text-navy sm:text-4xl">From a problem to a platform.</h2>
           </Reveal>
           <div className="relative mt-12">
@@ -162,7 +163,7 @@ export default function AboutPage() {
         <div aria-hidden className="stage-grid pointer-events-none absolute inset-0" />
         <Container className="relative">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <span className="text-xs font-bold tracking-[0.14em] text-orange-300 uppercase">What we believe</span>
+            <Eyebrow dark>What we believe</Eyebrow>
             <h2 className="heading-display mt-3 text-3xl font-bold sm:text-5xl">Values we ship with.</h2>
           </Reveal>
           <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -186,9 +187,7 @@ export default function AboutPage() {
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
             <Reveal>
-              <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-orange-500 uppercase">
-                <Layers className="h-4 w-4" /> The EMPAYRO platform
-              </span>
+              <Eyebrow icon={Layers}>The EMPAYRO platform</Eyebrow>
               <h2 className="heading-display mt-3 text-3xl font-bold text-navy sm:text-4xl">
                 Connect is the communication layer of EMPAYRO.
               </h2>

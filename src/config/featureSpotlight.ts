@@ -107,9 +107,9 @@ export const spotlightFeatures: SpotlightFeature[] = [
   },
   {
     id: "todos",
-    label: "Tasks",
+    label: "To-dos",
     icon: CheckSquare,
-    eyebrow: "Productivity",
+    eyebrow: "To-dos & Reminders",
     title: "Keep your next steps next to your chats",
     description:
       "Keep a personal to-do list beside your conversations, with due dates and reminders so nothing gets lost in the feed.",

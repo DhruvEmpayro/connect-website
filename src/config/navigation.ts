@@ -81,7 +81,7 @@ export const mainNav: NavItem[] = [
         soft: "#FFF4E8",
       },
       {
-        label: "Tasks & Reminders",
+        label: "To-dos & Reminders",
         href: "/features/productivity",
         description: "To-dos, drafts, reminders, and inbox tools",
         icon: ListTodo,
@@ -113,7 +113,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
       { label: "Group Calls", href: "/features/group-calls" },
       { label: "Meetings", href: "/features/meetings" },
       { label: "Files", href: "/features/file-sharing" },
-      { label: "Tasks & Reminders", href: "/features/productivity" },
+      { label: "To-dos & Reminders", href: "/features/productivity" },
       { label: "Settings & Admin", href: "/features/settings" },
     ],
   },

@@ -29,7 +29,7 @@ const RAIL_ITEMS = [
   { icon: Video, label: "Calls" },
   { icon: Calendar, label: "Meetings" },
   { icon: FolderOpen, label: "Files" },
-  { icon: CheckSquare, label: "Tasks" },
+  { icon: CheckSquare, label: "To-dos" },
   { icon: Bell, label: "Reminders" },
 ] as const;
 
@@ -436,7 +436,7 @@ export function FilesView() {
 
 export function TodosView() {
   return (
-    <SpotlightFrame title="Tasks">
+    <SpotlightFrame title="To-dos">
       <div className="space-y-3">
         <div className="flex items-center justify-between border-b border-border/70 pb-3">
           <div>

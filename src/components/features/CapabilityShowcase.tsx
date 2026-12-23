@@ -11,7 +11,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 import { Demo } from "@/components/features/demos";
 import { FillPictures } from "@/components/connect-ui/ConnectWindowPicture";
 import { EASE } from "@/components/motion/tokens";
@@ -19,6 +19,7 @@ import { Container } from "@/components/ui/Container";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import type { Story } from "@/config/featureStories";
 import { cn } from "@/lib/utils";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 /*
  * "Every capability, live." as a scroll story.
@@ -62,9 +63,7 @@ export function CapabilityShowcase({ story }: { story: Story }) {
           transition={{ duration: 0.7, ease: EASE }}
           className="mx-auto max-w-3xl text-center"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">
-            <Sparkles className="h-3.5 w-3.5" /> See it in action
-          </span>
+          <Eyebrow>See it in action</Eyebrow>
           <h2 className="heading-display mt-5 text-3xl font-bold text-navy sm:text-5xl">Every capability, live.</h2>
           <p className="mt-4 text-muted">
             {caps.length} things your team will use every day. Scroll, and watch each one work in the real app.
@@ -267,7 +266,7 @@ function Stage({ caps, active, onJump }: { caps: Cap[]; active: number; onJump: 
   return (
     <div className="relative flex h-full items-center">
       {/* Progress rail */}
-      <nav aria-label="Capabilities" className="absolute top-1/2 -right-6 z-20 flex -translate-y-1/2 flex-col items-center gap-2 xl:-right-8">
+      <nav aria-label="Capabilities" className="absolute top-1/2 -right-4 z-20 flex -translate-y-1/2 flex-col items-center gap-2 min-[1400px]:-right-8">
         {caps.map((c, i) => (
           <button
             key={c.title}

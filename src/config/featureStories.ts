@@ -176,7 +176,7 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
     ],
   },
   productivity: {
-    eyebrow: "Productivity",
+    eyebrow: "To-dos & Reminders",
     headline: ["Never drop", "a follow-up again."],
     lead: "Auto-saved drafts, scheduled messages, message reminders, and to-dos with due dates — the work that comes out of chat, handled in chat.",
     heroDemo: "schedule",

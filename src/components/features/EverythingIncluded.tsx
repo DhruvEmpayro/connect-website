@@ -11,13 +11,14 @@ import {
   useReducedMotion,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { EASE } from "@/components/motion/tokens";
 import { StableSwap } from "@/components/motion/StableSwap";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
 import { CapabilityMarquee } from "./CapabilityMarquee";
 import { CapabilityTile } from "./CapabilityTile";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export type IncludedFeature = {
   id: string;
@@ -140,9 +141,7 @@ export function EverythingIncluded({ features }: { features: IncludedFeature[] }
           <div className="relative">
             <motion.div {...reveal()} className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/10 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-300 uppercase">
-                  <Sparkles className="h-3.5 w-3.5" /> What&apos;s inside
-                </span>
+                <Eyebrow dark>What&apos;s inside</Eyebrow>
                 <h2 id={`${baseId}-heading`} className="heading-display mt-5 text-3xl leading-[1.15] font-bold sm:text-4xl lg:text-5xl">
                   Everything <span className="text-shimmer">included</span>
                 </h2>

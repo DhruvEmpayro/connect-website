@@ -6,6 +6,7 @@ import { ArrowDown, CheckCircle2, XCircle } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { EASE } from "@/components/motion/tokens";
 import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 type Problem = { before: string; after: string };
 
@@ -80,7 +81,7 @@ export function WhyConnectExists({ problems }: { problems: Problem[] }) {
     <section className="section-shell border-t border-line">
       <Container>
         <Reveal className="mx-auto max-w-3xl text-center">
-          <span className="text-xs font-bold tracking-[0.14em] text-orange-500 uppercase">Why Connect exists</span>
+          <Eyebrow>Why Connect exists</Eyebrow>
           <h2 className="heading-display mt-3 text-3xl font-bold text-navy sm:text-5xl">We built the workspace we wanted to use.</h2>
         </Reveal>
         <div className="mt-12 grid gap-4 md:grid-cols-2">

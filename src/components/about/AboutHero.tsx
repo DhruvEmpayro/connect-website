@@ -16,6 +16,7 @@ import { StageScaler } from "@/components/connect-ui/ConnectStoryScenes";
 import { EASE } from "@/components/motion/tokens";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 /*
  * About hero: a light "orbit" of real Connect UI pieces (messages, a meeting invite, a poll, a file,
@@ -93,13 +94,8 @@ export function AboutHero() {
             initial={reduce ? false : { opacity: 0, y: 14, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.7, ease: EASE }}
-            className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-white/80 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase shadow-[0_8px_24px_-14px_rgba(31,29,26,0.6)] backdrop-blur"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inset-0 animate-ping rounded-full bg-orange-400 opacity-60" />
-              <span className="relative h-2 w-2 rounded-full bg-orange-500" />
-            </span>
-            About Empayro Connect
+            <Eyebrow>About Empayro Connect</Eyebrow>
           </motion.span>
 
           <h1 className="heading-display mt-6 text-[2.6rem] leading-[1.04] font-extrabold text-navy sm:text-6xl lg:text-[4.1rem]">
@@ -182,10 +178,10 @@ export function AboutHero() {
 
 function HeadWord({ children, delay, reduce, accent = false }: { children: ReactNode; delay: number; reduce: boolean; accent?: boolean }) {
   return (
-    // Bottom padding keeps descenders (g, y) inside both the reveal mask and the gradient-clipped text box.
+    // Bottom padding keeps descenders (g, y) inside the reveal mask.
     <span className="-mb-[0.16em] inline-block overflow-hidden align-bottom">
       <motion.span
-        className={`mr-[0.22em] inline-block pb-[0.16em] ${accent ? "text-shimmer" : ""}`}
+        className={`mr-[0.22em] inline-block pb-[0.16em] ${accent ? "text-shimmer mb-0!" : ""}`}
         initial={reduce ? false : { y: "110%", rotate: 6, opacity: 0, filter: "blur(8px)" }}
         animate={{ y: "0%", rotate: 0, opacity: 1, filter: "blur(0px)" }}
         transition={{ duration: 0.9, delay, ease: EASE }}

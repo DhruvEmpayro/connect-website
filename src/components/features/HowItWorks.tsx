@@ -2,14 +2,25 @@
 
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { StepsJourney } from "@/components/features/detail/StepsJourney";
+import { tourPages } from "@/components/features/overview/tourPages";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { EASE } from "@/components/motion/tokens";
 import { cn } from "@/lib/utils";
+import type { FeatureDetailSlug } from "@/config/features";
 import type { Story } from "@/config/featureStories";
+import { useIsDesktop } from "@/hooks/useIsDesktop";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
-export function HowItWorks({ story }: { story: Story }) {
+/** Wide screens get the pinned journey; smaller ones and reduced motion get the plain steps. */
+export function HowItWorks({ story, slug }: { story: Story; slug: FeatureDetailSlug }) {
+  const wide = useIsDesktop(1024);
+  const reduce = useReducedMotion();
+  return wide && !reduce ? <StepsJourney steps={story.flow} accent={tourPages.find((page) => page.slug === slug)!.accent} /> : <StepList story={story} />;
+}
+
+function StepList({ story }: { story: Story }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const [active, setActive] = useState(reduce ? story.flow.length - 1 : -1);
@@ -26,9 +37,7 @@ export function HowItWorks({ story }: { story: Story }) {
     <section className="relative overflow-hidden border-y border-line py-10 sm:py-14">
       <Container>
         <Reveal className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">
-            <Sparkles className="h-3.5 w-3.5" /> How it works
-          </span>
+          <Eyebrow>How it works</Eyebrow>
           <h2 className="heading-display mt-4 text-3xl font-bold text-navy sm:text-4xl">From first message to done.</h2>
         </Reveal>
 

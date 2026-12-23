@@ -7,6 +7,7 @@ import { RolloutOffice } from "@/components/home/RolloutOffice";
 import { RolloutSky } from "@/components/home/RolloutSky";
 import { stepAt } from "@/components/home/rolloutTimeline";
 import { cn } from "@/lib/utils";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 const STEPS = [
   { icon: UserPlus, title: "Invite everyone", text: "Invite up to 100 people at a time from one file, or add them one by one." },
@@ -48,7 +49,7 @@ function Stage({ progress, step, className }: { progress: MotionValue<number>; s
     <div className={cn("relative h-svh overflow-hidden [--h:calc(100svh-29rem)] lg:[--h:calc(100svh-27.5rem)] lg:[@media(max-height:740px)]:[--h:calc(100svh-24.5rem)]", className)}>
       <RolloutSky progress={progress} />
       <div className="absolute inset-x-0 top-[7rem] z-20 px-4 text-center">
-        <p className={cn("text-xs font-semibold tracking-[0.14em] uppercase transition-colors duration-500", night ? "text-[#a9d8f5]" : "text-orange-600")}>Rollout</p>
+        <Eyebrow dark={night} className="flex justify-center transition-colors duration-500">Rollout</Eyebrow>
         <h2 className={cn("heading-display mt-2 text-3xl leading-[1.08] font-bold text-balance transition-colors duration-500 sm:text-5xl", night ? "text-[#fff]" : "text-navy")}>
           Live in a day, not a quarter.
         </h2>

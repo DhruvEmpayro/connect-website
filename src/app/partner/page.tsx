@@ -1,4 +1,5 @@
 import { ArrowRight, BadgeIndianRupee, CheckCircle2, Clock3, Handshake, Headphones, Megaphone } from "lucide-react";
+import { CTASection } from "@/components/home/CTASection";
 import { PartnerForm } from "@/components/forms/PartnerForm";
 import { PartnerSuiteVisual } from "@/components/partner/PartnerSuiteVisual";
 import { PartnerTypes } from "@/components/partner/PartnerTypes";
@@ -9,6 +10,7 @@ import { PARTNER_FAQS, PARTNER_HIGHLIGHTS } from "@/config/partner";
 import { FaqChat } from "@/components/ui/FaqChat";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export const metadata = buildMetadata({
   title: "Partner Program – Refer & Resell EMPAYRO",
@@ -27,14 +29,6 @@ const BENEFITS = [
 
 const faqs = PARTNER_FAQS.map((f, i) => ({ id: `partner-faq-${i}`, ...f }));
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">
-      {children}
-    </span>
-  );
-}
-
 export default function PartnerPage() {
   return (
     <>
@@ -45,9 +39,7 @@ export default function PartnerPage() {
         <Container className="relative">
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <Reveal>
-              <Eyebrow>
-                <Handshake className="h-3.5 w-3.5" /> Partner Program
-              </Eyebrow>
+              <Eyebrow icon={Handshake}>Partner Program</Eyebrow>
               <h1 className="heading-display mt-5 text-4xl font-bold text-navy sm:text-5xl lg:text-6xl">
                 Join as an <span className="text-shimmer">EMPAYRO Partner</span>
               </h1>
@@ -149,35 +141,11 @@ export default function PartnerPage() {
         </Container>
       </section>
 
-      {/* Closing CTA */}
-      <section className="section-shell !pt-0">
-        <Container>
-          <Reveal direction="scale">
-            <div className="relative overflow-hidden rounded-[2.25rem] bg-gradient-to-b from-zinc-900 to-[#09090b] px-6 py-14 text-center text-white sm:px-10 sm:py-16">
-              <div aria-hidden className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-orange-500/25 blur-3xl" />
-              <h2 className="heading-display relative text-3xl font-bold sm:text-4xl">Ready to start referring?</h2>
-              <p className="relative mx-auto mt-3 max-w-xl text-zinc-400">
-                Apply in under five minutes. Our partner team reviews every application within two working days and
-                sends your referral link.
-              </p>
-              <ul className="relative mx-auto mt-7 flex max-w-3xl flex-wrap justify-center gap-2">
-                {PARTNER_HIGHLIGHTS.map((h) => (
-                  <li key={h} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-zinc-200">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-orange-400" /> {h}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#partner-form"
-                className="group relative mt-9 inline-flex h-12 items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-7 text-sm font-semibold text-white shadow-[0_18px_40px_-16px_rgba(31,29,26,0.9)] transition hover:brightness-105"
-              >
-                Become a partner today
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </a>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      <CTASection
+        title="Ready to start referring?"
+        description="Apply in under five minutes. Our partner team reviews every application within two working days and sends your referral link."
+        action={{ label: "Become a partner today", href: "#partner-form" }}
+      />
     </>
   );
 }

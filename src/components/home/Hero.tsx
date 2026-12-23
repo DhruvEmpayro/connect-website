@@ -2,12 +2,13 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { MessageSquare, ShieldCheck, Sparkles, Users, Video } from "lucide-react";
+import { MessageSquare, ShieldCheck, Users, Video } from "lucide-react";
 import { HeroHeadline } from "@/components/home/HeroHeadline";
 import { Aurora } from "@/components/motion/Aurora";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { EASE } from "@/components/motion/tokens";
 import { useSplashDone } from "@/hooks/useSplashDone";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 const TRUST = [
   { label: "Direct & Group Messaging", icon: MessageSquare },
@@ -38,9 +39,8 @@ export function Hero() {
     >
       <Aurora />
       <motion.div style={reduce ? undefined : { opacity, scale }} className="relative mx-auto w-full max-w-6xl px-4 text-center">
-        <motion.div {...rise(0.1)} className="eyebrow mb-6 justify-center whitespace-nowrap !tracking-[0.2em] text-ink/70 after:h-px after:w-7 after:bg-current after:opacity-60 after:content-[''] sm:!tracking-[0.26em]">
-          <Sparkles className="h-3.5 w-3.5 text-orange-500" aria-hidden />
-          Workplace communication
+        <motion.div {...rise(0.1)} className="mb-6">
+          <Eyebrow>Workplace communication</Eyebrow>
         </motion.div>
         <HeroHeadline />
         <motion.p {...rise(0.75)} className="mx-auto mt-6 max-w-2xl text-base text-balance leading-relaxed text-muted sm:text-xl">

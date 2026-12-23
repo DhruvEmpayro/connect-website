@@ -18,7 +18,7 @@ export default function ProductivityFeaturePage() {
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Features", path: "/features" },
-          { name: "Productivity", path: "/features/productivity" },
+          { name: "To-dos & Reminders", path: "/features/productivity" },
         ])}
       />
       <JsonLd data={faqPageJsonLd(featureFaqs["productivity"])} />

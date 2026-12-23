@@ -17,6 +17,7 @@ import { lockAt, LOCKS } from "@/components/home/securityLocks";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { EASE } from "@/components/motion/tokens";
 import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 const INTRO = "Company chats, files, and calls stay in one workspace that your company manages, not in personal apps.";
 
@@ -91,7 +92,7 @@ function LockText({ index }: { index: number }) {
 function Heading() {
   return (
     <div className="text-center">
-      <p className="text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">Security &amp; Trust</p>
+      <Eyebrow className="flex justify-center">Security &amp; Trust</Eyebrow>
       <h2 className="heading-display mt-2 text-3xl leading-[1.08] font-bold text-balance text-navy sm:text-5xl">
         Workplace chat that stays <span className="text-orange-500">under your control</span>
       </h2>

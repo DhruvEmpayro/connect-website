@@ -16,6 +16,20 @@ export function getLenis(): Lenis | null {
   return lenisSingleton?.lenis ?? null;
 }
 
+/**
+ * In-page "#section" links glide instead of jumping. Lenis has an option for this, but it lets the
+ * browser jump to the section first, so the glide is never seen.
+ */
+function glideToAnchor(event: MouseEvent) {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
+  const section = link ? document.getElementById(decodeURIComponent(link.hash.slice(1))) : null;
+  if (!link || !section) return;
+  event.preventDefault();
+  window.history.pushState(null, "", link.hash);
+  smoothScrollTo(section);
+}
+
 export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -26,21 +40,26 @@ export function SmoothScroll() {
         duration: 1.2,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
-        // Smoothly glide to any in-page "#section" link instead of jumping
-        anchors: { offset: -ANCHOR_OFFSET },
       });
       const state = { lenis, raf: 0 };
+      // Its own clock: when the page hangs for a moment, a glide goes on from where it was instead of leaping ahead.
+      let clock = 0;
+      let last = performance.now();
       const loop = (time: number) => {
-        lenis.raf(time);
+        clock += Math.min(50, Math.max(0, time - last));
+        last = time;
+        lenis.raf(clock);
         state.raf = requestAnimationFrame(loop);
       };
       state.raf = requestAnimationFrame(loop);
       lenisSingleton = state;
+      window.addEventListener("click", glideToAnchor);
     }
 
     return () => {
       lenisRefCount = Math.max(0, lenisRefCount - 1);
       if (lenisRefCount === 0 && lenisSingleton) {
+        window.removeEventListener("click", glideToAnchor);
         cancelAnimationFrame(lenisSingleton.raf);
         lenisSingleton.lenis.destroy();
         lenisSingleton = null;
@@ -80,18 +99,22 @@ export function ScrollToTopOnNavigate() {
 }
 
 /**
- * Smooth-scroll to an element or a Y position. Uses Lenis when it is running so
- * the motion matches wheel scrolling; falls back to native (instant when the
- * visitor prefers reduced motion).
+ * Smooth-scroll to an element or a Y position. Starts and ends gently, and takes longer for longer
+ * ways. An element's own scroll margin decides the space above it. Without Lenis it falls back to
+ * native scrolling (instant when the visitor prefers reduced motion).
  */
 export function smoothScrollTo(target: HTMLElement | number) {
+  const space = typeof target === "number" ? 0 : parseFloat(getComputedStyle(target).scrollMarginTop) || ANCHOR_OFFSET;
+  const top = typeof target === "number" ? target : window.scrollY + target.getBoundingClientRect().top - space;
   if (lenisSingleton) {
-    lenisSingleton.lenis.scrollTo(target, { offset: typeof target === "number" ? 0 : -ANCHOR_OFFSET });
+    const screens = Math.abs(top - window.scrollY) / window.innerHeight;
+    lenisSingleton.lenis.scrollTo(top, {
+      duration: Math.min(3, 1.1 + screens * 0.3),
+      easing: (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2),
+    });
     return;
   }
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const top =
-    typeof target === "number" ? target : window.scrollY + target.getBoundingClientRect().top - ANCHOR_OFFSET;
   window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: reduce ? "auto" : "smooth" });
 }
 

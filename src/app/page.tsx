@@ -1,5 +1,5 @@
 import { ConnectPlatformVideo } from "@/components/home/ConnectPlatformVideo";
-import { FinalCTA } from "@/components/home/FinalCTA";
+import { CTASection } from "@/components/home/CTASection";
 import { Hero } from "@/components/home/Hero";
 import { LiveWorkspace } from "@/components/home/LiveWorkspace";
 import { ProductShowcase } from "@/components/home/ProductShowcase";
@@ -45,7 +45,7 @@ export default function HomePage() {
         <RolloutSection />
       </SectionReveal>
       <SectionReveal>
-        <FinalCTA />
+        <CTASection />
       </SectionReveal>
     </>
   );

@@ -634,8 +634,8 @@ export const features: Feature[] = [
   {
     id: "todos",
     number: "13",
-    title: "Reminders & To-dos",
-    shortTitle: "Reminders & To-dos",
+    title: "To-dos & Reminders",
+    shortTitle: "To-dos & Reminders",
     summary:
       "Set reminders on messages and keep personal to-dos with due dates and reminders.",
     description:
@@ -910,7 +910,7 @@ export const featureDetailPages: Record<
     mockupVariant: "file-sharing",
   },
   productivity: {
-    title: "Productivity",
+    title: "To-dos & Reminders",
     headline: "Drafts, reminders, to-dos, and a smarter inbox",
     description:
       "Stay organized with drafts, scheduled messages, message reminders, to-dos, saved items, and pins.",

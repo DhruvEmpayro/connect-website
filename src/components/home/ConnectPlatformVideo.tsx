@@ -9,6 +9,7 @@ import { TeamGlobe } from "@/components/home/TeamGlobe";
 import { Container } from "@/components/ui/Container";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { cn } from "@/lib/utils";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 /** How far v has got from a to b, eased, 0 → 1. */
@@ -130,7 +131,7 @@ function Film({ active }: { active: boolean }) {
 function Heading({ night = false }) {
   return (
     <div className={cn("mx-auto max-w-4xl text-center", night && "bg-[radial-gradient(closest-side,#03050a_55%,transparent)]")}>
-      <p className={cn("text-xs font-semibold tracking-[0.14em] uppercase", night ? "text-[#8fd0f5]" : "text-orange-600")}>Everywhere you work</p>
+      <Eyebrow dark={night} className="flex justify-center">Everywhere you work</Eyebrow>
       <h2 className={cn("heading-display mt-2 text-3xl leading-[1.08] font-bold text-balance sm:text-5xl", night ? "text-[#fff]" : "text-navy")}>
         Stay connected with your team, <span className={cn("sm:block", night ? "text-[#7cc8f5]" : "text-orange-500")}>wherever you are</span>
       </h2>

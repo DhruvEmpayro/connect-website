@@ -6,6 +6,7 @@ import { MessageCircleQuestion, Plus } from "lucide-react";
 import type { AccordionItem } from "@/components/ui/Accordion";
 import { EASE } from "@/components/motion/tokens";
 import { cn } from "@/lib/utils";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 /**
  * FAQ: questions and answers only. Cards spring in one by one; opening one slides its answer down
@@ -30,13 +31,13 @@ export function FaqChat({
       {/* Heading */}
       <div className="mx-auto max-w-2xl text-center">
         <motion.span
+          className="block"
           initial={reduce ? false : { opacity: 0, y: 14, scale: 0.9 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase"
         >
-          <MessageCircleQuestion className="h-3.5 w-3.5" /> {eyebrow}
+          <Eyebrow icon={MessageCircleQuestion}>{eyebrow}</Eyebrow>
         </motion.span>
         <motion.h2
           initial={reduce ? false : { opacity: 0, y: 24, filter: "blur(8px)" }}

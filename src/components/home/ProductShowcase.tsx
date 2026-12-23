@@ -13,6 +13,7 @@ import { Container } from "@/components/ui/Container";
 import { spotlightFeatures, type SpotlightFeature } from "@/config/featureSpotlight";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { cn } from "@/lib/utils";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 /** Accent per feature, close to the tones of the real app's sidebar icons. */
 const ACCENT: Record<SpotlightFeature["id"], string> = {
@@ -82,7 +83,7 @@ function SpiralSpotlight() {
 
         {/* Opening heading: its two lines part and the spiral rushes through */}
         <motion.div className="pointer-events-none absolute inset-x-0 top-[17svh] z-20 px-4 text-center" style={{ opacity: introOpacity }}>
-          <p className="text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">Feature spotlight</p>
+          <Eyebrow className="flex justify-center">Feature spotlight</Eyebrow>
           <h2 className="heading-display mt-3 text-[1.75rem] leading-[1.05] font-bold text-navy sm:text-6xl lg:text-7xl">
             <motion.span className="block" style={{ x: introLeft, scale: introScale }}>
               Built for how your team

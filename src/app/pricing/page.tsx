@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { getConnectPricing } from "@/lib/plans";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export const metadata = buildMetadata({
   title: "Pricing – Team Chat & Video Meeting Plans",
@@ -26,9 +27,7 @@ export default async function PricingPage() {
         <Aurora />
         <Container className="relative max-w-3xl text-center">
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">
-              Pricing
-            </span>
+            <Eyebrow>Pricing</Eyebrow>
             <h1 className="heading-display mt-5 text-4xl font-bold text-navy sm:text-6xl">
               Plans for every <span className="text-shimmer">team.</span>
             </h1>

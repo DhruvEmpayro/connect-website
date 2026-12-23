@@ -103,10 +103,11 @@ function useBeat(ms: number) {
 /* Shell                                                               */
 /* ------------------------------------------------------------------ */
 
-export function ConnectShell({ spec, children }: { spec: ShellSpec; children: ReactNode }) {
+/** w: a wider window gives the page more room. max: how far past its design size it may grow. */
+export function ConnectShell({ spec, w = SHELL_W, max = 1, children }: { spec: ShellSpec; w?: number; max?: number; children: ReactNode }) {
   const { ref, n } = useBeat(2600);
   return (
-    <StageScaler w={SHELL_W} h={SHELL_H} aspect>
+    <StageScaler w={w} h={SHELL_H} aspect max={max}>
       <div
         ref={ref}
         className="connect-ui relative flex h-full w-full flex-col overflow-hidden rounded-[18px] border border-slate-200 bg-white text-slate-900 shadow-[0_44px_80px_-44px_rgba(15,42,92,0.55),0_2px_6px_-2px_rgba(15,23,42,0.08)]"

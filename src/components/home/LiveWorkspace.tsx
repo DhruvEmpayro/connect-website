@@ -12,6 +12,7 @@ import {
 } from "@/components/connect-ui/ConnectBento";
 import { ScheduledTourVisual } from "@/components/connect-ui/ScheduledDraftsVisual";
 import { DirectCallTourVisual } from "@/components/connect-ui/ScreenShareVisual";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 /** The tour: the real Connect UI, named as the app names it. */
 const TILES = [
@@ -111,7 +112,7 @@ export function LiveWorkspace() {
 function Heading() {
   return (
     <div className="mx-auto max-w-4xl text-center">
-      <p className="text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">Live product tour</p>
+      <Eyebrow className="flex justify-center">Live product tour</Eyebrow>
       <h2 className="heading-display mt-2 text-3xl font-bold text-navy sm:text-5xl">
         One app. <span className="text-shimmer">Every way your team works.</span>
       </h2>

@@ -5,6 +5,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export const metadata = buildMetadata({
   title: "Contact Sales & Book a Free Demo",
@@ -31,9 +32,7 @@ export default function ContactPage() {
         <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
           <div>
             <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">
-                <Headphones className="h-3.5 w-3.5" /> We&apos;re here to help
-              </span>
+              <Eyebrow icon={Headphones}>We&apos;re here to help</Eyebrow>
               <h1 className="heading-display mt-5 text-4xl font-bold text-navy sm:text-5xl">
                 Let&apos;s get your team <span className="text-shimmer">connected.</span>
               </h1>

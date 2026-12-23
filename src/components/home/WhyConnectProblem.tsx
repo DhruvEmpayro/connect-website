@@ -10,6 +10,7 @@ import { EASE } from "@/components/motion/tokens";
 import { Container } from "@/components/ui/Container";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { cn } from "@/lib/utils";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 const N = CHAPTERS.length;
 /** The story starts when the section's top is this far down the screen, so pieces fly in before it pins. */
@@ -20,10 +21,7 @@ const LANDING = 0.3;
 function Heading() {
   return (
     <div className="text-center">
-      <span className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase [@media(max-height:740px)]:hidden">
-        <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
-        Why Connect
-      </span>
+      <Eyebrow className="[@media(max-height:740px)]:hidden">Why Connect</Eyebrow>
       <h2 className="heading-display mt-2 text-xl font-bold tracking-tight text-navy sm:text-4xl">
         Manual talking{" "}
         <span className="bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent">slows teams down.</span>

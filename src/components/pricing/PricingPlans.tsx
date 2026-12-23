@@ -9,6 +9,7 @@ import { PLAN_ICONS } from "@/lib/planIcons";
 import { priceLabel, yearlySavingPct, type ConnectPricing, type PlanView } from "@/lib/planData";
 import { cn } from "@/lib/utils";
 import { PricingTerms } from "@/components/pricing/PricingTerms";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 type Pricing = Extract<ConnectPricing, { ok: true }>;
 
@@ -269,7 +270,7 @@ export function PricingPlans({ pricing }: { pricing: Pricing }) {
           <div aria-hidden className="absolute top-1/4 right-[-10%] -z-10 h-[420px] w-[620px] rounded-full bg-orange-500/25 blur-[140px]" />
           <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
             <div className="min-w-0">
-              <span className="text-xs font-bold tracking-[0.14em] text-orange-300 uppercase">For large organizations</span>
+              <Eyebrow dark>For large organizations</Eyebrow>
               <h2 id="enterprise-title" className="heading-display mt-4 text-4xl font-extrabold sm:text-5xl">
                 <span className="text-shimmer">{enterprise.name}</span>
               </h2>
@@ -311,7 +312,7 @@ export function PricingPlans({ pricing }: { pricing: Pricing }) {
       {comparison.length ? (
         <section aria-labelledby="compare-title" className="mx-auto mt-24 max-w-[1400px]">
           <div className="text-center">
-            <span className="text-xs font-bold tracking-[0.14em] text-orange-500 uppercase">Compare</span>
+            <Eyebrow>Compare</Eyebrow>
             <h2 id="compare-title" className="heading-display mt-3 text-3xl font-bold text-navy sm:text-5xl">
               Compare <span className="text-orange-500">plans.</span>
             </h2>

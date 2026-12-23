@@ -8,6 +8,7 @@ import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { E2E_RELEASED } from "@/config/release";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export const metadata = buildMetadata({
   title: "Security – Encrypted Business Chat & Calls",
@@ -94,9 +95,7 @@ export default function SecurityPage() {
         <Aurora />
         <Container className="relative grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-orange-200/80 bg-orange-50/90 px-3.5 py-1 text-xs font-semibold tracking-[0.14em] text-orange-600 uppercase">
-              <Lock className="h-3.5 w-3.5" /> Encrypted &amp; isolated
-            </span>
+            <Eyebrow icon={Lock}>Encrypted &amp; isolated</Eyebrow>
             <h1 className="heading-display mt-5 text-4xl font-extrabold text-navy sm:text-6xl">
               Your conversations, <span className="text-shimmer">encrypted and under your control.</span>
             </h1>
