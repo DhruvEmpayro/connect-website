@@ -71,21 +71,24 @@ export function CTASection({
               <p className="mt-4 text-base leading-relaxed text-zinc-300 sm:text-lg">
                 {description}
               </p>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <MagneticButton
-                  href="/contact"
-                  variant="accent"
-                >
-                  Request a Demo
-                </MagneticButton>
-                <MagneticButton href="mailto:sales@empayro.com" variant="outline">
-                  Contact Sales
-                </MagneticButton>
-              </div>
+              <CTAActions />
             </div>
           </div>
         </Reveal>
       </Container>
     </section>
+  );
+}
+
+export function CTAActions() {
+  return (
+    <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <MagneticButton href="/contact" variant="accent">
+        Request a Demo
+      </MagneticButton>
+      <MagneticButton href="mailto:sales@empayro.com" variant="outline">
+        Contact Sales
+      </MagneticButton>
+    </div>
   );
 }
