@@ -84,7 +84,7 @@ export function ButtonJumper() {
       const middle = (rect: DOMRect) => rect.left + rect.width / 2 - area.left;
       const room = area.bottom - demo.bottom;
       const scale = Math.min(1.1, Math.max(0.6, room / 160));
-      const size = VIEW.size * scale;
+      const size = VIEW.width * scale;
       canvas.style.width = canvas.style.height = `${size}px`;
       canvas.style.left = `${-size / 2}px`;
       canvas.style.bottom = `${(3 - VIEW.floor) * scale}px`;

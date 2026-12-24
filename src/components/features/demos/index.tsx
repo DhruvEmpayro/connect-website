@@ -1,10 +1,11 @@
 "use client";
 
 import { useContext, useEffect, useRef, useState, type ComponentType } from "react";
-import { FillPictures } from "@/components/connect-ui/ConnectWindowPicture";
+import { DESK_H, DESK_W } from "@/components/connect-ui/ConnectStoryScenes";
+import { FillPictures, ScreenWidth } from "@/components/connect-ui/ConnectWindowPicture";
 import { AppearanceStudioDemo } from "./appearance";
 import { DemoStill } from "./primitives";
-import { ConnectShell, type ShellSpec } from "./shell";
+import { ConnectShell, SHELL_H, type ShellSpec } from "./shell";
 import { REAL_DEMOS } from "./real";
 import { BroadcastDemo, ChatDemo, EncryptionDemo } from "./messaging";
 import { MessageMenuDemo, ThreadPanelDemo } from "./richChat";
@@ -20,10 +21,7 @@ import {
 } from "./calls";
 import { InCallToolsDemo, IncomingCallDemo, NoiseSuppressionDemo, PreJoinDemo, ReconnectDemo } from "./callsExtra";
 import {
-  GeneralSettingsDemo,
-  MessagePolicyDemo,
   PermissionsDemo,
-  PlatformAccessDemo,
 } from "./settings";
 import {
   CalendarRsvpDemo,
@@ -69,9 +67,6 @@ const DARK_DEMOS = {
   status: PresencePageDemo,
   appearance: AppearanceStudioDemo,
   permissions: PermissionsDemo,
-  policies: MessagePolicyDemo,
-  platforms: PlatformAccessDemo,
-  general: GeneralSettingsDemo,
 } satisfies Record<string, ComponentType>;
 
 /** Real Connect replicas take over where one exists; the rest use the light Connect theme. */
@@ -83,11 +78,6 @@ export type DemoKey = keyof typeof DEMOS;
  * Where each card-style demo lives in the Connect app. On the capability stage these demos open as
  * a page inside the full desktop app (rail + section list), so they match the real-UI replicas.
  */
-const SET = (active: Extract<ShellSpec["pane"], { kind: "settings" }>["active"]): ShellSpec => ({
-  rail: "settings",
-  pane: { kind: "settings", active },
-});
-
 /** Full-page demos: the rail only, and the page fills the rest of the window. */
 const PAGE = (rail: ShellSpec["rail"]): ShellSpec => ({ rail, pane: { kind: "none" }, fill: true });
 
@@ -102,8 +92,6 @@ const SHELLS: Partial<Record<DemoKey, ShellSpec>> = {
   status: PAGE("settings"),
   personalize: PAGE("settings"),
   appearance: PAGE("settings"),
-  policies: SET("policies"),
-  general: SET("security"),
 };
 
 /**
@@ -114,6 +102,7 @@ const SHELLS: Partial<Record<DemoKey, ShellSpec>> = {
  */
 export function Demo({ id }: { id: DemoKey }) {
   const inStage = useContext(FillPictures);
+  const width = useContext(ScreenWidth);
   const shell = inStage ? SHELLS[id] : undefined;
   const C = DEMOS[id];
   const still = useContext(DemoStill);
@@ -134,7 +123,7 @@ export function Demo({ id }: { id: DemoKey }) {
   // The shell has a fixed size, so it needs no sizer copy.
   if (shell)
     return (
-      <ConnectShell spec={shell}>
+      <ConnectShell spec={shell} w={width > DESK_W ? (SHELL_H * width) / DESK_H : undefined}>
         <C />
       </ConnectShell>
     );

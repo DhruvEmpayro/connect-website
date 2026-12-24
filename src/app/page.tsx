@@ -14,7 +14,7 @@ export const metadata = buildMetadata({
   title: siteConfig.homeTitle,
   description: siteConfig.description,
   path: "/",
-  keywords: ["business chat app", "team communication app", "secure workplace chat", "video meeting app for business", "Slack alternative", "Microsoft Teams alternative"],
+  keywords: ["business chat app", "team communication app", "secure workplace chat", "video meeting app for business", "team chat software", "business messaging app"],
   absoluteTitle: true,
 });
 

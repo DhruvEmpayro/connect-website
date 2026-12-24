@@ -3,11 +3,12 @@
 import { CTABox } from "@/components/ui/CTABox";
 import { Container } from "@/components/ui/Container";
 import { FeatureHero } from "@/components/features/detail/FeatureHero";
-import { ProblemFlip } from "@/components/features/detail/ProblemFlip";
+// Hidden for now with its section below: import { ProblemSolver } from "@/components/features/detail/ProblemSolver";
 import { CapabilityShowcase } from "@/components/features/CapabilityShowcase";
 import { SecurityStrip } from "@/components/features/SecurityStrip";
 import { EverythingIncluded } from "@/components/features/EverythingIncluded";
 import { HowItWorks } from "@/components/features/HowItWorks";
+import { tourPages } from "@/components/features/overview/tourPages";
 import { featureById, featureDetailPages, type FeatureDetailSlug } from "@/config/features";
 import { featureFaqs } from "@/config/featureFaqs";
 import { featureStories } from "@/config/featureStories";
@@ -22,11 +23,11 @@ export function FeatureDetailView({ slug }: { slug: FeatureDetailSlug }) {
   return (
     <>
       <FeatureHero slug={slug} />
-      <ProblemFlip problems={story.problems} />
+      {/* "Real problems, solved in real time" is hidden for now: <ProblemSolver slug={slug} problems={story.problems} /> */}
       <CapabilityShowcase story={story} slug={slug} />
       <HowItWorks story={story} slug={slug} />
 
-      <EverythingIncluded features={pageFeatures} />
+      <EverythingIncluded features={pageFeatures} accent={tourPages.find((item) => item.slug === slug)!.accent} />
 
       {slug === "messaging" ? <SecurityStrip /> : null}
 

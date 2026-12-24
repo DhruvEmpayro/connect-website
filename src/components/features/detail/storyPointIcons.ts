@@ -1,6 +1,6 @@
 import {
   AlarmClock, AppWindow, AtSign, BadgeCheck, BellRing, Blend, Building2, CalendarClock, CalendarDays, CalendarRange, Camera, ChartNoAxesColumn, CheckCheck, CircleCheck, CirclePlay, ClipboardList, Clock,
-  CloudUpload, Crop, Crown, DoorOpen, Download, Eye, FileCheck2, FilePen, Forward, Funnel, Gauge, Grid3x3, Hand, Hourglass, ImageUp, Inbox, Infinity as InfinityIcon, KeyRound, LayoutGrid,
+  CloudUpload, Crop, Crown, DoorOpen, Download, Eye, FileCheck2, FilePen, Forward, Funnel, Gauge, Grid3x3, Hand, Hourglass, ImageUp, Inbox, KeyRound, LayoutGrid,
   ListChecks, ListTodo, LockKeyhole, LogOut, type LucideIcon, Mail, MailOpen, MessageCircle, MessageSquareLock, MessageSquareReply, MessagesSquare, Mic, MonitorSmartphone, MonitorUp, Moon, Mouse, Palette,
   PanelRight, Paperclip, PencilLine, Phone, PhoneCall, PhoneIncoming, PhoneMissed, PictureInPicture2, Pin, RefreshCw, Search, Send, Settings2, ShieldCheck, SignalHigh, Smartphone, Smile, Sparkles,
   StickyNote, Timer, TimerReset, Trash2, Undo2, UserCheck, UserCog, UserMinus, Users, UsersRound, Video, Volume2, Wallpaper, Zap, AudioLines,
@@ -122,14 +122,13 @@ const ICONS: Record<string, [LucideIcon, Move]> = {
   "Guests & employees": [Users, "hop"],
   "Access to group companies": [Building2, "hop"],
   "30 minutes to 24 hours": [Clock, "turn"],
-  "Or no limit": [InfinityIcon, "press"],
   "Direct & group separately": [PictureInPicture2, "press"],
   "Web, desktop & mobile": [MonitorSmartphone, "press"],
   "Device limits": [Gauge, "press"],
   "For everyone or one member": [Settings2, "press"],
   "Read receipts": [CheckCheck, "press"],
   "First day of the week": [CalendarDays, "press"],
-  "Notifications by type": [Smartphone, "ring"],
+  "Private notifications": [Smartphone, "ring"],
 };
 
 export const pointIcon = (bullet: string) => ICONS[bullet] ?? ([CircleCheck, "press"] as const);

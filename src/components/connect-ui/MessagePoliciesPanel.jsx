@@ -12,13 +12,13 @@ import { Switch } from "./SettingsSwitch";
 const PRESETS = ["1", "4", "12", "24"];
 
 const LIMITS = [
-  { key: "group", title: "Group Channels & Chats", note: "Edit / delete window in groups", icon: "mdi:account-group-outline" },
-  { key: "direct", title: "Direct Messages (1:1)", note: "Edit / delete window in 1:1 chats", icon: "mdi:chat-outline" },
+  { key: "group", title: "Group Channels & Chats", note: "Time window for members to edit or delete their own messages in groups", icon: "mdi:account-group-outline" },
+  { key: "direct", title: "Direct Messages (1:1)", note: "Time window for users to edit or delete their own 1:1 messages", icon: "mdi:chat-outline" },
 ];
 
 const RECEIPTS = [
-  { key: "group", title: "Group Read Receipts", note: "Double blue checks in groups", icon: "mdi:account-group-outline" },
-  { key: "direct", title: "Direct Message Receipts", note: "Delivery checks in 1:1 chats", icon: "mdi:chat-outline" },
+  { key: "group", title: "Group Read Receipts", note: "Double blue checkmarks in group channels", icon: "mdi:account-group-outline" },
+  { key: "direct", title: "Direct Message Read Receipts", note: "Delivery checkmarks in 1:1 direct chats", icon: "mdi:chat-outline" },
 ];
 
 function SectionTitle({ icon, title, note }) {
@@ -64,7 +64,7 @@ function LimitCard({ item, state, onToggle, onHours, settled, reduce }) {
         <Switch on={state.on} onToggle={onToggle} label={`${item.title} time limit`} delay={settled ? 0 : 200} reduce={reduce} />
       </div>
 
-      <div className="mt-3 space-y-2.5 border-t border-slate-200 pt-3">
+      <div className="mt-3 min-h-[80px] space-y-2.5 border-t border-slate-200 pt-3">
         {state.on ? (
           <>
             <div className="flex items-center justify-between gap-2">
@@ -93,7 +93,7 @@ function LimitCard({ item, state, onToggle, onHours, settled, reduce }) {
         ) : (
           <p className="flex items-center gap-2 py-1 text-[12px] font-medium text-slate-500">
             <Icon icon="mdi:infinity" className="text-[17px] text-slate-400" aria-hidden />
-            No restriction · always editable
+            No restriction · Messages can always be edited or deleted
           </p>
         )}
       </div>
@@ -120,15 +120,17 @@ function ReceiptCard({ item, on, onToggle, settled, reduce }) {
   );
 }
 
-export function MessagePoliciesPanel({ settled, reduce }) {
-  const [limits, setLimits] = useState({ group: { on: true, hours: "4" }, direct: { on: true, hours: "24" } });
-  const [receipts, setReceipts] = useState({ group: true, direct: true });
+/** `values` ({ limits, receipts }) plays a scripted scene instead of the visitor's own clicks; `bare` drops the card around it. */
+export function MessagePoliciesPanel({ settled, reduce, values, bare = false }) {
+  const [ownLimits, setLimits] = useState({ group: { on: true, hours: "4" }, direct: { on: true, hours: "24" } });
+  const [ownReceipts, setReceipts] = useState({ group: true, direct: true });
+  const { limits, receipts } = values ?? { limits: ownLimits, receipts: ownReceipts };
 
   const patchLimit = (key, patch) => setLimits((s) => ({ ...s, [key]: { ...s[key], ...patch } }));
 
   return (
-    <div className="space-y-4 rounded-xl border border-slate-200/80 bg-white p-4">
-      <SectionTitle icon="mdi:clock-edit-outline" title="Message Edit & Delete Time Limits" note="How long members can edit or retract sent messages" />
+    <div className={bare ? "space-y-4" : "space-y-4 rounded-xl border border-slate-200/80 bg-white p-4"}>
+      <SectionTitle icon="mdi:clock-edit-outline" title="Message Edit & Delete Time Limits" note="Set how long members can modify or retract sent messages (0.5 to 24 hours)" />
       <div className="grid grid-cols-2 gap-3">
         {LIMITS.map((item) => (
           <LimitCard
@@ -144,7 +146,7 @@ export function MessagePoliciesPanel({ settled, reduce }) {
       </div>
 
       <div className="border-t border-slate-200 pt-4">
-        <SectionTitle icon="mdi:check-all" title="Read Receipts & Seen Indicators" note="Checkmark visibility across team chats" />
+        <SectionTitle icon="mdi:check-all" title="Read Receipts & Seen Indicators" note="Control delivery and read checkmark visibility across team communications" />
         <div className="mt-3 grid grid-cols-2 gap-3">
           {RECEIPTS.map((item) => (
             <ReceiptCard

@@ -3,13 +3,15 @@
 import { useContext, type ComponentType } from "react";
 import { SecureFlowVisual } from "@/components/features/SecureFlowVisual";
 import {
-  AppsVisual,
   BroadcastVisual,
   MeetingsVisual,
   SearchVisual,
 } from "@/components/connect-ui/ConnectBento";
 import { ScheduledVisual } from "@/components/connect-ui/ScheduledDraftsVisual";
 import { AdminVisual } from "@/components/connect-ui/AdminSettingsVisual";
+import { GeneralSettingsVisual } from "@/components/connect-ui/GeneralSettingsVisual";
+import { MessagePoliciesVisual } from "@/components/connect-ui/MessagePoliciesVisual";
+import { PlatformAccessVisual } from "@/components/connect-ui/PlatformAccessVisual";
 import { FilesPageVisual } from "@/components/connect-ui/FilesPageVisual";
 import { MeetingFlowVisual } from "@/components/connect-ui/MeetingFlowVisual";
 import { GroupCallVisual } from "@/components/connect-ui/GroupCallVisual";
@@ -30,7 +32,7 @@ import { IncomingCallVisual } from "@/components/connect-ui/IncomingCallVisual";
 import { NoiseSuppressionVisual } from "@/components/connect-ui/NoiseSuppressionVisual";
 import { ReconnectVisual } from "@/components/connect-ui/ReconnectVisual";
 import { DesktopMoment } from "@/components/connect-ui/ConnectScenes";
-import { ZOOM, pic } from "@/components/connect-ui/ConnectWindowPicture";
+import { ScreenWidth, ZOOM, pic } from "@/components/connect-ui/ConnectWindowPicture";
 import { DemoStill } from "./primitives";
 
 /**
@@ -51,6 +53,17 @@ const UpcomingMeetings = () => <MeetingsVisual more />;
 function SecureFileFlow() {
   return <SecureFlowVisual variant="file" framed={false} />;
 }
+
+/** A picture of a page that needs a window at least this wide. */
+const wide = (width: number, V: ComponentType) =>
+  function WidePicture() {
+    const stage = useContext(ScreenWidth);
+    return (
+      <ScreenWidth.Provider value={Math.max(stage, width)}>
+        <V />
+      </ScreenWidth.Provider>
+    );
+  };
 
 export const REAL_DEMOS = {
   chat: () => <Desk moment={0} zoom={1} />,
@@ -81,5 +94,7 @@ export const REAL_DEMOS = {
   search: pic("Search", AllSearchResults),
   schedule: pic("Scheduled & Drafts", ScheduledVisual),
   permissions: pic("Settings · Admin", AdminVisual),
-  platforms: pic("Desktop · Web · Mobile", AppsVisual),
+  policies: wide(640, pic("Settings · Message Policies", MessagePoliciesVisual, 1, true)),
+  platforms: wide(720, pic("Settings · Device & Platform Access", PlatformAccessVisual, 1, true)),
+  general: wide(640, pic("Settings · General", GeneralSettingsVisual, 1, true)),
 } satisfies Record<string, ComponentType>;

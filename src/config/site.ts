@@ -34,8 +34,8 @@ export const siteConfig = {
     "group video calls",
     "internal communication tool",
     "file sharing for teams",
-    "Slack alternative India",
-    "Microsoft Teams alternative",
+    "team chat software India",
+    "business messaging app",
     "employee communication app",
   ],
   /** The company behind EMPAYRO and Connect. */

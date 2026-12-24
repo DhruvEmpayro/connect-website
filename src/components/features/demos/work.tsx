@@ -241,7 +241,7 @@ export function UploadDemo() {
   );
 }
 
-/* ── Smart search with Slack-style filters ── */
+/* ── Smart search with filters ── */
 export function SearchDemo() {
   const query = "launch deck";
   const { ref, step } = useLoop(query.length + 4, 120, 2600);

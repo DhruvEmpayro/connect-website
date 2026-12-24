@@ -12,7 +12,7 @@ type Step = { time: number; pose: (k: number) => Partial<Pose> };
 export const REACH = 106;
 
 const HANG: Vec = [3, -30, 3];
-const REST: Omit<Pose, "x"> = {
+export const REST: Omit<Pose, "x"> = {
   lift: 0,
   yaw: 0.35,
   hips: [0, 0, 0],
@@ -23,14 +23,14 @@ const REST: Omit<Pose, "x"> = {
   mood: 0.25,
 };
 
-const TURN = Math.PI * 2;
-const clamp = (v: number) => Math.min(1, Math.max(0, v));
-const ramp = (v: number, a: number, b: number) => {
+export const TURN = Math.PI * 2;
+export const clamp = (v: number) => Math.min(1, Math.max(0, v));
+export const ramp = (v: number, a: number, b: number) => {
   const k = clamp((v - a) / (b - a));
   return k * k * (3 - 2 * k);
 };
-const mix = (a: number, b: number, k: number) => a + (b - a) * k;
-const mixVec = (a: Vec, b: Vec, k: number): Vec => [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)];
+export const mix = (a: number, b: number, k: number) => a + (b - a) * k;
+export const mixVec = (a: Vec, b: Vec, k: number): Vec => [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)];
 
 /** Between two poses; used so that no change of plan makes the person jerk. */
 export function blend(a: Pose, b: Pose, k: number): Pose {
@@ -180,66 +180,80 @@ export function jumpStory({ demo, sales, gap, scale }: Spot, from?: number): Scr
   };
 }
 
-const other = <T,>([a, b]: [T, T]): [T, T] => [b, a];
+/** 0 on the beat, 1 between two beats: feet land on the music. */
+const hopAt = (beat: number) => Math.abs(Math.sin(beat * Math.PI));
 
-/** The dance, eight beats a move. Each knows its pose at any beat. */
+/** Puts what one side does on the left or the right, by turns, a beat each. */
+const byTurns = (beat: number, busy: Vec, calm: Vec): [Vec, Vec] => (Math.floor(beat) % 2 ? [calm, busy] : [busy, calm]);
+
+/** The dance, eight beats a move. Arms stay clear of the body so that every move reads at a small size. */
 const MOVES: ((beat: number) => Partial<Pose>)[] = [
-  // Two-step: weight from side to side, the free foot lifts, bent arms pump.
+  // Bhangra: arms high, hopping from foot to foot with the other knee up.
+  (b) => {
+    const hop = hopAt(b);
+    const way = Math.floor(b) % 2 ? 1 : -1;
+    const hand: Vec = [15 - 4 * hop, 23 + 7 * hop, 4];
+    return {
+      lift: 11 * hop,
+      yaw: -0.3 * way * hop,
+      hips: [-3 * way * hop, -7 * (1 - hop), 0],
+      chest: [0.05, 0, -0.16 * way * hop],
+      head: [-0.12, 0, 0.2 * way * hop],
+      hands: [hand, hand],
+      feet: byTurns(b, [6 * hop, 17 * hop, 7 * hop], [0, 0, 0]),
+    };
+  },
+  // Star jumps: arms and legs wide, then both arms straight up.
+  (b) => {
+    const hop = hopAt(b);
+    const tall = 0.5 - 0.5 * Math.cos(b * Math.PI);
+    const hand = mixVec([30, 1, 4], [9, 31, 2], tall);
+    // Straight arms all the way, in an arc.
+    hand[0] += 8 * Math.sin(tall * Math.PI);
+    const foot: Vec = [mix(9, 0, tall), 3 * hop, 0];
+    return { lift: 14 * hop, hips: [0, -7 * (1 - hop), 0], head: [-0.22 * tall, 0, 0], hands: [hand, hand], feet: [foot, foot] };
+  },
+  // Big waves: both arms sweep overhead from side to side, the free leg swings out.
   (b) => {
     const s = Math.sin(b * Math.PI);
-    const pump = Math.cos(b * TURN);
+    const free = (way: number): Vec => [1 + 13 * Math.max(0, way * s), 9 * Math.max(0, way * s), 0];
     return {
-      hips: [6 * s, -4 - 2.5 * pump, 0],
-      chest: [0.08, 0.3 * s, 0.1 * s],
-      head: [0.08 * pump, 0.2 * s, 0.14 * s],
-      hands: [[7, -11 + 6 * s, 15], [7, -11 - 6 * s, 15]],
-      feet: [[2 - 3 * Math.max(0, s), 6 * Math.max(0, s), 0], [2 - 3 * Math.max(0, -s), 6 * Math.max(0, -s), 0]],
+      lift: 3 * hopAt(b),
+      hips: [5 * s, -5 + 3 * Math.abs(s), 0],
+      chest: [0, 0.15 * s, 0.26 * s],
+      head: [-0.1, 0.2 * s, 0.22 * s],
+      hands: [[11 - 6 * s, 28, 2], [11 + 6 * s, 28, 2]],
+      feet: [free(1), free(-1)],
     };
   },
-  // Floss: straight arms swing to one side while the hips go to the other.
-  (b) => {
-    const s = Math.tanh(2.2 * Math.sin(b * Math.PI)) / 0.976;
-    const front = Math.cos((b - 0.5) * (Math.PI / 2)) * 12;
-    return {
-      hips: [-6.5 * s, -4 - Math.cos(b * TURN), 0],
-      chest: [0.04, 0, 0.13 * s],
-      head: [0, 0, -0.08 * s],
-      hands: [[-17 * s, -25, front], [17 * s, -25, -front]],
-      feet: [[3, 0, 0], [3, 0, 0]],
-    };
-  },
-  // Disco: one arm points high, then down across the body; the other hand stays on the hip. Halfway they swap.
-  (b) => {
-    const p = 0.5 + 0.5 * Math.cos(b * Math.PI);
-    const point = mixVec([-15, -20, 15], [15, 27, 5], ramp(p, 0.1, 0.9));
-    point[2] += 11 * Math.sin(p * Math.PI);
-    const left = b % 8 >= 4;
-    const way = left ? -1 : 1;
-    const hands: Pose["hands"] = [[7, -20, 4], point];
-    const feet: Pose["feet"] = [[4, 0, 0], [5, 3.5 * p, 2]];
-    return {
-      yaw: 0.25 * way * (p - 0.5),
-      hips: [-way * mix(-4, 5, p), -3.5 - 1.5 * Math.cos(b * TURN), 0],
-      chest: [0.06 - 0.1 * p, way * mix(-0.35, 0.2, p), -way * mix(-0.08, 0.14, p)],
-      head: [mix(0.22, -0.28, p), way * mix(-0.35, 0.45, p), 0],
-      hands: left ? other(hands) : hands,
-      feet: left ? other(feet) : feet,
-    };
-  },
-  // Raise the roof for five beats, then one full spin that ends with open arms.
+  // Kicks with a fist in the air, then a high jump with a full turn that lands with open arms.
   (b) => {
     const beat = b % 8;
-    const push = 0.5 + 0.5 * Math.cos(b * TURN);
-    const spin = ramp(beat, 5, 7);
-    const wide = ramp(beat, 4.7, 5.3) - ramp(beat, 6.5, 7);
-    const hand = mixVec([9, 14 + 15 * push, 6], [25, 4, 3], wide);
+    if (beat < 5) {
+      const hop = hopAt(b);
+      const way = Math.floor(b) % 2 ? -1 : 1;
+      return {
+        lift: 7 * hop,
+        yaw: 0.65 * way * hop,
+        hips: [0, -6 * (1 - hop), 0],
+        chest: [-0.12 * hop, 0, 0],
+        head: [-0.15, -0.3 * way * hop, 0],
+        hands: byTurns(b, mixVec([13, -3, 13], [17, 2, 6], hop), mixVec([13, -3, 13], [7, 31, 4], hop)),
+        feet: byTurns(b, [3 * hop, 15 * hop, 21 * hop], [0, 0, 0]),
+      };
+    }
+    const air = clamp((beat - 5.5) / 1.3);
+    const dip = ramp(beat, 5, 5.35) - ramp(beat, 5.4, 5.6) + ramp(beat, 6.75, 6.95) - ramp(beat, 7.1, 7.6);
+    const up = ramp(beat, 5.4, 5.8) - ramp(beat, 6.5, 6.9);
+    const hand = mixVec(mixVec([13, -3, 13], [26, 14, 5], ramp(beat, 6.4, 6.9)), [5, 31, 3], up);
     return {
-      yaw: spin * TURN,
-      lift: 4 * push * (1 - wide),
-      hips: [0, -7 * (1 - push) * (1 - wide) - 1, 0],
-      head: [-0.18 * push * (1 - wide), 0, 0],
+      lift: 34 * 4 * air * (1 - air),
+      yaw: TURN * ramp(air, 0, 1),
+      hips: [0, -12 * dip, 0],
+      chest: [0.25 * dip, 0, 0],
+      head: [-0.2, 0, 0],
       hands: [hand, hand],
-      feet: [[2, 5 * wide, -5 * wide], [2 - 5 * wide, 0, 0]],
+      feet: [[3, 9 * Math.sin(air * Math.PI), -8 * Math.sin(air * Math.PI)], [3, 4 * Math.sin(air * Math.PI), 0]],
     };
   },
 ];
@@ -253,14 +267,14 @@ export function danceStory(from: number, to: number, scale: number): Script {
   const move = (index: number, beat: number): Pose => ({ ...REST, x: to, yaw: 0, mood: 1, ...MOVES[index % MOVES.length](beat) });
   const danceAt = (beat: number) => {
     const index = Math.floor(beat / BEATS);
-    return blend(move(index, beat), move(index + 1, beat), (beat % BEATS) - (BEATS - 1));
+    return blend(move(index, beat), move(index + 1, beat), ((beat % BEATS) - (BEATS - 0.6)) / 0.6);
   };
   return {
     total: Infinity,
     poseAt(time) {
       const start = run?.time ?? 0;
       if (run && time < start) return { ...REST, ...run.pose(time / start), x: mix(from, to, time / start), mood: 1 };
-      const pose = danceAt((time - start) * 2.05);
+      const pose = danceAt((time - start) * 2.2);
       return run ? blend({ ...REST, ...run.pose(1), x: to, mood: 1 }, pose, (time - start) / 0.3) : pose;
     },
   };

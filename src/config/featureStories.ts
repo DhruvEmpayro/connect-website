@@ -31,7 +31,7 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
     problems: [
       { issue: "“Did anyone even read my message?”", impact: "People chase updates over calls and email.", fix: "Seen ticks, seen-by lists, and message info show exactly who read it." },
       { issue: "Important replies drown in busy groups", impact: "Decisions get lost; context restarts every day.", fix: "Threads keep each side topic together, with unread reply badges." },
-      { issue: "Team chat lives on personal WhatsApp", impact: "Company data leaves the company with every resignation.", fix: "A company-owned, organization-isolated workspace where admins control access and policies." },
+      { issue: "Team chat lives on personal messaging apps", impact: "Company data leaves the company with every resignation.", fix: "A company-owned, organization-isolated workspace where admins control access and policies." },
       { issue: "Announcements spam everyone", impact: "Groups get muted — and the next critical update is missed.", fix: "Broadcast lists deliver to each person privately, and replies come back one-to-one." },
     ],
     capabilities: [
@@ -240,9 +240,9 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
       { title: "Appearance & wallpaper", text: "Choose a chat theme, a wallpaper or your own photo, and the colours of your message bubbles.", demo: "appearance", bullets: ["8 chat themes", "Your own wallpaper", "Bubble & seen-tick colours"] },
       { title: "Account security", text: "Sign in with an authenticator app, add a 6-digit PIN, and see every device you are signed in on.", demo: "securitySettings", bullets: ["Two-factor sign-in", "6-digit PIN", "Sign out other devices"] },
       { title: "Member permissions", text: "One table decides who can create or delete groups, invite guests, and manage people.", demo: "permissions", bullets: ["Set for each member", "Guests & employees", "Access to group companies"] },
-      { title: "Message policies", text: "Decide how long people can edit or delete what they sent, separately for direct and group chats.", demo: "policies", bullets: ["30 minutes to 24 hours", "Or no limit", "Direct & group separately"] },
+      { title: "Message policies", text: "Decide how long people can edit or delete what they sent, separately for direct and group chats, and who sees read receipts.", demo: "policies", bullets: ["30 minutes to 24 hours", "Direct & group separately", "Read receipts"] },
       { title: "Device & platform access", text: "Choose where people can use Connect, and on how many browsers, computers, and phones.", demo: "platforms", bullets: ["Web, desktop & mobile", "Device limits", "For everyone or one member"] },
-      { title: "General settings", text: "Turn read receipts on or off for direct and group chats, and choose the notifications you want.", demo: "general", bullets: ["Read receipts", "First day of the week", "Notifications by type"] },
+      { title: "General settings", text: "Choose the first day of the week for your calendars, and turn on Do Not Disturb to pause every notification.", demo: "general", bullets: ["First day of the week", "Do Not Disturb", "Private notifications"] },
     ],
     flowTitle: "From company rules to your own style.",
     flow: [

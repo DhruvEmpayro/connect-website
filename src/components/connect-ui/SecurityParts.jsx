@@ -11,48 +11,64 @@ export const SECTIONS = [
   { id: "2fa", label: "Two-Factor Policy", subtitle: "Organization 2FA & trusted devices", icon: "mdi:shield-lock-outline" },
 ];
 
-const TABS = ["Profile", "Availability & Status", "Appearance & Wallpaper", "General Settings", "Member Permissions"];
-const TAB_ICONS = ["mdi:account-outline", "mdi:account-badge-outline", "mdi:palette-outline", "mdi:shield-lock-outline", "mdi:shield-account-outline"];
+const TABS = [
+  { id: "profile", label: "Profile", icon: "mdi:account-outline" },
+  { id: "status", label: "Availability & Status", icon: "mdi:account-badge-outline" },
+  { id: "appearance", label: "Appearance & Wallpaper", icon: "mdi:palette-outline" },
+  { id: "security", label: "General Settings", icon: "mdi:shield-lock-outline" },
+  { id: "permissions", label: "Member Permissions", icon: "mdi:shield-account-outline" },
+  { id: "policies", label: "Message Policies", icon: "mdi:tune-variant" },
+  { id: "platform-access", label: "Device & Platform Access", icon: "mdi:devices" },
+];
 const BRAND = "linear-gradient(135deg, #0078d4, #005a9e)";
 const hot = "scale-105 ring-2 ring-[#0078d4]/40";
 
-export function PillTabs() {
+/** The strip is scrolled to its end when one of the admin tabs is open. */
+export function PillTabs({ active = "security" }) {
+  const atEnd = TABS.findIndex((t) => t.id === active) > 3;
   return (
     <div className="relative shrink-0 overflow-hidden rounded-2xl border border-gray-200 bg-white px-4 py-3 shadow-sm">
-      <div className="flex w-max items-center gap-2.5">
-        {TABS.map((label, i) => {
-          const on = label === "General Settings";
-          return (
-            <span
-              key={label}
-              className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium ${
-                on ? "border-transparent text-white shadow-sm" : "border-gray-300 bg-white text-slate-800"
-              }`}
-              style={on ? { background: BRAND } : undefined}
-            >
-              <Icon icon={TAB_ICONS[i]} className="text-[15px]" />
-              {label}
-            </span>
-          );
-        })}
+      <div className={`flex ${atEnd ? "justify-end" : ""}`}>
+        <div className="flex w-max shrink-0 items-center gap-2.5">
+          {TABS.map((tab) => {
+            const on = tab.id === active;
+            return (
+              <span
+                key={tab.id}
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium ${
+                  on ? "border-transparent text-white shadow-sm" : "border-gray-300 bg-white text-slate-800"
+                }`}
+                style={on ? { background: BRAND } : undefined}
+              >
+                <Icon icon={tab.icon} className="text-[15px]" />
+                {tab.label}
+              </span>
+            );
+          })}
+        </div>
       </div>
-      <span className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm">
-        <Icon icon="mdi:chevron-right" className="text-[20px]" />
+      <span
+        className={`absolute top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm ${atEnd ? "left-1.5" : "right-1.5"}`}
+      >
+        <Icon icon={atEnd ? "mdi:chevron-left" : "mdi:chevron-right"} className="text-[20px]" />
       </span>
     </div>
   );
 }
 
-export function SectionHeader() {
+export function SectionHeader({ title = "General Settings", subtitle = "Password, privacy, week start, do not disturb & 2FA", menu = true, action = null }) {
   return (
     <div className="flex shrink-0 items-center gap-2.5 border-b border-slate-200 px-4 py-3">
-      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600">
-        <Icon icon="mdi:menu" className="text-[20px]" />
-      </span>
-      <div className="min-w-0">
-        <h3 className="truncate text-[16px] font-semibold leading-snug tracking-tight text-slate-900">General Settings</h3>
-        <p className="mt-0.5 truncate text-[11.5px] leading-snug text-slate-500">Password, privacy, week start, do not disturb & 2FA</p>
+      {menu ? (
+        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600">
+          <Icon icon="mdi:menu" className="text-[20px]" />
+        </span>
+      ) : null}
+      <div className="min-w-0 flex-1">
+        <h3 className="truncate text-[16px] font-semibold leading-snug tracking-tight text-slate-900">{title}</h3>
+        <p className="mt-0.5 truncate text-[11.5px] leading-snug text-slate-500">{subtitle}</p>
       </div>
+      {action}
     </div>
   );
 }

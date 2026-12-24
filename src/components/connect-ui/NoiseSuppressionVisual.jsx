@@ -109,10 +109,10 @@ export function NoiseSuppressionVisual() {
   return (
     <CallFrame ref={ref} title={`Call with ${PEER}`} elapsed={elapsed} cameraOn={false}>
       <CallStage>
-        <TileGrid>
+        <div className="w-full max-w-[712px]"><TileGrid>
           <CallTile name={SELF} self speaking={!reduce} />
           <CallTile name={PEER} />
-        </TileGrid>
+        </TileGrid></div>
         <FilterCard t={tick} />
       </CallStage>
     </CallFrame>

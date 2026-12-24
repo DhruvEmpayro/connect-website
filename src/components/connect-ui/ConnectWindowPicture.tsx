@@ -83,8 +83,10 @@ function ConnectWindow({ title, flush, children }: { title: string; flush: boole
 export const pic = (title: string, V: ComponentType, heightScale = 1, flush = false) =>
   function RealPicture() {
     const width = useContext(ScreenWidth);
+    // On a wide stage every picture has the stage's shape, however tall its own canvas is.
+    const wideStage = useContext(FillPictures) && width > DESK_W;
     return (
-      <StageScaler w={width * ZOOM} h={DESK_H * ZOOM * heightScale} aspect max={2 / ZOOM}>
+      <StageScaler w={width * ZOOM * (wideStage ? heightScale : 1)} h={DESK_H * ZOOM * heightScale} aspect max={2 / ZOOM}>
         <ConnectWindow title={title} flush={flush}>
           <V />
         </ConnectWindow>

@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Check, MonitorPlay } from "lucide-react";
 import { Demo } from "@/components/features/demos";
-import { CapabilityWall } from "@/components/features/detail/CapabilityWall";
+import { CapabilityList } from "@/components/features/detail/CapabilityList";
 import { EASE } from "@/components/motion/tokens";
 import { Container } from "@/components/ui/Container";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
@@ -18,11 +18,11 @@ type Cap = Story["capabilities"][number];
 /** One glow colour per chapter, cycling. */
 const HUES = ["#1f1d1a", "#0ea5e9", "#8b5cf6", "#10b981", "#3a352f", "#ec4899", "#6366f1", "#14b8a6"];
 
-/** Wide screens get a wall of screens that wake up one by one; smaller ones and reduced motion get each text followed by its demo. */
+/** Wide screens get each capability with its own wide live screen; smaller ones and reduced motion get each text followed by its demo. */
 export function CapabilityShowcase({ story, slug }: { story: Story; slug: FeatureDetailSlug }) {
   const wide = useIsDesktop(1024);
   const reduce = useReducedMotion();
-  return wide && !reduce ? <CapabilityWall caps={story.capabilities} accent={tourPages.find((page) => page.slug === slug)!.accent} /> : <StackedCapabilities caps={story.capabilities} reduce={!!reduce} />;
+  return wide && !reduce ? <CapabilityList caps={story.capabilities} accent={tourPages.find((page) => page.slug === slug)!.accent} /> : <StackedCapabilities caps={story.capabilities} reduce={!!reduce} />;
 }
 
 function StackedCapabilities({ caps, reduce }: { caps: Cap[]; reduce: boolean }) {
