@@ -1,0 +1,168 @@
+/** Turns a pose into the solid pieces of the 3D person. Lengths are figure units: the person is about 100 tall. */
+
+export type Vec = [number, number, number];
+
+/** `sides` hold the left of the picture first, seen when the person faces us. */
+export type Pose = {
+  /** Feet, in px from the left of the box. */
+  x: number;
+  /** Height above the floor. */
+  lift: number;
+  /** 0 faces us, plus turns to the right of the picture. In radians, as every angle here. */
+  yaw: number;
+  /** Where the hips are, from standing straight. */
+  hips: Vec;
+  /** The chest: forward bend, turn, and sideways lean. */
+  chest: Vec;
+  /** The head: down, turn to the side, and sideways tilt. */
+  head: Vec;
+  /** Each hand from its own shoulder: outwards, up, forward. */
+  hands: [Vec, Vec];
+  /** Each foot from where it stands: outwards, up, forward. */
+  feet: [Vec, Vec];
+  /** -1 sad, 0 calm, 1 a wide open smile. */
+  mood: number;
+};
+
+/** One smooth piece: a ball stretched from its place upwards, with its own width at both ends. */
+export type Piece = {
+  at: Vec;
+  /** Its own right, up, and forward. */
+  axes: [Vec, Vec, Vec];
+  scale: Vec;
+  /** Width at the bottom, width at the top, and the length between. */
+  shape: Vec;
+  colour: Vec;
+  gloss: number;
+};
+
+const add = (a: Vec, b: Vec): Vec => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const times = (a: Vec, k: number): Vec => [a[0] * k, a[1] * k, a[2] * k];
+const minus = (a: Vec, b: Vec): Vec => add(a, times(b, -1));
+const dot = (a: Vec, b: Vec) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a: Vec, b: Vec): Vec => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const unit = (a: Vec) => times(a, 1 / (Math.hypot(...a) || 1));
+
+type Axes = Piece["axes"];
+
+/** From a piece's own directions to the room. */
+const out = ([right, up, forward]: Axes, v: Vec): Vec => add(add(times(right, v[0]), times(up, v[1])), times(forward, v[2]));
+
+/** Bend forward, turn, lean: applied inside `base`. */
+function turned(base: Axes, [bend, turn, lean]: Vec): Axes {
+  const [cb, sb, ct, st, cl, sl] = [Math.cos(bend), Math.sin(bend), Math.cos(turn), Math.sin(turn), Math.cos(lean), Math.sin(lean)];
+  const spin = ([x, y, z]: Vec): Vec => {
+    const [x1, y1] = [x * cl + y * sl, y * cl - x * sl];
+    const [y2, z2] = [y1 * cb - z * sb, z * cb + y1 * sb];
+    return [x1 * ct + z2 * st, y2, z2 * ct - x1 * st];
+  };
+  return [out(base, spin([1, 0, 0])), out(base, spin([0, 1, 0])), out(base, spin([0, 0, 1]))];
+}
+
+const hex = (value: number): Vec => [(value >> 16) / 255, ((value >> 8) & 255) / 255, (value & 255) / 255];
+const SKIN = hex(0xe3a981);
+const HAIR = hex(0x2b2320);
+const TOP = hex(0x1b7096);
+const TRIM = hex(0x135673);
+const TROUSERS = hex(0x22323d);
+const SHOE = hex(0xf6f6f2);
+const SOLE = hex(0x8fcbe8);
+const DARK = hex(0x1b1a1c);
+const WHITE = hex(0xffffff);
+const MOUTH = hex(0x7a2a2a);
+
+const ROOM: Axes = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+const ONE: Vec = [1, 1, 1];
+
+/** A round bar from `a` to `b`. */
+function bar(a: Vec, b: Vec, ra: number, rb: number, colour: Vec, gloss = 0.08): Piece {
+  const along = minus(b, a);
+  const up = unit(along);
+  const right = unit(cross(up, Math.abs(up[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0]));
+  return { at: a, axes: [right, up, cross(right, up)], scale: ONE, shape: [ra, rb, Math.hypot(...along)], colour, gloss };
+}
+
+const ball = (at: Vec, axes: Axes, scale: Vec, colour: Vec, gloss = 0.08): Piece => ({ at, axes, scale, shape: [1, 1, 0], colour, gloss });
+
+/** The joint and the end of a two-bone limb that reaches for `goal`, bending towards `pole`. */
+function reach(from: Vec, goal: Vec, bone: number, pole: Vec): [Vec, Vec] {
+  const way = minus(goal, from);
+  const length = Math.min(Math.hypot(...way), bone * 2 - 0.05);
+  const along = unit(way);
+  const side = unit(minus(pole, times(along, dot(pole, along))));
+  const joint = add(add(from, times(along, length / 2)), times(side, Math.sqrt(bone * bone - (length * length) / 4)));
+  return [joint, add(from, times(along, length))];
+}
+
+export function bodyOf(pose: Pose): Piece[] {
+  const pieces: Piece[] = [];
+  const root = turned(ROOM, [0, pose.yaw, 0]);
+  const hips = out(root, add([0, 41, 0], pose.hips));
+  const chest = turned(root, pose.chest);
+  const onChest = (v: Vec) => add(hips, out(chest, v));
+  const pelvis = turned(root, [pose.chest[0] * 0.3, pose.chest[1] * 0.3, -pose.chest[2] * 0.5]);
+
+  // Hips and hoodie.
+  pieces.push({ at: add(hips, out(pelvis, [0, -1, 0])), axes: pelvis, scale: [1.18, 0.9, 0.95], shape: [8.2, 8.4, 3], colour: TROUSERS, gloss: 0.05 });
+  pieces.push({ at: onChest([0, 5, 0]), axes: chest, scale: [1.2, 1, 0.92], shape: [9.2, 9.6, 14], colour: TOP, gloss: 0.06 });
+  pieces.push({ at: onChest([0, 0.8, 0]), axes: chest, scale: [1.2, 0.36, 0.95], shape: [9, 9, 2], colour: TRIM, gloss: 0.05 });
+  // The hood lies around the neck; two white strings hang from it.
+  pieces.push(ball(onChest([0, 27.5, -4.2]), chest, [9.6, 4.6, 7], TRIM));
+  pieces.push(ball(onChest([0, 27, 1.5]), chest, [7.6, 3, 6.6], TRIM));
+  for (const side of [-1, 1]) pieces.push(bar(onChest([side * 2.6, 24.6, 8]), onChest([side * 3, 17.5, 9.4]), 0.75, 0.75, WHITE));
+
+  [-1, 1].forEach((side, i) => {
+    // Arm.
+    const [hx, hy, hz] = pose.hands[i];
+    const shoulder = onChest([side * 11.4, 23.4 + Math.max(0, hy) * 0.09, 0]);
+    const goal = add(shoulder, out(chest, [side * hx, hy, hz]));
+    const [elbow, wrist] = reach(shoulder, goal, 16, out(chest, [side * 0.7, -0.45, -0.75]));
+    pieces.push(bar(shoulder, elbow, 5, 4.4, TOP), bar(elbow, wrist, 4.4, 3.9, TOP));
+    const forearm = unit(minus(wrist, elbow));
+    pieces.push(bar(add(wrist, times(forearm, -1)), add(wrist, times(forearm, 0.8)), 4.1, 4.1, TRIM));
+    const palm = add(wrist, times(forearm, 5));
+    pieces.push(bar(palm, add(palm, times(forearm, 1.6)), 3.7, 3.3, SKIN));
+    const thumb = unit(add(out(chest, [-side * 0.6, 0, 0.8]), times(forearm, 0.5)));
+    pieces.push(bar(palm, add(palm, times(thumb, 4)), 1.6, 1.3, SKIN));
+
+    // Leg and shoe.
+    const [fx, fy, fz] = pose.feet[i];
+    const socket = add(hips, out(pelvis, [side * 5.4, -2, 0]));
+    const ankleGoal = out(root, [side * (6.2 + fx), 5.5 + fy, fz]);
+    const [knee, ankle] = reach(socket, ankleGoal, 17.2, out(root, [side * 0.25, 0, 1]));
+    pieces.push(bar(socket, knee, 6.6, 5.4, TROUSERS, 0.05), bar(knee, ankle, 5.4, 4.6, TROUSERS, 0.05));
+    // The toes hang down while the foot is in the air behind.
+    const shoe = turned(root, [Math.min(0.9, fy * 0.05) + Math.min(0, fz) * -0.012 * Math.min(1, fy), side * 0.22, 0]);
+    pieces.push(ball(add(ankle, out(shoe, [0, -1.6, 3])), shoe, [4.7, 4, 7.6], SHOE, 0.25));
+    pieces.push(ball(add(ankle, out(shoe, [0, -3.9, 3.2])), shoe, [4.9, 1.7, 8], SOLE, 0.15));
+  });
+
+  // Neck and head. The head turns by itself, not with the chest.
+  const neck = onChest([0, 27, 0.5]);
+  const head = turned(root, pose.head);
+  const skull = add(neck, out(head, [0, 16, 1]));
+  const face = (v: Vec) => add(skull, out(head, v));
+  pieces.push(bar(neck, add(skull, out(head, [0, -8, -1])), 4.4, 4.2, SKIN));
+  pieces.push(ball(skull, head, [12.2, 13.2, 12], SKIN));
+  // Hair: a cap set back from the forehead, and a wave on top.
+  pieces.push(ball(face([0, 3.6, -2.6]), head, [13, 12.8, 12.6], HAIR, 0.3));
+  pieces.push(ball(face([3.4, 12, 4.4]), turned(head, [0.15, 0, 0.25]), [9.6, 4.6, 8], HAIR, 0.3));
+  pieces.push(ball(face([-5.4, 11, 4.8]), turned(head, [0.2, 0, -0.4]), [6.4, 4.2, 6.6], HAIR, 0.3));
+  for (const side of [-1, 1]) {
+    pieces.push(ball(face([side * 12, -1.5, -0.5]), head, [2, 3.2, 2.4], SKIN));
+    pieces.push(ball(face([side * 4.5, 0, 10.9]), head, [1.75, 2.5, 1.1], DARK, 0.6));
+    pieces.push(ball(face([side * 4.5 + 0.6, 0.9, 11.9]), head, [0.6, 0.75, 0.4], WHITE));
+    const sad = Math.max(0, -pose.mood) * 1.5;
+    const raise = Math.max(0, pose.mood) * 0.9;
+    pieces.push(bar(face([side * 2.7, 4.7 + sad + raise, 11.3]), face([side * 6.8, 4.6 - sad + raise, 9.8]), 0.8, 0.65, HAIR));
+  }
+  pieces.push(ball(face([0, -2.8, 12.4]), head, [1.6, 1.4, 1.5], SKIN));
+  const lip = (x: number): Vec => face([x, -6.8 + pose.mood * (x * x * 0.12 - 0.9), 11 - x * x * 0.07]);
+  for (let x = -4.5; x < 4.5; x += 1.5) pieces.push(bar(lip(x), lip(x + 1.5), 0.62, 0.62, MOUTH));
+  const open = Math.max(0, pose.mood - 0.4) / 0.6;
+  if (open > 0) {
+    pieces.push(ball(face([0, -7, 10]), head, [4.2, 2.3 * open, 1.5], MOUTH));
+    pieces.push(ball(face([0, -6, 10.7]), head, [3.3, 0.9 * open, 1.1], WHITE));
+  }
+  return pieces;
+}

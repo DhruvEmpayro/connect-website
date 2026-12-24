@@ -37,15 +37,27 @@ function padded(View: ComponentType, className = "p-4") {
   };
 }
 
+/** The Connect logo's seven colours, left to right, one per feature: the bright one for its icon, a deep one that carries white text. */
+const LOGO: { tile: string; deep: string }[] = [
+  { tile: "#ea0f0f", deep: "#a81212" },
+  { tile: "#ff6600", deep: "#ad4300" },
+  { tile: "#f5b50f", deep: "#9c6000" },
+  { tile: "#35c41f", deep: "#1f7415" },
+  { tile: "#0aa05f", deep: "#076b45" },
+  { tile: "#22b4f2", deep: "#0a6690" },
+  { tile: "#0d6be0", deep: "#0b4aa3" },
+];
+
 const menuItems = mainNav.flatMap((item) => (item.type === "dropdown" ? item.items : []));
 
-export const tourPages = (Object.keys(featureDetailPages) as FeatureDetailSlug[]).map((slug) => ({
+export const tourPages = (Object.keys(featureDetailPages) as FeatureDetailSlug[]).map((slug, i) => ({
   slug,
   title: featureDetailPages[slug].title,
   featureIds: featureDetailPages[slug].featureIds,
   story: featureStories[slug],
   icon: menuItems.find((item) => item.href === `/features/${slug}`)?.icon ?? LayoutGrid,
   ...PAGES[slug],
+  ...LOGO[i],
 }));
 
 export type TourPage = (typeof tourPages)[number];

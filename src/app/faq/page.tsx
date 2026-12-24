@@ -1,6 +1,6 @@
 import { MessageCircleQuestion } from "lucide-react";
 import { FaqExplorer } from "@/components/faq/FaqExplorer";
-import { CTASection } from "@/components/home/CTASection";
+import { CTABox } from "@/components/ui/CTABox";
 import { Reveal } from "@/components/motion/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
@@ -45,9 +45,10 @@ export default function FaqPage() {
           </div>
         </Container>
       </section>
-      <CTASection
+      <CTABox
         title="Still have a question?"
         description="Ask our team anything about Connect, or see it live in a demo made for your company."
+        action={{ label: "Ask our team", href: "/contact" }}
       />
     </>
   );

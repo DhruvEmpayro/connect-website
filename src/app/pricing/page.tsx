@@ -1,6 +1,6 @@
 import { Tag } from "lucide-react";
 import Link from "next/link";
-import { CTASection } from "@/components/home/CTASection";
+import { CTABox } from "@/components/ui/CTABox";
 import { Reveal } from "@/components/motion/Reveal";
 import { PricingPlans } from "@/components/pricing/PricingPlans";
 import { Container } from "@/components/ui/Container";
@@ -50,7 +50,7 @@ export default async function PricingPage() {
         </section>
       )}
 
-      <CTASection
+      <CTABox
         title="Need a tailored plan for a larger rollout?"
         description="Tell us about your team and our sales team will put together the right Connect package, with a live demo on your schedule."
       />

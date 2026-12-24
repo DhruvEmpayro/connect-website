@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Building2, Clock3, Database, Eye, FileLock2, Fingerprint, KeyRound, Laptop, Lock, type LucideIcon, MessageSquareLock, MonitorSmartphone, Phone, ShieldCheck, Smartphone, TimerReset, UserCheck, UsersRound } from "lucide-react";
-import { CTASection } from "@/components/home/CTASection";
+import { CTABox } from "@/components/ui/CTABox";
 import { Reveal } from "@/components/motion/Reveal";
 import { MessageJourney } from "@/components/security/MessageJourney";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -128,9 +128,10 @@ export default function SecurityPage() {
         </Container>
       </section>
 
-      <CTASection
+      <CTABox
         title="Have security questions for your rollout?"
         description="Contact our team to discuss how Empayro Connect fits your organization’s communication and governance requirements."
+        action={{ label: "Talk to our team", href: "/contact" }}
       />
     </>
   );

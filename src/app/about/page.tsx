@@ -4,7 +4,7 @@ import { FlapBoard } from "@/components/about/FlapBoard";
 import { MissionVision } from "@/components/about/MissionVision";
 import { ProductPuzzle } from "@/components/about/ProductPuzzle";
 import { ValueGrid } from "@/components/about/ValueGrid";
-import { CTASection } from "@/components/home/CTASection";
+import { CTABox } from "@/components/ui/CTABox";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
@@ -26,7 +26,7 @@ export default function AboutPage() {
       <AboutJourney />
       <ValueGrid />
       <ProductPuzzle />
-      <CTASection
+      <CTABox
         title="Build clearer communication with Connect"
         description="Book a demo to see how Empayro Connect supports your team's messaging, meetings, and collaboration."
       />

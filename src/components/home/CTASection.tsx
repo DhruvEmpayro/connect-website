@@ -11,37 +11,30 @@ import { cn } from "@/lib/utils";
 /** The finished scene: what visitors who prefer reduced motion see. */
 const DONE = motionValue(1);
 
-type Copy = { title: string; description: string; action: { label: string; href: string } };
-
-/** The closing section of every page: the same story everywhere, only the words change. */
-export function CTASection({
-  title = "Ready to unify your team communication?",
-  description = "Messaging, threads, voice and video, meetings, drafts, files, and smart search in one secure workspace.",
-  action = { label: "Request a Demo", href: "/contact" },
-}: Partial<Copy>) {
-  const copy = { title, description, action };
+/** The home page's animated ending. Every other page closes with the plain CTABox. */
+export function CTASection() {
   return useReducedMotion() ? (
     <section>
-      <Stage copy={copy} progress={DONE} still />
+      <Stage progress={DONE} still />
     </section>
   ) : (
-    <PinnedCTA copy={copy} />
+    <PinnedCTA />
   );
 }
 
 /** Pinned scroll story: scattered tools are pulled into one point, which opens into the Connect loop and the ask. */
-function PinnedCTA({ copy }: { copy: Copy }) {
+function PinnedCTA() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const p = useSpring(scrollYProgress, { stiffness: 170, damping: 34, mass: 0.35 });
   return (
     <section ref={ref} className="relative h-[320svh]">
-      <Stage copy={copy} progress={p} still={false} className="sticky top-0" />
+      <Stage progress={p} still={false} className="sticky top-0" />
     </section>
   );
 }
 
-function Stage({ copy, progress, still, className }: { copy: Copy; progress: MotionValue<number>; still: boolean; className?: string }) {
+function Stage({ progress, still, className }: { progress: MotionValue<number>; still: boolean; className?: string }) {
   const room = useTransform(progress, (p) => `translate(-50%, -50%) scale(${roomAt(p).toFixed(4)})`);
   const lit = useTransform(progress, (p) => clamp((roomAt(p) - 0.6) / 0.4));
   return (
@@ -57,18 +50,18 @@ function Stage({ copy, progress, still, className }: { copy: Copy; progress: Mot
       <div className="absolute inset-x-0 top-[46.5svh] mx-auto max-w-3xl px-5 text-center">
         <Rise progress={progress} index={0}>
           <h2 className="heading-display text-3xl leading-[1.15] font-bold text-balance text-white sm:text-5xl lg:text-6xl lg:[@media(max-height:740px)]:text-5xl">
-            {copy.title}
+            Ready to unify your team communication?
           </h2>
         </Rise>
         <Rise progress={progress} index={1}>
           <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-zinc-300 sm:text-lg">
-            {copy.description}
+            Messaging, threads, voice and video, meetings, drafts, files, and smart search in one secure workspace.
           </p>
         </Rise>
         <Rise progress={progress} index={2}>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <MagneticButton href={copy.action.href} variant="accent">
-              {copy.action.label}
+            <MagneticButton href="/contact" variant="accent">
+              Request a Demo
             </MagneticButton>
             <MagneticButton href="mailto:sales@empayro.com" variant="outline">
               Contact Sales

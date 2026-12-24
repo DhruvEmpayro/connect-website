@@ -29,5 +29,3 @@ export const openAt = (u: number, i: number) => clamp(own(u, i) / OPEN_END);
 export const closeAt = (u: number, i: number) => clamp((own(u, i) - CLOSE_FROM) / (CLOSE_END - CLOSE_FROM));
 /** Texts and points: shown from `from`, gone just before the screen closes. */
 export const shownAt = (u: number, i: number, from: number) => between(own(u, i), from, from + 0.16) * (1 - between(own(u, i), CLOSE_FROM - 0.06, CLOSE_FROM + 0.05));
-/** The feature's colour spreading over the section. */
-export const floodAt = (u: number) => between(u - START - featureAt(u), 0, 0.36);

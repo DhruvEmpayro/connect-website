@@ -1,5 +1,5 @@
 import { ArrowRight, ClipboardPen, Handshake, UserCheck } from "lucide-react";
-import { CTASection } from "@/components/home/CTASection";
+import { CTABox } from "@/components/ui/CTABox";
 import { Aurora } from "@/components/motion/Aurora";
 import { Reveal } from "@/components/motion/Reveal";
 import { PartnerApplication } from "@/components/partner/PartnerApplication";
@@ -76,10 +76,11 @@ export default function PartnerPage() {
         </Container>
       </section>
 
-      <CTASection
+      <CTABox
         title="Ready to refer your first business?"
         description="Apply in under five minutes. Our partner team replies within two working days and sends your referral link."
         action={{ label: "Become a partner", href: "#partner-form" }}
+        emailSales={false}
       />
     </>
   );

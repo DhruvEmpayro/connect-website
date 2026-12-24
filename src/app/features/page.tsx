@@ -1,5 +1,6 @@
-import { CTASection } from "@/components/home/CTASection";
+import { CTABox } from "@/components/ui/CTABox";
 import { AppTour } from "@/components/features/overview/AppTour";
+import { EveryScreen } from "@/components/features/overview/EveryScreen";
 import { FeaturesHero } from "@/components/features/overview/FeaturesHero";
 import { FeatureWall } from "@/components/features/overview/FeatureWall";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -20,7 +21,11 @@ export default function FeaturesPage() {
       <FeaturesHero />
       <AppTour />
       <FeatureWall />
-      <CTASection />
+      <EveryScreen />
+      <CTABox
+        title="Ready to unify your team communication?"
+        description="Messaging, threads, voice and video, meetings, drafts, files, and smart search in one secure workspace."
+      />
     </>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { CTASection } from "@/components/home/CTASection";
+import { CTABox } from "@/components/ui/CTABox";
 import { Container } from "@/components/ui/Container";
 import { FeatureHero } from "@/components/features/detail/FeatureHero";
 import { ProblemFlip } from "@/components/features/detail/ProblemFlip";
@@ -39,7 +39,7 @@ export function FeatureDetailView({ slug }: { slug: FeatureDetailSlug }) {
         </section>
       ) : null}
 
-      <CTASection
+      <CTABox
         title={`See ${page.title} live in Empayro Connect`}
         description="Book a demo and we'll walk your team through it on a real workspace."
       />
