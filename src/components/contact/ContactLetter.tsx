@@ -45,7 +45,7 @@ export function ContactLetter() {
   const clipPath = useTransform(() => (gone.get() === 1 ? "none" : `inset(-80px -80px calc(100% - ${(top.get() + ENVELOPE - 30).toFixed(0)}px) -80px)`));
 
   const card = (
-    <div ref={cardRef} className="relative rounded-[2rem] border border-border bg-[#fffdf8] shadow-[0_50px_100px_-50px_rgba(31,29,26,0.55)]">
+    <div ref={cardRef} className="relative rounded-[2rem] border border-border bg-[#fffefc] shadow-[0_50px_100px_-50px_rgba(31,29,26,0.55)]">
       <AirmailEdge />
       <div className="p-6 pt-8 sm:p-10">
         <h2 className="heading-display text-2xl font-bold text-navy sm:text-3xl">Book a demo or ask us anything</h2>
@@ -76,8 +76,14 @@ export function ContactLetter() {
   );
 }
 
+/** One blue and one red stripe, with half a gap at both ends. */
+const STRIPES = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='12'%3E%3Cpath d='M12 0h26l-6 12H6z' fill='%233f8cb5'/%3E%3Cpath d='M56 0h26l-6 12H50z' fill='%23e0785a'/%3E%3C/svg%3E\")";
+
+/** Lies over the border and is cut by the letter's own corners. `round` fits whole stripes, so both ends match. */
 const AirmailEdge = () => (
-  <div aria-hidden className="absolute inset-x-0 top-0 h-3 rounded-t-[2rem] bg-[repeating-linear-gradient(115deg,#3f8cb5_0_26px,transparent_26px_40px,#e0785a_40px_66px,transparent_66px_80px)]" />
+  <div aria-hidden className="pointer-events-none absolute -inset-px overflow-hidden rounded-[2rem]">
+    <div className="h-3 bg-left-top" style={{ backgroundImage: STRIPES, backgroundRepeat: "round no-repeat", backgroundSize: "88px 12px" }} />
+  </div>
 );
 
 type Layer = { transform: MotionValue<string>; visibility: MotionValue<"hidden" | "visible"> };

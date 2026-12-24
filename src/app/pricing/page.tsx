@@ -1,7 +1,6 @@
 import { Tag } from "lucide-react";
 import Link from "next/link";
 import { CTASection } from "@/components/home/CTASection";
-import { Aurora } from "@/components/motion/Aurora";
 import { Reveal } from "@/components/motion/Reveal";
 import { PricingPlans } from "@/components/pricing/PricingPlans";
 import { Container } from "@/components/ui/Container";
@@ -18,47 +17,38 @@ export const metadata = buildMetadata({
   keywords: ["business chat pricing", "team chat app price", "video meeting software pricing"],
 });
 
+const Heading = () => (
+  <Reveal className="mx-auto max-w-4xl text-center">
+    <Eyebrow icon={Tag}>Pricing</Eyebrow>
+    <h1 className="heading-display mt-4 text-4xl font-bold text-balance text-navy sm:text-6xl">Pick a plan. Pay per person.</h1>
+    <p className="mt-4 text-lg text-balance text-muted">Start with the plan your team needs today, and move up when you need more.</p>
+  </Reveal>
+);
+
 export default async function PricingPage() {
   const pricing = await getConnectPricing();
 
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }])} />
-      <section className="relative overflow-hidden section-shell !pb-6">
-        <Aurora />
-        <Container className="relative max-w-3xl text-center">
-          <Reveal>
-            <Eyebrow icon={Tag}>Pricing</Eyebrow>
-            <h1 className="heading-display mt-5 text-4xl font-bold text-navy sm:text-6xl">
-              Plans for every team.
-            </h1>
-            <p className="mt-5 text-lg text-muted">
-              Choose the plan that fits your business today — and scales with you tomorrow.
-            </p>
-          </Reveal>
-        </Container>
-      </section>
-
-      <section className="section-shell !pt-8">
-        <Container>
-          {pricing.ok ? (
-            <PricingPlans pricing={pricing} />
-          ) : (
-            <div className="mx-auto max-w-xl rounded-3xl border border-border bg-white p-10 text-center shadow-[var(--shadow-soft)]">
-              <h2 className="heading-display text-2xl font-bold text-navy">Pricing is loading slowly right now</h2>
-              <p className="mt-3 text-muted">
-                We couldn&apos;t load the latest plans. Please refresh in a moment, or talk to our team for a quote.
-              </p>
-              <Link
-                href="/contact"
-                className="mt-6 inline-flex h-11 items-center rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-6 text-sm font-semibold text-white"
-              >
+      {pricing.ok ? (
+        <PricingPlans pricing={pricing}>
+          <Heading />
+        </PricingPlans>
+      ) : (
+        <section className="section-shell">
+          <Container>
+            <Heading />
+            <div className="mx-auto mt-10 max-w-xl rounded-3xl border border-border bg-white p-10 text-center shadow-[var(--shadow-soft)]">
+              <h2 className="heading-display text-2xl font-bold text-navy">We couldn&apos;t load the plans</h2>
+              <p className="mt-3 text-muted">Please refresh the page in a moment, or ask our team for a quote.</p>
+              <Link href="/contact" className="focus-ring mt-6 inline-flex h-11 items-center rounded-xl bg-[#17607f] px-6 text-sm font-semibold text-[#fff]">
                 Contact Sales
               </Link>
             </div>
-          )}
-        </Container>
-      </section>
+          </Container>
+        </section>
+      )}
 
       <CTASection
         title="Need a tailored plan for a larger rollout?"

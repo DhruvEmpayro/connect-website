@@ -46,8 +46,8 @@ function Intro({ page }: { page: TourPage }) {
   );
 }
 
-/** The warm lights of <Aurora>, standing still: moving ones under the turning screen would cost too many frames. */
-const LIGHTS = "radial-gradient(circle 22rem at 22% 8rem, rgba(196,170,128,0.2), transparent), radial-gradient(circle 20rem at 84% 16rem, rgba(214,170,96,0.24), transparent)";
+/** The soft lights of <Aurora>, standing still: moving ones under the turning screen would cost too many frames. */
+const LIGHTS = "radial-gradient(circle 22rem at 22% 8rem, rgba(120,186,222,0.2), transparent), radial-gradient(circle 20rem at 84% 16rem, rgba(240,190,160,0.24), transparent)";
 
 /** The app lies flat under the headline. Scrolling stands it up until it fills the page, on the feature's own colour. */
 function PinnedHero({ page }: { page: TourPage }) {

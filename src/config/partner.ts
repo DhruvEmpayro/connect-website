@@ -1,5 +1,5 @@
 /**
- * Partner Program — same content, fields and rules as the main empayro.com
+ * Partner Program: the facts, fields, and rules are those of the main empayro.com
  * Partner page (Empayro-Home-Page/frontend/src/features/partner), because both
  * post to POST /api/v1/website/partner.
  */
@@ -56,56 +56,28 @@ export function cleanPhone(value: string) {
 }
 
 export const PARTNER_TYPES = [
-  {
-    name: "HR Professionals & HR Consulting Firms",
-    tag: "HR & People Consulting",
-    description:
-      "Deliver smarter HR solutions with EMPAYRO, helping your clients streamline employee management, attendance, leave, payroll, and everyday HR operations.",
-  },
-  {
-    name: "Recruitment Consulting Firms",
-    tag: "Recruitment & Staffing",
-    description:
-      "Extend your recruitment services with EMPAYRO and help clients simplify employee onboarding, attendance, leave, payroll, and workforce management.",
-  },
-  {
-    name: "Payroll Processing Firms",
-    tag: "Payroll Outsourcing",
-    description:
-      "Streamline payroll services with EMPAYRO by connecting employee data, attendance, leave, salary processing, and payroll workflows in one integrated HRMS.",
-  },
-  {
-    name: "Reseller Partners",
-    tag: "Software Resellers",
-    description:
-      "Expand your software portfolio with EMPAYRO, a complete HRMS solution for managing employee data, attendance, leave, payroll, and core HR operations.",
-  },
-  {
-    name: "Biometric & BMS Firms",
-    tag: "Biometric & Attendance Vendors",
-    description:
-      "Connect biometric and attendance solutions with EMPAYRO to help businesses automate attendance, leave, payroll, and workforce management.",
-  },
-  {
-    name: "Business Coaches & Business Consulting Firms",
-    tag: "Business Coaching & Consulting",
-    description:
-      "Enhance your consulting services with EMPAYRO and help businesses simplify HR processes, automate workforce management, and improve operational efficiency.",
-  },
+  { id: "hr", name: "HR consultants", text: "Give your clients one place for employee records, attendance, leave, and payroll." },
+  { id: "recruitment", name: "Recruitment firms", text: "You find the people. EMPAYRO helps your clients onboard and manage them." },
+  { id: "payroll", name: "Payroll firms", text: "Attendance, leave, and salary data in one system means less manual work every month." },
+  { id: "reseller", name: "Software resellers", text: "Add HRMS, payroll, projects, hiring, and team chat to what you already sell." },
+  { id: "biometric", name: "Biometric and attendance vendors", text: "Your devices record attendance. EMPAYRO turns it into leave and payroll." },
+  { id: "coach", name: "Business coaches and consultants", text: "Help growing businesses replace spreadsheets with a system that runs every day." },
 ] as const;
+export type PartnerType = (typeof PARTNER_TYPES)[number];
 
-export const PARTNER_HIGHLIGHTS = [
-  "Lucrative Referral Rewards",
-  "Dedicated Partner Support",
-  "Co-marketing Opportunities",
-  "Fast 2-Day Review",
+/** What a partner gets: shown short in the hero, and with the text above the form. */
+export const PARTNER_BENEFITS = [
+  { title: "Commission on every client", text: "Based on the revenue we collect from the businesses you refer." },
+  { title: "Free to join", text: "You get portal access and training material at no cost." },
+  { title: "We handle the work", text: "Our team runs the demos, onboarding, and support." },
+  { title: "Reply in two working days", text: "Our partner team reviews every application." },
 ] as const;
 
 export const PARTNER_FAQS = [
   {
     question: "Who can become an EMPAYRO referral partner?",
     answer:
-      "CAs, HR consultants, business consultants, agencies, and anyone already connected with SMEs and growing businesses across India.",
+      "Chartered accountants, HR consultants, business consultants, agencies, and anyone who works with small and growing businesses in India.",
   },
   {
     question: "How and when is commission paid?",

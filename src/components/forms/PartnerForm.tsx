@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 type Key = keyof PartnerFields;
 
 /** Referral-partner application — posts to the same endpoint as empayro.com/partner. */
-export function PartnerForm() {
+export function PartnerForm({ onChange }: { onChange?: (fields: PartnerFields) => void }) {
   const [fields, setFields] = useState<PartnerFields>(EMPTY_PARTNER);
   const [errors, setErrors] = useState<PartnerErrors>({});
   const [touched, setTouched] = useState<Partial<Record<Key, boolean>>>({});
@@ -34,6 +34,7 @@ export function PartnerForm() {
     const value = key === "phone" ? cleanPhone(raw) : raw;
     const next = { ...fields, [key]: value };
     setFields(next);
+    onChange?.(next);
     if (touched[key]) setErrors((e) => ({ ...e, [key]: validatePartner(next)[key] }));
   };
 
@@ -84,6 +85,7 @@ export function PartnerForm() {
 
   const reset = () => {
     setFields(EMPTY_PARTNER);
+    onChange?.(EMPTY_PARTNER);
     setErrors({});
     setTouched({});
     setSubmitError("");

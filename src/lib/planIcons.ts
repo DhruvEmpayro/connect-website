@@ -1,4 +1,3 @@
-import type { ComponentType } from "react";
 import {
   Award,
   BarChart2,
@@ -16,6 +15,7 @@ import {
   Globe,
   Layers,
   Lock,
+  type LucideIcon,
   Mail,
   MapPin,
   MessageSquare,
@@ -34,13 +34,11 @@ import {
   Zap,
 } from "lucide-react";
 
-type Icon = ComponentType<{ className?: string }>;
-
 /**
  * Icon names the Business price list stores (Manage Plans → icons) → lucide.
  * Same set as the main site's utils/planIcons.js / backend PLAN_ICONS.
  */
-export const PLAN_ICONS: Record<string, Icon> = {
+export const PLAN_ICONS: Record<string, LucideIcon | undefined> = {
   FiUsers: Users,
   FiUserPlus: UserPlus,
   FiUserCheck: UserCheck,

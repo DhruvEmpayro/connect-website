@@ -72,25 +72,29 @@ const toView = (p: ApiPlan): PlanView => ({
   icons: (p.icons || []).filter((i) => i.icon && i.label),
 });
 
-/**
- * Connect tiers are cumulative ("Everything in Connect +"): a feature first
- * listed on tier i is included on every tier after it.
- */
+/** "Everything in Connect +": the plan also has all that the plan before it has. */
+export const buildsOnPrevious = (plan: PlanView) => /^everything in/i.test(plan.titlesec.trim());
+
+/** Every feature with the plans that have it: listed on the plan itself, or on a plan it builds on. */
 export function buildComparison(plans: PlanView[]): ComparisonRow[] {
-  const seen = new Map<string, { group: string; from: number }>();
-  plans.forEach((plan, index) =>
-    plan.featureGroups.forEach((g) =>
-      g.items.forEach((item) => {
-        const k = item.trim();
-        if (k && !seen.has(k)) seen.set(k, { group: g.title, from: index });
+  const rows = new Map<string, ComparisonRow>();
+  let inherited = new Set<string>();
+  plans.forEach((plan, index) => {
+    const has = buildsOnPrevious(plan) ? new Set(inherited) : new Set<string>();
+    plan.featureGroups.forEach((group) =>
+      group.items.forEach((item) => {
+        const feature = item.trim();
+        if (!feature) return;
+        has.add(feature);
+        if (!rows.has(feature)) rows.set(feature, { group: group.title, feature, included: plans.map(() => false) });
       }),
-    ),
-  );
-  return [...seen.entries()].map(([feature, { group, from }]) => ({
-    group,
-    feature,
-    included: plans.map((_, i) => i >= from),
-  }));
+    );
+    has.forEach((feature) => {
+      rows.get(feature)!.included[index] = true;
+    });
+    inherited = has;
+  });
+  return [...rows.values()];
 }
 
 export function toConnectPricing(data: { showPricing?: boolean; plans?: ApiPlan[] } | null): ConnectPricing {

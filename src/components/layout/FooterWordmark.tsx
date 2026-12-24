@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
-import { startWordmark } from "@/components/layout/wordmarkLiquid";
+import { startWordmark } from "@/components/layout/wordmarkNetwork";
 
-/** Giant "CONNECT": letters drop in and fill with liquid in the logo's colours. Moving over them makes waves, a click makes a splash. */
+/** Giant "CONNECT": scattered dots connect into the letters. The pointer pushes them apart, a click scatters them. */
 export function FooterWordmark() {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -24,8 +24,8 @@ export function FooterWordmark() {
           </span>
         ))}
       </span>
-      {/* Taller than the word, so letters and drops have room above it. */}
-      <canvas ref={canvas} className="pointer-events-none absolute inset-x-0 bottom-0 h-[230%] w-full [mask-image:linear-gradient(transparent,#000_35%)]" />
+      {/* Taller than the word, so the dots have room above it. */}
+      <canvas ref={canvas} className="pointer-events-none absolute inset-x-0 bottom-0 h-[230%] w-full" />
     </div>
   );
 }

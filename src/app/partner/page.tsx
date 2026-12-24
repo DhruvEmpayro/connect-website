@@ -1,16 +1,17 @@
-import { ArrowRight, BadgeIndianRupee, CheckCircle2, Clock3, Handshake, Headphones, Megaphone, UserCheck, ClipboardPen } from "lucide-react";
+import { ArrowRight, ClipboardPen, Handshake, UserCheck } from "lucide-react";
 import { CTASection } from "@/components/home/CTASection";
-import { PartnerForm } from "@/components/forms/PartnerForm";
-import { PartnerSuiteVisual } from "@/components/partner/PartnerSuiteVisual";
-import { PartnerTypes } from "@/components/partner/PartnerTypes";
 import { Aurora } from "@/components/motion/Aurora";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { Container } from "@/components/ui/Container";
-import { PARTNER_FAQS, PARTNER_HIGHLIGHTS } from "@/config/partner";
-import { FaqChat } from "@/components/ui/FaqChat";
+import { Reveal } from "@/components/motion/Reveal";
+import { PartnerApplication } from "@/components/partner/PartnerApplication";
+import { ReferralLoop } from "@/components/partner/ReferralLoop";
+import { ReferralTown } from "@/components/partner/ReferralTown";
+import { VisitingCards } from "@/components/partner/VisitingCards";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { FaqChat } from "@/components/ui/FaqChat";
+import { PARTNER_FAQS } from "@/config/partner";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Partner Program – Refer & Resell EMPAYRO",
@@ -20,131 +21,65 @@ export const metadata = buildMetadata({
   keywords: ["EMPAYRO partner program", "SaaS reseller program India", "HR software referral"],
 });
 
-const BENEFITS = [
-  { icon: BadgeIndianRupee, title: PARTNER_HIGHLIGHTS[0], text: "Earn commission on the collected revenue of every business you refer." },
-  { icon: Headphones, title: PARTNER_HIGHLIGHTS[1], text: "Portal access, training material, and a partner team behind you." },
-  { icon: Megaphone, title: PARTNER_HIGHLIGHTS[2], text: "Grow together with co-marketing as you move up partner tiers." },
-  { icon: Clock3, title: PARTNER_HIGHLIGHTS[3], text: "Every application is reviewed within two working days." },
-];
-
 const faqs = PARTNER_FAQS.map((f, i) => ({ id: `partner-faq-${i}`, ...f }));
 
 export default function PartnerPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Partner Program", path: "/partner" }])} />
-      {/* Hero */}
-      <section className="relative overflow-hidden section-shell">
+      <section className="section-shell relative overflow-hidden">
         <Aurora />
         <Container className="relative">
-          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
-            <Reveal>
-              <Eyebrow icon={Handshake}>Partner Program</Eyebrow>
-              <h1 className="heading-display mt-5 text-4xl font-bold text-navy sm:text-5xl lg:text-6xl">
-                Join as an EMPAYRO Partner
-              </h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-                Welcome to the EMPAYRO Partner Program—unlock new opportunities, grow your business, and create
-                lasting success with our integrated suite of innovative solutions.
-              </p>
-              <ul className="mt-7 grid max-w-xl gap-2.5 sm:grid-cols-2">
-                {PARTNER_HIGHLIGHTS.map((h) => (
-                  <li key={h} className="flex items-center gap-2 text-sm font-medium text-navy">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-orange-500" /> {h}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#partner-form"
-                className="group focus-ring mt-9 inline-flex h-12 items-center gap-2 rounded-xl bg-zinc-900 px-6 text-sm font-semibold tracking-wide text-white shadow-[0_18px_40px_-18px_rgba(9,9,11,0.7)] transition hover:bg-zinc-800"
-              >
-                Become a partner today
-                <ArrowRight className="h-4 w-4 text-orange-400 transition-transform group-hover:translate-x-1" />
-              </a>
-            </Reveal>
-            <Reveal delay={0.1} direction="scale">
-              <PartnerSuiteVisual />
-            </Reveal>
+          <Reveal className="text-center">
+            <Eyebrow icon={Handshake}>Partner Program</Eyebrow>
+            <h1 className="heading-display mt-4 text-4xl font-bold text-balance text-navy sm:text-5xl">Refer a business. Earn a commission.</h1>
+            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-balance text-muted">
+              Know a business that needs better HR, payroll, projects, or team chat? Introduce them to EMPAYRO, and earn when they become a client.
+            </p>
+            <a href="#partner-form" className="group focus-ring mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-[#17607f] px-8 font-semibold text-[#fff] shadow-[0_18px_40px_-18px_rgba(23,96,127,0.9)] transition hover:brightness-110">
+              Become a partner
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+            </a>
+          </Reveal>
+          <div className="mx-auto mt-10 max-w-6xl">
+            <ReferralTown />
           </div>
         </Container>
       </section>
 
-      {/* Who can partner */}
+      <ReferralLoop />
+
       <section className="section-shell border-t border-line">
         <Container>
           <Reveal className="mx-auto max-w-3xl text-center">
             <Eyebrow icon={UserCheck}>Who it&apos;s for</Eyebrow>
-            <h2 className="heading-display mt-4 text-3xl font-bold text-navy sm:text-4xl">
-              Who can become our partners?
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl text-muted">
-              Explore the diverse businesses and industries that can partner, grow, and succeed with EMPAYRO.
-            </p>
+            <h2 className="heading-display mt-3 text-3xl font-bold text-navy sm:text-4xl">Do you work with businesses?</h2>
+            <p className="mt-3 text-base text-balance text-muted">Then you probably know one that needs EMPAYRO. These partners often do.</p>
           </Reveal>
-          <Reveal delay={0.08} className="mt-12">
-            <PartnerTypes />
-          </Reveal>
+          <VisitingCards />
         </Container>
       </section>
 
-      {/* Application */}
-      <section id="partner-form" className="section-shell scroll-mt-28">
+      <section id="partner-form" className="section-shell scroll-mt-16 overflow-x-clip border-t border-line">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
-            <div>
-              <Reveal>
-                <Eyebrow icon={ClipboardPen}>Apply now</Eyebrow>
-                <h2 className="heading-display mt-4 text-3xl font-bold text-navy sm:text-4xl">
-                  Be an EMPAYRO referral partner!
-                </h2>
-                <p className="mt-3 text-lg leading-relaxed text-muted">
-                  Refer more. Earn more. Join us and start earning attractive commissions with zero investment.
-                </p>
-              </Reveal>
-              <Stagger className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-                {BENEFITS.map(({ icon: Icon, title, text }) => (
-                  <StaggerItem key={title}>
-                    <div className="flex h-full gap-4 rounded-2xl border border-border bg-white/90 p-4 shadow-xs">
-                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-orange-50 text-orange-600">
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <div>
-                        <h3 className="font-semibold text-navy">{title}</h3>
-                        <p className="mt-0.5 text-sm text-muted">{text}</p>
-                      </div>
-                    </div>
-                  </StaggerItem>
-                ))}
-              </Stagger>
-            </div>
-
-            <Reveal delay={0.08} direction="scale">
-              <div className="relative">
-                <div aria-hidden className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-orange-400/25 via-amber-300/15 to-transparent blur-2xl" />
-                <div className="glass-panel relative overflow-hidden rounded-[2rem] bg-white/95 p-6 sm:p-9">
-                  <div aria-hidden className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-orange-500 via-amber-400 to-orange-500" />
-                  <h2 className="heading-display text-2xl font-bold text-navy">Partner application</h2>
-                  <p className="mt-1.5 mb-7 text-sm text-muted">Fields marked * are required. Joining is free.</p>
-                  <PartnerForm />
-                </div>
-              </div>
-            </Reveal>
-          </div>
+          <Reveal className="text-center">
+            <Eyebrow icon={ClipboardPen}>Apply now</Eyebrow>
+            <h2 className="heading-display mt-3 text-3xl font-bold text-navy sm:text-5xl">Become an EMPAYRO partner.</h2>
+          </Reveal>
+          <PartnerApplication />
         </Container>
       </section>
 
-      {/* FAQs */}
-      <section className="section-shell relative overflow-hidden border-t border-line">
-        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: "radial-gradient(ellipse 40% 35% at 85% 45%, rgba(31,29,26,0.1), transparent 65%), radial-gradient(ellipse 35% 30% at 10% 60%, rgba(0,120,212,0.06), transparent 65%)" }} />
-        <Container className="relative max-w-6xl">
+      <section className="section-shell border-t border-line">
+        <Container className="max-w-6xl">
           <FaqChat items={faqs} />
         </Container>
       </section>
 
       <CTASection
-        title="Ready to start referring?"
-        description="Apply in under five minutes. Our partner team reviews every application within two working days and sends your referral link."
-        action={{ label: "Become a partner today", href: "#partner-form" }}
+        title="Ready to refer your first business?"
+        description="Apply in under five minutes. Our partner team replies within two working days and sends your referral link."
+        action={{ label: "Become a partner", href: "#partner-form" }}
       />
     </>
   );

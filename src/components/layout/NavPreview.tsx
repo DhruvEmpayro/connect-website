@@ -1,16 +1,15 @@
 "use client";
 
 import type { ReactNode } from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
-import { Check, FileText, Image as Picture, Mic, Phone, Table2 } from "lucide-react";
+import { CalendarDays, Check, FileText, FolderOpen, Image as Picture, ListTodo, MessageSquare, Mic, Phone, SlidersHorizontal, Table2, Video } from "lucide-react";
 import { avatarInitial } from "@/lib/avatar";
 
 const loop = (duration: number, delay = 0) => ({ duration, delay, repeat: Infinity, ease: "easeInOut" as const });
 
 /** Glow colour and small moving scene for each feature, by its link. */
 const SCENES: Record<string, { tint: string; scene: ReactNode }> = {
-  "/features": { tint: "#17809f", scene: <Mark /> },
+  "/features": { tint: "#17809f", scene: <AllFeatures /> },
   "/features/messaging": { tint: "#2f7de1", scene: <Bubbles /> },
   "/features/voice-video": { tint: "#2c9a63", scene: <Ringing /> },
   "/features/group-calls": { tint: "#7a55c7", scene: <Tiles /> },
@@ -33,11 +32,40 @@ export function NavPreview({ href }: { href: string }) {
   );
 }
 
-function Mark() {
+/** The six features around Messages, clockwise from the top left, in the colours of their own scenes. */
+const AROUND = [
+  { icon: Phone, colour: "#2c9a63" },
+  { icon: Video, colour: "#7a55c7" },
+  { icon: CalendarDays, colour: "#e08a2c" },
+  { icon: FolderOpen, colour: "#17809f" },
+  { icon: ListTodo, colour: "#d9485f" },
+  { icon: SlidersHorizontal, colour: "#3d93c2" },
+];
+
+/** All seven features come out of one: they spread from the middle, then hop one after the other. */
+function AllFeatures() {
   return (
-    <motion.div animate={{ y: [0, -8, 0] }} transition={loop(3)}>
-      <Image src="/images/connect-mark.webp" alt="" width={170} height={87} />
-    </motion.div>
+    <div className="relative h-14 w-14">
+      {AROUND.map(({ icon: Icon, colour }, i) => {
+        const angle = ((i * 60 - 120) * Math.PI) / 180;
+        return (
+          <motion.span
+            key={colour}
+            className="absolute inset-0"
+            initial={{ x: 0, y: 0, scale: 0.3, rotate: -90 }}
+            animate={{ x: Math.round(Math.cos(angle) * 72), y: Math.round(Math.sin(angle) * 72), scale: 1, rotate: 0 }}
+            transition={{ type: "spring", stiffness: 190, damping: 15, delay: 0.1 + i * 0.05 }}
+          >
+            <motion.span className="flex h-full w-full items-center justify-center rounded-2xl text-[#fff] shadow-lg" style={{ background: colour }} animate={{ scale: [1, 1.14, 1] }} transition={{ duration: 0.5, delay: 1 + i * 0.4, repeat: Infinity, repeatDelay: 2.5 }}>
+              <Icon className="h-6 w-6" />
+            </motion.span>
+          </motion.span>
+        );
+      })}
+      <span className="absolute inset-0 flex items-center justify-center rounded-2xl bg-[#2f7de1] text-[#fff] shadow-xl">
+        <MessageSquare className="h-7 w-7" />
+      </span>
+    </div>
   );
 }
 

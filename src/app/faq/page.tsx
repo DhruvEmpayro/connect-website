@@ -1,15 +1,17 @@
+import { MessageCircleQuestion } from "lucide-react";
 import { FaqExplorer } from "@/components/faq/FaqExplorer";
 import { CTASection } from "@/components/home/CTASection";
 import { Reveal } from "@/components/motion/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { faqItems } from "@/config/faq";
 import { breadcrumbJsonLd, buildMetadata, faqPageJsonLd } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "FAQs – Team Chat, Video Calls & Meetings",
   description:
-    "Answers about Empayro Connect: team messaging, voice and video calls, online meetings, file sharing, security, pricing, supported platforms and support.",
+    "Answers about Empayro Connect: messaging, calls, meetings, files, admin controls, security, plans and GST, supported devices, and how to get help.",
   path: "/faq",
 });
 
@@ -29,12 +31,12 @@ export default function FaqPage() {
         <Container>
           <Reveal>
             <div className="mx-auto max-w-3xl text-center">
-              <h1 className="heading-display text-4xl font-bold text-navy sm:text-5xl">
+              <Eyebrow icon={MessageCircleQuestion}>FAQ</Eyebrow>
+              <h1 className="heading-display mt-4 text-4xl font-bold text-navy sm:text-6xl">
                 Frequently asked questions
               </h1>
-              <p className="mt-5 text-lg text-muted">
-                Search by topic or keyword to learn how Empayro Connect supports
-                workplace communication and collaboration.
+              <p className="mt-4 text-lg text-balance text-muted">
+                Pick a question and Connect replies. Or search for a word.
               </p>
             </div>
           </Reveal>

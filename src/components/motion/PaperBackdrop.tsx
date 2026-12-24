@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 
 /**
- * The page ground behind every route: warm paper, fine grain and two soft
- * lights. The lights drift with reading position (--page goes 0 → 1 down the
- * page), the same idea as the EXALRON background, in Connect's warm tones.
+ * The page ground behind every route: light paper, fine grain and two soft
+ * lights, sky blue and peach. The lights drift with reading position (--page goes 0 → 1 down the
+ * page), the same idea as the EXALRON background, in Connect's own tones.
  */
 export function PaperBackdrop() {
   const ref = useRef<HTMLDivElement>(null);

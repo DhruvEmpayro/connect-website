@@ -1,165 +1,129 @@
-import { KeyRound, Lock, ShieldCheck, Smartphone } from "lucide-react";
-import { Demo } from "@/components/features/demos";
+import type { ReactNode } from "react";
+import { Building2, Clock3, Database, Eye, FileLock2, Fingerprint, KeyRound, Laptop, Lock, type LucideIcon, MessageSquareLock, MonitorSmartphone, Phone, ShieldCheck, Smartphone, TimerReset, UserCheck, UsersRound } from "lucide-react";
 import { CTASection } from "@/components/home/CTASection";
-import { Aurora } from "@/components/motion/Aurora";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { Card } from "@/components/ui/Card";
-import { Container } from "@/components/ui/Container";
+import { Reveal } from "@/components/motion/Reveal";
+import { MessageJourney } from "@/components/security/MessageJourney";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { E2E_RELEASED } from "@/config/release";
-import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { CHAT_RETENTION_RELEASED, E2E_ANSWER, E2E_RELEASED } from "@/config/release";
+import { siteConfig } from "@/config/site";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Security – Encrypted Business Chat & Calls",
   description:
-    "How Empayro Connect protects your conversations: AES-256-GCM encryption, encrypted calls, tenant-isolated databases, 2FA, device limits, and admin controls.",
+    "How Empayro Connect protects your conversations: AES-256-GCM encryption, encrypted calls, a separate database per company, 2FA, device limits, and admin controls.",
   path: "/security",
   keywords: ["secure business chat", "encrypted team messaging", "enterprise chat security"],
 });
 
-const pillars = [
-  { icon: Lock, title: "Encrypted in transit", text: "Chat runs over encrypted connections; calls use encrypted WebRTC media." },
-  { icon: KeyRound, title: "Encrypted at rest", text: "Message text and links are stored encrypted with AES-256-GCM." },
-  { icon: ShieldCheck, title: "Isolated per company", text: "Each organization's data lives in its own tenant database." },
-  { icon: Smartphone, title: "Locked-down sign-in", text: "2FA, desktop PIN, device limits, and signed-in device control." },
+type Point = { icon: LucideIcon; title: string; text: string };
+
+/** Every point is checked against the Connect backend and apps. Keep it that way when you add one. */
+const GROUPS: { title: string; text: string; points: Point[] }[] = [
+  {
+    title: "Your data",
+    text: "How messages, files, and calls are kept.",
+    points: [
+      { icon: Database, title: "One company, one database", text: "Your messages, groups, meetings, and call history are stored apart from every other company’s." },
+      { icon: MessageSquareLock, title: "Messages and links", text: "Message text and shared links are encrypted with AES-256-GCM before they are saved." },
+      { icon: FileLock2, title: "Files", text: "Files are stored on AWS S3 in Mumbai, India. Connect checks that you belong to the chat before it opens one." },
+      { icon: Phone, title: "Calls", text: "Voice, video, and screen sharing run over encrypted WebRTC. Connect does not record your calls." },
+      { icon: Eye, title: "View once", text: "Each person can open the photo, video, or audio one time. It is deleted after everyone has seen it, or after 14 days." },
+      ...(CHAT_RETENTION_RELEASED ? [{ icon: TimerReset, title: "90-day history", text: "Messages, their files, and call history are deleted for good after 90 days." }] : []),
+      ...(E2E_RELEASED ? [{ icon: Lock, title: "End-to-end encryption", text: E2E_ANSWER.replace(/^Yes\. /, "") }] : []),
+    ],
+  },
+  {
+    title: "Your account",
+    text: "How we make sure it is really you.",
+    points: [
+      { icon: ShieldCheck, title: "Two-factor sign-in", text: "Add a code from an authenticator app to your password. You also get backup codes in case you lose your phone." },
+      { icon: KeyRound, title: "Desktop PIN", text: "Open the desktop app with a 6-digit PIN. After five wrong tries, that device needs your password again." },
+      { icon: Laptop, title: "Signed-in devices", text: "See every device that uses your account, and sign out any of them from Settings." },
+      { icon: Fingerprint, title: "Chat Lock", text: "On iOS and Android, keep private chats behind your device PIN, fingerprint, or face." },
+      { icon: Clock3, title: "Limits on guessing", text: "Sign-in and code attempts are limited, so nobody can keep trying passwords." },
+    ],
+  },
+  {
+    title: "Your company’s rules",
+    text: "What your administrators decide.",
+    points: [
+      { icon: MonitorSmartphone, title: "Where people can sign in", text: "Allow or block web, desktop, and mobile for each person." },
+      { icon: Smartphone, title: "How many devices", text: "Set a device limit for each platform, so accounts are not shared." },
+      { icon: UsersRound, title: "Groups and guests", text: "Choose who can create or delete groups, and who can invite people from outside." },
+      { icon: UserCheck, title: "Verified meeting guests", text: "Guests confirm their email with a code that works for 10 minutes. Then the host lets them in." },
+      { icon: TimerReset, title: "Editing and deleting", text: "Set how long a sent message can be changed, from 30 minutes to 24 hours, and turn read receipts on or off." },
+      { icon: Building2, title: "Two-factor for everyone", text: "Require it for the whole company, and choose how long a trusted device can skip the code." },
+    ],
+  },
 ];
 
-const topics = [
-  ...(E2E_RELEASED
-    ? [
-        {
-          title: "End-to-end encryption",
-          description:
-            "In direct and group chats, messages, files, and calls are encrypted on your device, and only the people in the chat can open them. Connect and your company's admins cannot. Chats switch to end-to-end encryption once everyone in them uses a supported app version. Reactions, polls, and scheduled meetings are protected in transit but are not end-to-end encrypted.",
-        },
-        {
-          title: "Encrypted chat backup",
-          description:
-            "Your backup is locked with a password or a 64-digit key that only you know, so you can restore your messages on a new device without giving anyone else access to them.",
-        },
-      ]
-    : []),
-  {
-    title: "AES-256-GCM message encryption",
-    description:
-      "Message content and shared URLs are encrypted at rest with AES-256-GCM before they are stored, and every connection between your apps and Connect is encrypted in transit.",
-  },
-  {
-    title: "Two-factor authentication & sign-in PIN",
-    description:
-      "Protect accounts with two-factor authentication, lock the desktop app with a 6-digit PIN, and review signed-in devices or sign them out at any time.",
-  },
-  {
-    title: "Device limits per platform",
-    description:
-      "Administrators can limit how many devices each member can be signed in on, per platform, to prevent account sharing.",
-  },
-  {
-    title: "Multi-tenant database isolation",
-    description:
-      "Every organization’s messages, groups, call logs, meetings, and to-dos are stored in its own isolated database, which prevents one company from reaching another company’s data.",
-  },
-  {
-    title: "Tenant-bound authentication",
-    description:
-      "Every session must be authenticated and is tied to your organization. Outside meeting guests confirm a one-time code sent to their email before joining.",
-  },
-  {
-    title: "Platform & employee access control",
-    description:
-      "Administrators can allow or restrict each person's access on web, desktop, and mobile, and decide who can create or delete groups and invite outside guests.",
-  },
-  {
-    title: "Message policies & view-once media",
-    description:
-      "Administrators set how long messages can be edited or deleted (from 30 minutes to 24 hours) and whether read receipts are shown. View-once media opens a single time and expires after 14 days.",
-  },
-  {
-    title: "Encrypted media & file infrastructure",
-    description:
-      "Shared files are stored on AWS S3, while voice and video calls run over encrypted WebRTC connections powered by LiveKit.",
-  },
-  {
-    title: "Mobile Chat Lock",
-    description:
-      "On iOS and Android, people can lock sensitive chats behind their device PIN or biometrics.",
-  },
-];
+const link = "font-semibold text-[#17607f] underline-offset-4 hover:underline";
 
 export default function SecurityPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Security", path: "/security" }])} />
-      <section className="relative overflow-hidden section-shell">
-        <Aurora />
-        <Container className="relative grid items-center gap-12 lg:grid-cols-2">
-          <Reveal>
-            <Eyebrow icon={Lock}>Encrypted &amp; isolated</Eyebrow>
-            <h1 className="heading-display mt-5 text-4xl font-extrabold text-navy sm:text-6xl">
-              Your conversations, encrypted and under your control.
-            </h1>
-            <p className="mt-5 text-lg text-muted">
-              Empayro Connect keeps company conversations, calls, and files encrypted in transit and at rest, inside a
-              tenant-isolated, admin-governed workspace — not scattered across personal messaging apps.
-            </p>
-          </Reveal>
-          <Reveal direction="scale" delay={0.1}>
-            <Demo id="encryption" />
+      <section className="section-shell !pb-0">
+        <Container>
+          <Reveal className="mx-auto max-w-4xl text-center">
+            <Eyebrow icon={Lock}>Security</Eyebrow>
+            <h1 className="heading-display mt-4 text-4xl font-bold text-balance text-navy sm:text-6xl">Your conversations, encrypted and under your control.</h1>
+            <p className="mx-auto mt-5 max-w-2xl text-lg text-balance text-muted">Follow one message from Riya to Arjun, and see what protects it on the way.</p>
           </Reveal>
         </Container>
       </section>
 
-      <section className="section-shell !pt-0">
-        <Container>
-          <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {pillars.map(({ icon: Icon, title, text }) => (
-              <StaggerItem key={title}>
-                <div className="h-full rounded-3xl bg-zinc-950 p-6 text-white">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h2 className="mt-4 font-semibold">{title}</h2>
-                  <p className="mt-1.5 text-sm text-zinc-400">{text}</p>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
+      <MessageJourney />
+
+      <section className="section-shell border-t border-line">
+        <Container className="max-w-6xl divide-y divide-border">
+          {GROUPS.map(({ title, text, points }) => (
+            <div key={title} className="grid gap-8 py-14 first:pt-0 last:pb-0 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-16">
+              <div className="lg:sticky lg:top-28 lg:self-start">
+                <h2 className="heading-display text-3xl font-bold text-navy sm:text-4xl">{title}</h2>
+                <p className="mt-2 text-muted">{text}</p>
+              </div>
+              <ul className="grid gap-x-12 gap-y-9 sm:grid-cols-2">
+                {points.map(({ icon: Icon, title: name, text: detail }) => (
+                  <li key={name}>
+                    <Reveal>
+                      <Icon className="h-6 w-6 text-[#17607f]" strokeWidth={1.8} aria-hidden />
+                      <h3 className="mt-3 text-lg font-bold text-navy">{name}</h3>
+                      <p className="mt-1 leading-relaxed text-muted">{detail}</p>
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </Container>
       </section>
 
-      <section className="section-shell !pt-0">
-        <Container>
-          <Stagger className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {topics.map((topic) => (
-              <StaggerItem key={topic.title}>
-                <Card className="h-full p-5">
-                  <h2 className="text-lg font-semibold text-navy">{topic.title}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    {topic.description}
-                  </p>
-                </Card>
-              </StaggerItem>
-            ))}
-          </Stagger>
-          <Reveal className="mt-10">
-            <Card className="border-orange-200 bg-orange-50/70 p-5">
-              <h2 className="text-base font-semibold text-navy">
-                Enterprise security &amp; compliance enquiries
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                EMPAYRO operates under DPIIT recognition and ISO 9001:2015 / ISO
-                27001 standards. For security questionnaires or enterprise rollout
-                reviews, contact{" "}
-                <a
-                  href="mailto:sales@empayro.com"
-                  className="font-semibold text-orange-600 underline-offset-2 hover:underline"
-                >
-                  sales@empayro.com
-                </a>
-                .
-              </p>
-            </Card>
+      <section className="section-shell border-t border-line">
+        <Container className="max-w-6xl">
+          <Reveal className="grid gap-10 lg:grid-cols-3 lg:gap-16">
+            <Answer title="Can Connect read our messages?">
+              {E2E_RELEASED
+                ? E2E_ANSWER.replace(/^Yes\. /, "")
+                : "Connect’s servers hold the keys, because they open messages to deliver them, show notifications, and improve text when you ask. We do not use your messages for advertising or sell them."}
+            </Answer>
+            <Answer title="Are you certified?">
+              EMPAYRO is recognized by DPIIT and holds ISO 9001:2015 and ISO 27001 certification. For certificates or a security questionnaire, email{" "}
+              <a href={`mailto:${siteConfig.email}`} className={link}>
+                {siteConfig.email}
+              </a>
+              .
+            </Answer>
+            <Answer title="Found a security problem?">
+              Tell us at{" "}
+              <a href={`mailto:${siteConfig.email}?subject=Security%20report`} className={link}>
+                {siteConfig.email}
+              </a>{" "}
+              with the steps to repeat it. Please do not open other people’s data or share the problem before we fix it.
+            </Answer>
           </Reveal>
         </Container>
       </section>
@@ -171,3 +135,10 @@ export default function SecurityPage() {
     </>
   );
 }
+
+const Answer = ({ title, children }: { title: string; children: ReactNode }) => (
+  <div>
+    <h2 className="text-xl font-bold text-navy">{title}</h2>
+    <p className="mt-2 leading-relaxed text-muted">{children}</p>
+  </div>
+);

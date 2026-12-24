@@ -3,7 +3,7 @@
 
 /* ─────────────────────────────────────────────────────────────
    Connect "paper" theme
-   A warm, quiet paper ground (after Norm Architects' #f5f1e5) with charcoal
+   A light, almost neutral paper ground (#f7f6f2) with charcoal
    ink and sand hairlines, so Connect sits in the same family as EMPAYRO,
    EMPAYRO Hiring and EXALRON: textured page, large tight headings, one
    accent, slow light. Black ink leads; petrol + sky are the accent (no
@@ -11,32 +11,32 @@
    ───────────────────────────────────────────────────────────── */
 :root {
   /* Paper + ink */
-  --paper: #f5f1e5;
-  --paper-2: #ede7d8;
-  --paper-3: #e4dcca;
-  --ivory: #fbf9f3;
+  --paper: #f7f6f2;
+  --paper-2: #eeece6;
+  --paper-3: #e3e0d8;
+  --ivory: #fdfcfa;
   --ink: #1f1d1a;
   --ink-2: #2f2c28;
-  --line: #e1dbd0;
-  --line-2: #d3cbbc;
+  --line: #e1dfd9;
+  --line-2: #d2cfc7;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
   --brand-gradient: linear-gradient(90deg, #0f445a 0%, #17607f 50%, #3d93c2 100%);
 
   --color-primary: #1f1d1a;
-  --color-secondary: #ebe5d8;
+  --color-secondary: #ebe9e3;
   --color-navy: #1f1d1a;
   --color-purple: #17607f;
   --color-teal: #3d93c2;
-  --color-background: #f5f1e5;
-  --color-surface: #fbf9f3;
+  --color-background: #f7f6f2;
+  --color-surface: #fdfcfa;
   --color-text: #2f2c28;
   --color-muted: #72695c;
-  --color-border: #e1dbd0;
-  --theme-wash-a: rgba(244, 228, 207, 0.7);
+  --color-border: #e1dfd9;
+  --theme-wash-a: rgba(219, 234, 243, 0.7);
   --theme-wash-b: rgba(31,29,26, 0.07);
-  --theme-wash-c: rgba(214,190,150, 0.07);
+  --theme-wash-c: rgba(143,203,232, 0.08);
   --theme-selection: rgba(23, 96, 127, 0.18);
   --shadow-soft: 0 14px 44px -18px rgba(64, 46, 22, 0.16);
   --shadow-lift: 0 26px 60px -24px rgba(64, 46, 22, 0.32);
@@ -47,11 +47,11 @@
 /* Re-tint Tailwind's white + zinc scale into paper tones for the whole site.
    Utilities read these variables, so every page follows without per-file edits. */
 body {
-  --color-white: #fbf9f3;
-  --color-zinc-50: #faf7f0;
-  --color-zinc-100: #f1ece1;
-  --color-zinc-200: #e4ddcf;
-  --color-zinc-300: #d2c9b8;
+  --color-white: #fdfcfa;
+  --color-zinc-50: #f9f8f5;
+  --color-zinc-100: #f0eee9;
+  --color-zinc-200: #e3e0d9;
+  --color-zinc-300: #cfcbc2;
   --color-zinc-400: #a79d8b;
   --color-zinc-500: #7c7365;
   --color-zinc-600: #5e574c;
@@ -289,19 +289,19 @@ body {
 }
 /* Each light keeps to its own edge (left drifts down, right drifts up) */
 .paper-backdrop__glow--a {
-  background: radial-gradient(closest-side, rgba(196,170,128, 0.16), rgba(196,170,128, 0.05) 55%, transparent);
+  background: radial-gradient(closest-side, rgba(120, 186, 222, 0.3), rgba(120, 186, 222, 0.1) 55%, transparent);
   transform: translate3d(calc(-40vmax + var(--page) * 8vw), calc(4vh - 36vmax + var(--page) * 70vh), 0);
 }
 .paper-backdrop__glow--b {
-  background: radial-gradient(closest-side, rgba(214, 170, 96, 0.2), rgba(214, 170, 96, 0.06) 55%, transparent);
+  background: radial-gradient(closest-side, rgba(240, 190, 160, 0.26), rgba(240, 190, 160, 0.08) 55%, transparent);
   transform: translate3d(calc(100vw - 30vmax - var(--page) * 8vw), calc(82vh - 36vmax - var(--page) * 70vh), 0);
 }
-/* A soft vignette, like light falling on a sheet of paper */
+/* Light in the middle and a cool, soft shadow towards the edges */
 .paper-backdrop::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 120% 90% at 50% 35%, transparent 55%, rgba(120, 96, 60, 0.08) 100%);
+  background: radial-gradient(ellipse 70% 55% at 50% 28%, rgba(255, 255, 255, 0.75), transparent), radial-gradient(ellipse 120% 95% at 50% 40%, transparent 50%, rgba(52, 78, 98, 0.12) 100%);
 }
 /* Fine paper grain */
 .paper-backdrop::after,
@@ -309,9 +309,9 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.42;
+  opacity: 0.3;
   mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.35 0 0 0 0 0.24 0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.4 0 0 0 0 0.4 0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 240px 240px;
   pointer-events: none;
 }
@@ -442,6 +442,7 @@ a {
   --animate-gradient-pan: gradient-pan 5s ease infinite;
   --animate-float-y: float-y 6s ease-in-out infinite;
   --animate-pulse-ring: pulse-ring 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  --animate-flap: flap 0.16s ease-out;
 
   @keyframes gradient-pan {
     0%, 100% { background-position: 0% 50%; }
@@ -450,6 +451,9 @@ a {
   @keyframes float-y {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-10px); }
+  }
+  @keyframes flap {
+    from { transform: perspective(200px) rotateX(-85deg); }
   }
   @keyframes pulse-ring {
     0% { transform: scale(0.85); opacity: 0.7; }
@@ -493,9 +497,9 @@ html.splash-done .hero-letter {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(ellipse 55% 40% at 50% 42%, rgba(196,170,128, 0.12), transparent 70%),
-    radial-gradient(ellipse 45% 35% at 62% 62%, rgba(214, 170, 96, 0.14), transparent 70%),
-    #f5f1e5;
+    radial-gradient(ellipse 55% 40% at 50% 42%, rgba(120, 186, 222, 0.2), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 62% 62%, rgba(240, 190, 160, 0.16), transparent 70%),
+    #f7f6f2;
   clip-path: inset(0 0 0 0);
   transition: clip-path 0.7s cubic-bezier(0.76, 0, 0.24, 1);
   animation: splash-failsafe 0.4s ease 5s forwards;

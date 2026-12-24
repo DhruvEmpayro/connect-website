@@ -15,7 +15,7 @@ import { ArrowRight, PackageCheck } from "lucide-react";
 import { EASE } from "@/components/motion/tokens";
 import { StableSwap } from "@/components/motion/StableSwap";
 import { Container } from "@/components/ui/Container";
-import { IncludedUnbox } from "@/components/features/detail/IncludedUnbox";
+import { IncludedChat } from "@/components/features/detail/IncludedChat";
 import type { FeatureId } from "@/config/features";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/utils";
@@ -61,11 +61,11 @@ function Stat({ value, label, still }: { value: number; label: string; still: bo
   );
 }
 
-/** A box that opens and shows what is in it. Very low screens and reduced motion get the board with tabs. */
+/** A chat that asks what is inside each module and gets it as the answer. Very low screens and reduced motion get the board with tabs. */
 export function EverythingIncluded({ features }: { features: IncludedFeature[] }) {
   const roomy = useMediaQuery("(min-height: 560px)");
   const reduce = !!useReducedMotion();
-  return roomy && !reduce ? <IncludedUnbox features={features} /> : <IncludedBoard features={features} reduce={reduce} />;
+  return roomy && !reduce ? <IncludedChat features={features} /> : <IncludedBoard features={features} reduce={reduce} />;
 }
 
 function IncludedBoard({ features, reduce }: { features: IncludedFeature[]; reduce: boolean }) {

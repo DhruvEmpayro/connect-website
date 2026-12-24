@@ -35,7 +35,7 @@ export function Aurora({ className = "" }: { className?: string }) {
         className="absolute -top-32 left-[12%] h-[30rem] w-[30rem] rounded-full blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, rgba(196,170,128,0.22), transparent 65%)",
+            "radial-gradient(circle, rgba(120,186,222,0.22), transparent 65%)",
         }}
         animate={reduce ? undefined : { scale: [1, 1.1, 1], opacity: [0.55, 0.9, 0.55] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
@@ -44,7 +44,7 @@ export function Aurora({ className = "" }: { className?: string }) {
         className="absolute top-10 right-[6%] h-[26rem] w-[26rem] rounded-full blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, rgba(214,170,96,0.28), transparent 65%)",
+            "radial-gradient(circle, rgba(240,190,160,0.28), transparent 65%)",
         }}
         animate={reduce ? undefined : { x: [0, -30, 0], y: [0, 20, 0] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
