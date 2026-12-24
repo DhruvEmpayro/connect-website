@@ -6,41 +6,31 @@ import { motion, useTransform, type MotionValue } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { ConnectShell } from "@/components/features/demos/shell";
 import type { TourPage } from "@/components/features/overview/tourPages";
-import { between, closeAt, isOnStage, openAt, shownAt } from "@/components/features/overview/tourTimeline";
+import { between, closeAt, isLeaving, isOnStage, openAt, shownAt } from "@/components/features/overview/tourTimeline";
 import { cn } from "@/lib/utils";
 
 type PartProps = { page: TourPage; index: number; u: MotionValue<number> };
 
 /** From one dock icon to the next, in rem. */
 export const DOCK_STEP = 8.25;
-/** An icon's size next to the full screen. */
-const ICON_SCALE = 0.09;
-
 /** A feature's logo colour with a little light falling on it from above, as on an app icon. */
 const tileOf = (colour: string) => `linear-gradient(160deg, rgba(255,255,255,0.2), rgba(255,255,255,0) 60%), ${colour}`;
 
-/** The icon's leap: it climbs out of the dock, turning over in the air, and its back is the app's screen. */
+/** Where screen i sits: 1 is off to the right, 0 in the middle, -1 off to the left. */
+const offsetOf = (v: number, index: number) => 1 - between(openAt(v, index), 0, 1) - between(closeAt(v, index), 0, 1);
+
+/** The screens pass by one after another: each slides in from the right, rests, and leaves to the left. */
 export const LaunchedScreen = memo(function LaunchedScreen({ page, index, u, ready, open }: PartProps & { ready: boolean; open: boolean }) {
-  const { spec, View, icon: Icon, tile } = page;
-  const spin = (v: number) => (1 - between(openAt(v, index), 0.12, 0.92)) * 180;
+  const { spec, View } = page;
 
   const transform = useTransform(u, (v) => {
     // Out of sight and outside the section, so its demo is paused.
     if (!isOnStage(v, index)) return "translateY(300svh)";
-    const open = openAt(v, index);
-    const close = closeAt(v, index) ** 1.6;
-    if (open === 1 && close === 0) return "none";
-    // Up first, then across to the middle.
-    const down = close || (1 - open) ** 2.4;
-    const across = close || 1 - between(open, 0.1, 0.9);
-    const grown = close ? 1 - close : between(open, 0.05, 0.85);
-    const swell = Math.sin(Math.PI * between(open, 0.6, 1)) * 0.05;
-    const side = index % 2 ? 1 : -1;
-    const lift = Math.sin(Math.PI * open) * 9;
-    return `translate(${((index - 3) * DOCK_STEP * across).toFixed(3)}rem, calc(var(--drop) * ${down.toFixed(4)} - ${lift.toFixed(2)}svh)) perspective(1400px) rotateX(${close * 55 - Math.sin(Math.PI * open) * 16}deg) rotateY(${side * spin(v)}deg) rotateZ(${side * (1 - open) * 14}deg) scale(${ICON_SCALE + (1 - ICON_SCALE) * grown + swell})`;
+    const offset = offsetOf(v, index);
+    if (offset === 0) return "none";
+    return `translateX(calc(${offset.toFixed(4)} * (50vw + var(--w) / 2 + 3rem))) scale(${(1 - Math.abs(offset) * 0.14).toFixed(4)})`;
   });
-  const opacity = useTransform(u, (v) => 1 - between(closeAt(v, index), 0.7, 1));
-  const faceOpacity = useTransform(u, (v) => (spin(v) > 90 ? 1 : 0));
+  const opacity = useTransform(u, (v) => 1 - Math.abs(offsetOf(v, index)) * 0.6);
 
   return (
     <motion.div inert={!open} className="absolute inset-0" style={{ transform, opacity }}>
@@ -49,19 +39,16 @@ export const LaunchedScreen = memo(function LaunchedScreen({ page, index, u, rea
           <View />
         </ConnectShell>
       ) : null}
-      <motion.div aria-hidden className="pointer-events-none absolute inset-0 grid place-items-center rounded-[18px] border-4 border-[#fff]/40 text-[#fff]" style={{ opacity: faceOpacity, rotateY: 180, background: tileOf(tile) }}>
-        <Icon className="h-[46%] w-[46%]" />
-      </motion.div>
     </motion.div>
   );
 });
 
-/** The feature's name, promise and description above its screen. */
+/** The feature's name, promise and description above its screen; it follows its screen in from the right and out to the left. */
 export function LaunchedText({ page, index, u }: PartProps) {
   const opacity = useTransform(u, (v) => shownAt(v, index, 0.16));
   const transform = useTransform(u, (v) => {
     const away = 1 - shownAt(v, index, 0.16);
-    return away === 0 ? "none" : `perspective(800px) translateY(${away * 60}px) rotateX(${away * -70}deg)`;
+    return away === 0 ? "none" : `translateX(${(isLeaving(v, index) ? -away : away) * 6}rem)`;
   });
   return (
     <motion.div className="pointer-events-none text-center [grid-area:1/1]" style={{ opacity, transform }}>
@@ -106,7 +93,7 @@ export function LaunchedPoints({ page, index, u, open }: PartProps & { open: boo
   );
 }
 
-/** Springs out from behind the screen's edge. */
+/** Slides out from behind the screen's edge. */
 function Pop({ as = "div", index, u, order, className, children }: { as?: "div" | "li"; index: number; u: MotionValue<number>; order: number; className: string; children: ReactNode }) {
   const from = 0.36 + order * 0.04;
   const side = order % 2 === 0 && order < 4 ? 1 : -1;
@@ -114,7 +101,7 @@ function Pop({ as = "div", index, u, order, className, children }: { as?: "div" 
   const transform = useTransform(u, (v) => {
     const shown = shownAt(v, index, from);
     const away = 1 - shown;
-    return away === 0 ? "none" : `perspective(900px) translateX(${side * away * 11}rem) rotateY(${side * away * 70}deg) scale(${0.6 + shown * 0.4 + Math.sin(Math.PI * shown) * 0.14})`;
+    return away === 0 ? "none" : `translateX(${side * away * 6}rem) scale(${0.92 + shown * 0.08})`;
   });
   const Tag = as === "li" ? motion.li : motion.div;
   return (

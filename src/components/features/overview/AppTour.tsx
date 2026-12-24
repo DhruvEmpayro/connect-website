@@ -19,7 +19,7 @@ export function AppTour() {
 /** How far down the section feature i is open, as a share of its scroll length. */
 const restOf = (i: number) => (START + i + REST) / TOTAL;
 
-/** Seven icons settle into a dock. As you scroll, each one leaps out and opens into its screen of the app. */
+/** Seven icons settle into a dock. As you scroll, the screens of the app pass by from right to left, one at a time. */
 function DockTour() {
   const ref = useRef<HTMLElement>(null);
   const arrive = useScroll({ target: ref, offset: ["start end", "start start"] }).scrollYProgress;
@@ -73,7 +73,7 @@ function DockTour() {
         <span key={slug} id={slug} aria-hidden className="absolute scroll-mt-px" style={{ top: `${restOf(i) * TOTAL * 100}svh` }} />
       ))}
 
-      <div className="sticky top-0 h-svh overflow-hidden [--drop:calc(50svh-6.5rem)] [--h:min(calc(100svh-19.25rem),calc((100vw-24rem)/1.684))] [--w:calc(var(--h)*1.684)] [@media(min-width:1536px)_and_(min-height:1000px)]:[--h:calc(100svh-22rem)]">
+      <div className="sticky top-0 h-svh overflow-hidden [--h:min(calc(100svh-19.25rem),calc((100vw-24rem)/1.684))] [--w:calc(var(--h)*1.684)] [@media(min-width:1536px)_and_(min-height:1000px)]:[--h:calc(100svh-22rem)]">
         <motion.div aria-hidden className="absolute inset-0 [mask-image:radial-gradient(58%_56%_at_50%_56%,#000_20%,transparent)]" style={{ backgroundColor: glow, opacity: glowOpacity }} />
 
         <motion.div className="absolute inset-x-0 top-[24svh] px-4 text-center" style={{ opacity: headingOpacity, transform: headingTransform }}>
@@ -88,7 +88,7 @@ function DockTour() {
           ))}
         </div>
 
-        {/* The window is 960 × 570 (1.684 : 1). Its middle sits 3rem under the middle of the section: --drop is the way from there to the dock. */}
+        {/* The window is 960 × 570 (1.684 : 1); its middle sits 3rem under the middle of the section. */}
         <div className="absolute top-[calc(50%+3rem)] left-1/2 h-(--h) w-(--w) -translate-x-1/2 -translate-y-1/2">
           {tourPages.map((page, i) => (
             <LaunchedScreen key={page.slug} page={page} index={i} u={u} ready={i < ready} open={i === current} />

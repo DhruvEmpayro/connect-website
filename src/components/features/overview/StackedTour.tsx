@@ -26,8 +26,9 @@ function StackedFeature({ page, index }: { page: TourPage; index: number }) {
   const screen = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: screen, offset: ["start end", "center 60%"] });
-  // The screen lies flat below the text and stands up as it scrolls in.
-  const transform = useTransform(scrollYProgress, (v) => (v >= 1 ? "none" : `perspective(1000px) rotateX(${(1 - v) * 48}deg) scale(${0.8 + v * 0.2})`));
+  // The screen slides in from the right as it scrolls in.
+  const transform = useTransform(scrollYProgress, (v) => (v >= 1 ? "none" : `translateX(${((1 - v) ** 2 * 70).toFixed(2)}%) scale(${0.9 + v * 0.1})`));
+  const opacity = useTransform(scrollYProgress, [0, 0.6], [0.3, 1]);
 
   return (
     <section id={slug} className="section-shell scroll-mt-24 overflow-hidden border-t border-line">
@@ -43,7 +44,7 @@ function StackedFeature({ page, index }: { page: TourPage; index: number }) {
         </Reveal>
         <div ref={screen} className="relative mt-8 min-w-0">
           <div aria-hidden className="absolute -inset-6 rounded-[2.5rem] opacity-25 blur-3xl" style={{ background: deep }} />
-          <motion.div className="relative origin-bottom" style={reduce ? undefined : { transform }}>
+          <motion.div className="relative" style={reduce ? undefined : { transform, opacity }}>
             <Demo id={story.heroDemo} />
           </motion.div>
         </div>
