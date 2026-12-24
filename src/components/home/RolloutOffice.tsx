@@ -1,8 +1,8 @@
 "use client";
 
-import { MessageCircle, Phone, Video } from "lucide-react";
+import { Globe, MessageCircle, Monitor, Phone, ShieldCheck, Smartphone, UserCheck, Users, Video } from "lucide-react";
 import { motion, useTransform, type MotionValue } from "framer-motion";
-import { arriveAt, clamp, hourAt, lightAt, nightAt, rocketAt, ruleAt } from "@/components/home/rolloutTimeline";
+import { arriveAt, cheerAt, clamp, hourAt, lightAt, nightAt, rocketAt, ruleAt, smokeAt, sweepAt } from "@/components/home/rolloutTimeline";
 
 /** Shirt, skin and hair of the people at the fifteen desks. */
 const TEAM = Array.from({ length: 15 }, (_, i) => ({
@@ -12,6 +12,12 @@ const TEAM = Array.from({ length: 15 }, (_, i) => ({
   long: i % 3 === 0,
 }));
 const RULES = ["Who can create groups", "Web, desktop, and mobile", "Device limits"];
+/** What each rule puts on the windows of its floor. */
+const RULE_ICONS = [
+  [Users, UserCheck],
+  [Globe, Monitor, Smartphone],
+  [ShieldCheck, Smartphone],
+];
 const DESKS = 5;
 const TALK = [MessageCircle, Video, Phone];
 
@@ -22,8 +28,15 @@ export function RolloutOffice({ progress }: Part) {
   const night = useTransform(progress, (p) => nightAt(p) * 0.86);
   const live = useTransform(progress, (p) => clamp((p - 0.8) / 0.04));
 
+  // The building trembles while the rocket takes off.
+  const shake = useTransform(progress, (p) => {
+    const k = smokeAt(p);
+    return k > 0 && k < 0.6 ? `translateX(${(Math.sin(k * 70) * (0.6 - k) * 6).toFixed(2)}px)` : "none";
+  });
+
   return (
-    <div aria-hidden className="relative h-[var(--h)] w-[min(100%,calc(var(--h)*1.45))]">
+    <motion.div aria-hidden className="relative h-[var(--h)] w-[min(100%,calc(var(--h)*1.45))]" style={{ transform: shake }}>
+      <Smoke progress={progress} />
       <Launch progress={progress} />
       <Clock progress={progress} />
       {/* Roof */}
@@ -34,10 +47,11 @@ export function RolloutOffice({ progress }: Part) {
       <div className="absolute inset-x-0 top-3 bottom-0 flex flex-col">
         {RULES.map((rule, floor) => (
           <div key={rule} className="flex min-h-0 flex-1 flex-col">
-            <div className="grid min-h-0 flex-1 grid-cols-5 gap-[3%] px-[3.5%] py-[2%]">
+            <div className="relative grid min-h-0 flex-1 grid-cols-5 gap-[3%] px-[3.5%] py-[2%]">
               {TEAM.slice(floor * DESKS, (floor + 1) * DESKS).map((look, desk) => (
                 <Window key={desk} look={look} index={floor * DESKS + desk} progress={progress} />
               ))}
+              <Sweep index={floor} progress={progress} />
             </div>
             <Rule label={rule} index={floor} progress={progress} />
           </div>
@@ -50,8 +64,47 @@ export function RolloutOffice({ progress }: Part) {
       >
         Everyone is live
       </motion.div>
+    </motion.div>
+  );
+}
+
+/** A band of light runs over the floor when its rule goes on. */
+function Sweep({ progress, index }: Part & { index: number }) {
+  const transform = useTransform(progress, (p) => `translateX(${(sweepAt(p, index) * 560 - 110).toFixed(1)}%)`);
+  const opacity = useTransform(progress, (p) => (sweepAt(p, index) % 1 === 0 ? 0 : 1));
+  return (
+    <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+      <motion.div className="h-full w-1/5 bg-[linear-gradient(90deg,transparent,rgba(61,190,230,0.35)_55%,rgba(255,255,255,0.95)_92%,transparent)]" style={{ transform, opacity }} />
     </div>
   );
+}
+
+/** The rocket's cloud rolls out over the roof. */
+const PUFFS = [
+  { x: -120, y: -8, size: 74 },
+  { x: -72, y: -26, size: 92 },
+  { x: -26, y: -12, size: 110 },
+  { x: 22, y: -30, size: 88 },
+  { x: 66, y: -10, size: 100 },
+  { x: 112, y: -20, size: 66 },
+];
+function Smoke({ progress }: Part) {
+  return (
+    <div className="absolute right-[calc(3%+1.1rem)] bottom-full sm:right-[calc(3%+2rem)]">
+      {PUFFS.map((puff) => (
+        <Puff key={puff.x} puff={puff} progress={progress} />
+      ))}
+    </div>
+  );
+}
+
+function Puff({ puff, progress }: Part & { puff: (typeof PUFFS)[number] }) {
+  const transform = useTransform(progress, (p) => {
+    const k = 1 - (1 - smokeAt(p)) ** 3;
+    return `translate(-50%, -50%) translate(${(puff.x * k).toFixed(1)}px, ${(puff.y * k).toFixed(1)}px) scale(${(0.2 + k * 0.8).toFixed(3)})`;
+  });
+  const opacity = useTransform(progress, (p) => clamp(smokeAt(p) * 10) * (1 - smokeAt(p)) * 0.9);
+  return <motion.span className="absolute top-0 left-0 rounded-full bg-[radial-gradient(circle_at_50%_35%,#fff,#d5dcea_60%,#aab6cf)]" style={{ width: puff.size, height: puff.size, transform, opacity }} />;
 }
 
 /** One desk by the window: a paper plane brings its person, and later the light comes on. */
@@ -67,6 +120,16 @@ function Window({ look, index, progress }: Part & { look: (typeof TEAM)[number];
     const k = clamp((arriveAt(p, index) - 0.9) / 0.1);
     return `scale(${k * (1 + Math.sin(k * Math.PI) * 0.35)})`;
   });
+  // Up on their feet for a moment as the arms go up.
+  const hop = useTransform(progress, (p) => `translateY(${(Math.sin(cheerAt(p, index) * Math.PI) * -12).toFixed(2)}%)`);
+  const cheer = useTransform(progress, (p) => cheerAt(p, index));
+  // The rule's mark lands as the light passes, and makes room for the chat later.
+  const mark = useTransform(progress, (p) => {
+    const k = clamp((sweepAt(p, Math.floor(index / DESKS)) - 0.12 - (index % DESKS) * 0.16) / 0.2);
+    return `scale(${(k * (1 + Math.sin(k * Math.PI) * 0.5) * (1 - lightAt(p, index))).toFixed(3)})`;
+  });
+  const marks = RULE_ICONS[Math.floor(index / DESKS)];
+  const Mark = marks[index % marks.length];
   const light = useTransform(progress, (p) => lightAt(p, index));
   const talk = useTransform(progress, (p) => {
     const k = clamp((lightAt(p, index) - 0.4) / 0.6);
@@ -82,12 +145,20 @@ function Window({ look, index, progress }: Part & { look: (typeof TEAM)[number];
         <div className="absolute top-0 left-1/2 h-[14%] w-px bg-[#33454f]" />
         <div className="absolute top-[13%] left-1/2 h-[7%] w-[22%] -translate-x-1/2 rounded-t-full bg-[#33454f]" />
         <motion.div className="absolute inset-x-0 bottom-[10%] flex h-[66%] origin-bottom justify-center" style={{ transform: person }}>
-          <Person look={look} />
+          <motion.div className="flex h-full justify-center" style={{ transform: hop }}>
+            <Person look={look} cheer={cheer} />
+          </motion.div>
         </motion.div>
         <div className="absolute inset-x-0 bottom-0 h-[13%] bg-[#6b4d35]" />
         <div className="absolute inset-x-0 bottom-[11%] h-[3%] bg-[#93704f]" />
       </div>
       <motion.div className="absolute inset-0 rounded-md shadow-[0_0_26px_4px_rgba(255,200,95,0.6)]" style={{ opacity: light }} />
+      <motion.span
+        className="absolute -top-1.5 -left-1.5 flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-600 text-[#fff] shadow-lg sm:h-7 sm:w-7 lg:[@media(max-height:800px)]:h-5 lg:[@media(max-height:800px)]:w-5"
+        style={{ transform: mark }}
+      >
+        <Mark className="h-3 w-3 sm:h-4 sm:w-4" />
+      </motion.span>
       {index % 2 === 0 ? (
         <motion.span
           className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full rounded-bl-sm bg-[#0078d4] text-[#fff] shadow-lg sm:h-8 sm:w-8 lg:[@media(max-height:740px)]:h-5 lg:[@media(max-height:740px)]:w-5"
@@ -108,11 +179,18 @@ function Window({ look, index, progress }: Part & { look: (typeof TEAM)[number];
   );
 }
 
-/** Someone at their laptop. */
-function Person({ look }: { look: (typeof TEAM)[number] }) {
+/** Someone at their laptop, who throws both arms up when the team is live. */
+function Person({ look, cheer }: { look: (typeof TEAM)[number]; cheer: MotionValue<number> }) {
+  const arms = useTransform(cheer, (v) => `translateY(${((1 - v) * 34).toFixed(2)}px)`);
+  const armsOpacity = useTransform(cheer, (v) => clamp(v * 4));
   const { shirt, skin, hair, long } = look;
   return (
-    <svg viewBox="0 0 64 56" className="h-full">
+    <svg viewBox="0 0 64 56" className="h-full overflow-visible">
+      <motion.g style={{ transform: arms, opacity: armsOpacity }}>
+        <path d="M15 46 7 17M49 46l8-29" stroke={shirt} strokeWidth={7} strokeLinecap="round" />
+        <circle cx={6.4} cy={13} r={4} fill={skin} />
+        <circle cx={57.6} cy={13} r={4} fill={skin} />
+      </motion.g>
       {long ? <path d="M20 18a12 12 0 0 1 24 0v16H20z" fill={hair} /> : null}
       <path d="M10 56c0-15 9-21 22-21s22 6 22 21z" fill={shirt} />
       <path d="M27 26h10v9a5 5 0 0 1-10 0z" fill={skin} />

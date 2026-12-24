@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, type MotionValue } from "framer-motion";
+import { motionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, motion, type MotionValue } from "framer-motion";
 import { Rocket, Settings2, UserPlus } from "lucide-react";
 import { RolloutOffice } from "@/components/home/RolloutOffice";
 import { RolloutSky } from "@/components/home/RolloutSky";
-import { stepAt } from "@/components/home/rolloutTimeline";
+import { stepAt, strikeAt, underlineAt } from "@/components/home/rolloutTimeline";
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
@@ -37,13 +37,15 @@ function RolloutDay() {
   useMotionValueEvent(p, "change", (v) => setStep(stepAt(v)));
 
   return (
-    <section ref={ref} className="relative h-[340svh]">
+    <section ref={ref} className="relative h-[380svh]">
       <Stage progress={p} step={step} className="sticky top-0" />
     </section>
   );
 }
 
 function Stage({ progress, step, className }: { progress: MotionValue<number>; step: number; className?: string }) {
+  const strike = useTransform(progress, strikeAt);
+  const underline = useTransform(progress, underlineAt);
   const night = step === 2;
   return (
     <div className={cn("relative h-svh overflow-hidden [--h:calc(100svh-29rem)] lg:[--h:calc(100svh-27.5rem)] lg:[@media(max-height:740px)]:[--h:calc(100svh-24.5rem)]", className)}>
@@ -51,7 +53,20 @@ function Stage({ progress, step, className }: { progress: MotionValue<number>; s
       <div className="absolute inset-x-0 top-[7rem] z-20 px-4 text-center">
         <Eyebrow icon={Rocket} dark={night} className="flex justify-center transition-colors duration-500">Rollout</Eyebrow>
         <h2 className={cn("heading-display mt-2 text-3xl leading-[1.08] font-bold text-balance transition-colors duration-500 sm:text-5xl", night ? "text-[#fff]" : "text-navy")}>
-          Live in a day, not a quarter.
+          Live in{" "}
+          <span className="whitespace-nowrap">
+            <span className="relative inline-block">
+              a day
+              <motion.span aria-hidden className="absolute inset-x-0 -bottom-[0.06em] h-[0.09em] origin-left rounded-full bg-emerald-400" style={{ scaleX: underline }} />
+            </span>
+            ,
+          </span>{" "}
+          not{" "}
+          <span className="relative inline-block">
+            a quarter
+            <motion.span aria-hidden className="absolute inset-x-[-0.06em] top-[56%] h-[0.09em] origin-left -rotate-2 rounded-full bg-[#ff6a3d]" style={{ scaleX: strike }} />
+          </span>
+          .
         </h2>
       </div>
       <div className="absolute inset-x-0 bottom-[9.25rem] flex justify-center px-4">
