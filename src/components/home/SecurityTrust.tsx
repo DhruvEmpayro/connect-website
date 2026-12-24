@@ -5,7 +5,6 @@ import {
   motion,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -18,11 +17,12 @@ import { MagneticButton } from "@/components/motion/MagneticButton";
 import { EASE } from "@/components/motion/tokens";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { useStillLayout } from "@/hooks/useStillLayout";
 
 const INTRO = "Company chats, files, and calls stay in one workspace that your company manages, not in personal apps.";
 
 export function SecurityTrust() {
-  return useReducedMotion() ? <StillChat /> : <ChatStory />;
+  return useStillLayout() ? <StillChat /> : <ChatStory />;
 }
 
 /** Pinned scroll story: four safeguards happen, one after another, inside a Connect chat window. */
@@ -36,7 +36,7 @@ function ChatStory() {
 
   return (
     <section ref={ref} className="relative h-[360svh]">
-      <div className="sticky top-0 flex h-svh flex-col items-center overflow-hidden px-4 pt-[6.5rem] pb-5 [--d:min(calc(100svh-27.5rem),86vw)] sm:px-6 lg:pt-[7rem] lg:[--d:min(calc(100svh-23rem),30rem)] lg:[@media(max-height:740px)]:[--d:calc(100svh-18.5rem)]">
+      <div className="sticky top-0 flex h-svh flex-col items-center overflow-hidden px-4 pt-[6.5rem] pb-5 [--d:min(calc(100svh-27.5rem),86vw)] max-lg:[@media(max-height:700px)]:pt-[5.5rem] max-lg:[@media(max-height:700px)]:[--d:max(8rem,calc(100svh-29.5rem))] sm:px-6 lg:pt-[7rem] lg:[--d:min(calc(100svh-23rem),30rem)] lg:[@media(max-height:740px)]:[--d:calc(100svh-18.5rem)]">
         <Heading />
         <div className="grid min-h-0 w-full max-w-7xl flex-1 place-items-center content-start gap-5 pt-5 lg:grid-cols-[1fr_auto_1fr] lg:content-center lg:gap-12 lg:pt-0">
           <div className="hidden h-[var(--d)] flex-col items-end justify-between lg:flex">
@@ -71,7 +71,7 @@ function SafeguardCard({ index, progress }: { index: number; progress: MotionVal
   const opacity = useTransform(progress, (p) => cardAt(p, index));
   const x = useTransform(progress, (p) => (1 - cardAt(p, index)) * from);
   return (
-    <motion.div style={{ opacity, x }} className="w-full max-w-[20rem] rounded-3xl border border-border bg-white p-5 shadow-[var(--shadow-soft)]">
+    <motion.div style={{ opacity, x }} className="w-full max-w-[20rem] rounded-3xl border border-border bg-white p-3.5 shadow-[var(--shadow-soft)] xl:p-5">
       <SafeguardText index={index} />
     </motion.div>
   );
@@ -81,10 +81,10 @@ function SafeguardText({ index }: { index: number }) {
   const { title, text, icon: Icon } = SAFEGUARDS[index];
   return (
     <>
-      <h3 className="flex items-center justify-center gap-2 text-lg font-semibold text-navy lg:justify-start">
+      <h3 className="flex items-center justify-center gap-2 text-lg font-semibold text-navy lg:justify-start lg:max-xl:text-base">
         <Icon className="h-5 w-5 shrink-0 text-[#17607f]" /> {title}
       </h3>
-      <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-muted lg:max-xl:text-[13px] lg:max-xl:leading-snug">{text}</p>
     </>
   );
 }

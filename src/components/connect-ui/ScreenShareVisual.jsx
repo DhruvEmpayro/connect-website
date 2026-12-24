@@ -130,7 +130,7 @@ function PencilAnnotation({ reduce, name }) {
 
 function SharedScreen({ draw, reduce, penName }) {
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div className="@container flex h-full min-h-0 flex-col">
       <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5 text-[10px] text-slate-500">
         <span className="flex min-w-0 items-center gap-1.5">
           <Icon icon="mdi:presentation" className="shrink-0 text-[13px] text-[#ED6D19]" aria-hidden />
@@ -139,7 +139,8 @@ function SharedScreen({ draw, reduce, penName }) {
         <span className="shrink-0 tabular-nums">Slide 3 / 8</span>
       </div>
       <p className="mt-2 text-[14px] font-bold leading-tight text-slate-900">Threads lifted weekly active teams</p>
-      <p className="flex items-center gap-2 text-[10.5px] text-slate-500">
+      {/* On a narrow slide the chart needs the room of this line and of the three figures below. */}
+      <p className="hidden items-center gap-2 text-[10.5px] text-slate-500 @[19rem]:flex">
         Weekly active teams · last 8 weeks
         <span className="ml-auto flex items-center gap-1 text-[9.5px]">
           <span className="h-2 w-2 rounded-sm bg-[#0078d4]" aria-hidden />
@@ -156,7 +157,7 @@ function SharedScreen({ draw, reduce, penName }) {
           <span key={w} className="flex-1 text-center text-[9px] text-slate-400">{w}</span>
         ))}
       </div>
-      <div className="mt-2 grid grid-cols-3 gap-1.5" aria-hidden>
+      <div className="mt-2 hidden grid-cols-3 gap-1.5 @[19rem]:grid" aria-hidden>
         {TAKEAWAYS.map((x) => (
           <div key={x.label} className="flex min-w-0 items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-1.5">
             <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${x.tone}`}>
@@ -261,7 +262,7 @@ export function DirectCallTourVisual() {
   const [ref, show, reduce] = useShown(0.3);
   return (
     <div ref={ref} className="flex h-full flex-col gap-3">
-            <div className="min-h-[300px] flex-1">
+      <div className="flex min-h-[300px] flex-1 flex-col *:flex-1 [@media(max-height:500px)]:min-h-[380px]">
         <ScreenShareVisual direct />
       </div>
       <CallHistory show={show} reduce={reduce} />

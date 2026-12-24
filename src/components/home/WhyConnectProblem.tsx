@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { CheckCircle2, XCircle, Lightbulb } from "lucide-react";
 import { SOLVED_AT, WhyConnectChapter } from "@/components/home/WhyConnectChapter";
 import { CHAPTERS } from "@/components/home/whyConnectChapters";
@@ -11,6 +11,7 @@ import { Container } from "@/components/ui/Container";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { useStillLayout } from "@/hooks/useStillLayout";
 
 const N = CHAPTERS.length;
 /** The story starts when the section's top is this far down the screen, so pieces fly in before it pins. */
@@ -31,7 +32,7 @@ function Heading() {
 }
 
 export function WhyConnectProblem() {
-  return useReducedMotion() ? <StillStory /> : <ScrollStory />;
+  return useStillLayout() ? <StillStory /> : <ScrollStory />;
 }
 
 /** Pinned full-screen story: scrolling breaks work apart, then pulls it together in Connect. */

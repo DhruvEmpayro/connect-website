@@ -77,7 +77,7 @@ export function FeatureCopy({ feature, index, u, accent }: PartProps) {
 /** The feature's points. Desktop: they shoot out from behind the screen to both sides. Phone: a short list under it. */
 export function FeaturePoints(props: RideProps) {
   return (
-    <ul className="pointer-events-none mx-auto grid w-max content-center gap-1 [grid-area:1/1] lg:h-full lg:w-full lg:grid-cols-[1fr_var(--w)_1fr] lg:grid-rows-2 lg:gap-x-8 lg:gap-y-0">
+    <ul className="pointer-events-none mx-auto grid w-max max-w-full content-center gap-1 [grid-area:1/1] lg:h-full lg:w-full lg:grid-cols-[1fr_var(--w)_1fr] lg:grid-rows-2 lg:gap-x-8 lg:gap-y-0">
       {props.feature.highlights.map((text, j) => (
         <Point key={text} {...props} text={text} j={j} />
       ))}

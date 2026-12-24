@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Check, MonitorPlay } from "lucide-react";
-import { Demo } from "@/components/features/demos";
+import { PhoneDemo } from "@/components/features/demos/PhoneDemo";
 import { CapabilityList } from "@/components/features/detail/CapabilityList";
 import { EASE } from "@/components/motion/tokens";
 import { Container } from "@/components/ui/Container";
@@ -80,7 +80,7 @@ function StackedChapter({ cap, index, total, reduce }: { cap: Cap; index: number
           className="pointer-events-none absolute -inset-4 rounded-[2rem] blur-2xl"
           style={{ background: `radial-gradient(60% 60% at 50% 50%, ${hue}30, transparent 70%)` }}
         />
-        <div className="relative">{shown ? <Demo id={cap.demo} /> : <div className="aspect-[560/440]" />}</div>
+        <div className="relative">{shown ? <PhoneDemo id={cap.demo} /> : <div className="aspect-[560/440]" />}</div>
       </motion.div>
     </article>
   );

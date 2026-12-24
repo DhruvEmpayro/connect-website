@@ -66,7 +66,7 @@ export const ApprovedScene = ({ on }: SceneProps) => (
         <span className="block text-base font-medium text-[#4d5b63]">Mehta Consulting</span>
       </p>
     </div>
-    <Play on={on} from={{ opacity: 0, scale: 3.4, rotate: 18 }} to={{ rotate: -9 }} delay={0.35} transition={{ type: "tween", duration: 0.28, ease: "easeIn" }} className="mx-auto mt-6 w-fit rounded-xl border-[5px] border-[#04795a] px-6 py-1.5 text-4xl font-black tracking-wider text-[#04795a] sm:text-5xl">
+    <Play on={on} from={{ opacity: 0, scale: 3.4, rotate: 18 }} to={{ rotate: -9 }} delay={0.35} transition={{ type: "tween", duration: 0.28, ease: "easeIn" }} className="mx-auto mt-6 w-fit rounded-xl border-[5px] border-[#04795a] px-4 py-1.5 text-3xl font-black tracking-wider min-[23rem]:px-6 min-[23rem]:text-4xl text-[#04795a] sm:text-5xl">
       APPROVED
     </Play>
     <Play on={on} from={{ opacity: 0, y: 110 }} delay={0.95} className="absolute inset-x-5 bottom-6 flex items-center gap-3 rounded-2xl bg-[#e3f0f7] p-3.5 sm:inset-x-8">

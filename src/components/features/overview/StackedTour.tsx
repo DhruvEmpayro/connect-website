@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { Demo } from "@/components/features/demos";
+import { PhoneDemo } from "@/components/features/demos/PhoneDemo";
 import { tourPages, type TourPage } from "@/components/features/overview/tourPages";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
@@ -45,7 +45,7 @@ function StackedFeature({ page, index }: { page: TourPage; index: number }) {
         <div ref={screen} className="relative mt-8 min-w-0">
           <div aria-hidden className="absolute -inset-6 rounded-[2.5rem] opacity-25 blur-3xl" style={{ background: deep }} />
           <motion.div className="relative" style={reduce ? undefined : { transform, opacity }}>
-            <Demo id={story.heroDemo} />
+            <PhoneDemo id={story.heroDemo} />
           </motion.div>
         </div>
         <ul className="mt-8 grid gap-2.5 sm:grid-cols-2">

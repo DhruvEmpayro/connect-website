@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { motion, useInView, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
+import { motion, useInView, useMotionValueEvent, useTransform } from "framer-motion";
 import { Check, Star } from "lucide-react";
 import { SpotlightScene } from "@/components/connect-ui/ConnectScenes";
 import { DESK_W } from "@/components/connect-ui/ConnectStoryScenes";
@@ -14,6 +14,7 @@ import { spotlightFeatures, type SpotlightFeature } from "@/config/featureSpotli
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { useStillLayout } from "@/hooks/useStillLayout";
 
 /** Accent per feature, close to the tones of the real app's sidebar icons. */
 const ACCENT: Record<SpotlightFeature["id"], string> = {
@@ -28,7 +29,7 @@ const ACCENT: Record<SpotlightFeature["id"], string> = {
 const ACCENTS = spotlightFeatures.map((f) => ACCENT[f.id]);
 
 export function ProductShowcase() {
-  return useReducedMotion() ? <StillSpotlight /> : <SpiralSpotlight />;
+  return useStillLayout() ? <StillSpotlight /> : <SpiralSpotlight />;
 }
 
 /** Pinned scroll story: the app's screens sit on a 3D spiral that turns and climbs as you scroll. */
@@ -100,7 +101,7 @@ function SpiralSpotlight() {
           ))}
         </div>
 
-        <div className="relative my-auto grid w-full place-items-center py-3">
+        <div className="relative my-auto grid w-full grid-cols-1 place-items-center py-3">
           <motion.div aria-hidden className="pointer-events-none isolate grid place-items-center [grid-area:1/1]" style={{ transform: camera }}>
             <ScreenWidth value={wide ? 720 : DESK_W}>
               {spotlightFeatures.map((f, i) => (
@@ -108,7 +109,7 @@ function SpiralSpotlight() {
               ))}
             </ScreenWidth>
           </motion.div>
-          <div className="mt-3 grid w-full max-lg:row-start-2 lg:mt-0 lg:h-full lg:[grid-area:1/1]">
+          <div className="mt-3 grid w-full grid-cols-1 max-lg:row-start-2 lg:mt-0 lg:h-full lg:[grid-area:1/1]">
             {spotlightFeatures.map((f, i) => (
               <FeaturePoints key={f.id} feature={f} index={i} u={u} settled={settled} accent={ACCENTS[i]} />
             ))}

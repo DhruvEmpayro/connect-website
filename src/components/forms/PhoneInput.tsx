@@ -141,7 +141,7 @@ function CountryList({ country, onPick, onClose }: { country: CountryCode; onPic
             setActive(0);
           }}
           onKeyDown={onKeyDown}
-          className="h-10 w-full rounded-lg bg-ink/5 pr-3 pl-9 text-sm outline-none"
+          className="h-10 w-full rounded-lg bg-ink/5 pr-3 pl-9 text-base outline-none sm:text-sm"
         />
       </label>
       <ul ref={listRef} id={`${uid}-list`} role="listbox" aria-label="Countries" data-lenis-prevent className="relative mt-1.5 max-h-56 overflow-y-auto">

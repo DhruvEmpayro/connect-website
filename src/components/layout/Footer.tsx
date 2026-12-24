@@ -116,13 +116,13 @@ export function Footer() {
                     {column.title}
                   </h3>
                 </StaggerItem>
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-3.5">
                   {column.links.map((link) => (
                     <li key={link.href}>
                       <StaggerItem direction="left">
                         <Link
                           href={link.href}
-                          className="focus-ring group inline-flex items-center rounded text-sm text-zinc-400 transition-colors duration-300 hover:text-white"
+                          className="focus-ring group inline-flex items-center rounded py-[7px] text-sm text-zinc-400 transition-colors duration-300 hover:text-white"
                         >
                           <span className="bg-gradient-to-r from-orange-400 to-amber-300 bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
                             {link.label}

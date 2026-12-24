@@ -42,7 +42,7 @@ export function FeatureHero({ slug }: { slug: FeatureDetailSlug }) {
         </Reveal>
         <Reveal delay={0.1} className="min-w-0">
           <div
-            className="relative mx-auto max-w-[min(100%,calc((100svh-17rem)*1.25))] overflow-hidden lg:mr-0 rounded-[1.75rem] p-3 shadow-[0_30px_60px_-28px_rgba(18,48,61,0.55),inset_0_1px_0_rgba(255,255,255,0.28)] sm:rounded-[2.25rem] sm:p-5"
+            className="relative mx-auto max-w-[min(100%,max(20rem,calc((100svh-17rem)*1.25)))] overflow-hidden lg:mr-0 rounded-[1.75rem] p-3 shadow-[0_30px_60px_-28px_rgba(18,48,61,0.55),inset_0_1px_0_rgba(255,255,255,0.28)] sm:rounded-[2.25rem] sm:p-5"
             style={{ backgroundImage: STAGE }}
           >
             <div aria-hidden className="absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent_70%)]" style={{ backgroundImage: DOTS, backgroundSize: "22px 22px" }} />

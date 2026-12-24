@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useMemo, useRef, useState } from "react";
-import { useMotionValueEvent, useReducedMotion } from "framer-motion";
+import { useMotionValueEvent } from "framer-motion";
 import { ArrowRight, Lightbulb } from "lucide-react";
 import { clamp } from "@/components/features/overview/tourTimeline";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -9,6 +9,7 @@ import { PROBLEMS } from "@/config/about";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { usePinnedProgress } from "@/hooks/usePinnedProgress";
 import { cn } from "@/lib/utils";
+import { useStillLayout } from "@/hooks/useStillLayout";
 
 const LETTERS = "ABCDEFGHIKLMNOPRSTUVWXYZ";
 /** Letters that turn past before the right one shows, and how far the turning runs behind from left to right. */
@@ -37,7 +38,7 @@ function letterAt(a: string, b: string, column: number, columns: number, t: numb
 
 /** A departures board: every problem turns over, letter by letter, into what Connect does about it. */
 export function FlapBoard() {
-  const reduce = useReducedMotion();
+  const reduce = useStillLayout();
   const ref = useRef<HTMLElement>(null);
   const wide = useIsDesktop(768);
   const [columns, count] = wide ? [37, 1] : [18, 3];

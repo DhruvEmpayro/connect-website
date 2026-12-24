@@ -321,8 +321,8 @@ export function ContactForm() {
           </>
         )}
       </button>
-      <p className="flex items-center justify-center gap-1.5 text-center text-[11px] text-muted">
-        <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" /> Your information is secure and handled according to our{" "}
+      <p className="text-center text-xs leading-relaxed text-balance text-muted">
+        <ShieldCheck aria-hidden className="mr-0.5 inline h-3.5 w-3.5 align-[-2px] text-emerald-500" /> Your information is secure and handled according to our{" "}
         <Link href="/privacy-policy" className="font-semibold text-zinc-700 hover:text-orange-600 hover:underline">
           Privacy Policy
         </Link>

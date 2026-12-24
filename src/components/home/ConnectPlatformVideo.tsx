@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
 import { Pause, Play, Globe } from "lucide-react";
 import { StoreBadges } from "@/components/home/StoreBadges";
 import { Starfield } from "@/components/home/Starfield";
@@ -10,6 +10,7 @@ import { Container } from "@/components/ui/Container";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { useStillLayout } from "@/hooks/useStillLayout";
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 /** How far v has got from a to b, eased, 0 → 1. */
@@ -19,7 +20,7 @@ const ease = (v: number, a: number, b: number) => {
 };
 
 export function ConnectPlatformVideo() {
-  return useReducedMotion() ? <StillVideo /> : <GlobeStory />;
+  return useStillLayout() ? <StillVideo /> : <GlobeStory />;
 }
 
 /** Pinned scroll story: a globe of teammates, a dive into it, and the product film opening out of its centre. */

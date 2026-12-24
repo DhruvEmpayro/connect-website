@@ -187,7 +187,7 @@ const StepList = ({ still }: { still: boolean }) => (
   <section className="section-shell border-t border-line">
     <Container>
       <Heading />
-      <ol className="mx-auto mt-10 grid max-w-[37.5rem] gap-14">
+      <ol className="mx-auto mt-10 grid max-w-[37.5rem] grid-cols-1 gap-14">
         {LOOP_STEPS.map((step, i) => (
           <Step key={step.label} step={step} number={i + 1} still={still} />
         ))}

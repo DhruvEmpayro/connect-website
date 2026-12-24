@@ -103,7 +103,8 @@ const SHELLS: Partial<Record<DemoKey, ShellSpec>> = {
 export function Demo({ id }: { id: DemoKey }) {
   const inStage = useContext(FillPictures);
   const width = useContext(ScreenWidth);
-  const shell = inStage ? SHELLS[id] : undefined;
+  // The to-do page has no size of its own, so it always needs the app around it.
+  const shell = inStage || id === "todos" ? SHELLS[id] : undefined;
   const C = DEMOS[id];
   const still = useContext(DemoStill);
   const liveRef = useRef<HTMLDivElement>(null);

@@ -1,7 +1,6 @@
 "use client";
 
 import { MonitorPlay } from "lucide-react";
-import { useReducedMotion } from "framer-motion";
 import { TourStage } from "@/components/home/TourStage";
 import { Container } from "@/components/ui/Container";
 import {
@@ -14,6 +13,7 @@ import {
 import { ScheduledTourVisual } from "@/components/connect-ui/ScheduledDraftsVisual";
 import { DirectCallTourVisual } from "@/components/connect-ui/ScreenShareVisual";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { useStillLayout } from "@/hooks/useStillLayout";
 
 /** The tour: the real Connect UI, named as the app names it. */
 const TILES = [
@@ -74,7 +74,7 @@ const TILES = [
 ];
 
 export function LiveWorkspace() {
-  const reduce = useReducedMotion();
+  const reduce = useStillLayout();
 
   return (
     <div className="relative">

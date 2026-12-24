@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-mot
 import { HF_EASE } from "./tokens";
 import { MeetingListCards } from "./MeetingListCards";
 import { avatarInitial } from "@/lib/avatar";
+import { useIsDesktop } from "@/hooks/useIsDesktop";
 
 /*
  * Connect bento (03): what comes with every chat. Each tile is a feature of the Empayro Connect
@@ -49,7 +50,9 @@ export function Av({ name, size = "h-6 w-6 text-[10px]" }) {
 export function useShown(amount = 0.5) {
   const reduce = useReducedMotion();
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount });
+  // On a phone a demo runs off the side of the screen, so less of it can ever be seen at once.
+  const phone = !useIsDesktop(640);
+  const inView = useInView(ref, { once: true, amount: phone ? amount * 0.55 : amount });
   return [ref, Boolean(reduce || inView), reduce];
 }
 

@@ -1,13 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent } from "framer-motion";
 import { CheckCheck, FileText, Globe, Hash, Lock, MessageCircle, Minus, Monitor, MonitorSmartphone, Phone, Search, SendHorizontal, Smartphone, Square, Users, Video, X } from "lucide-react";
 import { StoreBadges } from "@/components/home/StoreBadges";
 import { smoothScrollTo } from "@/components/motion/ScrollChrome";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { usePinnedProgress } from "@/hooks/usePinnedProgress";
 import { cn } from "@/lib/utils";
+import { useStillLayout } from "@/hooks/useStillLayout";
 
 const SCREENS = [
   { icon: Smartphone, name: "Phone", note: "Android and iPhone" },
@@ -37,7 +38,7 @@ const MORPH = "transition-all duration-700 ease-[cubic-bezier(0.3,1.25,0.45,1)] 
 
 /** One chat window that turns from a phone into a browser and then into the desktop app, while the chat goes on. */
 export function EveryScreen() {
-  return useReducedMotion() ? <Still /> : <Pinned />;
+  return useStillLayout() ? <Still /> : <Pinned />;
 }
 
 function Pinned() {

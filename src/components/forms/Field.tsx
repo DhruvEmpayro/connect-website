@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle } from "lucide-react";
 
 export const fieldBase =
-  "h-12 w-full rounded-xl border bg-white pl-10 pr-3.5 text-sm text-text outline-none transition-all duration-200 placeholder:text-zinc-400 hover:border-orange-300 focus:border-orange-500 focus:shadow-[0_0_0_4px_rgba(31,29,26,0.15)] focus-visible:outline-none aria-expanded:border-orange-500 aria-expanded:shadow-[0_0_0_4px_rgba(31,29,26,0.15)]";
+  "h-12 w-full rounded-xl border bg-white pl-10 pr-3.5 text-base text-text sm:text-sm outline-none transition-all duration-200 placeholder:text-zinc-400 hover:border-orange-300 focus:border-orange-500 focus:shadow-[0_0_0_4px_rgba(31,29,26,0.15)] focus-visible:outline-none aria-expanded:border-orange-500 aria-expanded:shadow-[0_0_0_4px_rgba(31,29,26,0.15)]";
 
 export function Field({
   label,

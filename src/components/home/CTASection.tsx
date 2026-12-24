@@ -1,19 +1,20 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { motion, motionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { motion, motionValue, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { ConnectLoop } from "@/components/home/ConnectLoop";
 import { askAt, clamp, roomAt } from "@/components/home/finalCtaTimeline";
 import { ScatteredTools } from "@/components/home/ScatteredTools";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { cn } from "@/lib/utils";
+import { useStillLayout } from "@/hooks/useStillLayout";
 
 /** The finished scene: what visitors who prefer reduced motion see. */
 const DONE = motionValue(1);
 
 /** The home page's animated ending. Every other page closes with the plain CTABox. */
 export function CTASection() {
-  return useReducedMotion() ? (
+  return useStillLayout() ? (
     <section>
       <Stage progress={DONE} still />
     </section>

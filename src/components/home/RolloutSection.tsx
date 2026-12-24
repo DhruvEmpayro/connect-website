@@ -1,13 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, motion, type MotionValue } from "framer-motion";
+import { motionValue, useMotionValueEvent, useScroll, useSpring, useTransform, motion, type MotionValue } from "framer-motion";
 import { Rocket, Settings2, UserPlus } from "lucide-react";
 import { RolloutOffice } from "@/components/home/RolloutOffice";
 import { RolloutSky } from "@/components/home/RolloutSky";
 import { stepAt, strikeAt, underlineAt } from "@/components/home/rolloutTimeline";
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { useStillLayout } from "@/hooks/useStillLayout";
 
 const STEPS = [
   { icon: UserPlus, title: "Invite everyone", text: "Invite up to 100 people at a time from one file, or add them one by one." },
@@ -19,9 +20,10 @@ const STEPS = [
 const EVENING = motionValue(0.84);
 
 export function RolloutSection() {
-  return useReducedMotion() ? (
+  return useStillLayout() ? (
     <section>
-      <Stage progress={EVENING} step={2} />
+      {/* A phone on its side is too low for the office, so there the scene is as tall as it needs to be. */}
+      <Stage progress={EVENING} step={2} className="[@media(max-height:500px)]:h-[46rem] [@media(max-height:500px)]:[--h:17rem]" />
     </section>
   ) : (
     <RolloutDay />
