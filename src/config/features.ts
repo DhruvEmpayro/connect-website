@@ -493,7 +493,7 @@ export const features: Feature[] = [
     summary:
       "Plan meetings with a built-in calendar and RSVPs, and let outside guests join with a one-time email code.",
     description:
-      "Schedule meetings inside Connect with a calendar, shareable links, RSVP tracking, and guest invitations. Outside guests verify a one-time email code and wait in a lobby until the host lets them in.",
+      "Schedule meetings inside Connect with a calendar, shareable links, RSVP tracking, and guest invitations. Outside guests verify a one-time email code and wait in a lobby until the host starts the meeting.",
     points: [
       "Calendar & list views",
       "Meeting links",
@@ -503,7 +503,7 @@ export const features: Feature[] = [
       "Waiting lobby",
       "Reminder 10 minutes before",
       "Add time while it is live",
-      "Meeting chat as a PDF",
+      "Read the meeting chat later",
     ],
     accent: "#0F2747",
     href: "/features/meetings",
@@ -532,7 +532,7 @@ export const features: Feature[] = [
       {
         question: "Can external guests join meetings?",
         answer:
-          "Yes. Guests can be invited by email and join through OTP verification and a host-controlled waiting lobby.",
+          "Yes. Guests can be invited by email and join through OTP verification, then wait in a lobby until the host starts the meeting.",
       },
     ],
     related: ["group-calls", "voice-video", "availability"],

@@ -11,20 +11,20 @@ import {
   Tile,
 } from "@/components/connect-ui/ConnectBento";
 import { ScheduledTourVisual } from "@/components/connect-ui/ScheduledDraftsVisual";
-import { DirectCallTourVisual } from "@/components/connect-ui/ScreenShareVisual";
+import { TeamCallTourVisual } from "@/components/connect-ui/TeamCallVisual";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { useStillLayout } from "@/hooks/useStillLayout";
 
 /** The tour: the real Connect UI, named as the app names it. */
 const TILES = [
   {
-    Visual: DirectCallTourVisual,
+    Visual: TeamCallTourVisual,
     className: "md:col-span-2 lg:col-span-7 lg:row-span-2",
     wideClass: "row-span-2",
     visualClassName: "",
     icon: "mdi:headphones",
-    title: "Calls, video and screen sharing",
-    desc: "Start a voice or video call from any chat, one-to-one or with the group. Present your screen, draw on it together, and find every call in Call history.",
+    title: "Voice and video calls",
+    desc: "Start a voice or video call from any chat, one-to-one or with the whole group. Raise a hand, send a reaction, and find every call in Call history.",
   },
   {
     Visual: MeetingsVisual,

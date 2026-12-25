@@ -128,12 +128,12 @@ export const faqTopics: FaqTopic[] = [
       {
         id: "guests",
         question: "Can clients or people outside our company join?",
-        answer: "Yes. Invite them by email. They confirm a one-time code sent to that email, then wait until the host lets them in. They do not need a Connect account.",
+        answer: "Yes. Invite them by email. They confirm a one-time code sent to that email, then wait until the host starts the meeting. They do not need a Connect account.",
       },
       {
         id: "meeting-chat",
         question: "Can I see the meeting chat later?",
-        answer: "Yes. Open the past meeting to read its chat, or download it as a PDF.",
+        answer: "Yes. Open the past meeting to read everything that was written in its chat.",
       },
     ],
   },

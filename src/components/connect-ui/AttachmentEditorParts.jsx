@@ -112,6 +112,7 @@ export function PenBar({ shape, color }) {
 /**
  * The photo as it is after the edits so far: cropped, rotated, with ink on top.
  * `box` is the crop frame while cropping; `ink` is a list of ready SVG paths; `dot` is the pen tip.
+ * @param {{ cropped: boolean, rotated: boolean, box?: { x: number, y: number, w: number, h: number } | null, ink?: any[], dot?: any }} props
  */
 export function PhotoBlock({ cropped, rotated, box = null, ink = [], dot = null }) {
   const w = cropped ? CW : PHOTO_W;

@@ -3,10 +3,16 @@
 import { useContext, useEffect, useRef, useState, type ComponentType } from "react";
 import { DESK_H, DESK_W } from "@/components/connect-ui/ConnectStoryScenes";
 import { FillPictures, ScreenWidth } from "@/components/connect-ui/ConnectWindowPicture";
+import { CallingBoard } from "@/components/features/detail/action/calling/CallingBoard";
+import { GroupBoard } from "@/components/features/detail/action/group/GroupBoard";
+import { MeetingBoard } from "@/components/features/detail/action/meetings/MeetingBoard";
+import { FilesBoard } from "@/components/features/detail/action/files/FilesBoard";
+import { ProductivityBoard } from "@/components/features/detail/action/productivity/ProductivityBoard";
 import { AppearanceStudioDemo } from "./appearance";
 import { DemoStill } from "./primitives";
 import { ConnectShell, SHELL_H, type ShellSpec } from "./shell";
 import { REAL_DEMOS } from "./real";
+import { MessagingBoard } from "@/components/features/detail/action/messaging/MessagingBoard";
 import { BroadcastDemo, ChatDemo, EncryptionDemo } from "./messaging";
 import { MessageMenuDemo, ThreadPanelDemo } from "./richChat";
 import { AiImproveDemo, PollStageDemo } from "./richCompose";
@@ -34,7 +40,91 @@ import {
   UploadDemo,
 } from "./work";
 
+/** Call moments that exist only as the call page's own pictures. */
+const callPicture = (id: "callbar" | "calldevice" | "callcard"): ComponentType =>
+  function CallPicture() {
+    return (
+      <div className="relative aspect-[1.6] overflow-hidden rounded-3xl">
+        <CallingBoard id={id} playing still={useContext(DemoStill)} />
+      </div>
+    );
+  };
+
+/** The same for group calls. */
+const groupPicture = (id: "latejoin" | "addpeople" | "callchat"): ComponentType =>
+  function GroupPicture() {
+    return (
+      <div className="relative aspect-[1.6] overflow-hidden rounded-3xl">
+        <GroupBoard id={id} playing still={useContext(DemoStill)} />
+      </div>
+    );
+  };
+
+/** Meeting moments that exist only as the meetings page's own pictures. */
+const meetingPicture = (id: "meetingfind" | "meetingalert" | "meetinglive" | "meetingtime" | "meetingchat"): ComponentType =>
+  function MeetingPicture() {
+    return (
+      <div className="relative aspect-[1.6] overflow-hidden rounded-3xl">
+        <MeetingBoard id={id} playing still={useContext(DemoStill)} />
+      </div>
+    );
+  };
+
+/** File moments that exist only as the files page's own pictures. */
+const filePicture = (id: "filenote" | "fileprogress" | "filepreview" | "filespage" | "fileforward"): ComponentType =>
+  function FilePicture() {
+    return (
+      <div className="relative aspect-[2] overflow-hidden rounded-3xl">
+        <FilesBoard id={id} playing still={useContext(DemoStill)} />
+      </div>
+    );
+  };
+
+/** To-do and reminder moments that exist only as the productivity page's own pictures. */
+const todoPicture = (id: "reminders" | "reminderalert" | "todoreminder" | "todofilter"): ComponentType =>
+  function TodoPicture() {
+    return (
+      <div className="relative aspect-[1.6] overflow-hidden rounded-3xl">
+        <ProductivityBoard id={id} playing still={useContext(DemoStill)} />
+      </div>
+    );
+  };
+
+/** Capabilities that have no picture of the app, only a simple board. */
+const board = (id: "voice" | "write" | "groupadmin" | "chatlist") =>
+  function BoardDemo() {
+    return (
+      <div className="relative aspect-[1.6] overflow-hidden rounded-3xl">
+        <MessagingBoard id={id} playing />
+      </div>
+    );
+  };
+
 const DARK_DEMOS = {
+  reminders: todoPicture("reminders"),
+  reminderalert: todoPicture("reminderalert"),
+  todoreminder: todoPicture("todoreminder"),
+  todofilter: todoPicture("todofilter"),
+  voice: board("voice"),
+  write: board("write"),
+  groupadmin: board("groupadmin"),
+  chatlist: board("chatlist"),
+  callbar: callPicture("callbar"),
+  calldevice: callPicture("calldevice"),
+  callcard: callPicture("callcard"),
+  filenote: filePicture("filenote"),
+  fileprogress: filePicture("fileprogress"),
+  filepreview: filePicture("filepreview"),
+  filespage: filePicture("filespage"),
+  fileforward: filePicture("fileforward"),
+  meetingfind: meetingPicture("meetingfind"),
+  meetingalert: meetingPicture("meetingalert"),
+  meetinglive: meetingPicture("meetinglive"),
+  meetingtime: meetingPicture("meetingtime"),
+  meetingchat: meetingPicture("meetingchat"),
+  latejoin: groupPicture("latejoin"),
+  addpeople: groupPicture("addpeople"),
+  callchat: groupPicture("callchat"),
   chat: ChatDemo,
   thread: ThreadPanelDemo,
   poll: PollStageDemo,

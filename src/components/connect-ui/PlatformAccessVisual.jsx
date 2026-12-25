@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { Icon } from "@iconify/react";
-import { AnimatePresence, animate, motion, useMotionValue } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { MemberAccessTable } from "./MemberAccessTable";
-import { SaveButton, SettingsPage, useSettingsClock } from "./SettingsPage";
+import { SaveButton, ScrollingCards, SettingsPage, useSettingsClock } from "./SettingsPage";
 import { Switch } from "./SettingsSwitch";
 import { HF_EASE } from "./tokens";
 
@@ -164,22 +163,7 @@ function DeviceLimitCard({ t }) {
 /** Desktop is switched back on, phones get a one-device limit, then one member loses the mobile app. */
 export function PlatformAccessVisual() {
   const [ref, t, reduce] = useSettingsClock(CYCLE, 0);
-  const viewRef = useRef(null);
-  const pageRef = useRef(null);
-  const y = useMotionValue(0);
   const stage = t >= AT.toMembers ? 2 : t >= AT.toLimits ? 1 : 0;
-
-  // The page scrolls itself to the card the admin is working on.
-  useEffect(() => {
-    const view = viewRef.current;
-    const page = pageRef.current;
-    const target = page?.children[stage];
-    if (!view || !target) return undefined;
-    const lowest = Math.max(0, page.offsetHeight - view.clientHeight);
-    const to = -Math.min(lowest, stage ? target.offsetTop - page.offsetTop : 0);
-    const run = animate(y, to, { duration: reduce ? 0 : 0.9, ease: HF_EASE });
-    return () => run.stop();
-  }, [stage, reduce, y]);
 
   return (
     <SettingsPage
@@ -190,17 +174,15 @@ export function PlatformAccessVisual() {
       action={<SaveButton t={t} at={AT} label="Save Platform Policy" />}
       toast={t >= AT.saved && t < AT.saved + 1700 ? "Platform access policy updated" : null}
     >
-      <div ref={viewRef} className="relative min-h-0 flex-1 overflow-hidden">
-        <motion.div ref={pageRef} style={{ y }} className="space-y-5 px-5 py-4">
-          <div className="grid grid-cols-3 gap-4">
-            {PLATFORMS.map((p) => (
-              <PlatformCard key={p.id} item={p} on={p.id !== "desktop" || t >= AT.dirty || reduce} reduce={reduce} />
-            ))}
-          </div>
-          <DeviceLimitCard t={t} />
-          <MemberAccessTable removed={t >= AT.member} mobileLimit={t >= AT.saved ? 1 : null} reduce={reduce} />
-        </motion.div>
-      </div>
+      <ScrollingCards stage={stage} reduce={reduce}>
+        <div className="grid grid-cols-3 gap-4">
+          {PLATFORMS.map((p) => (
+            <PlatformCard key={p.id} item={p} on={p.id !== "desktop" || t >= AT.dirty || reduce} reduce={reduce} />
+          ))}
+        </div>
+        <DeviceLimitCard t={t} />
+        <MemberAccessTable removed={t >= AT.member} mobileLimit={t >= AT.saved ? 1 : null} reduce={reduce} />
+      </ScrollingCards>
     </SettingsPage>
   );
 }

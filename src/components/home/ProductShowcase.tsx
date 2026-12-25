@@ -6,7 +6,7 @@ import { Check, Star } from "lucide-react";
 import { SpotlightScene } from "@/components/connect-ui/ConnectScenes";
 import { DESK_W } from "@/components/connect-ui/ConnectStoryScenes";
 import { ScreenWidth } from "@/components/connect-ui/ConnectWindowPicture";
-import { FeatureCopy, FeaturePoints, GiantWord, SpiralScreen, Wash } from "@/components/home/SpotlightParts";
+import { FeatureCopy, FeaturePoints, GiantWord, SpiralScreen, USABLE, Wash } from "@/components/home/SpotlightParts";
 import { clamp, COUNT, INTRO, rushAt, TOTAL, turnAt } from "@/components/home/spotlightTimeline";
 import { useSpiralRide } from "@/components/home/useSpiralRide";
 import { Container } from "@/components/ui/Container";
@@ -102,7 +102,7 @@ function SpiralSpotlight() {
         </div>
 
         <div className="relative my-auto grid w-full grid-cols-1 place-items-center py-3">
-          <motion.div aria-hidden className="pointer-events-none isolate grid place-items-center [grid-area:1/1]" style={{ transform: camera }}>
+          <motion.div className="pointer-events-none isolate grid place-items-center [grid-area:1/1]" style={{ transform: camera }}>
             <ScreenWidth value={wide ? 720 : DESK_W}>
               {spotlightFeatures.map((f, i) => (
                 <SpiralScreen key={f.id} feature={f} index={i} u={u} ready={i < ready} front={i === current && !riding} />
@@ -174,7 +174,7 @@ function StillSpotlight() {
                   </li>
                 ))}
               </ul>
-              <div aria-hidden className="mt-6">
+              <div aria-hidden={!USABLE.includes(f.id)} className="mt-6">
                 <SpotlightScene id={f.id} />
               </div>
             </article>

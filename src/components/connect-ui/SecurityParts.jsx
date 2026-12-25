@@ -1,4 +1,5 @@
 import { Icon } from "@iconify/react";
+import { E2E_RELEASED, PLAN_BILLING_RELEASED } from "@/config/release";
 
 /* Pieces of Settings → Security in the Connect app, drawn after ChatSettingsWorkspace, SecuritySettingsSection, ChangePassword and SetNewPin in Connect-Frontend. */
 
@@ -8,6 +9,7 @@ export const SECTIONS = [
   { id: "privacy", label: "Privacy", subtitle: "Message text in notifications", icon: "mdi:eye-off-outline" },
   { id: "general", label: "General", subtitle: "Week start, do not disturb", icon: "mdi:cog-outline" },
   { id: "devices", label: "Devices", subtitle: "Where you're signed in", icon: "mdi:devices" },
+  ...(E2E_RELEASED ? [{ id: "backup", label: "Chat Backup", subtitle: "Restore your messages on any device", icon: "mdi:cloud-lock-outline" }] : []),
   { id: "2fa", label: "Two-Factor Policy", subtitle: "Organization 2FA & trusted devices", icon: "mdi:shield-lock-outline" },
 ];
 
@@ -19,6 +21,7 @@ const TABS = [
   { id: "permissions", label: "Member Permissions", icon: "mdi:shield-account-outline" },
   { id: "policies", label: "Message Policies", icon: "mdi:tune-variant" },
   { id: "platform-access", label: "Device & Platform Access", icon: "mdi:devices" },
+  ...(PLAN_BILLING_RELEASED ? [{ id: "plan", label: "Plan & Billing", icon: "mdi:package-variant-closed" }] : []),
 ];
 const BRAND = "linear-gradient(135deg, #0078d4, #005a9e)";
 const hot = "scale-105 ring-2 ring-[#0078d4]/40";

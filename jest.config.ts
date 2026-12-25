@@ -6,6 +6,7 @@ const config: Config = {
   testMatch: ["**/__tests__/**/*.[jt]s?(x)", "**/?(*.)+(spec|test).[jt]s?(x)"],
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",
+    "^lenis$": "<rootDir>/node_modules/lenis/dist/lenis.js",
     "\\.(css|less|scss|sass)$": "<rootDir>/tests/__mocks__/styleMock.ts",
   },
   setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],

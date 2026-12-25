@@ -1,6 +1,6 @@
 import {
   Activity, Archive, AtSign, AudioLines, BarChart3, BellOff, BellRing, Blend, BookmarkCheck, Building2, CalendarClock, CalendarDays, CalendarCheck,
-  CheckCheck, Check, CircleDot, ClipboardList, Clock, Code2, Crown, Download, Eye, EyeOff, FileCheck2, FileClock, FileDown, FilePen, Files, FolderOpen, Forward, Globe,
+  CheckCheck, Check, CircleDot, ClipboardList, Clock, Code2, Crown, Download, Eye, EyeOff, FileCheck2, FileClock, FilePen, Files, FolderOpen, Forward, Globe,
   Hash, History, Hourglass, ImageUp, Inbox, KeyRound, Link2, ListChecks, ListTodo, LogOut, type LucideIcon, Mail, Megaphone, MessageCircle, MessageCircleDashed, MessageSquareLock,
   MessageSquareReply, MessageSquareText, MessagesSquare, Mic, MonitorPlay, MonitorSmartphone, MonitorUp, Moon, Palette, PencilLine, PencilRuler, Phone, PhoneCall,
   PhoneIncoming, PhoneOff, Pin, Search, SearchCheck, Send, SendHorizontal, Settings, ShieldCheck, Smartphone, Smile, SmilePlus, Star, StickyNote, Timer, TimerReset, Trash2,
@@ -101,7 +101,7 @@ const POINT_ICONS: Record<string, LucideIcon> = {
   "Waiting lobby": DoorOpen,
   "Reminder 10 minutes before": BellRing,
   "Add time while it is live": TimerReset,
-  "Meeting chat as a PDF": FileDown,
+  "Read the meeting chat later": MessagesSquare,
 
   "Drag, paste, or pick files": ImageUp,
   "Files page for every chat": FolderOpen,

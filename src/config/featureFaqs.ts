@@ -92,7 +92,7 @@ export const featureFaqs: Record<FeatureDetailSlug, Faq[]> = {
     },
     {
       question: "Can people outside our company join?",
-      answer: "Yes. Invite them by email. They confirm a one-time code sent to that address, then wait in the lobby until the host lets them in.",
+      answer: "Yes. Invite them by email. They confirm a one-time code sent to that address, then wait in the lobby until the host starts the meeting.",
     },
     {
       question: "Can I see who is coming?",
@@ -108,7 +108,7 @@ export const featureFaqs: Record<FeatureDetailSlug, Faq[]> = {
     },
     {
       question: "Can I read the meeting chat later?",
-      answer: "Yes. Open the past meeting to read its chat, or download it as a PDF.",
+      answer: "Yes. Open the past meeting to read everything that was written in its chat.",
     },
     {
       question: "Can admins control who invites outside guests?",

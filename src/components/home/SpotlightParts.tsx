@@ -15,6 +15,9 @@ type PartProps = { feature: SpotlightFeature; index: number; u: MotionValue<numb
 /** settled: 1 normally, 0 while the spiral rides to a chosen feature. */
 type RideProps = PartProps & { settled: MotionValue<number> };
 
+/** Screens a visitor can use; the others only play. */
+export const USABLE: SpotlightFeature["id"][] = ["files"];
+
 /** One app screen on the spiral. It is drawn flat (no transform) while it faces the viewer, so its text stays sharp. */
 export const SpiralScreen = memo(function SpiralScreen({
   feature,
@@ -40,7 +43,7 @@ export const SpiralScreen = memo(function SpiralScreen({
   const zIndex = useTransform(u, (v) => 10 - Math.round(Math.abs(index - turnAt(v)) * 2));
 
   return (
-    <motion.div className="relative aspect-[560/440] w-(--w) xl:aspect-[720/440] [grid-area:1/1]" style={{ transform, opacity, zIndex, willChange }}>
+    <motion.div inert={!(front && USABLE.includes(feature.id))} className="pointer-events-auto relative aspect-[560/440] w-(--w) xl:aspect-[720/440] [grid-area:1/1]" style={{ transform, opacity, zIndex, willChange }}>
       {ready ? (
         <div className="absolute inset-0 flex items-center">
           <div className="relative w-full">

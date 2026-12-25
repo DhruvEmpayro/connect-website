@@ -92,7 +92,7 @@ export const problemScenes: Record<FeatureDetailSlug, ProblemScene[]> = {
     },
     {
       before: { title: "Client meeting", rows: [bad(Link2, "Meeting link", "Forwarded to other people", "Open to all"), bad(UserX, "Uninvited guest", "Just walked in", "Inside"), from("Client", "Who else is here?")] },
-      after: { title: "Client meeting", rows: [good(Mail, "1. Email code", "The guest proves who they are", "Verified"), good(Clock, "2. Lobby", "The guest waits outside", "Waiting"), key(good(UserCheck, "3. Host", "Lets the guest in", "Admitted"))] },
+      after: { title: "Client meeting", rows: [good(Mail, "1. Email code", "The guest proves who they are", "Verified"), good(Clock, "2. Lobby", "The guest waits outside", "Waiting"), key(good(UserCheck, "3. Start", "The host starts, the guest joins", "Joined"))] },
     },
     {
       before: { title: "Project review", rows: [bad(UserX, "Aman, the organizer", "On leave today", "Away"), bad(CalendarX, "Project review", "Nobody can run it", "Cancelled")] },

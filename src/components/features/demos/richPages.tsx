@@ -6,6 +6,7 @@ import { Icon } from "@iconify/react";
 import { cn } from "@/lib/utils";
 import { Av, Bubble, ChatHeader, GroupAv, type Who } from "./chatKit";
 import { DemoStill, useLoop } from "./primitives";
+import { PillTabs } from "@/components/connect-ui/SecurityParts";
 import { FillPage } from "./shell";
 
 /*
@@ -385,9 +386,17 @@ export function PresencePageDemo() {
   return (
     <FillPage label="Availability & Status">
       <div ref={ref} className="relative flex min-h-0 flex-1 flex-col bg-white">
-        <div className="border-b border-slate-200 px-5 py-2.5">
-          <span className="block text-[15px] font-semibold text-slate-900">Availability &amp; Status</span>
-          <span className="block text-[11px] text-slate-500">Presence, status &amp; presets</span>
+        <div className="px-3 pt-3">
+          <PillTabs active="status" />
+        </div>
+        <div className="flex items-center border-b border-slate-200 px-5 py-2.5">
+          <span className="min-w-0 flex-1">
+            <span className="block text-[15px] font-semibold text-slate-900">Availability &amp; Status</span>
+            <span className="block text-[11px] text-slate-500">Presence, status &amp; presets</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" /> Active Session
+          </span>
         </div>
 
         <div className="min-h-0 flex-1 divide-y divide-slate-200 px-5">

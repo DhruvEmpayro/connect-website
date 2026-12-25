@@ -8,10 +8,13 @@ import {
   SearchVisual,
 } from "@/components/connect-ui/ConnectBento";
 import { ScheduledVisual } from "@/components/connect-ui/ScheduledDraftsVisual";
-import { AdminVisual } from "@/components/connect-ui/AdminSettingsVisual";
 import { GeneralSettingsVisual } from "@/components/connect-ui/GeneralSettingsVisual";
+import { ChatBackupVisual } from "@/components/connect-ui/ChatBackupVisual";
+import { MemberPermissionsVisual } from "@/components/connect-ui/MemberPermissionsVisual";
 import { MessagePoliciesVisual } from "@/components/connect-ui/MessagePoliciesVisual";
+import { PlanBillingVisual } from "@/components/connect-ui/PlanBillingVisual";
 import { PlatformAccessVisual } from "@/components/connect-ui/PlatformAccessVisual";
+import { ProfileSettingsVisual } from "@/components/connect-ui/ProfileSettingsVisual";
 import { FilesPageVisual } from "@/components/connect-ui/FilesPageVisual";
 import { MeetingFlowVisual } from "@/components/connect-ui/MeetingFlowVisual";
 import { GroupCallVisual } from "@/components/connect-ui/GroupCallVisual";
@@ -89,12 +92,15 @@ export const REAL_DEMOS = {
   meetinghost: pic("Meetings", MeetingHostVisual, 1.05),
   guest: pic("Join as guest", GuestJoinVisual, 1.12),
   todos: () => <TodosPageVisual />,
-  securitySettings: pic("Settings · Security", SecuritySettingsVisual, 1.4, true),
+  securitySettings: wide(640, pic("Settings · Security", SecuritySettingsVisual, 1.15, true)),
   calendar: pic("Meetings", UpcomingMeetings),
   search: pic("Search", AllSearchResults),
   schedule: pic("Scheduled & Drafts", ScheduledVisual),
-  permissions: pic("Settings · Admin", AdminVisual),
+  permissions: wide(720, pic("Settings · Member Permissions", MemberPermissionsVisual, 1, true)),
   policies: wide(640, pic("Settings · Message Policies", MessagePoliciesVisual, 1, true)),
   platforms: wide(720, pic("Settings · Device & Platform Access", PlatformAccessVisual, 1, true)),
   general: wide(640, pic("Settings · General", GeneralSettingsVisual, 1, true)),
+  profile: wide(720, pic("Settings · Profile", ProfileSettingsVisual, 1, true)),
+  backup: wide(640, pic("Settings · Chat Backup", ChatBackupVisual, 1, true)),
+  billing: wide(720, pic("Settings · Plan & Billing", PlanBillingVisual, 1, true)),
 } satisfies Record<string, ComponentType>;

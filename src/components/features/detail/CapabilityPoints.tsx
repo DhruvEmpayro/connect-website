@@ -17,7 +17,7 @@ const SPOTS = [
   { side: -1, place: "xl:right-[calc(100%+3.5rem)] xl:top-[57%]" },
 ];
 
-const MOVES: Record<Move, TargetAndTransition> = {
+export const MOVES: Record<Move, TargetAndTransition> = {
   ring: { rotate: [0, -22, 20, -15, 10, 0] },
   fly: { x: [0, 34, -34, 0], y: [0, -34, 34, 0], opacity: [1, 0, 0, 1] },
   turn: { rotate: [0, 360] },

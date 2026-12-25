@@ -31,7 +31,7 @@ export const moreFeatures: { group: string; items: { title: string; text: string
       { title: "Extend a live meeting", text: "Need longer? The host can add time without starting again, up to 60 minutes in total." },
       { title: "Built-in video player", text: "Watch shared videos in Connect with playback speed and picture-in-picture." },
       { title: "Minimized call bar", text: "Shrink a call to a small bar and keep chatting while it runs." },
-      { title: "Meeting chat transcripts", text: "A meeting's chat stays readable afterwards and downloads as a PDF." },
+      { title: "Meeting chat history", text: "A meeting's chat can still be opened and read after the meeting." },
       { title: "Download manager", text: "Track file and ZIP downloads from a chip in the header." },
     ],
   },

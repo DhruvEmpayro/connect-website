@@ -5,6 +5,7 @@ import { Icon } from "@iconify/react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useLoop } from "./primitives";
+import { PillTabs } from "@/components/connect-ui/SecurityParts";
 import { FillPage } from "./shell";
 
 /*
@@ -420,10 +421,10 @@ export function AppearanceStudioDemo() {
   return (
     <FillPage label="Appearance & Wallpaper">
       <div ref={ref} className="relative flex min-h-0 flex-1 flex-col bg-white">
-        <div className="flex items-center gap-2 border-b border-slate-200 px-5 py-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0078d4] text-white">
-            <Icon icon="mdi:palette-outline" className="text-[17px]" aria-hidden />
-          </span>
+        <div className="px-3 pt-3">
+          <PillTabs active="appearance" />
+        </div>
+        <div className="flex items-center gap-2 border-b border-slate-200 px-5 py-2.5">
           <span className="min-w-0 flex-1">
             <span className="block text-[15px] font-semibold text-slate-900">Appearance &amp; Wallpaper</span>
             <span className="block text-[11px] text-slate-500">Chat background, bubbles &amp; preview</span>
@@ -440,7 +441,7 @@ export function AppearanceStudioDemo() {
           </motion.span>
         </div>
 
-        <div className="grid min-h-0 flex-1 grid-cols-2 gap-5 overflow-hidden px-5 py-3">
+        <div className="grid min-h-0 flex-1 grid-cols-2 gap-5 overflow-hidden px-5 py-3 [zoom:0.88]">
           <Controls s={s} />
           <div className="space-y-2.5">
             <Preview s={s} />

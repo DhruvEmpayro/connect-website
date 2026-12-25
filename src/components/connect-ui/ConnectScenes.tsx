@@ -4,6 +4,7 @@ import { useContext, useEffect, useRef } from "react";
 import { animate, useInView, useMotionValue, useReducedMotion } from "framer-motion";
 import { Desktop, DESK_H, StageScaler } from "./ConnectStoryScenes";
 import { ScheduledVisual } from "./ScheduledDraftsVisual";
+import { DemoStill } from "@/components/features/demos/primitives";
 import { pic, ScreenWidth } from "./ConnectWindowPicture";
 import { FilesPageVisual } from "./FilesPageVisual";
 import { MeetingFlowVisual } from "./MeetingFlowVisual";
@@ -86,7 +87,11 @@ export function SpotlightScene({ id, active = true }: { id: string; active?: boo
     case "meetings":
       return <MeetingFlowPicture />;
     case "files":
-      return <FilesPicture />;
+      return (
+        <DemoStill.Provider value={!active}>
+          <FilesPicture />
+        </DemoStill.Provider>
+      );
     case "reminders":
       return <RemindersPicture />;
     case "vc":

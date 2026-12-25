@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Icon } from "@iconify/react";
 import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
-import { Av, CallHistory, useShown } from "./ConnectBento";
+import { Av, useShown } from "./ConnectBento";
 import { CallDock } from "./CallDock";
 import { arc, drawnPath, ease, penAt, quad, span, toPath } from "./inkPath";
 
@@ -255,17 +255,4 @@ export function ScreenShareVisual({ direct = false }) {
 /** The 1:1 call: just the other person, floating over the shared screen. */
 export function DirectScreenShareVisual() {
   return <ScreenShareVisual direct />;
-}
-
-/** Home tour tile: the 1:1 call with its Call history underneath. */
-export function DirectCallTourVisual() {
-  const [ref, show, reduce] = useShown(0.3);
-  return (
-    <div ref={ref} className="flex h-full flex-col gap-3">
-      <div className="flex min-h-[300px] flex-1 flex-col *:flex-1 [@media(max-height:500px)]:min-h-[380px]">
-        <ScreenShareVisual direct />
-      </div>
-      <CallHistory show={show} reduce={reduce} />
-    </div>
-  );
 }

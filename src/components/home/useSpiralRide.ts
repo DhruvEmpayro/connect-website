@@ -80,7 +80,7 @@ export function useSpiralRide(ref: RefObject<HTMLElement | null>) {
         setRiding(false);
         // Landed: let the points fly out one by one.
         const landed = INTRO + target;
-        ride.current = animate(landed, landed + DWELL * 0.9, {
+        ride.current = animate(landed, landed + DWELL * 0.8, {
           duration: 1.3,
           ease: "easeOut",
           onUpdate: go,

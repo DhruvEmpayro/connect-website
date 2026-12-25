@@ -8,13 +8,14 @@ import { Switch } from "./SettingsSwitch";
 import { HF_EASE } from "./tokens";
 
 /*
- * Settings → General Settings → General (week start, do not disturb),
- * drawn after Connect-Frontend's ConnectWeekStartSettings and DoNotDisturbSettings.
+ * Settings → General Settings → Privacy (hide the message text in notifications), then General
+ * (week start, do not disturb), drawn after Connect-Frontend's MessagePreviewSettings,
+ * ConnectWeekStartSettings and DoNotDisturbSettings.
  */
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const AT = { open: 1300, hover: 2300, pick: 2900, dnd: 5600 };
-const CYCLE = 10500;
+const AT = { hide: 1500, leave: 3300, general: 4000, open: 5100, hover: 6100, pick: 6700, dnd: 9000 };
+const CYCLE = 13500;
 
 function DaySelect({ day, open, hover }) {
   return (
@@ -53,12 +54,26 @@ function DaySelect({ day, open, hover }) {
   );
 }
 
+function SwitchCard({ title, help, on, reduce, tint = "border-sky-200 bg-sky-50/50" }) {
+  return (
+    <div className={`flex items-center justify-between gap-4 rounded-xl border p-4 transition-colors duration-300 ${on ? tint : "border-slate-300 bg-slate-50/70"}`}>
+      <div className="min-w-0">
+        <p className="text-[14px] font-semibold text-gray-900">{title}</p>
+        <p className="mt-0.5 text-[12px] text-gray-500">{help}</p>
+      </div>
+      <Switch on={on} label={title} reduce={reduce} />
+    </div>
+  );
+}
+
 export function GeneralSettingsVisual() {
   const [ref, t, reduce] = useSettingsClock(CYCLE, AT.dnd + 2600);
   const day = t >= AT.pick ? "Sunday" : "Monday";
+  const hidden = t >= AT.hide;
   const dnd = t >= AT.dnd;
-  const toast =
-    t >= AT.pick && t < AT.pick + 1800 ? "Week starts on Sunday" : t >= AT.dnd && t < AT.dnd + 1800 ? "Do not disturb is on" : null;
+  const general = t >= AT.general;
+  const said = (at) => t >= at && t < at + 1700;
+  const toast = said(AT.hide) ? "Notifications now hide the message text" : said(AT.pick) ? "Week starts on Sunday" : said(AT.dnd) ? "Do not disturb is on" : null;
 
   return (
     <SettingsPage
@@ -70,32 +85,39 @@ export function GeneralSettingsVisual() {
       toast={toast}
     >
       <div className="flex min-h-0 flex-1 gap-4 overflow-hidden py-4 pl-2 pr-5">
-        <NavRail active="general" />
-        <div className="min-w-0 flex-1 space-y-6">
-          <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-300 bg-slate-50/70 p-4">
-            <div className="min-w-0">
-              <p className="text-[14px] font-semibold text-gray-900">Week starts on</p>
-              <p className="mt-0.5 text-[12px] text-gray-500">First day on Connect calendars and date pickers.</p>
-            </div>
-            <DaySelect day={day} open={t >= AT.open && t < AT.pick} hover={t >= AT.hover ? "Sunday" : null} />
-          </div>
-
-          <div
-            className={`flex items-center justify-between gap-4 rounded-xl border p-4 transition-colors duration-300 ${
-              dnd ? "border-violet-200 bg-violet-50/60" : "border-slate-300 bg-slate-50/70"
-            }`}
-          >
-            <div className="min-w-0">
-              <p className="text-[14px] font-semibold text-gray-900">{dnd ? "Do not disturb is on" : "Do not disturb"}</p>
-              <p className="mt-0.5 text-[12px] text-gray-500">
-                {dnd
-                  ? "No Connect push notifications or sounds. Everything still shows in Notifications."
-                  : "Turn on to stop Connect push notifications (chat, calls, meetings, reminders)."}
-              </p>
-            </div>
-            <Switch on={dnd} label="Do not disturb" reduce={reduce} />
-          </div>
-        </div>
+        <NavRail active={general ? "general" : "privacy"} hotId={t >= AT.leave && !general ? "general" : null} />
+        <motion.div
+          key={general ? "general" : "privacy"}
+          initial={reduce ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: HF_EASE }}
+          className="min-w-0 flex-1 space-y-6"
+        >
+          {general ? (
+            <>
+              <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-300 bg-slate-50/70 p-4">
+                <div className="min-w-0">
+                  <p className="text-[14px] font-semibold text-gray-900">Week starts on</p>
+                  <p className="mt-0.5 text-[12px] text-gray-500">First day on Connect calendars and date pickers.</p>
+                </div>
+                <DaySelect day={day} open={t >= AT.open && t < AT.pick} hover={t >= AT.hover ? "Sunday" : null} />
+              </div>
+              <SwitchCard
+                title={dnd ? "Do not disturb is on" : "Do not disturb"}
+                help={
+                  dnd
+                    ? "No Connect push notifications or sounds. Everything still shows in Notifications."
+                    : "Turn on to stop Connect push notifications (chat, calls, meetings, reminders)."
+                }
+                on={dnd}
+                reduce={reduce}
+                tint="border-violet-200 bg-violet-50/60"
+              />
+            </>
+          ) : (
+            <SwitchCard title="Hide message preview" help={hidden ? "Notifications hide the message text" : "Notifications show the message text"} on={hidden} reduce={reduce} />
+          )}
+        </motion.div>
       </div>
     </SettingsPage>
   );

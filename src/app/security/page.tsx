@@ -53,7 +53,7 @@ const GROUPS: { title: string; text: string; points: Point[] }[] = [
       { icon: MonitorSmartphone, title: "Where people can sign in", text: "Allow or block web, desktop, and mobile for each person." },
       { icon: Smartphone, title: "How many devices", text: "Set a device limit for each platform, so accounts are not shared." },
       { icon: UsersRound, title: "Groups and guests", text: "Choose who can create or delete groups, and who can invite people from outside." },
-      { icon: UserCheck, title: "Verified meeting guests", text: "Guests confirm their email with a code that works for 10 minutes. Then the host lets them in." },
+      { icon: UserCheck, title: "Verified meeting guests", text: "Guests confirm their email with a code that works for 10 minutes. Then they wait until the host starts the meeting." },
       { icon: TimerReset, title: "Editing and deleting", text: "Set how long a sent message can be changed, from 30 minutes to 24 hours, and turn read receipts on or off." },
       { icon: Building2, title: "Two-factor for everyone", text: "Require it for the whole company, and choose how long a trusted device can skip the code." },
     ],
