@@ -16,7 +16,7 @@ export function NeatBoard({ step }: BoardProps) {
   return (
     <div className="flex h-full gap-8 px-9 py-9">
       <div className={cn(PAPER, "flex w-[57%] flex-col overflow-hidden")}>
-        <div className="flex items-center gap-3 bg-[#fbe6ee] px-6 py-5">
+        <div className="flex items-center gap-3 bg-[#e1ecf1] px-6 py-5">
           {[Bold, ListOrdered, Link2].map((Icon, i) => (
             <span key={i} className={cn("grid h-[58px] w-[58px] place-items-center rounded-2xl transition-colors duration-300", neat && i < 2 ? "bg-(--tone) text-[#fff]" : "bg-[#fff] text-(--tone)")}>
               <Icon className="h-7 w-7" strokeWidth={2.5} />
@@ -33,7 +33,7 @@ export function NeatBoard({ step }: BoardProps) {
                 <span className="text-[34px] leading-tight font-extrabold">Send the quote to Acme</span>
                 {NEAT.map((line, i) => (
                   <motion.span key={line} initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ ...SPRING, delay: 0.25 + i * 0.18 }} className="flex items-center gap-4 text-[26px] font-medium">
-                    <b className="grid h-12 w-12 place-items-center rounded-full bg-[#fbe6ee] text-[23px] text-(--tone)">{i + 1}</b> {line}
+                    <b className="grid h-12 w-12 place-items-center rounded-full bg-[#e1ecf1] text-[23px] text-(--tone)">{i + 1}</b> {line}
                   </motion.span>
                 ))}
               </motion.div>
@@ -44,10 +44,10 @@ export function NeatBoard({ step }: BoardProps) {
             )}
           </AnimatePresence>
           <AnimatePresence>
-            {step === 1 ? <motion.span key="shine" initial={{ x: "-100%" }} animate={{ x: "200%" }} exit={{ opacity: 0 }} transition={{ duration: 1, ease: "easeInOut" }} className="absolute inset-y-0 left-0 w-1/2 bg-[linear-gradient(100deg,transparent,rgba(243,167,18,0.35),rgba(165,48,92,0.3),transparent)]" /> : null}
+            {step === 1 ? <motion.span key="shine" initial={{ x: "-100%" }} animate={{ x: "200%" }} exit={{ opacity: 0 }} transition={{ duration: 1, ease: "easeInOut" }} className="absolute inset-y-0 left-0 w-1/2 bg-[linear-gradient(100deg,transparent,rgba(243,167,18,0.35),rgba(23,96,127,0.3),transparent)]" /> : null}
           </AnimatePresence>
         </div>
-        <div className="flex justify-end border-t-2 border-[#fbeff4] px-7 py-5">
+        <div className="flex justify-end border-t-2 border-[#eef5f8] px-7 py-5">
           <Press on={step === 3} icon={Plus}>
             Create to-do
           </Press>
@@ -149,7 +149,7 @@ export function DayBoard({ step }: BoardProps) {
         </span>
         <span className="relative mx-6 mt-2 mb-6 block" style={{ height: CELL_H * 5 }}>
           <motion.span initial={false} animate={cell(late ? 21 : 19)} transition={SPRING} className="absolute top-0 left-0 p-1.5" style={{ width: CELL_W, height: CELL_H }}>
-            <span className="block h-full rounded-2xl bg-[#fbe6ee] ring-[3px] ring-(--tone)" />
+            <span className="block h-full rounded-2xl bg-[#e1ecf1] ring-[3px] ring-(--tone)" />
           </motion.span>
           {Array.from({ length: 31 }, (_, i) => {
             const { x, y } = cell(i + 1);
@@ -160,7 +160,7 @@ export function DayBoard({ step }: BoardProps) {
             );
           })}
           <Token day={20} colour={late ? "#d6382c" : "#d08a00"} on />
-          <Token day={moved ? 24 : 22} colour="#a5305c" on={set} />
+          <Token day={moved ? 24 : 22} colour="#17607f" on={set} />
         </span>
       </div>
     </div>
@@ -219,10 +219,10 @@ export function SortBoard({ step }: BoardProps) {
             {name}
           </span>
         ))}
-        <span className={cn("ml-auto flex h-[60px] w-[380px] items-center gap-4 rounded-full px-6 transition-shadow duration-300", pill === 4 ? "bg-[#fff] ring-4 ring-(--tone)" : "bg-[#fbeff4] text-zinc-600")}>
+        <span className={cn("ml-auto flex h-[60px] w-[380px] items-center gap-4 rounded-full px-6 transition-shadow duration-300", pill === 4 ? "bg-[#fff] ring-4 ring-(--tone)" : "bg-[#eef5f8] text-zinc-600")}>
           <Search className="h-7 w-7 text-(--tone)" strokeWidth={2.6} /> {pill === 4 ? WORD : "Search to-dos"}
         </span>
-        <span className="grid h-[60px] w-[60px] shrink-0 place-items-center rounded-full bg-[#fbeff4] text-(--tone)">
+        <span className="grid h-[60px] w-[60px] shrink-0 place-items-center rounded-full bg-[#eef5f8] text-(--tone)">
           <CalendarRange className="h-7 w-7" />
         </span>
       </div>
@@ -252,7 +252,7 @@ export function SortBoard({ step }: BoardProps) {
         <div className={cn(PAPER, "flex flex-1 flex-col items-center justify-center gap-7 text-center")}>
           <span className="relative grid h-[210px] w-[210px] place-items-center">
             <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full -rotate-90" fill="none" strokeWidth="22" strokeLinecap="round">
-              <circle cx="100" cy="100" r="84" stroke="#fbe6ee" />
+              <circle cx="100" cy="100" r="84" stroke="#e1ecf1" />
               <circle cx="100" cy="100" r="84" stroke="#1c9a62" strokeDasharray={RING} strokeDashoffset={RING * (1 - DONE / JOBS.length)} />
             </svg>
             <span className="text-[46px] font-extrabold tabular-nums">{Math.round((DONE / JOBS.length) * 100)}%</span>
@@ -260,7 +260,7 @@ export function SortBoard({ step }: BoardProps) {
           <span className="text-[23px] leading-snug font-bold">
             {DONE} of {JOBS.length} done
           </span>
-          <motion.span key={step} initial={{ scale: 0.8 }} animate={{ scale: 1 }} transition={SPRING} className="rounded-full bg-[#fbe6ee] px-6 py-3 text-[20px] font-bold text-(--tone)">
+          <motion.span key={step} initial={{ scale: 0.8 }} animate={{ scale: 1 }} transition={SPRING} className="rounded-full bg-[#e1ecf1] px-6 py-3 text-[20px] font-bold text-(--tone)">
             Showing {left.length}
           </motion.span>
         </div>

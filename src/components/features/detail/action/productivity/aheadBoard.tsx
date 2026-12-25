@@ -33,7 +33,7 @@ export function AheadBoard({ step }: BoardProps) {
             const sent = step >= i + 3;
             return (
               <Pop key={time} on={i > 0 || planned} from="below">
-                <span className={cn("block rounded-3xl px-5 py-4 transition-colors duration-500", sent ? "bg-(--tone) text-[#fff]" : "bg-[#fbe6ee]")}>
+                <span className={cn("block rounded-3xl px-5 py-4 transition-colors duration-500", sent ? "bg-(--tone) text-[#fff]" : "bg-[#e1ecf1]")}>
                   <span className="flex items-center gap-3 text-[20px] font-bold">
                     <Face who={who} size={50} /> {who.name}
                     {sent ? (
@@ -51,7 +51,7 @@ export function AheadBoard({ step }: BoardProps) {
           })}
         </div>
         {/* The day, from morning to evening. */}
-        <div className="absolute inset-x-6 bottom-[74px] h-3 rounded-full bg-[#f2cbd9]">
+        <div className="absolute inset-x-6 bottom-[74px] h-3 rounded-full bg-[#bcd5df]">
           <motion.span initial={false} animate={{ scaleX: SUN[step] / 100 }} transition={{ duration: 1, ease: "easeInOut" }} className="absolute inset-0 origin-left rounded-full bg-[#f3a712]" />
           {STOPS.map(({ time, at }) => (
             <span key={time} className="absolute top-1/2" style={{ left: `${at}%` }}>
@@ -77,7 +77,7 @@ export function AheadBoard({ step }: BoardProps) {
               </motion.span>
             </AnimatePresence>
           </span>
-          <span className="relative block h-[62px] rounded-2xl bg-[#fbeff4] px-6 text-[24px] leading-[62px] font-semibold">
+          <span className="relative block h-[62px] rounded-2xl bg-[#eef5f8] px-6 text-[24px] leading-[62px] font-semibold">
             {planned ? "Can you share the" : STOPS[0].text}
             {planned ? <span className="ml-1 inline-block h-7 w-[3px] translate-y-1 animate-pulse bg-(--tone)" /> : null}
           </span>
@@ -87,7 +87,7 @@ export function AheadBoard({ step }: BoardProps) {
             </Press>
           </span>
         </div>
-        <div className="relative flex-1 rounded-3xl border-[4px] border-dashed border-[#d98aa8] px-6 py-5">
+        <div className="relative flex-1 rounded-3xl border-[4px] border-dashed border-[#7fafc2] px-6 py-5">
           <span className="flex items-center gap-3 text-[25px] font-extrabold">
             <FilePen className="h-8 w-8 text-(--tone)" /> Drafts
           </span>

@@ -15,15 +15,15 @@ import { cn } from "@/lib/utils";
 
 const page = (rail: ShellSpec["rail"], more?: Partial<ShellSpec>): ShellSpec => ({ rail, pane: { kind: "none" }, fill: true, ...more });
 
-/** The Connect page that stands for each feature, and the feature's colour (dark enough for white text). */
-const PAGES: Record<FeatureDetailSlug, { spec: ShellSpec; View: ComponentType; accent: string }> = {
-  messaging: { spec: page("chat", { tabs: true }), View: ThreadPanelDemo, accent: "#0b5c9e" },
-  "voice-video": { spec: page("calls"), View: padded(DirectScreenShareVisual, "bg-[#202124] p-1.5"), accent: "#12704a" },
-  "group-calls": { spec: page("calls"), View: padded(GroupCallVisual, "bg-[#202124] p-1.5"), accent: "#4a3fb8" },
-  meetings: { spec: page("meetings"), View: MeetingFlowVisual, accent: "#7d32b3" },
-  "file-sharing": { spec: page("files"), View: FilesPageVisual, accent: "#0b6a6f" },
-  productivity: { spec: page("todos"), View: TodosPageVisual, accent: "#a5305c" },
-  settings: { spec: page("settings"), View: padded(AdminVisual), accent: "#8a5710" },
+/** The Connect page that stands for each feature. */
+const PAGES: Record<FeatureDetailSlug, { spec: ShellSpec; View: ComponentType }> = {
+  messaging: { spec: page("chat", { tabs: true }), View: ThreadPanelDemo },
+  "voice-video": { spec: page("calls"), View: padded(DirectScreenShareVisual, "bg-[#202124] p-1.5") },
+  "group-calls": { spec: page("calls"), View: padded(GroupCallVisual, "bg-[#202124] p-1.5") },
+  meetings: { spec: page("meetings"), View: MeetingFlowVisual },
+  "file-sharing": { spec: page("files"), View: FilesPageVisual },
+  productivity: { spec: page("todos"), View: TodosPageVisual },
+  settings: { spec: page("settings"), View: padded(AdminVisual) },
 };
 
 /** Calls get their own dark colour to the edges of the window. */

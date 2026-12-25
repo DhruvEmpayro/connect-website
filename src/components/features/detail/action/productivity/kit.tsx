@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { Buddy } from "../Buddy";
 import { Pop, type Person } from "../messaging/boardKit";
 
-export const PAPER = "rounded-3xl bg-[#fff] shadow-[0_18px_40px_-20px_rgba(110,24,58,0.45)]";
+export const PAPER = "rounded-3xl bg-[#fff] shadow-[0_18px_40px_-20px_rgba(15,60,80,0.45)]";
 export const SPRING = { type: "spring", stiffness: 300, damping: 20 } as const;
 
 /** The colours Connect gives a reminder: waiting, too late, done. */
@@ -38,7 +38,7 @@ export function Box({ done, size = 40 }: { done: boolean; size?: number }) {
 /** A button that dips while it is pressed. */
 export function Press({ on, icon: Icon, tone = "solid", className, children }: { on: boolean; icon?: LucideIcon; tone?: "solid" | "soft"; className?: string; children?: ReactNode }) {
   return (
-    <motion.span initial={false} animate={on ? { scale: [1, 0.9, 1.06] } : { scale: 1 }} transition={{ duration: 0.45 }} className={cn("flex items-center justify-center gap-2.5 rounded-full px-6 py-3 text-[20px] font-bold whitespace-nowrap transition-[background-color,color,box-shadow] duration-200", tone === "solid" || on ? "bg-(--tone) text-[#fff]" : "bg-[#fbe6ee] text-(--tone)", on && "shadow-[0_0_0_7px_rgba(165,48,92,0.2)]", className)}>
+    <motion.span initial={false} animate={on ? { scale: [1, 0.9, 1.06] } : { scale: 1 }} transition={{ duration: 0.45 }} className={cn("flex items-center justify-center gap-2.5 rounded-full px-6 py-3 text-[20px] font-bold whitespace-nowrap transition-[background-color,color,box-shadow] duration-200", tone === "solid" || on ? "bg-(--tone) text-[#fff]" : "bg-[#e1ecf1] text-(--tone)", on && "shadow-[0_0_0_7px_rgba(23,96,127,0.2)]", className)}>
       {Icon ? <Icon className="h-6 w-6" strokeWidth={2.4} /> : null}
       {children}
     </motion.span>

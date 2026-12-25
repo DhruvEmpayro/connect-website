@@ -29,7 +29,7 @@ export function CallingBoard({ id, playing, still = false }: { id: DemoKey; play
   const { Board, times } = BOARDS[id]!;
   const step = useStory(times, playing, still);
   return (
-    <BoardFrame ground="#e8f5ee" glow="#c3e6d3">
+    <BoardFrame>
       <Board step={step} />
     </BoardFrame>
   );

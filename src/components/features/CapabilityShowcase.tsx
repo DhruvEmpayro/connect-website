@@ -15,8 +15,7 @@ import { actionScenes } from "@/components/features/detail/action/scenes";
 import { EASE } from "@/components/motion/tokens";
 import { Container } from "@/components/ui/Container";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
-import { tourPages } from "@/components/features/overview/tourPages";
-import type { FeatureDetailSlug } from "@/config/features";
+import { FEATURE_ACCENT, type FeatureDetailSlug } from "@/config/features";
 import type { Story } from "@/config/featureStories";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { cn } from "@/lib/utils";
@@ -30,11 +29,10 @@ const BOARDS: Partial<Record<FeatureDetailSlug, typeof MessagingBoard>> = { mess
 export function CapabilityShowcase({ story, slug }: { story: Story; slug: FeatureDetailSlug }) {
   const wide = useIsDesktop(1024);
   const reduce = useReducedMotion();
-  const accent = tourPages.find((page) => page.slug === slug)!.accent;
-  return wide && !reduce ? <ActionStage caps={story.capabilities} accent={accent} Scene={actionScenes[slug].Scene} /> : <StackedCapabilities caps={story.capabilities} slug={slug} accent={accent} reduce={!!reduce} />;
+  return wide && !reduce ? <ActionStage caps={story.capabilities} accent={FEATURE_ACCENT} Scene={actionScenes[slug].Scene} /> : <StackedCapabilities caps={story.capabilities} slug={slug} reduce={!!reduce} />;
 }
 
-function StackedCapabilities({ caps, slug, accent, reduce }: { caps: Cap[]; slug: FeatureDetailSlug; accent: string; reduce: boolean }) {
+function StackedCapabilities({ caps, slug, reduce }: { caps: Cap[]; slug: FeatureDetailSlug; reduce: boolean }) {
   return (
     <section className="section-shell relative overflow-x-clip !pb-6 sm:!pb-8">
       <Container>
@@ -45,7 +43,7 @@ function StackedCapabilities({ caps, slug, accent, reduce }: { caps: Cap[]; slug
         </div>
         <div className="mt-12 space-y-14">
           {caps.map((cap, i) => (
-            <StackedChapter key={cap.title} cap={cap} index={i} total={caps.length} slug={slug} hue={accent} reduce={reduce} />
+            <StackedChapter key={cap.title} cap={cap} index={i} total={caps.length} slug={slug} hue={FEATURE_ACCENT} reduce={reduce} />
           ))}
         </div>
       </Container>

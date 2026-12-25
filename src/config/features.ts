@@ -1,3 +1,6 @@
+/** The one colour of "See it in action", "How it works" and "What's inside" on every feature page: the theme's petrol. Dark enough for white text. */
+export const FEATURE_ACCENT = "#17607f";
+
 export type FeatureId =
   | "messaging"
   | "threads"

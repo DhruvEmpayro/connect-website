@@ -25,7 +25,7 @@ export function MeetingBoard({ id, playing, still = false }: { id: DemoKey; play
   const { Board, times } = BOARDS[id]!;
   const step = useStory(times, playing, still);
   return (
-    <BoardFrame ground="#f5edfb" glow="#e2c9f4">
+    <BoardFrame>
       <Board step={step} />
     </BoardFrame>
   );

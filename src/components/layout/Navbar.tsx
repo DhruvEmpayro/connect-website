@@ -74,11 +74,11 @@ export function Navbar() {
           className={cn(
             "relative mx-auto flex w-full items-center justify-between gap-2 border border-line px-3 backdrop-blur-xl transition-[max-width,padding,border-radius,background-color,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:px-5",
             compact
-              ? "max-w-[1600px] rounded-[1.75rem] bg-paper/95 py-1.5 shadow-[0_24px_50px_-24px_rgba(30,22,10,0.6),inset_0_1px_0_rgba(255,255,255,0.7)] lg:max-w-[80rem] lg:pr-2.5"
+              ? "max-w-[1600px] rounded-[1.75rem] bg-paper/95 py-2 shadow-[0_24px_50px_-24px_rgba(30,22,10,0.6),inset_0_1px_0_rgba(255,255,255,0.7)] lg:max-w-[88rem] lg:py-3 lg:pr-3.5"
               : "max-w-[1600px] rounded-2xl bg-paper/80 py-2 shadow-[0_18px_40px_-28px_rgba(64,46,22,0.45),inset_0_1px_0_rgba(255,255,255,0.6)] sm:py-3 lg:px-6",
           )}
         >
-          <BrandLogo className={cn("shrink-0 origin-left transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]", compact && "lg:-my-1.5 lg:scale-[0.82]")} />
+          <BrandLogo className={cn("shrink-0 origin-left transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]", compact && "lg:-my-1 lg:scale-[0.92]")} />
 
           <div className="hidden items-center lg:flex" onMouseLeave={() => setPointed(null)}>
             {mainNav.map((item) => {

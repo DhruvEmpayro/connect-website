@@ -8,7 +8,6 @@ import { CapabilityShowcase } from "@/components/features/CapabilityShowcase";
 import { SecurityStrip } from "@/components/features/SecurityStrip";
 import { EverythingIncluded } from "@/components/features/EverythingIncluded";
 import { HowItWorks } from "@/components/features/HowItWorks";
-import { tourPages } from "@/components/features/overview/tourPages";
 import { featureById, featureDetailPages, type FeatureDetailSlug } from "@/config/features";
 import { featureFaqs } from "@/config/featureFaqs";
 import { featureStories } from "@/config/featureStories";
@@ -25,9 +24,9 @@ export function FeatureDetailView({ slug }: { slug: FeatureDetailSlug }) {
       <FeatureHero slug={slug} />
       {/* "Real problems, solved in real time" is hidden for now: <ProblemSolver slug={slug} problems={story.problems} /> */}
       <CapabilityShowcase story={story} slug={slug} />
-      <HowItWorks story={story} slug={slug} />
+      <HowItWorks story={story} />
 
-      <EverythingIncluded features={pageFeatures} accent={tourPages.find((item) => item.slug === slug)!.accent} />
+      <EverythingIncluded features={pageFeatures} />
 
       {slug === "messaging" ? <SecurityStrip /> : null}
 

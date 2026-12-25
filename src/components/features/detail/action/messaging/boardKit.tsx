@@ -36,7 +36,7 @@ export function useStory(times: readonly number[], playing: boolean, still: bool
 }
 
 /** Fits a board to its box, edge to edge. `ground` and `glow` are its two background colours. A larger `high` draws everything on it smaller. `most`: never drawn larger than this, so big screens show more room instead of bigger words. */
-export function BoardFrame({ ground = "#e9f3fb", glow = "#c9e2f6", high = BOARD_H, most = Infinity, children }: { ground?: string; glow?: string; high?: number; most?: number; children: ReactNode }) {
+export function BoardFrame({ ground = "#e8eff2", glow = "#c3d6de", high = BOARD_H, most = Infinity, children }: { ground?: string; glow?: string; high?: number; most?: number; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<{ width: number; height: number; scale: number }>({ width: 1000, height: high, scale: 1 });
   useLayoutEffect(() => {

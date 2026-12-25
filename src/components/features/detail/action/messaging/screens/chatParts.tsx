@@ -16,9 +16,9 @@ export function Explained({ guide, at, children }: { guide: readonly string[]; a
     <>
       <div className="absolute inset-x-5 top-4 flex h-[48px] gap-2.5">
         {guide.map((text, i) => (
-          <span key={text} className={cn("relative flex flex-1 items-center justify-center gap-2.5 overflow-hidden rounded-full border-2 bg-[#fff] px-3 text-[17px] font-semibold text-slate-700 transition-[border-color,box-shadow] duration-300", i === at ? "border-[#0b5c9e] shadow-[0_0_0_4px_rgba(11,92,158,0.18)]" : i < at ? "border-[#0b5c9e]/60" : "border-[#0b5c9e]/30")}>
-            <motion.span initial={false} animate={{ opacity: i === at ? 1 : 0 }} transition={{ duration: 0.3 }} className="absolute -inset-0.5 bg-[#0b5c9e]" />
-            <span className={cn("relative grid h-7 w-7 shrink-0 place-items-center rounded-full text-[15px] font-bold", i === at ? "bg-[#fff] text-[#0b5c9e]" : "bg-[#d9ebf8] text-[#0b5c9e]")}>{i < at ? <Ic i="mdi:check-bold" size={16} /> : i + 1}</span>
+          <span key={text} className={cn("relative flex flex-1 items-center justify-center gap-2.5 overflow-hidden rounded-full border-2 bg-[#fff] px-3 text-[17px] font-semibold text-slate-700 transition-[border-color,box-shadow] duration-300", i === at ? "border-[#17607f] shadow-[0_0_0_4px_rgba(23,96,127,0.18)]" : i < at ? "border-[#17607f]/60" : "border-[#17607f]/30")}>
+            <motion.span initial={false} animate={{ opacity: i === at ? 1 : 0 }} transition={{ duration: 0.3 }} className="absolute -inset-0.5 bg-[#17607f]" />
+            <span className={cn("relative grid h-7 w-7 shrink-0 place-items-center rounded-full text-[15px] font-bold", i === at ? "bg-[#fff] text-[#17607f]" : "bg-[#e1ecf1] text-[#17607f]")}>{i < at ? <Ic i="mdi:check-bold" size={16} /> : i + 1}</span>
             <span className={cn("relative truncate transition-colors duration-300", i === at && "text-[#fff]")}>{text}</span>
           </span>
         ))}

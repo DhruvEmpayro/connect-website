@@ -21,11 +21,11 @@ export function RemindBoard({ step }: BoardProps) {
   return (
     <div className="flex h-full gap-8 px-9 py-9">
       <div className={cn(PAPER, "flex w-[55%] flex-col overflow-hidden")}>
-        <span className="flex items-center gap-4 border-b-2 border-[#fbeff4] px-7 py-5 text-[24px] font-bold">
+        <span className="flex items-center gap-4 border-b-2 border-[#eef5f8] px-7 py-5 text-[24px] font-bold">
           <Face who={priya} size={64} online /> Priya
         </span>
         <div className="relative flex flex-1 flex-col justify-center px-7">
-          <motion.span initial={false} animate={{ scale: step === 1 || form ? 1.03 : 1 }} transition={SPRING} className={cn("relative w-[430px] origin-left rounded-3xl rounded-bl-md px-7 py-6 text-[27px] leading-snug font-semibold transition-colors duration-500", set ? "bg-[#fff1cf]" : "bg-[#f6e3ea]")}>
+          <motion.span initial={false} animate={{ scale: step === 1 || form ? 1.03 : 1 }} transition={SPRING} className={cn("relative w-[430px] origin-left rounded-3xl rounded-bl-md px-7 py-6 text-[27px] leading-snug font-semibold transition-colors duration-500", set ? "bg-[#fff1cf]" : "bg-[#dce9ef]")}>
             Can you confirm the form by Friday?
             {/* The tools that come up on a message. */}
             <Pop on={step === 1 || form} from="below" className="absolute -top-12 right-2 flex gap-1.5 rounded-full bg-[#fff] p-1.5 shadow-lg">
@@ -40,7 +40,7 @@ export function RemindBoard({ step }: BoardProps) {
             <When className="text-[21px]">Tomorrow at 9:00 AM</When>
           </Pop>
         </div>
-        <span className="mx-7 mb-7 rounded-full bg-[#fbeff4] px-7 py-4 text-[20px] font-medium text-zinc-600">Message Priya</span>
+        <span className="mx-7 mb-7 rounded-full bg-[#eef5f8] px-7 py-4 text-[20px] font-medium text-zinc-600">Message Priya</span>
       </div>
 
       <div className="relative flex-1">
@@ -62,7 +62,7 @@ export function RemindBoard({ step }: BoardProps) {
             {FIELDS.map(({ icon: Icon, label, value }, i) => (
               <span key={label} className="block">
                 <span className="mb-1.5 block text-[18px] font-semibold text-zinc-600">{label}</span>
-                <span className="flex h-[70px] items-center gap-4 rounded-2xl border-[3px] border-[#f2cbd9] px-5 text-[22px] font-bold whitespace-nowrap">
+                <span className="flex h-[70px] items-center gap-4 rounded-2xl border-[3px] border-[#bcd5df] px-5 text-[22px] font-bold whitespace-nowrap">
                   <Icon className="h-7 w-7 shrink-0 text-(--tone)" />
                   <Pop on={form} from="left" delay={0.35 + i * 0.4}>
                     {value}
@@ -164,7 +164,7 @@ export function AlertBoard({ step }: BoardProps) {
     <div className="relative h-full">
       {/* The computer */}
       <div className="absolute top-10 left-9 w-[932px]">
-        <div className="relative h-[660px] overflow-hidden rounded-[1.75rem] border-[14px] border-[#26222b] bg-[#fff]">
+        <div className="relative h-[660px] overflow-hidden rounded-[1.75rem] border-[14px] border-[#1f2a30] bg-[#fff]">
           <span className="absolute inset-y-0 left-0 flex w-[84px] flex-col items-center gap-6 bg-[#1a2642] pt-7 text-[#fff]">
             {[MessageCircle, BellRing, CalendarDays, Check].map((Icon, i) => (
               <span key={i} className={cn("grid h-[52px] w-[52px] place-items-center rounded-2xl", i === 3 ? "bg-[#fff]/25" : "opacity-70")}>
@@ -172,7 +172,7 @@ export function AlertBoard({ step }: BoardProps) {
               </span>
             ))}
           </span>
-          <span className="absolute inset-y-0 right-0 left-[84px] flex flex-col gap-4 bg-[#fdf7fa] px-7 pt-7 text-[21px] font-bold">
+          <span className="absolute inset-y-0 right-0 left-[84px] flex flex-col gap-4 bg-[#f6fafc] px-7 pt-7 text-[21px] font-bold">
             <span className="text-[27px] font-extrabold">My to-dos</span>
             {[TASK, "Prepare the slides", "Book the venue", "Order two laptops", "Update the prices", "Reply to Meera"].map((name, i) => (
               <span key={name} className={cn(PAPER, "flex items-center gap-4 px-5 py-4")}>
@@ -183,13 +183,13 @@ export function AlertBoard({ step }: BoardProps) {
           <Pop on={due && !open} from="right" className="absolute top-5 right-5 w-[400px]">
             <Notice pressed={step === 2} />
           </Pop>
-          <motion.div initial={false} animate={{ x: open ? "0%" : "104%" }} transition={{ type: "spring", stiffness: 170, damping: 24 }} className="absolute inset-y-0 right-0 flex w-[480px] flex-col bg-[#fff] px-7 py-6 shadow-[-20px_0_40px_-16px_rgba(40,20,30,0.4)]">
+          <motion.div initial={false} animate={{ x: open ? "0%" : "104%" }} transition={{ type: "spring", stiffness: 170, damping: 24 }} className="absolute inset-y-0 right-0 flex w-[480px] flex-col bg-[#fff] px-7 py-6 shadow-[-20px_0_40px_-16px_rgba(10,30,40,0.4)]">
             <When state={done ? "done" : "wait"}>{done ? "Completed" : "Today, 4:00 PM"}</When>
             <span className={cn("mt-4 text-[28px] leading-tight font-extrabold", done && "text-zinc-500 line-through")}>{TASK}</span>
             <span className="mt-5 flex flex-1 flex-col gap-3 text-[21px] font-medium">
               {STEPS.map((line, i) => (
                 <span key={line} className="flex items-center gap-3">
-                  <b className="grid h-9 w-9 place-items-center rounded-full bg-[#fbe6ee] text-[18px] text-(--tone)">{i + 1}</b> {line}
+                  <b className="grid h-9 w-9 place-items-center rounded-full bg-[#e1ecf1] text-[18px] text-(--tone)">{i + 1}</b> {line}
                 </span>
               ))}
             </span>
@@ -203,12 +203,12 @@ export function AlertBoard({ step }: BoardProps) {
             </span>
           </motion.div>
         </div>
-        <span className="mx-auto block h-[46px] w-[150px] bg-[#cfc4ca]" />
-        <span className="mx-auto block h-[14px] w-[300px] rounded-full bg-[#b9acb3]" />
+        <span className="mx-auto block h-[46px] w-[150px] bg-[#c4cbce]" />
+        <span className="mx-auto block h-[14px] w-[300px] rounded-full bg-[#abb5b9]" />
       </div>
 
       {/* The phone */}
-      <motion.div initial={false} animate={step === 1 ? { rotate: [0, -3, 3, -3, 3, 0] } : { rotate: 0 }} transition={{ duration: 0.6, delay: 0.15 }} className="absolute top-[72px] right-10 h-[660px] w-[310px] overflow-hidden rounded-[2.75rem] border-[12px] border-[#26222b]" style={{ background: "linear-gradient(170deg, #a5305c, #f0a35e)" }}>
+      <motion.div initial={false} animate={step === 1 ? { rotate: [0, -3, 3, -3, 3, 0] } : { rotate: 0 }} transition={{ duration: 0.6, delay: 0.15 }} className="absolute top-[72px] right-10 h-[660px] w-[310px] overflow-hidden rounded-[2.75rem] border-[12px] border-[#1f2a30]" style={{ background: "linear-gradient(170deg, #17607f, #f0a35e)" }}>
         <span className="mt-14 block text-center text-[74px] leading-none font-extrabold tabular-nums text-[#fff]">{due ? "4:00" : "3:59"}</span>
         <span className="mt-2 block text-center text-[20px] font-semibold text-[#fff]">Saturday</span>
         <Pop on={due && !done} from="below" delay={0.15} className="mx-3 mt-12">
@@ -226,7 +226,7 @@ export function AlertBoard({ step }: BoardProps) {
 
 function Notice({ pressed = false, small = false }: { pressed?: boolean; small?: boolean }) {
   return (
-    <motion.span initial={false} animate={{ scale: pressed ? 0.95 : 1 }} className={cn("flex gap-4 rounded-3xl bg-[#fff] shadow-[0_18px_40px_-12px_rgba(40,20,30,0.5)] transition-shadow duration-200", small ? "flex-col p-5" : "items-center p-5", pressed && "ring-4 ring-(--tone)")}>
+    <motion.span initial={false} animate={{ scale: pressed ? 0.95 : 1 }} className={cn("flex gap-4 rounded-3xl bg-[#fff] shadow-[0_18px_40px_-12px_rgba(10,30,40,0.5)] transition-shadow duration-200", small ? "flex-col p-5" : "items-center p-5", pressed && "ring-4 ring-(--tone)")}>
       <motion.span animate={{ rotate: [0, -16, 14, -10, 6, 0] }} transition={{ duration: 0.8, repeat: Infinity, repeatDelay: 1.2 }} className="grid h-[60px] w-[60px] shrink-0 place-items-center rounded-2xl bg-[#fff1cf] text-[#b06b00]">
         <BellRing className="h-9 w-9" />
       </motion.span>

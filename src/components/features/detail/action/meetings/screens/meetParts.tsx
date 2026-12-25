@@ -1,5 +1,6 @@
 "use client";
 
+import { FEATURE_ACCENT } from "@/config/features";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -8,7 +9,7 @@ import { Dim, Hand } from "../../messaging/screens/chatParts";
 
 /* The Meetings pages of the Connect app (Connect-Frontend: components/messages/meeting, pages/Meeting). Words, icons and colours are the app's own. */
 
-const TONE = "#7a2fb0";
+const TONE = FEATURE_ACCENT;
 export const BLUE = "#0078d4";
 export const SPRING = { type: "spring", stiffness: 240, damping: 26 } as const;
 
@@ -20,8 +21,8 @@ export function Told({ guide, at, children }: { guide: readonly string[]; at: nu
         {guide.map((text, i) => {
           const now = i === at;
           return (
-            <span key={text} className="flex min-w-0 flex-1 items-center justify-center gap-2.5 rounded-full border-2 px-3 text-[17px] font-semibold transition-colors duration-300" style={{ background: now ? TONE : "#fff", color: now ? "#fff" : "#334155", borderColor: i <= at ? TONE : "#d3b6e8" }}>
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[15px] font-bold" style={{ background: now ? "#fff" : "#f1e6f9", color: TONE }}>
+            <span key={text} className="flex min-w-0 flex-1 items-center justify-center gap-2.5 rounded-full border-2 px-3 text-[17px] font-semibold transition-colors duration-300" style={{ background: now ? TONE : "#fff", color: now ? "#fff" : "#334155", borderColor: i <= at ? TONE : "#a9c8d5" }}>
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[15px] font-bold" style={{ background: now ? "#fff" : "#e1ecf1", color: TONE }}>
                 {i < at ? <Ic i="mdi:check-bold" size={16} /> : i + 1}
               </span>
               <span className="truncate">{text}</span>
@@ -29,7 +30,7 @@ export function Told({ guide, at, children }: { guide: readonly string[]; at: nu
           );
         })}
       </div>
-      <div className="absolute inset-x-5 top-[82px] bottom-4 overflow-hidden rounded-2xl border border-slate-300 bg-[#fff] text-slate-800 shadow-[0_24px_50px_-28px_rgba(70,20,110,0.6)]">{children}</div>
+      <div className="absolute inset-x-5 top-[82px] bottom-4 overflow-hidden rounded-2xl border border-slate-300 bg-[#fff] text-slate-800 shadow-[0_24px_50px_-28px_rgba(10,60,80,0.6)]">{children}</div>
     </>
   );
 }

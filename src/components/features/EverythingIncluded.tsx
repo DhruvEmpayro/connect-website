@@ -8,7 +8,7 @@ import { includedScenes } from "@/components/features/detail/includedScenes";
 import { EASE } from "@/components/motion/tokens";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import type { FeatureId } from "@/config/features";
+import { FEATURE_ACCENT, type FeatureId } from "@/config/features";
 import { cn } from "@/lib/utils";
 
 export type IncludedFeature = {
@@ -20,11 +20,11 @@ export type IncludedFeature = {
 };
 
 /** Everything a feature page's modules can do: one card per module, with a small moment from the app on top. */
-export function EverythingIncluded({ features, accent }: { features: IncludedFeature[]; accent: string }) {
+export function EverythingIncluded({ features }: { features: IncludedFeature[] }) {
   const amount = features.reduce((sum, f) => sum + f.points.length, 0);
   const alone = features.length === 1;
   return (
-    <section className="section-shell relative border-t border-line" style={{ "--accent": accent } as CSSProperties}>
+    <section className="section-shell relative border-t border-line" style={{ "--accent": FEATURE_ACCENT } as CSSProperties}>
       <Container>
         <div className="mx-auto max-w-3xl text-center">
           <Eyebrow icon={PackageCheck}>What&apos;s inside</Eyebrow>
