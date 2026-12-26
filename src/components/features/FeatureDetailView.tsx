@@ -1,6 +1,6 @@
 "use client";
 
-import { CTABox } from "@/components/ui/CTABox";
+import { LiveStage } from "@/components/features/detail/LiveStage";
 import { Container } from "@/components/ui/Container";
 import { FeatureHero } from "@/components/features/detail/FeatureHero";
 // Hidden for now with its section below: import { ProblemSolver } from "@/components/features/detail/ProblemSolver";
@@ -24,9 +24,9 @@ export function FeatureDetailView({ slug }: { slug: FeatureDetailSlug }) {
       <FeatureHero slug={slug} />
       {/* "Real problems, solved in real time" is hidden for now: <ProblemSolver slug={slug} problems={story.problems} /> */}
       <CapabilityShowcase story={story} slug={slug} />
-      <HowItWorks story={story} />
+      <HowItWorks story={story} slug={slug} />
 
-      <EverythingIncluded features={pageFeatures} />
+      <EverythingIncluded features={pageFeatures} slug={slug} />
 
       {slug === "messaging" ? <SecurityStrip /> : null}
 
@@ -39,10 +39,7 @@ export function FeatureDetailView({ slug }: { slug: FeatureDetailSlug }) {
         </section>
       ) : null}
 
-      <CTABox
-        title={`See ${page.title} live in Empayro Connect`}
-        description="Book a demo and we'll walk your team through it on a real workspace."
-      />
+      <LiveStage slug={slug} title={`See ${page.title} live in Empayro Connect`} description="Book a demo and we'll walk your team through it on a real workspace." />
     </>
   );
 }

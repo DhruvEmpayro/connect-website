@@ -26,7 +26,7 @@ export const moreFeatures: { group: string; items: { title: string; text: string
     group: "Calls & meetings",
     items: [
       { title: "Your own call background", text: "Blur your room, choose a virtual background, or upload your own image." },
-      { title: "Draw together", text: "The presenter can let everyone in the call draw on the shared screen." },
+      { title: "Draw together", text: "Teammates in the call can draw on the shared screen together." },
       { title: "Meeting reminders", text: "Everyone invited is reminded 10 minutes before the start." },
       { title: "Extend a live meeting", text: "Need longer? The host can add time without starting again, up to 60 minutes in total." },
       { title: "Built-in video player", text: "Watch shared videos in Connect with playback speed and picture-in-picture." },

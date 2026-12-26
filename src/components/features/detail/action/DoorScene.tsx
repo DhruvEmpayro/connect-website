@@ -14,7 +14,7 @@ export function DoorScene(props: SceneProps) {
   const { caps } = props;
   return (
     <div
-      className="absolute inset-x-6 top-[5.75rem] bottom-4 [container-type:inline-size] [--handle:3.75rem] [--head:7.25rem] [--open:calc(100cqw-var(--handle)*var(--count))] [--w:min(calc(var(--open)-4rem),calc((100svh-9.75rem-var(--head))*2))] [@media(max-height:760px)]:[--head:5.25rem] [@media(max-width:1500px)]:[--handle:3rem] [@media(min-height:761px)_and_(max-width:1500px)]:[--head:8.5rem]"
+      className="absolute inset-x-6 top-[5.75rem] bottom-4 m-auto max-h-[calc(41rem/var(--calm))] max-w-[calc(88rem/var(--calm))] [container-type:inline-size] [--handle:3.75rem] [--head:9rem] [--open:calc(100cqw-var(--handle)*var(--count))] [--w:min(calc(var(--open)-4rem),calc((100svh-9.75rem-var(--head))*2))] [@media(max-height:760px)]:[--head:5.25rem] [@media(max-width:1500px)]:[--handle:3rem]"
       style={{ "--count": caps.length } as CSSProperties}
     >
       <div className={cn("relative h-full overflow-hidden rounded-[2.25rem]", SHADOW)}>
@@ -56,12 +56,12 @@ function Door({ caps, index, pos, front, accent, playing, goTo }: SceneProps & {
       </button>
       <div className="relative min-w-0 flex-1 overflow-hidden" style={{ background: `color-mix(in srgb, ${accent} 11%, #fff)` }}>
         <motion.div inert={!live} className="absolute inset-0 flex flex-col items-center justify-center will-change-transform" style={{ transform: inside, visibility }}>
-          <div className="flex h-(--head) w-(--w) shrink-0 items-start justify-between gap-6 [@media(max-width:1500px)]:flex-col [@media(max-width:1500px)]:gap-2.5">
+          <div className="flex h-(--head) w-(--w) shrink-0 flex-col items-start gap-3">
             <div className="min-w-0">
               <h3 className="heading-display text-4xl leading-tight font-bold text-navy [@media(max-height:760px)]:text-2xl">{cap.title}</h3>
-              <p className="mt-1 max-w-3xl text-pretty text-ink-2 [@media(max-height:760px)]:mt-0 [@media(max-height:760px)]:text-sm">{cap.text}</p>
+              <p className="mt-1 text-pretty text-ink-2 [@media(max-height:760px)]:mt-0 [@media(max-height:760px)]:text-sm">{cap.text}</p>
             </div>
-            <div className="shrink-0 [@media(max-height:760px)]:hidden [@media(min-width:1501px)]:[&_ul]:flex-col [@media(min-width:1501px)]:[&_ul]:items-end [@media(min-width:1501px)]:[&_ul]:gap-1">
+            <div className="shrink-0 [@media(max-height:760px)]:hidden">
               <Points bullets={cap.bullets} accent={accent} live={live} row />
             </div>
           </div>

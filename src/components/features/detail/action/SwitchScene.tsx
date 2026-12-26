@@ -26,7 +26,7 @@ export function SwitchScene(props: SceneProps) {
   const lit = useTransform(pos, flip);
   const slide = useTransform(pos, (v) => `translateX(calc((100cqw - var(--w) - 3rem) * ${flip(v).toFixed(4)}))`);
   return (
-    <div className="absolute inset-x-6 top-[5.75rem] bottom-4 [--w:min(calc(100cqw-28rem),calc((100svh-9.75rem)*1.6),88rem)] [container-type:inline-size]">
+    <div className="absolute inset-x-6 top-[5.75rem] bottom-4 m-auto max-h-[calc(41rem/var(--calm))] max-w-[calc(88rem/var(--calm))] [--w:min(calc(100cqw-28rem),calc((100svh-9.75rem)*1.6),calc(57.6rem/var(--calm)))] [container-type:inline-size]">
       <div className="relative h-full overflow-hidden rounded-[3.5rem] shadow-[0_40px_80px_-40px_rgba(10,45,60,0.6),inset_0_10px_30px_-12px_rgba(10,45,60,0.35)]" style={{ background: `color-mix(in srgb, ${SWITCH_TONE} 20%, #fff)` }}>
         {/* Switched on: the track fills with colour. */}
         <motion.span aria-hidden className="absolute inset-0 will-change-[opacity]" style={{ opacity: lit, background: `linear-gradient(110deg, color-mix(in srgb, ${SWITCH_TONE} 78%, #03141c), ${SWITCH_TONE} 60%, #2b86aa)` }} />

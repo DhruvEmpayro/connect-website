@@ -9,7 +9,7 @@ type Props = {
   href: string;
   children: React.ReactNode;
   className?: string;
-  variant?: "primary" | "outline" | "light" | "accent";
+  variant?: "primary" | "outline" | "light" | "accent" | "white";
 };
 
 const variants = {
@@ -22,6 +22,8 @@ const variants = {
   /** Petrol accent: the colour button, for dark panels and key calls to action. */
   accent:
     "!bg-[#17607f] !text-ivory shadow-[0_18px_40px_-16px_rgba(23,96,127,0.8)] hover:!bg-[#1d7396] hover:!text-ivory",
+  /** Solid white, for coloured panels. */
+  white: "!bg-[#fff] !text-[#0f445a] shadow-[0_18px_40px_-16px_rgba(3,25,35,0.7)] hover:!bg-[#e4f0f4] hover:!text-[#0f445a]",
 };
 
 export function MagneticButton({

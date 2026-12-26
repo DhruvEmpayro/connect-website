@@ -78,7 +78,7 @@ export const featureFaqs: Record<FeatureDetailSlug, Faq[]> = {
     },
     {
       question: "Can everyone draw on a shared screen?",
-      answer: "Only if the presenter allows it. One person shares at a time, and they decide whether others can draw.",
+      answer: "Yes. One person shares at a time, and teammates in the call can draw on that screen.",
     },
     {
       question: "Where does the call chat go afterwards?",

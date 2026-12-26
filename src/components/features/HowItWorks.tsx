@@ -3,21 +3,24 @@
 import { Route } from "lucide-react";
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import { StepsJourney } from "@/components/features/detail/StepsJourney";
+import { FlowStage } from "@/components/features/detail/flow/FlowStage";
+import { flows } from "@/components/features/detail/flow/flows";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { EASE } from "@/components/motion/tokens";
 import { cn } from "@/lib/utils";
-import { FEATURE_ACCENT } from "@/config/features";
+import type { FeatureDetailSlug } from "@/config/features";
 import type { Story } from "@/config/featureStories";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
-/** Wide screens get the pinned journey; smaller ones and reduced motion get the plain steps. */
-export function HowItWorks({ story }: { story: Story }) {
-  const wide = useIsDesktop(1024);
+/** Wide screens get the page's own pinned scene; smaller ones and reduced motion get the plain steps. */
+export function HowItWorks({ story, slug }: { story: Story; slug: FeatureDetailSlug }) {
+  const wide = useIsDesktop(1200);
   const reduce = useReducedMotion();
-  return wide && !reduce ? <StepsJourney title={story.flowTitle} steps={story.flow} accent={FEATURE_ACCENT} /> : <StepList story={story} />;
+  const { Scene, icons } = flows[slug];
+  const steps = story.flow.map((step, i) => ({ ...step, icon: icons[i] }));
+  return wide && !reduce ? <FlowStage title={story.flowTitle} steps={steps} Scene={Scene} /> : <StepList story={story} />;
 }
 
 function StepList({ story }: { story: Story }) {

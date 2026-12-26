@@ -21,11 +21,13 @@ type Props = {
   side?: ReactNode;
   /** Something stands beside the chat, so its message box has fewer buttons. */
   narrow?: boolean;
+  /** Takes the place of the empty message box. */
+  writer?: ReactNode;
   children: ReactNode;
 };
 
 /** The chat page as the message screens show it: the same tabs, list of chats and message box. */
-export function ChatPage({ chats, open, mouse, down, head, bar, side, narrow = false, children }: Props) {
+export function ChatPage({ chats, open, mouse, down, head, bar, side, narrow = false, writer, children }: Props) {
   const parts = [
     ["Favorites", chats.filter(({ favorite }) => favorite)],
     ["Groups", chats.filter(({ favorite, who }) => !favorite && !who)],
@@ -53,7 +55,7 @@ export function ChatPage({ chats, open, mouse, down, head, bar, side, narrow = f
       <div className="flex min-w-0 flex-1 flex-col">
         {head}
         <Talk>{children}</Talk>
-        <Writer without={narrow ? ["mic", "poll", "ai"] : undefined} />
+        {writer ?? <Writer without={narrow ? ["mic", "poll", "ai"] : undefined} />}
       </div>
       {side}
     </AppWindow>

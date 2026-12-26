@@ -14,7 +14,7 @@ type Props = {
 /** Small enough on phones for both buttons to share one row. */
 const BUTTON = "max-sm:h-11 max-sm:px-4 max-sm:text-sm";
 
-/** The closing box of every page except the home page, which ends with the animated CTASection. */
+/** The closing box of the plain pages. The home page ends with CTASection, and the feature pages with LiveStage. */
 export function CTABox({ title, description, action = { label: "Book a demo", href: "/contact" }, emailSales = true }: Props) {
   return (
     <section className="py-12 sm:py-16">

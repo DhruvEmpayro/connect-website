@@ -92,12 +92,14 @@ export function ActionStage({ caps, accent, Scene }: { caps: Cap[]; accent: stri
     <section className="relative">
       <div className="px-6 pt-16 text-center">
         <Eyebrow icon={MonitorPlay}>See it in action</Eyebrow>
-        <h2 className="heading-display mt-3 text-5xl font-bold text-navy">Every capability, live.</h2>
+        <h2 className="heading-display mt-3 text-[2.6rem] leading-tight font-bold text-navy">Every capability, live.</h2>
       </div>
       <div ref={track} className="relative" style={{ height: `${100 + total * (count >= MANY ? SHORT_STEP : STEP)}svh` }}>
         <div className="sticky top-0 h-svh overflow-hidden">
           <div aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(60% 55% at 50% 55%, ${accent}1f, transparent 70%)` }} />
-          <Scene caps={caps} accent={accent} pos={pos} front={front} goTo={goTo} playing={seen ? playing : -1} screen={screen} />
+          <div className="calm calm-stage">
+            <Scene caps={caps} accent={accent} pos={pos} front={front} goTo={goTo} playing={seen ? playing : -1} screen={screen} />
+          </div>
         </div>
       </div>
     </section>
