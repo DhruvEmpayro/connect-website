@@ -1,13 +1,14 @@
 "use client";
 
 import { Fragment } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Check, Minus, Scale } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { ComparisonRow, PlanView } from "@/lib/planData";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /** Every feature against every plan. The ticks are stamped on as the rows come into view. */
 export function CompareTable({ plans, rows }: { plans: PlanView[]; rows: ComparisonRow[] }) {

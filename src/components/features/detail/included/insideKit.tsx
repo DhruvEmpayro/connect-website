@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState, type RefObject } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useInView } from "framer-motion";
 import type { FeatureId } from "@/config/features";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export type InsideModule = { id: FeatureId; title: string; shortTitle: string; summary: string; points: string[] };
 export type InsideProps = { modules: InsideModule[] };

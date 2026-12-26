@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 type Props = {
   href: string;
@@ -61,7 +62,7 @@ export function MagneticButton({
         onMouseMove={onMove}
         onMouseLeave={onLeave}
         className={cn(
-          "focus-ring group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-full px-7 text-[15px] font-semibold transition-colors duration-300",
+          "focus-ring group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-full px-7 text-base font-semibold transition-colors duration-300",
           variants[variant],
           className,
         )}

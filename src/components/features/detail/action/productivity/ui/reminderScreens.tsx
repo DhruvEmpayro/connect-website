@@ -64,7 +64,7 @@ export function RemindScreen({ step }: BoardProps) {
             </span>
           </span>
         ) : null}
-        <Field label="Note (optional)" side={step >= 2 ? "24/400" : "0/400"} hot={step === 2}>
+        <Field label="Note (optional)" side={step >= 2 ? "22/400" : "0/400"} hot={step === 2}>
           {step === 2 ? <Typing text="Compare with last year" /> : "Compare with last year"}
         </Field>
         <span className="flex gap-4">

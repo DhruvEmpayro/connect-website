@@ -24,7 +24,7 @@ export function FeatureHero({ slug }: { slug: FeatureDetailSlug }) {
           {/* The eyebrow (the feature's name) is part of the h1, so the main heading names the topic. */}
           <h1>
             <Eyebrow icon={icon}>{title}</Eyebrow>
-            <span className="heading-display mt-5 block text-4xl leading-[1.1] font-extrabold text-balance text-navy sm:text-5xl lg:text-[2.6rem] xl:text-5xl 2xl:text-[3.4rem] lg:[@media(max-height:760px)]:text-[2.6rem]">
+            <span className="heading-display mt-5 block text-4xl leading-[1.1] font-extrabold text-balance text-navy sm:text-5xl lg:text-4xl xl:text-5xl lg:[@media(max-height:760px)]:text-4xl">
               {/* "face-to-face" stays on one line. */}
               {story.headline
                 .join(" ")
@@ -54,8 +54,8 @@ export function FeatureHero({ slug }: { slug: FeatureDetailSlug }) {
           <ul className="grid grid-cols-2 gap-x-6 gap-y-7 border-t border-line-2 pt-7 lg:grid-cols-4 lg:gap-x-10">
             {story.facts.map(({ value, label }) => (
               <li key={label}>
-                <p className="heading-display text-xl font-extrabold text-[#17607f] sm:text-2xl">{value}</p>
-                <p className="mt-1 text-[13px] leading-snug text-muted sm:text-sm">{label}</p>
+                <p className="heading-display text-lg font-extrabold text-[#17607f] sm:text-2xl">{value}</p>
+                <p className="mt-1 text-sm leading-snug text-muted">{label}</p>
               </li>
             ))}
           </ul>

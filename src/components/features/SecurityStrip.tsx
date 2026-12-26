@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { useReducedMotion } from "framer-motion";
 import { SecureDive } from "@/components/features/detail/SecureDive";
 import { SecureSteps } from "@/components/features/detail/SecureSteps";
 import { useStillLayout } from "@/hooks/useStillLayout";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /** Follows one message from phone to laptop. Reduced motion and browsers without WebGL get the steps under each other. */
 export function SecurityStrip() {

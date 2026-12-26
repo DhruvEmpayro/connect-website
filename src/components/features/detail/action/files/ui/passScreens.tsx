@@ -102,7 +102,7 @@ const COMPANIES = [
 ] satisfies { code: string; name: string; colour: string; files: FileItem[] }[];
 const PLATFORMS = [
   { title: "Web Browsers", about: "Chrome, Safari, Edge and Firefox", icon: "mdi:laptop", box: "bg-blue-50 text-blue-600" },
-  { title: "Desktop Application", about: "Windows and macOS", icon: "mdi:monitor-dashboard", box: "bg-indigo-50 text-indigo-600" },
+  { title: "Desktop Application", about: "Windows", icon: "mdi:monitor-dashboard", box: "bg-indigo-50 text-indigo-600" },
   { title: "Mobile Application", about: "Android and iOS", icon: "mdi:cellphone-wireless", box: "bg-emerald-50 text-emerald-600" },
 ];
 const GUARD_SAYS = ["You send a file to Priya", "On the way it is locked and unreadable", "Priya opens it as usual", "Files belong to one company only", "Another company never sees them", "Admins choose where Connect may be used", "Admins choose where Connect may be used"];

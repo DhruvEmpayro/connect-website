@@ -1,12 +1,13 @@
 "use client";
 
 import { createElement, useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Check } from "lucide-react";
 import { iconFor } from "@/components/features/capabilityIcons";
 import { meetingPhases } from "@/config/features";
 import { cn } from "@/lib/utils";
 import { BOUNCE } from "./insideKit";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /** Where the line of the time is on the screen, from the top. What it has passed is done. */
 const NOW = 0.62;
@@ -79,7 +80,7 @@ function PhaseTitle({ phase, index }: { phase: (typeof meetingPhases)[number]; i
   return (
     <div className={cn("bg-[#17607f] px-6 py-5 text-[#fff]", index && "border-[#fff]/25 lg:border-l")}>
       <h3 className="heading-display text-2xl font-bold">{phase.title}</h3>
-      <p className="mt-0.5 text-[15px] text-[#fff]/75">{phase.text}</p>
+      <p className="mt-0.5 text-base text-[#fff]/75">{phase.text}</p>
     </div>
   );
 }
@@ -89,7 +90,7 @@ function Entry({ point, column, order }: { point: string; column: number; order:
     <motion.li initial={{ opacity: 0, y: -70, rotate: column === 1 ? 0 : column ? 5 : -5 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ ...BOUNCE, delay: column * 0.1 }}>
       <motion.div initial="todo" whileInView="done" viewport={{ margin: `1000000px 0px -${Math.round((1 - NOW) * 100)}% 0px`, amount: 0.5 }} className="relative overflow-hidden rounded-2xl border-l-[6px] border-[#17607f] bg-[#dcebf0]" style={{ minHeight: order % 3 === 1 ? "5.75rem" : "4.5rem" }}>
         <motion.span aria-hidden className="absolute inset-0 origin-left bg-[#17607f]" variants={{ todo: { scaleX: 0 }, done: { scaleX: 1 } }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }} />
-        <motion.span className="absolute inset-0 flex items-center gap-3.5 px-4 text-[17px] leading-tight font-semibold" variants={{ todo: { color: "#1f1d1a" }, done: { color: "#ffffff" } }} transition={{ duration: 0.3 }}>
+        <motion.span className="absolute inset-0 flex items-center gap-3.5 px-4 text-lg leading-tight font-semibold" variants={{ todo: { color: "#1f1d1a" }, done: { color: "#ffffff" } }} transition={{ duration: 0.3 }}>
           {createElement(iconFor(point), { className: "h-[1.35rem] w-[1.35rem] shrink-0", "aria-hidden": true })}
           <span className="flex-1">{point}</span>
           <motion.span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#fff] text-[#17607f]" variants={{ todo: { scale: 0 }, done: { scale: 1 } }} transition={{ ...BOUNCE, delay: 0.2 }}>

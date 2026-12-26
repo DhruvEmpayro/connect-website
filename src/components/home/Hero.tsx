@@ -1,14 +1,16 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { MessageSquare, ShieldCheck, Users, Video, MessagesSquare } from "lucide-react";
 import { HeroHeadline } from "@/components/home/HeroHeadline";
 import { Aurora } from "@/components/motion/Aurora";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { EASE } from "@/components/motion/tokens";
 import { useSplashDone } from "@/hooks/useSplashDone";
+import { OfferChip } from "@/components/offer/OfferChip";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const TRUST = [
   { label: "Direct & Group Messaging", icon: MessageSquare },
@@ -18,7 +20,7 @@ const TRUST = [
 ];
 
 /** The headline alone, in the middle of the first screen: its letters fly in, and it drifts back as the page scrolls. */
-export function Hero() {
+export function Hero({ offerOpen = false }: { offerOpen?: boolean }) {
   const reduce = useReducedMotion();
   const started = useSplashDone();
   const ref = useRef<HTMLElement>(null);
@@ -43,7 +45,7 @@ export function Hero() {
           <Eyebrow icon={MessagesSquare}>Workplace communication</Eyebrow>
         </motion.div>
         <HeroHeadline />
-        <motion.p {...rise(0.75)} className="mx-auto mt-6 max-w-2xl text-base text-balance leading-relaxed text-muted sm:text-xl">
+        <motion.p {...rise(0.75)} className="mx-auto mt-6 max-w-2xl text-base text-balance leading-relaxed text-muted sm:text-lg">
           Messaging, meetings, and files in one secure workplace platform.
         </motion.p>
         <motion.div {...rise(0.9)} className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -52,10 +54,13 @@ export function Hero() {
             Book a Demo
           </MagneticButton>
         </motion.div>
+        <motion.div {...rise(1)}>
+          <OfferChip href="#launch-offer" initialOpen={offerOpen} className="mt-6" />
+        </motion.div>
         {/* Index of what's inside: spaced capitals between hairlines */}
-        <motion.ul {...rise(1.05)} className="mx-auto mt-11 flex w-fit max-w-full flex-wrap items-center justify-center border-y border-line py-3">
+        <motion.ul {...rise(1.05)} className="mx-auto mt-8 flex w-fit max-w-full flex-wrap items-center justify-center border-y border-line py-3">
           {TRUST.map(({ label, icon: Icon }) => (
-            <li key={label} className="inline-flex items-center gap-2 px-3 py-1 text-[10.5px] font-semibold tracking-[0.2em] text-ink/65 uppercase sm:px-4 sm:not-last:border-r sm:not-last:border-line">
+            <li key={label} className="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold tracking-[0.2em] text-ink/65 uppercase sm:px-4 sm:not-last:border-r sm:not-last:border-line">
               <Icon className="h-3.5 w-3.5 text-orange-500" aria-hidden />
               {label}
             </li>

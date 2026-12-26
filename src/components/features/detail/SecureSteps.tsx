@@ -16,7 +16,7 @@ export function SecureHeading() {
     <div className="relative text-center">
       <Eyebrow icon={Lock}>{SECURE_COPY.eyebrow}</Eyebrow>
       <h2 className="heading-display mt-2.5 text-3xl font-bold text-navy sm:text-4xl xl:text-5xl lg:[@media(max-height:800px)]:text-4xl">{SECURE_COPY.title}</h2>
-      <p className="mx-auto mt-2 max-w-4xl text-[15px] leading-relaxed text-balance text-muted">
+      <p className="mx-auto mt-2 max-w-4xl text-base leading-relaxed text-balance text-muted">
         {SECURE_COPY.text}{" "}
         <Link href="/security" className="focus-ring inline-flex items-center gap-1 font-semibold text-orange-600 underline-offset-4 hover:underline">
           Explore security <ArrowRight className="h-3.5 w-3.5" />

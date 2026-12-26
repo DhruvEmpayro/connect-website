@@ -113,7 +113,7 @@ function Card({ spot, count, rowCount, groupCount, p }: { spot: Spot; count: num
         <span className="relative grid h-[clamp(2.4rem,6svh,3.25rem)] w-[clamp(2.4rem,6svh,3.25rem)] shrink-0 place-items-center rounded-2xl bg-[#8fcbe8] text-[#12222c] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
           {createElement(iconFor(point), { className: "h-1/2 w-1/2", strokeWidth: 2, "aria-hidden": true })}
         </span>
-        <span className="relative text-[15px] leading-tight font-semibold text-balance xl:text-base">{point}</span>
+        <span className="relative text-base leading-tight font-semibold text-balance">{point}</span>
       </div>
       {/* Back of the card, seen while it is in the fan */}
       <div aria-hidden className="absolute inset-0 grid rotate-y-180 place-items-center rounded-3xl border-2 border-[#d5ecf8] bg-[linear-gradient(145deg,#8fcbe8,#3f8cb5_60%,#17607f)] text-[#fff] shadow-[-10px_10px_24px_-10px_rgba(0,0,0,0.6)] backface-hidden">

@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { BadgeIndianRupee, BellRing, CalendarDays, FileSearch, Headphones, type LucideIcon, MessagesSquare, MonitorSmartphone, Rocket, Search, ShieldCheck, SlidersHorizontal, Video } from "lucide-react";
 import { smoothScrollTo } from "@/components/motion/ScrollChrome";
 import { faqTopics } from "@/config/faq";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { cn } from "@/lib/utils";
 import { FaqMessage } from "./FaqMessage";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const ICONS: Record<string, LucideIcon> = {
   "getting-started": Rocket,

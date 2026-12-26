@@ -58,17 +58,27 @@ export type ConnectPricing =
     }
   | { ok: false };
 
+/**
+ * Corrections for text that is wrong in the Business price list. Each one only replaces the exact wrong text,
+ * so it does nothing once the text is corrected in Business → Plans & Pricing, and can then be removed.
+ */
+const fixFeature = (item: string) => (item.trim() === "AI Bases Message Rephrase" ? "AI-Based Message Rephrase" : item);
+const fixDescription = (p: ApiPlan) =>
+  p.key === "Connect AI" && p.description === "Advanced collaboration and communication management tools."
+    ? "Everything in Connect Pro, with AI that helps you rephrase messages."
+    : p.description || "";
+
 const toView = (p: ApiPlan): PlanView => ({
   key: p.key,
   name: p.name,
   monthly: Number(p.monthly) || 0,
   yearly: Number(p.yearly) || 0,
   popular: Boolean(p.popular),
-  description: p.description || "",
+  description: fixDescription(p),
   titlesec: p.titlesec || "",
   empdes: p.empdes || "",
   note: p.note || "",
-  featureGroups: (p.featureGroups || []).filter((g) => g.items?.length),
+  featureGroups: (p.featureGroups || []).filter((g) => g.items?.length).map((g) => ({ ...g, items: g.items.map(fixFeature) })),
   icons: (p.icons || []).filter((i) => i.icon && i.label),
 });
 

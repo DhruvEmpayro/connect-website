@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 const Flag = ({ country }: { country: CountryCode }) => <Icon icon={`circle-flags:${country.toLowerCase()}`} className="h-5 w-5 shrink-0 rounded-full bg-ink/10" aria-hidden />;
 
 /** Phone number with its country code. The number is formatted for the chosen country; a pasted "+44 …" picks the country itself. */
-export function PhoneInput({ id, value, country, invalid, onChange, onBlur }: { id: string; value: string; country: CountryCode; invalid: boolean; onChange: (phone: string, country: CountryCode) => void; onBlur: () => void }) {
+export function PhoneInput({ id, value, country, invalid, required, describedBy, onChange, onBlur }: { id: string; value: string; country: CountryCode; invalid: boolean; required?: boolean; describedBy?: string; onChange: (phone: string, country: CountryCode) => void; onBlur: () => void }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -49,7 +49,7 @@ export function PhoneInput({ id, value, country, invalid, onChange, onBlur }: { 
         >
           <Flag country={country} />
           {dialCode(country)}
-          <ChevronDown className={cn("h-4 w-4 text-zinc-400 transition-transform", open && "rotate-180")} aria-hidden />
+          <ChevronDown className={cn("h-4 w-4 text-zinc-500 transition-transform", open && "rotate-180")} aria-hidden />
         </button>
         <input
           ref={inputRef}
@@ -64,7 +64,9 @@ export function PhoneInput({ id, value, country, invalid, onChange, onBlur }: { 
           onChange={(e) => type(e.target.value, e.target.selectionStart === e.target.value.length)}
           onBlur={onBlur}
           aria-invalid={invalid}
-          className="h-full w-0 min-w-0 flex-1 rounded-r-xl bg-transparent px-3 outline-none placeholder:text-zinc-400"
+          aria-required={required}
+          aria-describedby={describedBy}
+          className="h-full w-0 min-w-0 flex-1 rounded-r-xl bg-transparent px-3 outline-none placeholder:text-zinc-500"
         />
         <Check className={cn("mr-3 h-4 w-4 shrink-0 text-emerald-600 transition-transform duration-300", valid ? "scale-100" : "scale-0")} strokeWidth={3} aria-hidden />
       </div>
@@ -126,7 +128,7 @@ function CountryList({ country, onPick, onClose }: { country: CountryCode; onPic
       className="absolute inset-x-0 z-30 mt-1.5 rounded-xl border border-border bg-[#fff] p-1.5 shadow-[0_20px_50px_-15px_rgba(9,9,11,0.35)]"
     >
       <label className="relative block">
-        <Search className="pointer-events-none absolute top-3 left-3 h-4 w-4 text-zinc-400" aria-hidden />
+        <Search className="pointer-events-none absolute top-3 left-3 h-4 w-4 text-zinc-500" aria-hidden />
         <input
           autoFocus
           role="combobox"

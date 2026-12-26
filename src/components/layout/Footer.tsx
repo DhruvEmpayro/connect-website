@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Heart } from "lucide-react";
 import { footerColumns } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { BrandLogo } from "@/components/layout/BrandLogo";
@@ -145,10 +144,8 @@ export function Footer() {
             <p>
               © {siteConfig.copyrightYear} {siteConfig.brand}. All rights reserved.
             </p>
-            <p className="inline-flex items-center gap-1.5 text-xs">
-              Made with <Heart className="footer-heart h-3.5 w-3.5 fill-orange-500 text-orange-500" aria-label="love" /> in India
-            </p>
-            <div className="flex items-center gap-2.5">
+            {/* Leaves room for the back-to-top button, which rests in this corner. */}
+            <div className="flex items-center gap-2.5 sm:mr-14 min-[1760px]:mr-0">
               {socialLinks.map((item) => (
                 <a
                   key={item.label}

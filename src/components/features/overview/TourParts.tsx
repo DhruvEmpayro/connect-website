@@ -85,7 +85,7 @@ export function LaunchedPoints({ page, index, u, open }: PartProps & { open: boo
       </ul>
       <Pop index={index} u={u} order={4} className="bottom-[10%] left-full ml-4">
         <Link href={`/features/${slug}`} className="group focus-ring pointer-events-auto inline-flex h-12 items-center gap-2 rounded-full bg-navy px-5 text-sm font-semibold whitespace-nowrap text-[#fff] shadow-[0_24px_50px_-26px_rgba(31,29,26,0.6)] transition-transform hover:-translate-y-0.5" aria-label={`Explore ${title}`}>
-          Explore <span className="hidden xl:inline">{title}</span>
+          Explore <span className="hidden min-[1700px]:inline">{title}</span>
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </Link>
       </Pop>
@@ -127,7 +127,7 @@ export function DockIcon({ page, index, current, arrive, onClick }: { page: Tour
       >
         <Icon className="h-5 w-5" />
       </span>
-      <span className={cn("mt-1.5 block text-[11px] leading-none font-semibold whitespace-nowrap text-navy transition-opacity duration-300", current >= 0 && !on && "opacity-75")}>{title}</span>
+      <span className={cn("mt-1.5 block text-xs leading-none font-semibold whitespace-nowrap text-navy transition-opacity duration-300", current >= 0 && !on && "opacity-75")}>{title}</span>
     </motion.button>
   );
 }

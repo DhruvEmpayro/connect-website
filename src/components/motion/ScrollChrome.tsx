@@ -2,8 +2,9 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import Lenis from "lenis";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /** Space kept above a section when jumping to it (floating navbar + breathing room). */
 export const ANCHOR_OFFSET = 110;
@@ -27,6 +28,8 @@ function glideToAnchor(event: MouseEvent) {
   if (!link || !section) return;
   event.preventDefault();
   window.history.pushState(null, "", link.hash);
+  // As the browser does: the keyboard goes on from the section, when it can hold the focus (the skip link needs this).
+  section.focus({ preventScroll: true });
   smoothScrollTo(section);
 }
 

@@ -2,13 +2,14 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { PhoneDemo } from "@/components/features/demos/PhoneDemo";
 import { tourPages, type TourPage } from "@/components/features/overview/tourPages";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { featureById } from "@/config/features";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /** The features one below another, for phones, tablets and reduced motion. */
 export function StackedTour() {

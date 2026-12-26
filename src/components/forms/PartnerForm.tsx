@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, ArrowRight, Building2, Loader2, Mail, MessageSquareText, Phone, ShieldCheck, User } from "lucide-react";
 import { SuccessState } from "@/components/forms/ContactForm";
 import { Field, fieldBase } from "@/components/forms/Field";
+import { errorId, focusField } from "@/components/forms/focusField";
 import {
   EMPTY_PARTNER,
   PARTNER_MESSAGE_LIMIT,
@@ -18,6 +19,9 @@ import { ApiError, submitPartner } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 type Key = keyof PartnerFields;
+
+/** The fields from top to bottom, to find the first one with an error. */
+const ORDER: Key[] = ["fullName", "companyName", "workEmail", "phone", "message"];
 
 /** Referral-partner application — posts to the same endpoint as empayro.com/partner. */
 export function PartnerForm({ onChange }: { onChange?: (fields: PartnerFields) => void }) {
@@ -44,6 +48,13 @@ export function PartnerForm({ onChange }: { onChange?: (fields: PartnerFields) =
   };
 
   const err = (k: Key) => (touched[k] ? errors[k] : undefined);
+  const describedBy = (k: Key) => (err(k) ? errorId(id(k)) : undefined);
+  const aria = (k: Key) => ({ "aria-required": true, "aria-invalid": Boolean(err(k)), "aria-describedby": describedBy(k) });
+  const focusFirst = (found: PartnerErrors) => {
+    const first = ORDER.find((k) => found[k]);
+    // After React has shown the messages, so a screen reader reads the field together with its error.
+    if (first) requestAnimationFrame(() => focusField(id(first)));
+  };
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,6 +64,7 @@ export function PartnerForm({ onChange }: { onChange?: (fields: PartnerFields) =
     setErrors(v);
     if (Object.keys(v).length) {
       setSubmitError("Please fix the highlighted fields.");
+      focusFirst(v);
       return;
     }
 
@@ -73,6 +85,7 @@ export function PartnerForm({ onChange }: { onChange?: (fields: PartnerFields) =
         if (Object.keys(fieldErrors).length) {
           setErrors((prev) => ({ ...prev, ...fieldErrors }));
           setTouched((prev) => ({ ...prev, ...Object.fromEntries(Object.keys(fieldErrors).map((k) => [k, true])) }));
+          focusFirst(fieldErrors);
         }
         setSubmitError(error.message);
       } else {
@@ -111,30 +124,31 @@ export function PartnerForm({ onChange }: { onChange?: (fields: PartnerFields) =
         <Field label="Full Name" icon={<User className="h-4 w-4" />} error={err("fullName")} htmlFor={id("fullName")}>
           <input id={id("fullName")} name="fullName" autoComplete="name" placeholder="Enter your name"
             value={fields.fullName} onChange={(e) => set("fullName", e.target.value)} onBlur={() => blur("fullName")}
-            aria-invalid={Boolean(err("fullName"))} className={inputClass("fullName")} />
+            {...aria("fullName")} className={inputClass("fullName")} />
         </Field>
         <Field label="Company Name" icon={<Building2 className="h-4 w-4" />} error={err("companyName")} htmlFor={id("companyName")}>
           <input id={id("companyName")} name="companyName" autoComplete="organization" placeholder="Enter your company name"
             value={fields.companyName} onChange={(e) => set("companyName", e.target.value)} onBlur={() => blur("companyName")}
-            aria-invalid={Boolean(err("companyName"))} className={inputClass("companyName")} />
+            {...aria("companyName")} className={inputClass("companyName")} />
         </Field>
       </div>
       <Field label="Email Address" icon={<Mail className="h-4 w-4" />} error={err("workEmail")} htmlFor={id("workEmail")}>
         <input id={id("workEmail")} name="workEmail" type="email" autoComplete="email" placeholder="Enter your email address"
           value={fields.workEmail} onChange={(e) => set("workEmail", e.target.value)} onBlur={() => blur("workEmail")}
-          aria-invalid={Boolean(err("workEmail"))} className={inputClass("workEmail")} />
+          {...aria("workEmail")} className={inputClass("workEmail")} />
       </Field>
       <Field label="Phone Number" icon={<Phone className="h-4 w-4" />} error={err("phone")} htmlFor={id("phone")}>
         <input id={id("phone")} name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={20}
           placeholder="Enter your phone number"
           value={fields.phone} onChange={(e) => set("phone", e.target.value)} onBlur={() => blur("phone")}
-          aria-invalid={Boolean(err("phone"))} className={inputClass("phone")} />
+          {...aria("phone")} className={inputClass("phone")} />
       </Field>
       <Field label="Message" required={false} counter={`${fields.message.length}/${PARTNER_MESSAGE_LIMIT}`}
         icon={<MessageSquareText className="h-4 w-4" />} error={err("message")} htmlFor={id("message")}>
         <textarea id={id("message")} rows={4} maxLength={PARTNER_MESSAGE_LIMIT}
           placeholder="Tell us about your partnership interest..."
           value={fields.message} onChange={(e) => set("message", e.target.value)} onBlur={() => blur("message")}
+          aria-invalid={Boolean(err("message"))} aria-describedby={describedBy("message")}
           className={cn(inputClass("message"), "h-auto min-h-28 resize-y py-3")} />
       </Field>
 
@@ -155,7 +169,7 @@ export function PartnerForm({ onChange }: { onChange?: (fields: PartnerFields) =
       <button
         type="submit"
         disabled={loading}
-        className="group focus-ring relative inline-flex h-13 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-500 bg-[length:200%_100%] py-3.5 text-[15px] font-semibold text-white shadow-[0_18px_40px_-16px_rgba(31,29,26,0.9)] transition-all duration-500 hover:bg-[position:100%_0] disabled:cursor-wait disabled:opacity-80"
+        className="group focus-ring relative inline-flex h-13 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-orange-500 via-amber-700 to-orange-500 bg-[length:200%_100%] py-3.5 text-base font-semibold text-white shadow-[0_18px_40px_-16px_rgba(31,29,26,0.9)] transition-all duration-500 hover:bg-[position:100%_0] disabled:cursor-wait disabled:opacity-80"
       >
         {loading ? (
           <>

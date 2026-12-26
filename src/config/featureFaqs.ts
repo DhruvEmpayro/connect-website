@@ -44,7 +44,7 @@ export const featureFaqs: Record<FeatureDetailSlug, Faq[]> = {
     },
     {
       question: "Can I share my screen in a one-to-one call?",
-      answer: "Yes. Share your whole screen or one window and draw on it to point at something. You can let the other person draw too.",
+      answer: "Yes. Share your whole screen or one window and draw on it to point at something. The other person can draw too.",
     },
     {
       question: "Do I have to turn on noise suppression?",
@@ -52,7 +52,7 @@ export const featureFaqs: Record<FeatureDetailSlug, Faq[]> = {
     },
     {
       question: "What happens if I miss a call?",
-      answer: "You get a missed-call notification, and the call appears in your call history, where you can call back in one click.",
+      answer: "You get a missed-call notification, and the call appears in your call history, where you can call back from the list.",
     },
     {
       question: "What if my internet drops during a call?",
@@ -96,14 +96,14 @@ export const featureFaqs: Record<FeatureDetailSlug, Faq[]> = {
     },
     {
       question: "Can I see who is coming?",
-      answer: "Yes. People accept or decline, and the meeting card shows the count. Everyone invited is reminded 10 minutes before the start.",
+      answer: "Yes. Teammates accept or decline, and the meeting card shows each answer. Everyone who has not declined is reminded 10 minutes before the start.",
     },
     {
       question: "What if we need more time?",
-      answer: "The host can add time while the meeting is live, up to 60 minutes in total.",
+      answer: "In the last five minutes, the host can add time, up to 60 minutes in total.",
     },
     {
-      question: "What if the organizer can't attend?",
+      question: "What if the host can't attend?",
       answer: "They can hand the meeting over to a teammate, or edit or cancel it.",
     },
     {
@@ -182,7 +182,7 @@ export const featureFaqs: Record<FeatureDetailSlug, Faq[]> = {
     },
     {
       question: "How is sign-in protected?",
-      answer: "Members can use an authenticator app for two-factor sign-in and add a 6-digit PIN. They can also see every device they are signed in on and sign out the ones they don't use.",
+      answer: "Your company can require a code from an authenticator app at sign-in. Members can set a 6-digit PIN for the desktop app. They can also see every device they are signed in on and sign out the ones they don't use.",
     },
     {
       question: "Does Do Not Disturb work on my phone too?",

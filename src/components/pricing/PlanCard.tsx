@@ -1,22 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Check, ChevronDown, MessageSquare } from "lucide-react";
 import { EASE } from "@/components/motion/tokens";
+import { useOfferOpen } from "@/hooks/useOffer";
 import type { BillingCycle } from "@/config/pricing";
 import { priceLabel, rupees, yearlySavingPct, type PlanView } from "@/lib/planData";
 import { PLAN_ICONS } from "@/lib/planIcons";
 import { cn } from "@/lib/utils";
 import { RollingPrice } from "./RollingPrice";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const PREVIEW_COUNT = 6;
 
-type Props = { plan: PlanView; index: number; cycle: BillingCycle; showPricing: boolean; showAll: boolean; onToggleShowAll: () => void };
+type Props = { plan: PlanView; index: number; cycle: BillingCycle; showPricing: boolean; offerOpen: boolean; showAll: boolean; onToggleShowAll: () => void };
 
 /** One plan. It swings up from lying flat. */
-export function PlanCard({ plan, index, cycle, showPricing, showAll, onToggleShowAll }: Props) {
+export function PlanCard({ plan, index, cycle, showPricing, offerOpen, showAll, onToggleShowAll }: Props) {
   const reduce = useReducedMotion();
+  const canClaim = useOfferOpen(offerOpen);
   const Icon = PLAN_ICONS[plan.icons[0]?.icon] ?? MessageSquare;
   const features = plan.featureGroups.flatMap((g) => g.items);
   const saving = showPricing ? yearlySavingPct([plan]) : 0;
@@ -41,7 +44,7 @@ export function PlanCard({ plan, index, cycle, showPricing, showAll, onToggleSho
         {showPricing ? <span className="font-medium text-muted">per user / month</span> : null}
       </p>
       {saving > 0 ? (
-        <p className="mt-3 flex h-8 items-center gap-2.5 text-[15px] font-semibold">
+        <p className="mt-3 flex h-8 items-center gap-2.5 text-base font-semibold">
           {cycle === "yearly" ? (
             <>
               <s className="text-lg text-muted decoration-[#e0785a] decoration-2">
@@ -77,8 +80,8 @@ export function PlanCard({ plan, index, cycle, showPricing, showAll, onToggleSho
         ) : null}
       </div>
       <Link href="/contact" className={cn("focus-ring flex justify-center rounded-2xl py-4 font-semibold transition", plan.popular ? "bg-[#17607f] text-[#fff] hover:brightness-110" : "border border-border bg-[#fff] text-navy hover:border-[#17607f] hover:bg-[#17607f] hover:text-[#fff]")}>
-        Start free trial
-        <span className="sr-only"> of {plan.name}</span>
+        {canClaim ? "Claim a free spot" : "Book a demo"}
+        <span className="sr-only"> for {plan.name}</span>
       </Link>
     </motion.li>
   );

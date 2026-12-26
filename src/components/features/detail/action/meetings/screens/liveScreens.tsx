@@ -71,8 +71,8 @@ export function AlertScreen({ step }: BoardProps) {
                   <span className="block text-[14.5px] text-slate-600">To rahul@client.com · 2:20 PM</span>
                 </span>
               </span>
-              <span className="mt-4 text-[17px]">Hi Rahul,</span>
-              <span className="mt-2 text-[17px]">Your Connect meeting starts in about 10 minutes. Use the button below and verify with the code we email you.</span>
+              <span className="mt-4 text-[17px]">Dear Rahul,</span>
+              <span className="mt-2 text-[17px]">Your Connect meeting starts in about 10 minutes. Use the button below and verify with the code we email you; you will join as soon as the host starts.</span>
               <span className="mt-4 block rounded-xl bg-slate-50 px-4 py-3 text-[16px] ring-1 ring-slate-200">
                 <b>Client demo</b>
                 <span className="block text-slate-600">Tuesday, 22 December · 2:30 PM · 45 min</span>
@@ -125,7 +125,7 @@ export function LiveScreen({ step }: BoardProps) {
         </List>
       </MeetPage>
       <Folding on={step === 2 || step === 3}>
-        <MeetCall title="Client demo" time={step < 3 ? "00:04" : "01:32"} count={step < 3 ? 1 : 4}>
+        <MeetCall title="Meeting · Client demo" time={step < 3 ? "00:04" : "01:32"} count={step < 3 ? 1 : 4}>
           <div className={cn("grid h-full gap-4", step < 3 ? "grid-cols-1" : "grid-cols-2 grid-rows-2")}>
             <CallTile who={arjun} you host talking room="office" />
             {step < 3 ? null : [priya, neha, rahul].map((who, i) => <Tile key={who.name} on><CallTile who={who} room={(["study", "home", "beach"] as const)[i]} /></Tile>)}
@@ -210,7 +210,7 @@ export function GuestScreen({ step }: BoardProps) {
         </div>
       </div>
       <Folding on={step === 4}>
-        <MeetCall title="Client demo" time="00:06" count={3}>
+        <MeetCall title="Meeting · Client demo" time="00:06" count={3}>
           <div className="grid h-full grid-cols-3 gap-4">
             <CallTile who={arjun} host talking room="office" />
             <CallTile who={priya} room="study" />
@@ -250,7 +250,7 @@ export function ToolsScreen({ step }: BoardProps) {
   return (
     <Told guide={["See a shared screen", "Draw on it together", "Chat beside it", "Raise a hand or react"]} at={[0, 0, 1, 2, 3][step]}>
       <MeetCall
-        title="Client demo"
+        title="Meeting · Client demo"
         time={["12:04", "12:31", "12:58", "13:20", "13:46"][step]}
         count={4}
         draws={shared}
@@ -331,7 +331,7 @@ export function TimeScreen({ step }: BoardProps) {
           </motion.span>
         </motion.div>
         <div className="relative min-h-0 flex-1">
-          <MeetCall title="Client call" time={["24:41", "25:00", "25:04", "25:09", "31:20"][step]} count={4}>
+          <MeetCall title="Meeting · Client demo" time={["24:41", "25:00", "25:04", "25:09", "31:20"][step]} count={4}>
             <div className="grid h-full grid-cols-2 grid-rows-2 gap-4">
               <CallTile who={arjun} you host room="office" />
               <CallTile who={priya} talking room="study" />

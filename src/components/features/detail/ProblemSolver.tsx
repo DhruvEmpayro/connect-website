@@ -126,7 +126,7 @@ function Statement({ problem, solved }: { problem: Problem; solved: boolean }) {
   return (
     <div className="mx-auto max-w-5xl text-center">
       <p className={cn("text-sm font-semibold", solved ? "text-zinc-600 line-through decoration-rose-400" : "text-zinc-600")}>{solved ? problem.issue : problem.impact}</p>
-      <p className={cn("heading-display mt-1 text-xl leading-snug font-bold text-balance sm:text-2xl lg:[@media(max-height:760px)]:text-xl", solved ? "text-emerald-800" : "text-rose-700")}>
+      <p className={cn("heading-display mt-1 text-lg leading-snug font-bold text-balance sm:text-2xl lg:[@media(max-height:760px)]:text-lg", solved ? "text-emerald-800" : "text-rose-700")}>
         <Icon className="mr-2 inline h-6 w-6 align-[-0.2em]" />
         {solved ? problem.fix : problem.issue}
       </p>

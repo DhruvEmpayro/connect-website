@@ -95,7 +95,7 @@ export function ActionStage({ caps, accent, Scene }: { caps: Cap[]; accent: stri
         <h2 className="heading-display mt-3 text-[2.6rem] leading-tight font-bold text-navy">Every capability, live.</h2>
       </div>
       <div ref={track} className="relative" style={{ height: `${100 + total * (count >= MANY ? SHORT_STEP : STEP)}svh` }}>
-        <div className="sticky top-0 h-svh overflow-hidden">
+        <div className={cn("sticky top-0 h-svh overflow-hidden", !seen && "is-away")}>
           <div aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(60% 55% at 50% 55%, ${accent}1f, transparent 70%)` }} />
           <div className="calm calm-stage">
             <Scene caps={caps} accent={accent} pos={pos} front={front} goTo={goTo} playing={seen ? playing : -1} screen={screen} />

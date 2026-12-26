@@ -1,13 +1,14 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Route } from "lucide-react";
 import { EASE } from "@/components/motion/tokens";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { JOURNEY } from "@/config/about";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /** The story as a conversation: a line grows down the page and each chapter arrives beside it as a message. */
 export function AboutJourney() {
@@ -57,7 +58,7 @@ export function AboutJourney() {
                   viewport={{ once: true, amount: 0.35 }}
                   transition={{ duration: 0.7, delay: 0.12, ease: EASE }}
                 >
-                  <h3 className="heading-display text-xl font-bold text-navy sm:text-2xl">{title}</h3>
+                  <h3 className="heading-display text-lg font-bold text-navy sm:text-2xl">{title}</h3>
                   <p className="mt-2 leading-relaxed text-muted">{text}</p>
                 </motion.div>
               </li>

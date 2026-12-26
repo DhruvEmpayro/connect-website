@@ -4,6 +4,7 @@ import { CTABox } from "@/components/ui/CTABox";
 import { Reveal } from "@/components/motion/Reveal";
 import { PricingPlans } from "@/components/pricing/PricingPlans";
 import { Container } from "@/components/ui/Container";
+import { getOfferOpen } from "@/lib/offer";
 import { getConnectPricing } from "@/lib/plans";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
@@ -12,7 +13,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 export const metadata = buildMetadata({
   title: "Pricing – Team Chat & Video Meeting Plans",
   description:
-    "Compare Empayro Connect plans for team chat, video calls, and meetings. See monthly and yearly pricing, Enterprise options, and start a free trial.",
+    "Compare Empayro Connect plans for team chat, video calls, and meetings. See monthly and yearly pricing, and Enterprise options, and book a free demo.",
   path: "/pricing",
   keywords: ["business chat pricing", "team chat app price", "video meeting software pricing"],
 });
@@ -26,13 +27,13 @@ const Heading = () => (
 );
 
 export default async function PricingPage() {
-  const pricing = await getConnectPricing();
+  const [pricing, offerOpen] = await Promise.all([getConnectPricing(), getOfferOpen()]);
 
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }])} />
       {pricing.ok ? (
-        <PricingPlans pricing={pricing}>
+        <PricingPlans pricing={pricing} offerOpen={offerOpen}>
           <Heading />
         </PricingPlans>
       ) : (

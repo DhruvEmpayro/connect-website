@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Check, MonitorPlay } from "lucide-react";
 import { PhoneDemo } from "@/components/features/demos/PhoneDemo";
 import { ActionStage } from "@/components/features/detail/action/ActionStage";
@@ -19,6 +19,7 @@ import { FEATURE_ACCENT, type FeatureDetailSlug } from "@/config/features";
 import type { Story } from "@/config/featureStories";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 type Cap = Story["capabilities"][number];
 
@@ -69,14 +70,14 @@ function StackedChapter({ cap, index, total, slug, hue, reduce }: { cap: Cap; in
         animate={shown ? { opacity: 1, y: 0 } : undefined}
         transition={{ duration: 0.6, ease: EASE }}
       >
-        <span className="text-[11px] font-bold tracking-[0.16em] uppercase" style={{ color: hue }}>
+        <span className="text-xs font-bold tracking-[0.16em] uppercase" style={{ color: hue }}>
           Capability {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
         </span>
         <h3 className="heading-display mt-2 text-2xl font-bold text-navy">{cap.title}</h3>
         <p className="mt-2 text-muted">{cap.text}</p>
         <ul className="mt-4 flex flex-wrap gap-2">
           {cap.bullets.map((b) => (
-            <li key={b} className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-[13px] font-medium text-navy">
+            <li key={b} className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-medium text-navy">
               <Check className="h-3.5 w-3.5" style={{ color: hue }} />
               {b}
             </li>

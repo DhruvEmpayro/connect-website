@@ -60,7 +60,7 @@ const TILES = [
     visualClassName: "min-h-[236px]",
     icon: "mdi:file-document-multiple-outline",
     title: "Files in every chat",
-    desc: "Each chat keeps what was shared in its Files & links tab: images, PDFs, Office documents and videos. Search by name, preview in place and download.",
+    desc: "Each chat keeps what was shared in its Files & links tab: images, PDFs, Excel and Word files, and videos. Search by name, preview in place and download.",
   },
   {
     Visual: ThreadsVisual,

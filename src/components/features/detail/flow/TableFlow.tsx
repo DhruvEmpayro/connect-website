@@ -64,7 +64,7 @@ export function TableFlow({ title, steps, at, goTo }: FlowProps) {
         <div aria-hidden className="absolute rounded-[50%] bg-[radial-gradient(60%_70%_at_50%_20%,#2b86aa,#17607f_70%)]" style={{ left: `${50 - HALF_W}cqw`, width: `${HALF_W * 2}cqw`, top: `${TOP + 2.2}cqh`, height: `${DROP * 2}cqh` }} />
 
         <StepWords steps={steps} at={at} dark className="absolute top-[60cqh] left-1/2 w-[min(50rem,70cqw)] -translate-x-1/2 text-center" />
-        <p aria-hidden className="absolute inset-x-0 bottom-[3.5cqh] text-center text-[15px] font-semibold text-[#fff]/80">
+        <p aria-hidden className="absolute inset-x-0 bottom-[3.5cqh] text-center text-base font-semibold text-[#fff]/80">
           {at + 1} {at ? "people" : "person"} at the table
         </p>
       </div>

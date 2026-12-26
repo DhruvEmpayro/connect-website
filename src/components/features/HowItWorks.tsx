@@ -2,7 +2,7 @@
 
 import { Route } from "lucide-react";
 import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { FlowStage } from "@/components/features/detail/flow/FlowStage";
 import { flows } from "@/components/features/detail/flow/flows";
 import { Reveal } from "@/components/motion/Reveal";
@@ -13,6 +13,7 @@ import type { FeatureDetailSlug } from "@/config/features";
 import type { Story } from "@/config/featureStories";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /** Wide screens get the page's own pinned scene; smaller ones and reduced motion get the plain steps. */
 export function HowItWorks({ story, slug }: { story: Story; slug: FeatureDetailSlug }) {

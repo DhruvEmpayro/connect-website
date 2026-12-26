@@ -1,10 +1,11 @@
 "use client";
 
 import { useRef, type CSSProperties } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { moreFeatures } from "@/config/moreFeatures";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const HUES = ["#8fcbe8", "#c4a6f5", "#f2b872", "#86d9a8", "#f29bb0"];
 const TOTAL = moreFeatures.reduce((sum, group) => sum + group.items.length, 0);
@@ -104,10 +105,10 @@ function Tile({ item, hue, className }: { item: Group["items"][number]; hue: str
       className={cn("relative shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[#1f1c19] px-4 py-3 transition hover:border-(--hue) hover:bg-[#2a2621]", className)}
       style={{ "--hue": hue } as CSSProperties}
     >
-      <p className="flex items-center gap-2 text-[15px] leading-tight font-semibold">
+      <p className="flex items-center gap-2 text-base leading-tight font-semibold">
         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-(--hue)" /> {item.title}
       </p>
-      <p className="mt-1.5 text-[13px] leading-snug text-zinc-400">{item.text}</p>
+      <p className="mt-1.5 text-sm leading-snug text-zinc-400">{item.text}</p>
     </li>
   );
 }

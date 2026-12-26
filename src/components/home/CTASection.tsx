@@ -55,7 +55,7 @@ function Stage({ progress, still, className }: { progress: MotionValue<number>; 
           </h2>
         </Rise>
         <Rise progress={progress} index={1}>
-          <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-zinc-300 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
             Messaging, threads, voice and video, meetings, drafts, files, and smart search in one secure workspace.
           </p>
         </Rise>

@@ -1,9 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion, type TargetAndTransition, type Transition } from "framer-motion";
+import { motion, type TargetAndTransition, type Transition } from "framer-motion";
 import { EASE } from "@/components/motion/tokens";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 type Key = string | number;
 

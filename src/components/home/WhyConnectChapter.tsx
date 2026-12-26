@@ -23,7 +23,7 @@ const NARROW = [[-18, -25, -6], [20, -17, 6], [-15, 13, 5], [19, 17, -6], [-18, 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const between = (v: number, a: number, b: number) => clamp((v - a) / (b - a));
 
-function Piece({ p, index, wide, children }: { p: MotionValue<number>; index: number; wide: boolean; children: ReactNode }) {
+function Piece({ p, index, wide, seen, children }: { p: MotionValue<number>; index: number; wide: boolean; seen: boolean; children: ReactNode }) {
   const [x, y, tilt] = (wide ? WIDE : NARROW)[index];
   const fly = (v: number) => 1 - (1 - between(v, ENTER + index * 0.02, 0.1 + index * 0.02)) ** 3;
   const pull = (v: number) => between(v, 0.38 + index * 0.015, 0.51 + index * 0.015) ** 2;
@@ -41,7 +41,7 @@ function Piece({ p, index, wide, children }: { p: MotionValue<number>; index: nu
 
   return (
     <motion.div className="absolute top-1/2 left-1/2 w-max max-w-[58vw] will-change-transform sm:max-w-none" style={{ transform, opacity }}>
-      <motion.div animate={{ y: [0, -9, 0] }} transition={{ duration: 3 + index * 0.4, repeat: Infinity, ease: "easeInOut" }}>
+      <motion.div animate={seen ? { y: [0, -9, 0] } : { y: 0 }} transition={seen ? { duration: 3 + index * 0.4, repeat: Infinity, ease: "easeInOut" } : undefined}>
         {children}
       </motion.div>
     </motion.div>
@@ -65,6 +65,7 @@ export function WhyConnectChapter({
   last,
   progress,
   wide,
+  seen,
 }: {
   chapter: Chapter;
   index: number;
@@ -72,6 +73,8 @@ export function WhyConnectChapter({
   /** Whole story, counted in chapters: 0 → number of chapters. */
   progress: MotionValue<number>;
   wide: boolean;
+  /** Whether the story is on the screen; the pieces only float while it is. */
+  seen: boolean;
 }) {
   const p = useTransform(progress, (v) => v - index);
   const [on, setOn] = useState(index === 0);
@@ -122,7 +125,7 @@ export function WhyConnectChapter({
         </motion.p>
 
         {chapter.pieces.map((piece, i) => (
-          <Piece key={i} p={p} index={i} wide={wide}>
+          <Piece key={i} p={p} index={i} wide={wide} seen={seen}>
             {piece}
           </Piece>
         ))}

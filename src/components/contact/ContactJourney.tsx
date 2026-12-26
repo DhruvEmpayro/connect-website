@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
+import { motion, useMotionValueEvent, useTransform } from "framer-motion";
 import { Route } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
@@ -10,6 +10,7 @@ import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { usePinnedProgress } from "@/hooks/usePinnedProgress";
 import { cn } from "@/lib/utils";
 import { CONTACT_STEPS, type ContactStep } from "./contactSteps";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /** The flight is drawn on this canvas. Each step hangs under a stop on the path. */
 const CANVAS = { w: 1200, h: 430 };

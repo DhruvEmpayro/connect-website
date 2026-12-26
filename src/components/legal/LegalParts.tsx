@@ -1,8 +1,9 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { legalText } from "./legalText";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export type LegalSection = {
   id: string;

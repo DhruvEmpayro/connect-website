@@ -69,7 +69,7 @@ export const spotlightFeatures: SpotlightFeature[] = [
     description:
       "Start voice or video calls instantly with screen sharing, in-call chat, and controls built for work.",
     highlights: [
-      "One-click voice & video calls",
+      "Voice & video calls from any chat",
       "Screen sharing for faster walkthroughs",
       "Group calls for team syncs",
       "In-call messaging without leaving the session",

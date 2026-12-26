@@ -76,7 +76,7 @@ export function ScreenSide({ side, scene, solved = false, className }: { side: "
 }
 
 function Row({ row }: { row: SceneRow }) {
-  if (row.kind === "note") return <p className="py-1 text-center text-[13px] font-semibold text-zinc-600 lg:[@media(min-height:850px)]:text-base">{row.text}</p>;
+  if (row.kind === "note") return <p className="py-1 text-center text-sm font-semibold text-zinc-600 lg:[@media(min-height:850px)]:text-base">{row.text}</p>;
 
   if (row.kind === "item") {
     const { icon: Icon, tone } = row;
@@ -86,8 +86,8 @@ function Row({ row }: { row: SceneRow }) {
           <Icon className="h-1/2 w-1/2" />
         </span>
         <span className="min-w-0 flex-1 leading-snug">
-          <span className="block text-sm font-bold text-navy sm:text-[15px] lg:[@media(min-height:850px)]:text-lg">{row.title}</span>
-          <span className="block text-[13px] text-zinc-600 lg:[@media(min-height:850px)]:text-[15px]">{row.text}</span>
+          <span className="block text-sm font-bold text-navy sm:text-base lg:[@media(min-height:850px)]:text-lg">{row.title}</span>
+          <span className="block text-sm text-zinc-600 lg:[@media(min-height:850px)]:text-base">{row.text}</span>
         </span>
         <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-xs font-bold lg:[@media(min-height:850px)]:px-3.5 lg:[@media(min-height:850px)]:text-sm", TONE[tone].tag)}>{row.tag}</span>
       </div>
@@ -102,7 +102,7 @@ function Row({ row }: { row: SceneRow }) {
           {avatarInitial(row.from)}
         </span>
       ) : null}
-      <div className={cn("max-w-[min(85%,30rem)] rounded-2xl px-4 py-2 text-sm leading-snug sm:text-[15px] lg:[@media(min-height:850px)]:text-lg", mine ? "rounded-br-md bg-orange-500 text-[#fff]" : "rounded-bl-md border border-line bg-[#fff] text-ink")}>
+      <div className={cn("max-w-[min(85%,30rem)] rounded-2xl px-4 py-2 text-sm leading-snug sm:text-base lg:[@media(min-height:850px)]:text-lg", mine ? "rounded-br-md bg-orange-500 text-[#fff]" : "rounded-bl-md border border-line bg-[#fff] text-ink")}>
         {row.from ? <span className="block text-xs font-bold text-zinc-600 lg:[@media(max-height:760px)]:hidden">{row.from}</span> : null}
         {row.text}
         {row.meta ? (

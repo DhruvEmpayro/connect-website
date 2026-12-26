@@ -53,7 +53,7 @@ body {
   --color-zinc-200: #e3e0d9;
   --color-zinc-300: #cfcbc2;
   --color-zinc-400: #a79d8b;
-  --color-zinc-500: #7c7365;
+  --color-zinc-500: #72695c;
   --color-zinc-600: #5e574c;
   --color-zinc-700: #48423a;
   --color-zinc-800: #2e2a25;
@@ -153,6 +153,10 @@ body {
   --color-border: #e4e4e7;
 }
 
+/* ── Text sizes ──
+   Ten steps for all site text: xs 12, sm 14, base 16, lg 18, 2xl 24, 3xl 30, 4xl 36,
+   5xl 48, 6xl 60, 7xl 72. No other sizes (tests/type-scale.test.ts checks this).
+   Only the pictures of the Connect app use their own, smaller sizes. */
 @theme inline {
   --color-primary: var(--color-primary);
   --color-secondary: var(--color-secondary);
@@ -303,14 +307,13 @@ body {
   inset: 0;
   background: radial-gradient(ellipse 70% 55% at 50% 28%, rgba(255, 255, 255, 0.75), transparent), radial-gradient(ellipse 120% 95% at 50% 40%, transparent 50%, rgba(52, 78, 98, 0.12) 100%);
 }
-/* Fine paper grain */
+/* Fine paper grain. No blend mode: it would mix with the whole screen again on every frame of a scroll. */
 .paper-backdrop::after,
 .paper-grain::before {
   content: "";
   position: absolute;
   inset: 0;
   opacity: 0.3;
-  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.4 0 0 0 0 0.4 0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 240px 240px;
   pointer-events: none;
@@ -349,6 +352,25 @@ body {
 .link-draw:hover,
 .group:hover .link-draw {
   background-size: 100% 1px;
+}
+
+/* First stop for the keyboard on every page: hidden until it has the focus. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 130;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 0.875rem;
+  font-weight: 600;
+  outline: 2px solid var(--ivory);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
 }
 
 a {
@@ -625,20 +647,6 @@ html.splash-done .splash-mark {
   to { transform: translateX(250%); }
 }
 
-/* The heart in "Made with ♥ in India" beats twice, then rests */
-.footer-heart {
-  animation: footer-heart 1.6s ease-in-out infinite;
-}
-@keyframes footer-heart {
-  0%, 45%, 100% { transform: scale(1); }
-  12% { transform: scale(1.3); }
-  22% { transform: scale(1); }
-  32% { transform: scale(1.2); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .footer-heart { animation: none; }
-}
-
 /* Splash: Connect logo + "Loading..." */
 .splash-logo {
   width: min(15rem, 62vw);
@@ -691,6 +699,17 @@ html.splash-done .splash-mark {
     scrollbar-width: auto;
     scrollbar-color: auto;
   }
+}
+
+/* The scenes that are pinned while scrolling. The browser skips drawing and animating them while they are off the
+   screen; without this it keeps every scene of a page in graphics memory. They are always one screen tall, so the
+   page height does not change. */
+main .sticky.h-svh.overflow-hidden {
+  content-visibility: auto;
+}
+/* A scene that is close, but not on the screen yet: its looping animations wait until it is. */
+.is-away * {
+  animation-play-state: paused !important;
 }
 
 .typing-dot {

@@ -7,7 +7,9 @@ import { RolloutSection } from "@/components/home/RolloutSection";
 import { SecurityTrust } from "@/components/home/SecurityTrust";
 import { WhyConnectProblem } from "@/components/home/WhyConnectProblem";
 import { SectionReveal } from "@/components/motion/SectionReveal";
+import { LaunchOffer } from "@/components/offer/LaunchOffer";
 import { siteConfig } from "@/config/site";
+import { getOfferOpen } from "@/lib/offer";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -20,14 +22,16 @@ export const metadata = buildMetadata({
 
 /**
  * Landing order follows buyer mindset:
- * 1. Hook → 2. Problem → 3. Solution pillars → 4. Feature proof
+ * 1. Hook (with the launch offer, while it is open) → 2. Problem → 3. Solution pillars → 4. Feature proof
  * → 5. Live product tour → 6. Apps + platforms → 7. Security trust
  * → 8. Rollout → 9. Convert
  */
-export default function HomePage() {
+export default async function HomePage() {
+  const offerOpen = await getOfferOpen();
   return (
     <>
-      <Hero />
+      <Hero offerOpen={offerOpen} />
+      {offerOpen ? <LaunchOffer /> : null}
       <WhyConnectProblem />
       <SectionReveal>
         <ProductShowcase />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, type MotionValue, useInView, useMotionValueEvent, useReducedMotion, useTransform } from "framer-motion";
+import { motion, type MotionValue, useInView, useMotionValueEvent, useTransform } from "framer-motion";
 import { Route } from "lucide-react";
 import { between } from "@/components/features/overview/tourTimeline";
 import { StableSwap } from "@/components/motion/StableSwap";
@@ -12,6 +12,7 @@ import { usePinnedProgress } from "@/hooks/usePinnedProgress";
 import { cn } from "@/lib/utils";
 import { LOOP_STEPS } from "./loopSteps";
 import { PaperPlane } from "./PaperPlane";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const COUNT = LOOP_STEPS.length;
 /** Where each scene stands in the world: three on top, two below, so the way runs round and comes back. */

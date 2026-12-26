@@ -385,7 +385,7 @@ export const features: Feature[] = [
     summary:
       "Start one-to-one audio or video calls with screen sharing, in-call chat, and noise suppression.",
     description:
-      "Go from chat to a live conversation in one click. One-to-one calls support audio, video, screen sharing, in-call chat, and file sharing.",
+      "Go from chat to a live conversation in two clicks. One-to-one calls support audio, video, screen sharing, in-call chat, and file sharing.",
     points: [
       "Voice calls",
       "Video calls",

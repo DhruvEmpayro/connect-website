@@ -111,7 +111,7 @@ function Window({ screen }: { screen: number }) {
       className={cn("relative flex flex-col overflow-hidden border-[#14202a] bg-[#fff] shadow-[0_50px_90px_-40px_rgba(15,50,66,0.65)]", MORPH, SIZES[screen], phone ? "border-[7px]" : "border-[3px]")}
     >
       {/* Top bar: phone status, browser tab, or window title */}
-      <div className={cn("relative shrink-0 overflow-hidden text-[11px] font-semibold", MORPH, phone ? "h-6 bg-[#fff] text-navy" : screen === 1 ? "h-10 bg-[#dfe7eb] text-navy" : "h-8 bg-[#0f445a] text-[#fff]")}>
+      <div className={cn("relative shrink-0 overflow-hidden text-xs font-semibold", MORPH, phone ? "h-6 bg-[#fff] text-navy" : screen === 1 ? "h-10 bg-[#dfe7eb] text-navy" : "h-8 bg-[#0f445a] text-[#fff]")}>
         <AnimatePresence initial={false}>
           <motion.div key={screen} className="absolute inset-0 flex items-center gap-2 px-3" initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 14 }} transition={{ duration: 0.3 }}>
             {phone ? (
@@ -150,7 +150,7 @@ function Window({ screen }: { screen: number }) {
               <Search className="h-3.5 w-3.5" /> Search
             </span>
             {CHATS.map(({ icon: Icon, name, on }) => (
-              <span key={name} className={cn("flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[13px] font-semibold whitespace-nowrap sm:h-10", on ? "bg-[#17607f] text-[#fff]" : "text-navy")}>
+              <span key={name} className={cn("flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm font-semibold whitespace-nowrap sm:h-10", on ? "bg-[#17607f] text-[#fff]" : "text-navy")}>
                 <Icon className="h-4 w-4 shrink-0" /> <span className="hidden sm:inline">{name}</span>
               </span>
             ))}
@@ -160,8 +160,8 @@ function Window({ screen }: { screen: number }) {
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex h-12 shrink-0 items-center gap-2 border-b border-[#e3eaee] px-3">
             <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#a5305c] text-xs font-bold text-[#fff]">N</span>
-            <span className="min-w-0 truncate text-[13px] leading-tight font-semibold text-navy">
-              Neha Patel <span className="block text-[11px] font-medium text-emerald-700">Online</span>
+            <span className="min-w-0 truncate text-sm leading-tight font-semibold text-navy">
+              Neha Patel <span className="block text-xs font-medium text-emerald-700">Online</span>
             </span>
             <span className="ml-auto flex gap-3 text-[#17607f]">
               <Phone className="h-4 w-4" />
@@ -173,7 +173,7 @@ function Window({ screen }: { screen: number }) {
               {TALK.filter(({ from }) => from <= screen).map(({ me, text, file }) => (
                 <motion.div
                   key={text}
-                  className={cn("w-fit max-w-[85%] shrink-0 rounded-2xl px-3 py-2 text-[13px] leading-snug", me ? "origin-bottom-right self-end rounded-br-sm bg-[#17607f] text-[#fff]" : "origin-bottom-left self-start rounded-bl-sm bg-[#edf2f5] text-navy")}
+                  className={cn("w-fit max-w-[85%] shrink-0 rounded-2xl px-3 py-2 text-sm leading-snug", me ? "origin-bottom-right self-end rounded-br-sm bg-[#17607f] text-[#fff]" : "origin-bottom-left self-start rounded-bl-sm bg-[#edf2f5] text-navy")}
                   initial={{ opacity: 0, scale: 0.4 }}
                   animate={{ opacity: 1, scale: 1, transition: { type: "spring", stiffness: 340, damping: 20, delay: 0.55 } }}
                   exit={{ opacity: 0, transition: { duration: 0.1 } }}

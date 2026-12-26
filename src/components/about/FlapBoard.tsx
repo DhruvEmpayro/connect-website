@@ -102,7 +102,7 @@ const TONES = { before: "text-[#ffb3a1]", turning: "text-[#fff]/60", after: "tex
 /** One letter. The key makes the new letter drop into place whenever it changes. */
 const Flap = memo(function Flap({ letter, tone }: { letter: string; tone: keyof typeof TONES }) {
   return (
-    <span className="relative grid h-[clamp(1.3rem,3.4svh,1.7rem)] place-items-center overflow-hidden rounded-[3px] bg-[linear-gradient(180deg,#37332e_0_49%,#0d0c0b_49%_52%,#2b2824_52%)] font-mono text-[13px] font-bold sm:h-[clamp(2.4rem,7svh,3.6rem)] sm:rounded-md sm:text-[clamp(0.95rem,1.65vw,1.5rem)]">
+    <span className="relative grid h-[clamp(1.3rem,3.4svh,1.7rem)] place-items-center overflow-hidden rounded-[3px] bg-[linear-gradient(180deg,#37332e_0_49%,#0d0c0b_49%_52%,#2b2824_52%)] font-mono text-sm font-bold sm:h-[clamp(2.4rem,7svh,3.6rem)] sm:rounded-md sm:text-[clamp(0.95rem,1.65vw,1.5rem)]">
       <span key={letter} className={cn("animate-flap", TONES[tone])}>
         {letter}
       </span>

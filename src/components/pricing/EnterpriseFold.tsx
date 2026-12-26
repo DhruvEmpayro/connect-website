@@ -3,7 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, motionValue, useReducedMotion, useTransform, type MotionValue } from "framer-motion";
+import { motion, motionValue, useTransform, type MotionValue } from "framer-motion";
 import { ArrowRight, Building2, Check } from "lucide-react";
 import { between } from "@/components/features/overview/tourTimeline";
 import { connectLogoUrl } from "@/config/brandLogos";
@@ -12,6 +12,7 @@ import { usePinnedProgress } from "@/hooks/usePinnedProgress";
 import type { PlanView } from "@/lib/planData";
 import { cn } from "@/lib/utils";
 import { BlueprintDrawing } from "./BlueprintDrawing";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 type Props = { plan: PlanView; price: string; showPricing: boolean };
 
@@ -134,7 +135,7 @@ function Point({ item, p, from }: { item: string; p: MotionValue<number>; from: 
   const stamp = useTransform(p, (v) => 1 + (1 - between(v, from, from + 0.06)) * 1.6);
   const x = useTransform(p, (v) => (1 - between(v, from, from + 0.1)) * 40);
   return (
-    <motion.li className="flex items-center gap-4 text-lg font-semibold xl:text-xl" style={{ opacity }}>
+    <motion.li className="flex items-center gap-4 text-lg font-semibold" style={{ opacity }}>
       <motion.span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#8fcbe8] text-[#12222c]" style={{ scale: stamp }}>
         <Check className="h-5 w-5" strokeWidth={3} aria-hidden />
       </motion.span>

@@ -26,10 +26,10 @@ function Message({ who, time, children }: { who: string; time: string; children:
     <div className="flex items-start gap-2.5">
       <Face name={who} />
       <div className="min-w-0 flex-1">
-        <p className="text-[13px] font-semibold">
+        <p className="text-sm font-semibold">
           {who} <span className="text-xs font-normal text-slate-500">{time}</span>
         </p>
-        <div className="mt-0.5 text-[13px] text-slate-700">{children}</div>
+        <div className="mt-0.5 text-sm text-slate-700">{children}</div>
       </div>
     </div>
   );
@@ -40,7 +40,7 @@ function FileChip({ name, note }: { name: string; note: string }) {
     <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
       <FileText className="h-6 w-6 shrink-0 text-rose-600" />
       <div className="min-w-0">
-        <p className="truncate text-[13px] font-semibold text-slate-900">{name}</p>
+        <p className="truncate text-sm font-semibold text-slate-900">{name}</p>
         <p className="text-xs text-slate-500">{note}</p>
       </div>
     </div>
@@ -54,7 +54,7 @@ const Mention = ({ children }: { children: ReactNode }) => (
 export function BuriedAfter({ still }: SceneProps) {
   return (
     <Window title="client-acme">
-      <Pop still={still} delay={2.2} className="flex items-center gap-2 rounded-xl bg-amber-50 px-3 py-2 text-[13px] font-semibold text-amber-900">
+      <Pop still={still} delay={2.2} className="flex items-center gap-2 rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900">
         <Pin className="h-4 w-4 shrink-0" /> Pinned: Proposal_Final.pdf
       </Pop>
       <Pop still={still} delay={0.3}>
@@ -110,7 +110,7 @@ export function CallsAfter({ still }: SceneProps) {
           Friday it is 👍
         </Message>
       </Pop>
-      <Pop still={still} delay={2.7} className="mt-auto flex items-center gap-2 rounded-xl bg-sky-50 px-3 py-2 text-[13px] font-semibold text-sky-900">
+      <Pop still={still} delay={2.7} className="mt-auto flex items-center gap-2 rounded-xl bg-sky-50 px-3 py-2 text-sm font-semibold text-sky-900">
         <Check className="h-4 w-4 shrink-0" /> One answer, written down for everyone
       </Pop>
     </Window>
@@ -140,7 +140,7 @@ export function FilesAfter({ still }: SceneProps) {
             </div>
             <FileChip name="Proposal_Final.pdf" note="Shared by Aman · 9:03 AM" />
           </Pop>
-          <Pop still={still} delay={1} className="mt-auto flex items-center gap-2 rounded-xl bg-emerald-50 px-3 py-2 text-[13px] font-semibold text-emerald-900">
+          <Pop still={still} delay={1} className="mt-auto flex items-center gap-2 rounded-xl bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-900">
             <Check className="h-4 w-4 shrink-0" /> Right file, sent first time
           </Pop>
         </>
@@ -157,7 +157,7 @@ export function FollowUpAfter({ still }: SceneProps) {
           <Mention>@Riya</Mention> please send the proposal by 5 PM.
         </Message>
       </Pop>
-      <Pop still={still} delay={0.9} className="ml-9 flex items-center gap-2 self-start rounded-xl border border-slate-200 px-3 py-2 text-[13px] font-semibold shadow-sm">
+      <Pop still={still} delay={0.9} className="ml-9 flex items-center gap-2 self-start rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold shadow-sm">
         <AlarmClock className="h-4 w-4 text-[#0068b8]" /> Remind me · today, 4:30 PM
       </Pop>
       <motion.div
@@ -174,7 +174,7 @@ export function FollowUpAfter({ still }: SceneProps) {
           <p className="text-xs text-slate-300">Send the proposal by 5 PM</p>
         </div>
       </motion.div>
-      <Pop still={still} delay={3} className="mt-auto flex items-center gap-2 rounded-xl bg-emerald-50 px-3 py-2 text-[13px] font-semibold text-emerald-900">
+      <Pop still={still} delay={3} className="mt-auto flex items-center gap-2 rounded-xl bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-900">
         <Check className="h-4 w-4 shrink-0" /> Sent at 4:35 PM, reminder completed
       </Pop>
     </Window>

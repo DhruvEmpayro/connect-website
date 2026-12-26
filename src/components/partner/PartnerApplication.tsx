@@ -2,7 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
-import { animate, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { animate, motion, useInView, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { BadgeIndianRupee, Clock3, Headphones, Ticket, User } from "lucide-react";
 import { PartnerForm } from "@/components/forms/PartnerForm";
 import { between } from "@/components/features/overview/tourTimeline";
@@ -10,6 +10,7 @@ import { smoothScrollTo } from "@/components/motion/ScrollChrome";
 import { EMPTY_PARTNER, PARTNER_BENEFITS, validatePartner, type PartnerFields } from "@/config/partner";
 import { cn } from "@/lib/utils";
 import { Hole, initial, PartnerBadge } from "./PartnerBadge";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /** Same order as PARTNER_BENEFITS. */
 const ICONS = [BadgeIndianRupee, Ticket, Headphones, Clock3];
@@ -103,11 +104,11 @@ function Back({ fields, onChange }: { fields: PartnerFields; onChange: (fields: 
     <div className="relative overflow-hidden rounded-3xl border border-line bg-[#fff] shadow-[0_40px_80px_-50px_rgba(31,29,26,0.55)]">
       <Hole />
       <div className="flex items-center gap-3 px-5 pt-14 pb-5 sm:gap-4 sm:px-10">
-        <span aria-hidden className="heading-display grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#e6f0f4] text-xl font-bold text-[#17607f]">
+        <span aria-hidden className="heading-display grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#e6f0f4] text-lg font-bold text-[#17607f]">
           {initial(fields.fullName) || <User className="h-5 w-5" />}
         </span>
         <div className="min-w-0 flex-1">
-          <h3 className="heading-display truncate text-lg font-bold text-navy sm:text-xl">{fields.fullName.trim() || "Your application"}</h3>
+          <h3 className="heading-display truncate text-lg font-bold text-navy">{fields.fullName.trim() || "Your application"}</h3>
           <p className="truncate text-sm text-muted">{fields.companyName.trim() || "* Required fields"}</p>
         </div>
         <span aria-hidden className="shrink-0 text-sm font-semibold text-muted">{done === 4 ? "Ready" : `${done} of 4`}</span>

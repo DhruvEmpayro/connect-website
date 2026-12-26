@@ -1,11 +1,12 @@
 import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
+import { avatarInitial } from "@/lib/avatar";
 import { WebcamFeed } from "./CallPreJoinVisual";
 
 /* Pieces of the public guest page (/meeting-join/:token) from Connect: invite, email code, camera check, waiting room. */
 
 const BLUE = "bg-[#0078d4]";
-export const GUEST = { name: "Ankit Verma", initials: "AV", email: "cl***@acme.com" };
+export const GUEST = { name: "Ankit Verma", email: "cl***@acme.com" };
 export const MEETING = {
   title: "Client demo · Acme",
   host: "Rohan Desai",
@@ -152,7 +153,7 @@ export function CameraCheck({ cameraOn, level }) {
         ) : (
           <span className="absolute inset-0 flex items-center justify-center">
             <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#005a9e] to-[#38bdf8] text-[22px] font-bold text-white ring-4 ring-white/10">
-              {GUEST.initials}
+              {avatarInitial(GUEST.name)}
             </span>
           </span>
         )}

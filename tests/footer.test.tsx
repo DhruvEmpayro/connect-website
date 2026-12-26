@@ -13,7 +13,7 @@ describe("Footer", () => {
   it("renders key footer links", () => {
     render(<Footer />);
     expect(screen.getByLabelText(/Connect home/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Features" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "All Features" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Privacy Policy" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Contact" })).toBeInTheDocument();
   });

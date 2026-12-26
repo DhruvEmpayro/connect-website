@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Building2, Clock3, Database, Eye, FileLock2, Fingerprint, KeyRound, Laptop, Lock, type LucideIcon, MessageSquareLock, MonitorSmartphone, Phone, ShieldCheck, Smartphone, TimerReset, UserCheck, UsersRound } from "lucide-react";
+import { Building2, Database, Eye, FileLock2, Fingerprint, KeyRound, Laptop, Lock, type LucideIcon, MessageSquareLock, MonitorSmartphone, Phone, ShieldCheck, Smartphone, TimerReset, UserCheck, UsersRound } from "lucide-react";
 import { CTABox } from "@/components/ui/CTABox";
 import { Reveal } from "@/components/motion/Reveal";
 import { MessageJourney } from "@/components/security/MessageJourney";
@@ -39,11 +39,10 @@ const GROUPS: { title: string; text: string; points: Point[] }[] = [
     title: "Your account",
     text: "How we make sure it is really you.",
     points: [
-      { icon: ShieldCheck, title: "Two-factor sign-in", text: "Add a code from an authenticator app to your password. You also get backup codes in case you lose your phone." },
+      { icon: ShieldCheck, title: "Two-factor sign-in", text: "When your company turns it on, you enter a code from an authenticator app after your password. You also get recovery codes in case you lose your phone." },
       { icon: KeyRound, title: "Desktop PIN", text: "Open the desktop app with a 6-digit PIN. After five wrong tries, that device needs your password again." },
       { icon: Laptop, title: "Signed-in devices", text: "See every device that uses your account, and sign out any of them from Settings." },
       { icon: Fingerprint, title: "Chat Lock", text: "On iOS and Android, keep private chats behind your device PIN, fingerprint, or face." },
-      { icon: Clock3, title: "Limits on guessing", text: "Sign-in and code attempts are limited, so nobody can keep trying passwords." },
     ],
   },
   {
@@ -54,7 +53,7 @@ const GROUPS: { title: string; text: string; points: Point[] }[] = [
       { icon: Smartphone, title: "How many devices", text: "Set a device limit for each platform, so accounts are not shared." },
       { icon: UsersRound, title: "Groups and guests", text: "Choose who can create or delete groups, and who can invite people from outside." },
       { icon: UserCheck, title: "Verified meeting guests", text: "Guests confirm their email with a code that works for 10 minutes. Then they wait until the host starts the meeting." },
-      { icon: TimerReset, title: "Editing and deleting", text: "Set how long a sent message can be changed, from 30 minutes to 24 hours, and turn read receipts on or off." },
+      { icon: TimerReset, title: "Editing and deleting", text: "Set how long a sent message can be changed, from 30 minutes to 24 hours or with no limit, and turn read receipts on or off." },
       { icon: Building2, title: "Two-factor for everyone", text: "Require it for the whole company, and choose how long a trusted device can skip the code." },
     ],
   },
@@ -139,7 +138,7 @@ export default function SecurityPage() {
 
 const Answer = ({ title, children }: { title: string; children: ReactNode }) => (
   <div>
-    <h2 className="text-xl font-bold text-navy">{title}</h2>
+    <h2 className="text-lg font-bold text-navy">{title}</h2>
     <p className="mt-2 leading-relaxed text-muted">{children}</p>
   </div>
 );

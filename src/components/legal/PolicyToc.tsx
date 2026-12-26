@@ -63,7 +63,7 @@ export function PolicyToc({ sections, label }: { sections: TocSection[]; label: 
                 href={`#${sec.id}`}
                 onClick={(e) => goTo(e, sec.id)}
                 aria-current={on ? "location" : undefined}
-                className={cn("focus-ring block rounded-r-lg py-1.5 pl-4 text-[13.5px] leading-snug transition-colors duration-300", on ? "font-semibold text-navy" : "text-muted hover:text-navy")}
+                className={cn("focus-ring block rounded-r-lg py-1.5 pl-4 text-sm leading-snug transition-colors duration-300", on ? "font-semibold text-navy" : "text-muted hover:text-navy")}
               >
                 {sec.title}
               </a>
@@ -73,14 +73,14 @@ export function PolicyToc({ sections, label }: { sections: TocSection[]; label: 
       </ol>
 
       <details className="group rounded-2xl border border-border bg-[#fff] lg:hidden">
-        <summary className="focus-ring flex min-h-12 cursor-pointer list-none items-center justify-between rounded-2xl px-5 text-[15px] font-semibold text-navy">
+        <summary className="focus-ring flex min-h-12 cursor-pointer list-none items-center justify-between rounded-2xl px-5 text-base font-semibold text-navy">
           On this page
           <ChevronDown className="h-5 w-5 text-[#17607f] transition-transform group-open:rotate-180" aria-hidden />
         </summary>
         <ol className="px-2 pb-2">
           {sections.map((sec) => (
             <li key={sec.id}>
-              <a href={`#${sec.id}`} onClick={(e) => goTo(e, sec.id)} className="focus-ring flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px] text-muted">
+              <a href={`#${sec.id}`} onClick={(e) => goTo(e, sec.id)} className="focus-ring flex min-h-11 items-center gap-3 rounded-xl px-3 text-base text-muted">
                 <span className="text-xs font-semibold text-[#17607f] tabular-nums">{sec.num}</span>
                 {sec.title}
               </a>

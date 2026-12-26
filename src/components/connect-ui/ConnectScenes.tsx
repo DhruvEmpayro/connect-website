@@ -1,7 +1,7 @@
 "use client";
 
 import { useContext, useEffect, useRef } from "react";
-import { animate, useInView, useMotionValue, useReducedMotion } from "framer-motion";
+import { animate, useInView, useMotionValue } from "framer-motion";
 import { Desktop, DESK_H, StageScaler } from "./ConnectStoryScenes";
 import { ScheduledVisual } from "./ScheduledDraftsVisual";
 import { DemoStill } from "@/components/features/demos/primitives";
@@ -10,6 +10,7 @@ import { FilesPageVisual } from "./FilesPageVisual";
 import { MeetingFlowVisual } from "./MeetingFlowVisual";
 import { DirectScreenShareVisual } from "./ScreenShareVisual";
 import { RemindersVisual } from "./RemindersVisual";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /**
  * The real Empayro Connect desktop app (same replica as empayro.com/chat), held on one "moment"

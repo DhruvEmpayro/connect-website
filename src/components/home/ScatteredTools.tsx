@@ -34,7 +34,7 @@ export function ScatteredTools({ progress }: { progress: MotionValue<number> }) 
             <br />
             <span className="text-orange-600">Too many apps.</span>
           </p>
-          <p className="mx-auto mt-4 max-w-md text-base text-balance text-muted sm:text-xl">Your messages, calls, and files are all in different places.</p>
+          <p className="mx-auto mt-4 max-w-md text-base text-balance text-muted sm:text-lg">Your messages, calls, and files are all in different places.</p>
         </motion.div>
       </div>
       {TILES.map((tile, i) => (
@@ -61,8 +61,8 @@ function ToolTile({ tile, index, progress }: { tile: Tile; index: number; progre
           <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
         </span>
         <span>
-          <span className="block text-xs font-semibold text-navy sm:text-[15px]">{title}</span>
-          <span className="block text-[11px] text-muted sm:text-[13px]">{note}</span>
+          <span className="block text-xs font-semibold text-navy sm:text-base">{title}</span>
+          <span className="block text-xs text-muted sm:text-sm">{note}</span>
         </span>
       </div>
     </motion.div>

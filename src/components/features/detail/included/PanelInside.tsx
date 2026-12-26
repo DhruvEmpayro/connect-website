@@ -64,7 +64,7 @@ function Row({ point, on, delay, dark }: { point: string; on: boolean; delay: nu
           setTouched(true);
           setFlipped((off) => !off);
         }}
-        className={cn("focus-ring flex min-h-16 w-full cursor-pointer items-center gap-3.5 rounded-2xl px-4 py-3 text-left text-base leading-tight font-semibold transition-colors duration-300 sm:text-[17px]", dark ? "bg-[#fff]/10 hover:bg-[#fff]/18" : "bg-[#eaf3f6] hover:bg-[#dcebf0]")}
+        className={cn("focus-ring flex min-h-16 w-full cursor-pointer items-center gap-3.5 rounded-2xl px-4 py-3 text-left text-base leading-tight font-semibold transition-colors duration-300 sm:text-lg", dark ? "bg-[#fff]/10 hover:bg-[#fff]/18" : "bg-[#eaf3f6] hover:bg-[#dcebf0]")}
       >
         {createElement(iconFor(point), { className: cn("h-[1.35rem] w-[1.35rem] shrink-0", dark ? "text-[#a9dbf0]" : "text-[#17607f]"), "aria-hidden": true })}
         <span className="flex-1">{point}</span>

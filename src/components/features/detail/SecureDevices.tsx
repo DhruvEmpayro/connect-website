@@ -71,7 +71,7 @@ function Unit({ name, order }: { name: string; order: number }) {
   return (
     <div className={cn(FACE, "border-[#3a4552] bg-[linear-gradient(180deg,#303a47,#1f2731)] text-[#8f9dad]")} style={{ height: UNIT_H }}>
       <Lock className="h-[16px] w-[16px]" />
-      <span className="text-[13px] font-semibold">{name}</span>
+      <span className="text-sm font-semibold">{name}</span>
       <DriveBays colour={order % 2 ? "#3f8cb5" : "#5fb0da"} />
     </div>
   );
@@ -96,8 +96,8 @@ function OurUnit({ name, open, locked }: { name: string; open: MotionValue<numbe
         </motion.span>
       </motion.span>
       <span>
-        <span className="block text-[15px] leading-tight font-bold">{name}</span>
-        <motion.span className="block text-[11px] text-emerald-300" style={{ opacity: locked }}>
+        <span className="block text-base leading-tight font-bold">{name}</span>
+        <motion.span className="block text-xs text-emerald-300" style={{ opacity: locked }}>
           Locked with AES-256
         </motion.span>
       </span>

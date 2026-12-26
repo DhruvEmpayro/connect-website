@@ -45,7 +45,7 @@ export function InboxInside({ modules }: InsideProps) {
                 {live ? <motion.span layoutId="inside-chat" className="absolute inset-0 rounded-2xl bg-[#fff]" transition={{ type: "spring", stiffness: 380, damping: 34 }} /> : null}
                 <span className={cn("relative grid h-12 w-12 shrink-0 place-items-center rounded-full transition-colors duration-300", live ? "bg-[#17607f] text-[#fff]" : "bg-[#fff]/15")}>{createElement(MODULE_ICONS[module.id], { className: "h-5 w-5", "aria-hidden": true })}</span>
                 <span className="relative min-w-0 flex-1">
-                  <span className="block truncate text-[17px] font-bold">{module.shortTitle}</span>
+                  <span className="block truncate text-lg font-bold">{module.shortTitle}</span>
                   <span className={cn("block truncate text-sm", live ? "text-muted" : "text-[#fff]/65")}>{module.points[0]}</span>
                 </span>
                 <span className={cn("relative grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-xs font-bold transition-colors duration-300", live ? "bg-[#17607f] text-[#fff]" : "bg-[#a9dbf0] text-[#0f445a]")}>{module.points.length}</span>
@@ -68,8 +68,8 @@ export function InboxInside({ modules }: InsideProps) {
               <header className="flex items-center gap-3.5 bg-[#fff] px-5 py-4 lg:px-8 lg:py-5">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#17607f] text-[#fff] lg:h-12 lg:w-12">{createElement(MODULE_ICONS[module.id], { className: "h-5 w-5", "aria-hidden": true })}</span>
                 <span>
-                  <h3 className="heading-display text-xl leading-tight font-bold text-navy lg:text-2xl">{module.title}</h3>
-                  <p className="mt-0.5 text-sm text-muted lg:text-[15px]">{module.summary}</p>
+                  <h3 className="heading-display text-lg leading-tight font-bold text-navy lg:text-2xl">{module.title}</h3>
+                  <p className="mt-0.5 text-sm text-muted lg:text-base">{module.summary}</p>
                 </span>
               </header>
               <Bubbles key={live ? "live" : "rest"} points={module.points} play={live} />
@@ -94,7 +94,7 @@ function Bubbles({ points, play }: { points: string[]; play: boolean }) {
             whileInView={{ opacity: 1, scale: 1, x: 0 }}
             viewport={ONCE}
             transition={{ ...BOUNCE, delay: play ? 0.1 + i * 0.09 : 0 }}
-            className={cn("flex items-center gap-2.5 rounded-[1.35rem] px-4 py-3 text-[15px] leading-tight font-semibold shadow-[0_12px_24px_-18px_rgba(10,60,80,0.9)] lg:flex-[1_1_30%] lg:gap-4 lg:rounded-[1.75rem] lg:px-5 lg:text-lg", mine ? "origin-bottom-right rounded-br-md bg-[#17607f] text-[#fff]" : "origin-bottom-left rounded-bl-md bg-[#fff] text-navy")}
+            className={cn("flex items-center gap-2.5 rounded-[1.35rem] px-4 py-3 text-base leading-tight font-semibold shadow-[0_12px_24px_-18px_rgba(10,60,80,0.9)] lg:flex-[1_1_30%] lg:gap-4 lg:rounded-[1.75rem] lg:px-5 lg:text-lg", mine ? "origin-bottom-right rounded-br-md bg-[#17607f] text-[#fff]" : "origin-bottom-left rounded-bl-md bg-[#fff] text-navy")}
           >
             <span className={cn("grid shrink-0 place-items-center lg:h-12 lg:w-12 lg:rounded-full", mine ? "text-[#a9dbf0] lg:bg-[#fff]/15 lg:text-[#fff]" : "text-[#17607f] lg:bg-[#17607f]/12")}>{createElement(iconFor(point), { className: "h-5 w-5", "aria-hidden": true })}</span>
             {point}

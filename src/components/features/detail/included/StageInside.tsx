@@ -1,7 +1,7 @@
 "use client";
 
 import { createElement, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Hand, MessageSquareText, Mic, MonitorUp, PhoneOff, Video } from "lucide-react";
 import { iconFor } from "@/components/features/capabilityIcons";
 import { cn } from "@/lib/utils";
@@ -13,10 +13,11 @@ const BAR = [Mic, Video, MonitorUp, Hand, MessageSquareText];
 export function StageInside({ modules }: InsideProps) {
   const ref = useRef<HTMLDivElement>(null);
   const points = modules.flatMap((module) => module.points);
+  const seen = useInView(ref);
   const [speaking, speak] = useTurns(ref, points.length, 1500);
   return (
     <motion.div ref={ref} initial={{ opacity: 0, scale: 0.86 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="mt-10 rounded-[2.25rem] bg-[#0a2f3e] p-3 text-[#fff] shadow-[0_60px_90px_-50px_rgba(5,40,55,0.95)] sm:p-5">
-      <p className="flex flex-wrap items-center justify-between gap-2 px-3 pt-1 pb-4 text-[15px] sm:pb-5">
+      <p className="flex flex-wrap items-center justify-between gap-2 px-3 pt-1 pb-4 text-base sm:pb-5">
         <b className="text-lg">{modules[0].title}</b>
         <span className="text-[#fff]/70">{points.length} in this call</span>
       </p>
@@ -34,12 +35,12 @@ export function StageInside({ modules }: InsideProps) {
               className={cn("relative flex min-h-40 flex-col items-center justify-between gap-3 rounded-3xl p-2.5 pt-6 transition-[background-color,box-shadow] duration-500 sm:min-h-48", live ? "bg-[#2b86aa] shadow-[0_0_0_4px_#fff]" : "bg-[#17607f]")}
             >
               <span className="relative grid h-16 w-16 place-items-center sm:h-20 sm:w-20">
-                {live ? [0, 0.5].map((delay) => <motion.span key={delay} aria-hidden className="absolute inset-0 rounded-full bg-[#fff]/35" initial={{ scale: 1, opacity: 0.8 }} animate={{ scale: 1.7, opacity: 0 }} transition={{ duration: 1.2, delay, repeat: Infinity, ease: "easeOut" }} />) : null}
+                {live && seen ? [0, 0.5].map((delay) => <motion.span key={delay} aria-hidden className="absolute inset-0 rounded-full bg-[#fff]/35" initial={{ scale: 1, opacity: 0.8 }} animate={{ scale: 1.7, opacity: 0 }} transition={{ duration: 1.2, delay, repeat: Infinity, ease: "easeOut" }} />) : null}
                 <span className="relative grid h-full w-full place-items-center rounded-full bg-[#fff] text-[#17607f]">{createElement(iconFor(point), { className: "h-2/5 w-2/5", "aria-hidden": true })}</span>
               </span>
               <span className="relative flex w-full items-center justify-between gap-2 rounded-2xl bg-[#062430]/60 px-3 py-2 text-left text-sm leading-tight font-semibold sm:text-base">
                 {point}
-                <Voice on={live} />
+                <Voice on={live && seen} />
               </span>
             </motion.li>
           );

@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { CalendarDays, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -33,6 +34,7 @@ export function DatePicker({
   onChange,
   onClose,
   className,
+  describedBy,
   placeholder = "Select a date",
   isDayAvailable,
 }: {
@@ -41,6 +43,8 @@ export function DatePicker({
   onChange: (value: string) => void;
   onClose?: () => void;
   className?: string;
+  /** Id of the error message under the field. */
+  describedBy?: string;
   placeholder?: string;
   /** Extra rule, e.g. "today only if a future time slot remains". */
   isDayAvailable?: (value: string) => boolean;
@@ -194,20 +198,21 @@ export function DatePicker({
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={dialogId}
+        aria-describedby={describedBy}
         onClick={() => (open ? close() : openPicker())}
         className={cn("flex cursor-pointer items-center gap-2 text-left", className, "pr-3.5")}
       >
-        <span className={cn("min-w-0 flex-1 truncate", !selected && "text-zinc-400")}>{selected ? label(selected) : placeholder}</span>
+        <span className={cn("min-w-0 flex-1 truncate", !selected && "text-zinc-500")}>{selected ? label(selected) : placeholder}</span>
         {/* room for the clear button, only when there is something to clear */}
         {selected ? <span aria-hidden className="w-6 shrink-0" /> : null}
-        <CalendarDays className={cn("h-4 w-4 shrink-0 transition-colors", open || selected ? "text-orange-500" : "text-zinc-400")} />
+        <CalendarDays className={cn("h-4 w-4 shrink-0 transition-colors", open || selected ? "text-orange-500" : "text-zinc-500")} />
       </button>
       {selected ? (
         <button
           type="button"
           aria-label="Clear date"
           onClick={() => onChange("")}
-          className="absolute top-1/2 right-[38px] inline-flex h-6 w-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700"
+          className="absolute top-1/2 right-[38px] inline-flex h-6 w-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-700"
         >
           <X className="h-3.5 w-3.5" />
         </button>
@@ -268,7 +273,7 @@ export function DatePicker({
             {/* Weekdays */}
             <div className="grid grid-cols-7 pb-1" aria-hidden>
               {WEEKDAYS.map((w, i) => (
-                <span key={w} className={cn("py-1 text-center text-[11px] font-semibold", i >= 5 ? "text-orange-400" : "text-zinc-400")}>
+                <span key={w} className={cn("py-1 text-center text-xs font-semibold", i >= 5 ? "text-orange-500" : "text-zinc-500")}>
                   {w}
                 </span>
               ))}
@@ -312,7 +317,7 @@ export function DatePicker({
                           "relative h-9 rounded-xl text-sm font-medium tabular-nums transition-all duration-150 outline-none",
                           isEnabled && !isSel && "cursor-pointer text-navy hover:bg-orange-50 hover:text-orange-700 focus-visible:ring-2 focus-visible:ring-orange-400",
                           !isEnabled && "cursor-not-allowed text-zinc-300 line-through decoration-zinc-300/70",
-                          isSel && "cursor-pointer bg-gradient-to-br from-orange-500 to-amber-400 font-bold text-white shadow-[0_8px_18px_-8px_rgba(31,29,26,0.9)] focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2",
+                          isSel && "cursor-pointer bg-gradient-to-br from-orange-500 to-orange-600 font-bold text-white shadow-[0_8px_18px_-8px_rgba(31,29,26,0.9)] focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2",
                           isToday && !isSel && isEnabled && "ring-1 ring-orange-300 ring-inset",
                         )}
                       >

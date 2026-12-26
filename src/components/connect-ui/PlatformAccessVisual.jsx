@@ -14,7 +14,7 @@ import { HF_EASE } from "./tokens";
 
 const PLATFORMS = [
   { id: "web", title: "Web Browsers", subtitle: "Chrome, Safari, Edge and Firefox on desktop, mobile and tablet devices", icon: "mdi:laptop", box: "bg-blue-50 text-blue-600" },
-  { id: "desktop", title: "Desktop Application", subtitle: "EMPAYRO Software for Windows & macOS", icon: "mdi:monitor-dashboard", box: "bg-indigo-50 text-indigo-600" },
+  { id: "desktop", title: "Desktop Application", subtitle: "EMPAYRO Software for Windows", icon: "mdi:monitor-dashboard", box: "bg-indigo-50 text-indigo-600" },
   { id: "mobile", title: "Mobile Application", subtitle: "Android & iOS Native Apps (Required for Mobile Selfie Attendance)", icon: "mdi:cellphone-wireless", box: "bg-emerald-50 text-emerald-600" },
 ];
 

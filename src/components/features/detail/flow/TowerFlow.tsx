@@ -66,8 +66,8 @@ export function TowerFlow({ title, steps, u, at, goTo }: FlowProps) {
                       <Icon className="h-1/2 w-1/2" aria-hidden />
                     </span>
                     <span className="min-w-0">
-                      <span className="heading-display block text-[1.4rem] leading-tight font-bold [@media(max-width:1500px)]:text-lg [@media(max-height:760px)]:text-base">{step.title}</span>
-                      <span className={cn("mt-1 block text-[17px] [@media(max-width:1500px)]:text-sm leading-snug text-pretty [@media(max-height:760px)]:text-[13px]", live ? "text-[#fff]/90" : "text-ink-2")}>{step.text}</span>
+                      <span className="heading-display block text-2xl leading-tight font-bold [@media(max-width:1500px)]:text-lg [@media(max-height:760px)]:text-base">{step.title}</span>
+                      <span className={cn("mt-1 block text-lg [@media(max-width:1500px)]:text-sm leading-snug text-pretty [@media(max-height:760px)]:text-sm", live ? "text-[#fff]/90" : "text-ink-2")}>{step.text}</span>
                     </span>
                   </button>
                 </li>

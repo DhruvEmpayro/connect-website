@@ -49,7 +49,7 @@ export function NeatScreen({ step }: BoardProps) {
       >
         <span className="flex justify-between text-[15px] font-semibold text-slate-800">
           <span>Description <span className="text-rose-600">*</span></span>
-          <span className="font-medium text-slate-500">{step < 3 ? ROUGH.length : step === 3 ? BETTER.length : 77} / 2000</span>
+          <span className="font-medium text-slate-500">{step < 3 ? ROUGH.length : step === 3 ? BETTER.length : 77} / 400</span>
         </span>
         <span className="relative -mt-2 block rounded-xl border border-[#0078d4] shadow-[0_0_0_3px_rgba(0,120,212,0.15)]">
           <span className="block min-h-[170px] px-4 py-3.5 text-[18px] leading-relaxed text-slate-900">

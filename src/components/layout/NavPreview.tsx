@@ -71,7 +71,7 @@ function AllFeatures() {
 
 function Bubbles() {
   return (
-    <div className="flex w-full flex-col gap-2 text-[11px] font-semibold">
+    <div className="flex w-full flex-col gap-2 text-xs font-semibold">
       {["Is the deck ready?", "Yes, sharing now", "Thank you!"].map((text, i) => (
         <motion.span
           key={text}
@@ -175,7 +175,7 @@ function Todos() {
   return (
     <div className="flex w-full flex-col gap-2">
       {["Send the invoice", "Call the client", "Review the design"].map((text, i) => (
-        <div key={text} className="flex items-center gap-2.5 rounded-xl bg-[#fff] px-3 py-2.5 text-[11px] font-semibold text-[#1f1d1a]">
+        <div key={text} className="flex items-center gap-2.5 rounded-xl bg-[#fff] px-3 py-2.5 text-xs font-semibold text-[#1f1d1a]">
           <span className="relative h-4 w-4 shrink-0 rounded-full border-2 border-[#d9485f]">
             <motion.span className="absolute -inset-0.5 flex items-center justify-center rounded-full bg-[#d9485f] text-[#fff]" initial={{ scale: 0 }} animate={{ scale: [0, 1.4, 1] }} transition={{ duration: 0.35, delay: 0.5 + i * 0.5 }}>
               <Check className="h-2.5 w-2.5" strokeWidth={4} />
@@ -192,7 +192,7 @@ function Switches() {
   return (
     <div className="flex w-full flex-col gap-2">
       {["Read receipts", "Device limits", "Guest invites"].map((text, i) => (
-        <div key={text} className="flex items-center justify-between rounded-xl bg-[#fff] px-3 py-2.5 text-[11px] font-semibold text-[#1f1d1a]">
+        <div key={text} className="flex items-center justify-between rounded-xl bg-[#fff] px-3 py-2.5 text-xs font-semibold text-[#1f1d1a]">
           {text}
           <motion.span className="flex h-4 w-8 rounded-full p-0.5" initial={{ backgroundColor: "#c9c4b8" }} animate={{ backgroundColor: "#2c9a63" }} transition={{ delay: 0.4 + i * 0.35 }}>
             <motion.i className="h-3 w-3 rounded-full bg-[#fff]" initial={{ x: 0 }} animate={{ x: 16 }} transition={{ type: "spring", stiffness: 400, damping: 22, delay: 0.4 + i * 0.35 }} />

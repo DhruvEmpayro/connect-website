@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { motion, useInView, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { CheckCircle2, XCircle, Lightbulb } from "lucide-react";
 import { SOLVED_AT, WhyConnectChapter } from "@/components/home/WhyConnectChapter";
 import { CHAPTERS } from "@/components/home/whyConnectChapters";
@@ -23,7 +23,7 @@ function Heading() {
   return (
     <div className="text-center">
       <Eyebrow icon={Lightbulb} className="[@media(max-height:740px)]:hidden">Why Connect</Eyebrow>
-      <h2 className="heading-display mt-2 text-xl font-bold tracking-tight text-navy sm:text-4xl">
+      <h2 className="heading-display mt-2 text-lg font-bold tracking-tight text-navy sm:text-4xl">
         Manual talking{" "}
         <span className="bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent">slows teams down.</span>
       </h2>
@@ -39,6 +39,7 @@ export function WhyConnectProblem() {
 function ScrollStory() {
   const ref = useRef<HTMLElement>(null);
   const wide = useIsDesktop(768);
+  const seen = useInView(ref);
   const { scrollYProgress } = useScroll({ target: ref, offset: [`start ${LEAD}`, "end end"] });
   const smooth = useSpring(scrollYProgress, { stiffness: 170, damping: 34, mass: 0.35 });
   const progress = useTransform(smooth, (v) => v * N);
@@ -78,7 +79,7 @@ function ScrollStory() {
         </ul>
         <div aria-hidden className="absolute inset-0">
           {CHAPTERS.map((c, i) => (
-            <WhyConnectChapter key={c.id} chapter={c} index={i} last={i === N - 1} progress={progress} wide={wide} />
+            <WhyConnectChapter key={c.id} chapter={c} index={i} last={i === N - 1} progress={progress} wide={wide} seen={seen} />
           ))}
         </div>
 
@@ -94,7 +95,7 @@ function ScrollStory() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.22, ease: EASE }}
               className={cn(
-                "inline-flex items-center gap-2 rounded-2xl border px-4 py-2 text-[13px] font-semibold shadow-sm sm:text-sm",
+                "inline-flex items-center gap-2 rounded-2xl border px-4 py-2 text-sm font-semibold shadow-sm",
                 at.solved ? "border-emerald-200 bg-emerald-50 text-emerald-900" : "border-rose-200 bg-rose-50 text-rose-800",
               )}
             >

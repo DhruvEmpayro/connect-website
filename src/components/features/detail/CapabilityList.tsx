@@ -49,7 +49,7 @@ function Capability({ cap, accent }: { cap: Cap; accent: string }) {
         <p className="mt-2 text-lg text-pretty text-muted">{cap.text}</p>
         <ul className="mt-3.5 flex flex-wrap justify-center gap-2">
           {cap.bullets.map((bullet) => (
-            <li key={bullet} className="flex items-center gap-1.5 rounded-full py-1 pr-3 pl-1 text-[13px] font-semibold text-navy" style={{ background: `${accent}1c` }}>
+            <li key={bullet} className="flex items-center gap-1.5 rounded-full py-1 pr-3 pl-1 text-sm font-semibold text-navy" style={{ background: `${accent}1c` }}>
               <span className="grid h-5 w-5 place-items-center rounded-full text-[#fff]" style={{ background: accent }}>
                 <Check aria-hidden className="h-3 w-3" strokeWidth={3} />
               </span>

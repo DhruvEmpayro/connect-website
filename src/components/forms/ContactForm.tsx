@@ -38,6 +38,7 @@ import {
 } from "@/config/contact";
 import { DatePicker } from "@/components/forms/DatePicker";
 import { Field, fieldBase } from "@/components/forms/Field";
+import { errorId, focusField } from "@/components/forms/focusField";
 import { PhoneInput } from "@/components/forms/PhoneInput";
 import { Select } from "@/components/forms/Select";
 import { ApiError, submitContact } from "@/lib/api";
@@ -45,6 +46,9 @@ import { fullPhone, type CountryCode } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 
 type Key = keyof ContactFields;
+
+/** The fields from top to bottom, to find the first one with an error. */
+const ORDER: Key[] = ["fullName", "companyName", "workEmail", "phone", "companySize", "designation", "industry", "decisionRole", "manageRequirement", "meetingDate", "meetingTime", "message"];
 
 export function SuccessState({
   message,
@@ -105,6 +109,7 @@ export function ContactForm() {
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [success, setSuccess] = useState<string | null>(null);
+  const [pickTime, setPickTime] = useState(false);
   const uid = useId();
   const id = (k: Key) => `${uid}-${k}`;
 
@@ -125,17 +130,23 @@ export function ContactForm() {
     if (touched.phone) setErrors((e) => ({ ...e, phone: validateContact(next).phone }));
   };
 
+  const toggleRequirement = (value: string) => {
+    const has = fields.manageRequirement.includes(value);
+    set("manageRequirement", has ? fields.manageRequirement.filter((v) => v !== value) : [...fields.manageRequirement, value]);
+  };
+
   const blur = (key: Key) => {
     setTouched((t) => ({ ...t, [key]: true }));
     setErrors((e) => ({ ...e, [key]: validateContact(fields)[key] }));
   };
 
   const err = (k: Key) => (touched[k] ? errors[k] : undefined);
-
-  const toggleRequirement = (value: string) => {
-    const has = fields.manageRequirement.includes(value);
-    setTouched((t) => ({ ...t, manageRequirement: true }));
-    set("manageRequirement", has ? fields.manageRequirement.filter((v) => v !== value) : [...fields.manageRequirement, value]);
+  const describedBy = (k: Key) => (err(k) ? errorId(id(k)) : undefined);
+  const aria = (k: Key) => ({ "aria-required": true, "aria-invalid": Boolean(err(k)), "aria-describedby": describedBy(k) });
+  const focusFirst = (found: ContactErrors) => {
+    const first = ORDER.find((k) => found[k]);
+    // After React has shown the messages, so a screen reader reads the field together with its error.
+    if (first) requestAnimationFrame(() => focusField(id(first)));
   };
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -147,6 +158,7 @@ export function ContactForm() {
     setErrors(v);
     if (Object.keys(v).some((k) => v[k as Key])) {
       setSubmitError("Please fix the highlighted fields.");
+      focusFirst(v);
       return;
     }
 
@@ -162,6 +174,8 @@ export function ContactForm() {
         companyName: fields.companyName.trim(),
         message: fields.message.trim(),
         employeeSize: fields.companySize,
+        // The lead came from the Connect site, even when nothing is ticked.
+        manageRequirement: fields.manageRequirement.length ? fields.manageRequirement : EMPTY_CONTACT.manageRequirement,
         meetingDateTime: toMeetingISOString(fields.meetingDate, fields.meetingTime),
       });
       setSuccess(result.message);
@@ -172,6 +186,7 @@ export function ContactForm() {
         if (Object.keys(fieldErrors).length) {
           setErrors((prev) => ({ ...prev, ...fieldErrors }));
           setTouched((prev) => ({ ...prev, ...Object.fromEntries(Object.keys(fieldErrors).map((k) => [k, true])) }));
+          focusFirst(fieldErrors);
         }
         setSubmitError(error.message);
       } else {
@@ -182,7 +197,13 @@ export function ContactForm() {
     }
   };
 
+  const showTime = () => {
+    setPickTime(true);
+    requestAnimationFrame(() => focusField(id("meetingDate")));
+  };
+
   const reset = () => {
+    setPickTime(false);
     setFields(EMPTY_CONTACT);
     setErrors({});
     setTouched({});
@@ -200,96 +221,100 @@ export function ContactForm() {
         <Field label="Full Name" icon={<User className="h-4 w-4" />} error={err("fullName")} htmlFor={id("fullName")}>
           <input id={id("fullName")} name="fullName" autoComplete="name" placeholder="Enter your name"
             value={fields.fullName} onChange={(e) => set("fullName", e.target.value)} onBlur={() => blur("fullName")}
-            aria-invalid={Boolean(err("fullName"))} className={inputClass("fullName")} />
+            {...aria("fullName")} className={inputClass("fullName")} />
         </Field>
         <Field label="Company Name" icon={<Building2 className="h-4 w-4" />} error={err("companyName")} htmlFor={id("companyName")}>
           <input id={id("companyName")} name="companyName" autoComplete="organization" placeholder="Enter your company name"
             value={fields.companyName} onChange={(e) => set("companyName", e.target.value)} onBlur={() => blur("companyName")}
-            aria-invalid={Boolean(err("companyName"))} className={inputClass("companyName")} />
+            {...aria("companyName")} className={inputClass("companyName")} />
         </Field>
         <Field label="Work Email" icon={<Mail className="h-4 w-4" />} error={err("workEmail")} htmlFor={id("workEmail")}>
           <input id={id("workEmail")} name="workEmail" type="email" autoComplete="email" placeholder="you@company.com"
             value={fields.workEmail} onChange={(e) => set("workEmail", e.target.value)} onBlur={() => blur("workEmail")}
-            aria-invalid={Boolean(err("workEmail"))} className={inputClass("workEmail")} />
+            {...aria("workEmail")} className={inputClass("workEmail")} />
         </Field>
         <Field label="Phone Number" error={err("phone")} htmlFor={id("phone")}>
-          <PhoneInput id={id("phone")} value={fields.phone} country={fields.phoneCountry} invalid={Boolean(err("phone"))}
+          <PhoneInput id={id("phone")} value={fields.phone} country={fields.phoneCountry} invalid={Boolean(err("phone"))} describedBy={describedBy("phone")} required
             onChange={setPhone} onBlur={() => blur("phone")} />
         </Field>
         <Field label="Company Size" icon={<Users className="h-4 w-4" />} error={err("companySize")} htmlFor={id("companySize")}>
           <Select id={id("companySize")} value={fields.companySize} options={COMPANY_SIZES} placeholder="Select company size"
-            invalid={Boolean(err("companySize"))} onChange={(v) => { setTouched((t) => ({ ...t, companySize: true })); set("companySize", v); }} />
+            invalid={Boolean(err("companySize"))} describedBy={describedBy("companySize")} required onChange={(v) => { setTouched((t) => ({ ...t, companySize: true })); set("companySize", v); }} />
         </Field>
-        <Field label="Designation / Role" icon={<BadgeCheck className="h-4 w-4" />} error={err("designation")} htmlFor={id("designation")}>
+        <Field label="Designation / Role" required={false} icon={<BadgeCheck className="h-4 w-4" />} error={err("designation")} htmlFor={id("designation")}>
           <Select id={id("designation")} value={fields.designation} options={DESIGNATIONS} placeholder="Select designation / role"
-            invalid={Boolean(err("designation"))} onChange={(v) => { setTouched((t) => ({ ...t, designation: true })); set("designation", v); }} />
+            invalid={Boolean(err("designation"))} describedBy={describedBy("designation")} onChange={(v) => set("designation", v)} />
         </Field>
         <Field label="Industry" icon={<Factory className="h-4 w-4" />} error={err("industry")} htmlFor={id("industry")}>
           <Select id={id("industry")} value={fields.industry} options={INDUSTRIES} placeholder="Select industry"
-            invalid={Boolean(err("industry"))} onChange={(v) => { setTouched((t) => ({ ...t, industry: true })); set("industry", v); }} />
+            invalid={Boolean(err("industry"))} describedBy={describedBy("industry")} required onChange={(v) => { setTouched((t) => ({ ...t, industry: true })); set("industry", v); }} />
         </Field>
-        <Field label="Involved in decision-making?" icon={<Handshake className="h-4 w-4" />} error={err("decisionRole")} htmlFor={id("decisionRole")}>
+        <Field label="Involved in decision-making?" required={false} icon={<Handshake className="h-4 w-4" />} error={err("decisionRole")} htmlFor={id("decisionRole")}>
           <Select id={id("decisionRole")} value={fields.decisionRole} options={DECISION_ROLES} placeholder="Select your involvement"
-            invalid={Boolean(err("decisionRole"))} onChange={(v) => { setTouched((t) => ({ ...t, decisionRole: true })); set("decisionRole", v); }} />
+            invalid={Boolean(err("decisionRole"))} describedBy={describedBy("decisionRole")} onChange={(v) => set("decisionRole", v)} />
         </Field>
       </div>
 
-      <fieldset>
-        <legend className="flex items-center gap-1.5 text-[13px] font-semibold text-navy">
-          <Layers3 className="h-4 w-4 text-zinc-400" /> What would you like to manage?
-          <span className="text-orange-500">*</span>
+      <fieldset id={id("manageRequirement")}>
+        <legend className="text-sm font-semibold text-navy">
+          <Layers3 aria-hidden className="mr-1.5 inline h-4 w-4 align-[-3px] text-zinc-500" />
+          What would you like to manage? <span className="ml-1 text-xs font-normal text-muted">(optional)</span>
         </legend>
         <div className="mt-2.5 flex flex-wrap gap-2">
           {MANAGE_REQUIREMENTS.map((o) => {
             const on = fields.manageRequirement.includes(o.value);
             return (
-              <motion.button
+              <button
                 key={o.value}
                 type="button"
-                whileTap={{ scale: 0.94 }}
                 aria-pressed={on}
                 onClick={() => toggleRequirement(o.value)}
                 className={cn(
-                  "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200",
-                  on
-                    ? "border-orange-500 bg-orange-500 text-white shadow-[0_8px_18px_-10px_rgba(31,29,26,0.9)]"
-                    : "border-border bg-white text-zinc-600 hover:border-orange-300 hover:text-orange-600",
+                  "focus-ring inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors",
+                  on ? "border-orange-500 bg-orange-500 text-white" : "border-border bg-white text-zinc-700 hover:border-orange-300 hover:text-orange-600",
                 )}
               >
-                {on ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : null}
+                {on ? <Check aria-hidden className="h-3.5 w-3.5" strokeWidth={3} /> : null}
                 {o.label}
-              </motion.button>
+              </button>
             );
           })}
         </div>
-        {err("manageRequirement") ? (
-          <p role="alert" className="mt-1.5 flex items-center gap-1 text-xs font-medium text-red-600">
-            <AlertCircle className="h-3.5 w-3.5" /> {err("manageRequirement")}
-          </p>
-        ) : null}
+        {err("manageRequirement") ? <p id={errorId(id("manageRequirement"))} role="alert" className="mt-1.5 text-xs font-medium text-red-600">{err("manageRequirement")}</p> : null}
       </fieldset>
 
-      <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
-        <Field label="Preferred meeting date" required={false} icon={<CalendarDays className="h-4 w-4" />} error={err("meetingDate")} htmlFor={id("meetingDate")}>
-          <DatePicker id={id("meetingDate")} value={fields.meetingDate}
-            onChange={(v) => set("meetingDate", v)} onClose={() => blur("meetingDate")}
-            className={inputClass("meetingDate")}
-            // Today is only offered while at least one time slot is still ahead
-            isDayAvailable={(day) => MEETING_SLOTS.some((s) => !isPastSlot(day, s.value))} />
-        </Field>
-        <Field label="Preferred meeting time" required={false} icon={<Clock3 className="h-4 w-4" />} error={err("meetingTime")} htmlFor={id("meetingTime")}>
-          <Select id={id("meetingTime")} value={fields.meetingTime} placeholder="Select a time slot"
-            options={MEETING_SLOTS.filter((s) => !fields.meetingDate || !isPastSlot(fields.meetingDate, s.value))}
-            invalid={Boolean(err("meetingTime"))} onChange={(v) => set("meetingTime", v)} />
-        </Field>
-      </div>
+      {pickTime ? (
+        <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
+          <Field label="Preferred meeting date" required={false} icon={<CalendarDays className="h-4 w-4" />} error={err("meetingDate")} htmlFor={id("meetingDate")}>
+            <DatePicker id={id("meetingDate")} value={fields.meetingDate}
+              onChange={(v) => set("meetingDate", v)} onClose={() => blur("meetingDate")}
+              className={inputClass("meetingDate")} describedBy={describedBy("meetingDate")}
+              // Today is only offered while at least one time slot is still ahead
+              isDayAvailable={(day) => MEETING_SLOTS.some((s) => !isPastSlot(day, s.value))} />
+          </Field>
+          <Field label="Preferred meeting time" required={false} icon={<Clock3 className="h-4 w-4" />} error={err("meetingTime")} htmlFor={id("meetingTime")}>
+            <Select id={id("meetingTime")} value={fields.meetingTime} placeholder="Select a time slot"
+              options={MEETING_SLOTS.filter((s) => !fields.meetingDate || !isPastSlot(fields.meetingDate, s.value))}
+              invalid={Boolean(err("meetingTime"))} describedBy={describedBy("meetingTime")} onChange={(v) => set("meetingTime", v)} />
+          </Field>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={showTime}
+          className="focus-ring inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-border bg-white px-4 text-sm font-semibold text-zinc-700 transition-colors hover:border-orange-300 hover:text-orange-600"
+        >
+          <CalendarDays aria-hidden className="h-4 w-4 text-zinc-500" /> Choose a time for a demo (optional)
+        </button>
+      )}
 
       <Field label="How can we help?" required={false} counter={`${fields.message.length}/${MESSAGE_LIMIT}`}
         icon={<MessageSquareText className="h-4 w-4" />} error={err("message")} htmlFor={id("message")}>
-        <textarea id={id("message")} rows={4} maxLength={MESSAGE_LIMIT}
+        <textarea id={id("message")} rows={3} maxLength={MESSAGE_LIMIT}
           placeholder="Tell us about your team, the tools you use today, or your rollout timeline…"
           value={fields.message} onChange={(e) => set("message", e.target.value)} onBlur={() => blur("message")}
-          className={cn(inputClass("message"), "h-auto min-h-28 resize-y py-3")} />
+          aria-invalid={Boolean(err("message"))} aria-describedby={describedBy("message")}
+          className={cn(inputClass("message"), "h-auto min-h-24 resize-y py-3")} />
       </Field>
 
       <AnimatePresence>
@@ -309,7 +334,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={loading}
-        className="group focus-ring relative inline-flex h-13 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-500 bg-[length:200%_100%] py-3.5 text-[15px] font-semibold text-white shadow-[0_18px_40px_-16px_rgba(31,29,26,0.9)] transition-all duration-500 hover:bg-[position:100%_0] disabled:cursor-wait disabled:opacity-80"
+        className="group focus-ring relative inline-flex h-13 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-orange-500 via-amber-700 to-orange-500 bg-[length:200%_100%] py-3.5 text-base font-semibold text-white shadow-[0_18px_40px_-16px_rgba(31,29,26,0.9)] transition-all duration-500 hover:bg-[position:100%_0] disabled:cursor-wait disabled:opacity-80"
       >
         {loading ? (
           <>

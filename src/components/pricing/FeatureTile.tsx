@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import type { PlanView } from "@/lib/planData";
 import { featureIcon, kindOf, type FeatureKind } from "./featureKinds";
 
-const BUBBLE = "rounded-xl px-3 py-1.5 text-[13px] font-medium whitespace-nowrap shadow-sm";
+const BUBBLE = "rounded-xl px-3 py-1.5 text-sm font-medium whitespace-nowrap shadow-sm";
 const MINE = cn(BUBBLE, "rounded-br-sm bg-[#17607f] text-[#fff]");
 const THEIRS = cn(BUBBLE, "rounded-bl-sm bg-[#fff] text-[#12222c]");
 
@@ -41,7 +41,7 @@ const PICTURES: Record<FeatureKind, ReactNode> = {
       <span className="grid h-11 w-11 place-items-center rounded-lg bg-[#e0785a] text-[#fff]">
         <FileText className="h-5 w-5" />
       </span>
-      <span className="text-left text-[13px] leading-tight font-semibold text-[#12222c]">
+      <span className="text-left text-sm leading-tight font-semibold text-[#12222c]">
         Proposal.pdf
         <span className="mt-1 block text-xs font-medium text-[#6b6459]">2.4 MB</span>
       </span>
@@ -69,7 +69,7 @@ const PICTURES: Record<FeatureKind, ReactNode> = {
             <span key={h} className="w-4 rounded-t bg-[#3f8cb5]" style={{ height: `${h}%` }} />
           ))}
         </div>
-        <p className="bg-emerald-600 py-0.5 text-center text-[11px] font-semibold text-[#fff]">You are sharing</p>
+        <p className="bg-emerald-600 py-0.5 text-center text-xs font-semibold text-[#fff]">You are sharing</p>
       </div>
       <MousePointer2 className="absolute -right-2 bottom-3 h-5 w-5 fill-[#e0785a] text-[#fff]" />
     </div>

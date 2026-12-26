@@ -54,7 +54,7 @@ export function LegalPage({ title, path, intro, effectiveDate, sections }: { tit
                   {title}
                 </h2>
                 <Marked>{short}</Marked>
-                <div className="space-y-4 text-[15px] leading-[1.8] text-zinc-600">{content}</div>
+                <div className="space-y-4 text-base leading-[1.8] text-zinc-600">{content}</div>
               </section>
             ))}
           </article>

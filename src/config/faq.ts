@@ -102,7 +102,7 @@ export const faqTopics: FaqTopic[] = [
       {
         id: "missed-call",
         question: "What happens if I miss a call?",
-        answer: "You get a notification, and the call appears in your call history. You can call back from there in one click.",
+        answer: "You get a notification, and the call appears in your call history. You can call back from there.",
       },
       {
         id: "recording",
@@ -238,7 +238,7 @@ export const faqTopics: FaqTopic[] = [
       {
         id: "sign-in-safety",
         question: "How is my account protected?",
-        answer: "You can add a code from an authenticator app to your password. You can also see every device that is signed in to your account and sign out any of them.",
+        answer: "Your company can turn on two-factor sign-in, so you enter a code from an authenticator app after your password. You can also see every device that is signed in to your account and sign out any of them.",
       },
       {
         id: "ads",
@@ -318,7 +318,7 @@ export const faqTopics: FaqTopic[] = [
       {
         id: "lost-phone",
         question: "I lost my phone. How do I protect my account?",
-        answer: "Sign in on another device, open Settings, and sign out the lost phone. If you used it for sign-in codes, enter one of your backup codes instead.",
+        answer: "Sign in on another device, open Settings, and sign out the lost phone. If you used it for sign-in codes, enter one of your recovery codes instead.",
       },
       {
         id: "demo",

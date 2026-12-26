@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
-import { useAnimationFrame, useInView, useReducedMotion } from "framer-motion";
+import { useAnimationFrame, useInView } from "framer-motion";
 import { bodyOf, type Pose } from "@/components/ui/jumperBody";
 import { createFigureRenderer, VIEW, type FigureRenderer } from "@/components/ui/jumperRenderer";
 import { blend, cheerStory, danceStory, jumpStory, sadStory, type Script, type Spot } from "@/components/ui/jumperStory";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 type Act = { kind: "jump" | "dance" | "sad" | "cheer"; script: Script; tapAt?: number; /** The pose before this act, to start from smoothly. */ from: Pose | null };
 

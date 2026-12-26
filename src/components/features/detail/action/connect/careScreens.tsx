@@ -110,7 +110,7 @@ export function HistoryScreen({ step }: BoardProps) {
           <div className="flex h-[66px] shrink-0 items-center gap-3 border-b border-slate-200 px-5 text-[15.5px] text-slate-500">
             <span className="mr-auto text-[21px] font-semibold text-slate-900">Calls</span>
             <span className="flex h-[42px] items-center gap-2 rounded-xl border border-slate-200 px-3.5">
-              <Ic i="mdi:calendar-range" size={20} /> Any date
+              <Ic i="mdi:calendar-range" size={20} /> Any time
             </span>
             <span className="flex h-[42px] w-[300px] items-center gap-2 rounded-xl border border-slate-200 px-3.5">
               <Ic i="mdi:magnify" size={20} /> Search by name or group...

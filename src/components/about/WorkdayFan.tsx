@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, type CSSProperties, type ReactNode } from "react";
-import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
+import { animate, motion, useMotionValue } from "framer-motion";
 import { Check, FileSpreadsheet, FileText, Image as ImageIcon, ListChecks, MessageCircle, Mic, Paperclip, Phone, PhoneOff, User, Video } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /* Every size inside a card is in em, so the whole card scales with the window. */
 
@@ -21,7 +22,7 @@ const ChatArt = () => (
 
 const CallArt = () => (
   <div className="flex flex-col items-center">
-    <span className="grid h-[5.6em] w-[5.6em] place-items-center rounded-full bg-[#fff] text-[#e5400d] shadow-[0_0_0_0.8em_rgba(255,255,255,0.22),0_0_0_1.7em_rgba(255,255,255,0.1)]">
+    <span className="grid h-[5.6em] w-[5.6em] place-items-center rounded-full bg-[#fff] text-[#d13a0b] shadow-[0_0_0_0.8em_rgba(255,255,255,0.22),0_0_0_1.7em_rgba(255,255,255,0.1)]">
       <User className="h-[2.8em] w-[2.8em]" />
     </span>
     <p className="mt-[2.2em] font-bold">Priya · 02:14</p>
@@ -80,8 +81,8 @@ const TodoArt = () => (
 /** One piece of work, start to done, in the colours of the Connect mark. Small screens show the middle three. */
 const CARDS: { icon: typeof Phone; title: string; colour: string; ink?: string; art: ReactNode }[] = [
   { icon: MessageCircle, title: "Ask", colour: "#f5ab0a", ink: "#1f1d1a", art: <ChatArt /> },
-  { icon: Phone, title: "Call", colour: "#e5400d", art: <CallArt /> },
-  { icon: Video, title: "Meet", colour: "#0f8a45", art: <MeetingArt /> },
+  { icon: Phone, title: "Call", colour: "#d13a0b", art: <CallArt /> },
+  { icon: Video, title: "Meet", colour: "#0d7c3e", art: <MeetingArt /> },
   { icon: Paperclip, title: "Share", colour: "#0f78b6", art: <FilesArt /> },
   { icon: ListChecks, title: "Done", colour: "#0d5fd0", art: <TodoArt /> },
 ];

@@ -10,7 +10,7 @@ const Confirmation = () => (
       <Mail className="h-5 w-5" />
     </span>
     <span className="min-w-0 flex-1">
-      <span className="block text-[13px] font-bold text-navy">Connect</span>
+      <span className="block text-sm font-bold text-navy">Connect</span>
       <span className="block truncate text-xs text-muted">Request received</span>
     </span>
     <span className="grid h-6 w-6 place-items-center rounded-full bg-emerald-600 text-[#fff]">
@@ -25,7 +25,7 @@ const Call = () => (
       <Headphones className="h-5 w-5" />
     </span>
     <span className="min-w-0 flex-1">
-      <span className="block text-[13px] font-bold">Connect</span>
+      <span className="block text-sm font-bold">Connect</span>
       <span className="block text-xs text-[#fff]/70">Calling…</span>
     </span>
     <span className="grid h-8 w-8 place-items-center rounded-full bg-red-500">
@@ -39,7 +39,7 @@ const Call = () => (
 
 const Calendar = () => (
   <div className="rounded-xl bg-[#fff] p-2.5 shadow-md">
-    <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-muted">
+    <div className="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-muted">
       {Array.from({ length: 14 }, (_, i) => (
         <span key={i} className={cn("rounded-md py-1", i === 9 && "bg-[#17607f] text-[#fff]")}>
           {i + 6}

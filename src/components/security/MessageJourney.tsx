@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, motionValue, useMotionValueEvent, useReducedMotion, useTransform, type MotionValue } from "framer-motion";
+import { motion, motionValue, useMotionValueEvent, useTransform, type MotionValue } from "framer-motion";
 import { Database, Lock } from "lucide-react";
 import { between } from "@/components/features/overview/tourTimeline";
 import { Container } from "@/components/ui/Container";
 import { usePinnedProgress } from "@/hooks/usePinnedProgress";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const STEPS = [
   { title: "Riya sends a message", text: "She signs in first. Her company can also ask for a two-factor code." },
@@ -79,9 +80,9 @@ function Scene({ p, step }: { p: MotionValue<number>; step: number }) {
       </div>
       <ol className="mt-5 grid lg:grid-cols-4 lg:gap-8">
         {STEPS.map(({ title, text }, i) => (
-          <li key={title} className={cn("transition-opacity duration-500 max-lg:[grid-area:1/1]", step === i ? "opacity-100" : "opacity-0 lg:opacity-60")}>
-            <h3 className="font-bold text-navy sm:text-lg">{title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted sm:text-[15px]">{text}</p>
+          <li key={title} className={cn("transition-opacity duration-500 max-lg:[grid-area:1/1]", step === i ? "opacity-100" : "opacity-0 lg:opacity-100")}>
+            <h3 className={cn("font-bold transition-colors duration-500 sm:text-lg", step === i ? "text-[#17607f]" : "text-navy")}>{title}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-muted sm:text-base">{text}</p>
           </li>
         ))}
       </ol>
@@ -100,7 +101,7 @@ const Person = ({ name, note, className }: { name: string; note: string; classNa
 );
 
 /** Starts beside the sender (at 0) and ends beside the reader (at 1), always by the same path. */
-const BUBBLE = "absolute flex h-16 w-60 items-center rounded-3xl px-5 text-[15px] leading-snug font-semibold lg:h-24 lg:w-[24cqw] lg:text-lg";
+const BUBBLE = "absolute flex h-16 w-60 items-center rounded-3xl px-5 text-base leading-snug font-semibold lg:h-24 lg:w-[24cqw] lg:text-lg";
 const PATH =
   "top-[calc(4.25rem+var(--at)*(100cqh-12.5rem))] left-[calc(1.25rem+var(--at)*(100cqw-17.5rem))] lg:top-[calc(50cqh-3rem)] lg:left-[calc(3cqw+var(--at)*70cqw)]";
 

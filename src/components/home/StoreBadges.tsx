@@ -70,10 +70,10 @@ function StoreBadge({
         {icon}
       </span>
       <span className="min-w-0 text-left leading-tight">
-        <span className="block text-[9px] font-medium tracking-[0.05em] text-muted uppercase sm:text-[10px]">
+        <span className="block text-xs leading-tight font-medium whitespace-nowrap text-muted">
           {sublabel}
         </span>
-        <span className="mt-0.5 block text-[13px] font-semibold tracking-tight text-navy sm:text-[15px]">
+        <span className="mt-0.5 block text-sm leading-tight font-semibold tracking-tight text-navy sm:text-base">
           {label}
         </span>
       </span>
@@ -124,7 +124,7 @@ export function StoreBadges() {
     <div className="flex flex-wrap items-stretch justify-center gap-2.5 sm:gap-3">
       <StoreBadge
         href={stores.googlePlay}
-        sublabel="GET IT ON"
+        sublabel="Get it on"
         label="Google Play"
         icon={<GooglePlayIcon className="h-5 w-5 sm:h-6 sm:w-6" />}
       />

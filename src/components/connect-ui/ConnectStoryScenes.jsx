@@ -1634,7 +1634,7 @@ function MeetingsPage({ p }) {
       <div className="bg-white pb-2">
         <PageHeader
           title="Meetings"
-          subtitle="Schedule, join and look back on your meetings."
+          subtitle="Plan Connect meetings and manage invitations."
           action={
             <span className="flex items-center gap-1">
               <span className="flex items-center gap-1 rounded-[6px] border border-slate-200 px-1.5 py-[5px] text-[8px] font-semibold text-slate-600">

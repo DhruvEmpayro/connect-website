@@ -87,7 +87,7 @@ function Tile({ look, name, status, awake, talking, ringing = false, framed = fa
       <motion.span className="absolute inset-[9%] [--c:#fff] [background:linear-gradient(var(--c),var(--c))_0_0/28px_4px,linear-gradient(var(--c),var(--c))_0_0/4px_28px,linear-gradient(var(--c),var(--c))_100%_0/28px_4px,linear-gradient(var(--c),var(--c))_100%_0/4px_28px,linear-gradient(var(--c),var(--c))_0_100%/28px_4px,linear-gradient(var(--c),var(--c))_0_100%/4px_28px,linear-gradient(var(--c),var(--c))_100%_100%/28px_4px,linear-gradient(var(--c),var(--c))_100%_100%/4px_28px] [background-repeat:no-repeat]!" initial={false} animate={framed ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.25 }} transition={{ duration: 0.45 }} />
       <span className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 flex-col items-center rounded-2xl bg-[#fff] px-5 py-1.5 text-center whitespace-nowrap text-navy shadow-[0_14px_30px_-14px_rgba(2,25,35,0.8)]">
         <b className="text-sm leading-tight">{name}</b>
-        <span className="text-[13px] leading-tight text-[#17607f]">{status}</span>
+        <span className="text-sm leading-tight text-[#17607f]">{status}</span>
       </span>
     </motion.div>
   );

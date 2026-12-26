@@ -13,7 +13,7 @@ function Bubble({ children, alert }: { children: ReactNode; alert?: boolean }) {
     <p
       className={cn(
         CARD,
-        "rounded-bl-sm px-3.5 py-2.5 text-[13px] sm:px-5 sm:py-3.5 sm:text-base",
+        "rounded-bl-sm px-3.5 py-2.5 text-sm sm:px-5 sm:py-3.5 sm:text-base",
         alert ? "border-rose-400 bg-rose-50 font-semibold text-rose-700" : "border-zinc-200 text-zinc-600",
       )}
     >
@@ -36,8 +36,8 @@ function Note({ icon: Icon, title, sub, alert }: { icon: typeof FileText; title:
     <div className={cn(CARD, "flex items-center gap-2.5 px-3 py-2.5 sm:gap-3.5 sm:px-5 sm:py-4", alert ? "border-rose-400" : "border-zinc-200")}>
       <Icon className={cn("h-5 w-5 shrink-0 sm:h-7 sm:w-7", alert ? "text-rose-600" : "text-zinc-400")} />
       <div>
-        <p className="text-[13px] font-semibold text-navy sm:text-base">{title}</p>
-        <p className={cn("text-xs sm:text-[13px]", alert ? "text-rose-600" : "text-zinc-500")}>{sub}</p>
+        <p className="text-sm font-semibold text-navy sm:text-base">{title}</p>
+        <p className={cn("text-xs sm:text-sm", alert ? "text-rose-600" : "text-zinc-500")}>{sub}</p>
       </div>
     </div>
   );
@@ -47,7 +47,7 @@ function Sticky({ children }: { children: ReactNode }) {
   return (
     <div className="flex h-24 w-24 flex-col justify-between rounded-md bg-[#fdeba4] p-3 text-[#5b4708] shadow-[0_18px_36px_-16px_rgba(64,46,22,0.5)] sm:h-36 sm:w-36 sm:p-4">
       <StickyNote className="h-4 w-4 sm:h-5 sm:w-5" />
-      <p className="text-[13px] leading-tight font-semibold sm:text-base">{children}</p>
+      <p className="text-sm leading-tight font-semibold sm:text-base">{children}</p>
     </div>
   );
 }
@@ -73,7 +73,7 @@ export const CHAPTERS: Chapter[] = [
       <Bubble key="q" alert>Riya: Which proposal is final?</Bubble>,
       <Bubble key="a">Happy birthday Neha! 🎂</Bubble>,
       <Bubble key="b">Did you watch the match?</Bubble>,
-      <span key="n" className="block rounded-full bg-rose-600 px-4 py-2 text-sm font-bold text-[#fff] shadow-lg sm:px-6 sm:py-3 sm:text-xl">42 unread</span>,
+      <span key="n" className="block rounded-full bg-rose-600 px-4 py-2 text-sm font-bold text-[#fff] shadow-lg sm:px-6 sm:py-3 sm:text-lg">42 unread</span>,
       <Bubble key="c">Who has the parking pass?</Bubble>,
       <Bubble key="d">Good morning everyone 🌞</Bubble>,
       <Bubble key="e">Lunch at 1?</Bubble>,

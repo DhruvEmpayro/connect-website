@@ -2,11 +2,12 @@
 
 import { useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "@iconify/react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 import { StageScaler } from "@/components/connect-ui/ConnectStoryScenes";
 import { avatarInitial } from "@/lib/avatar";
 import { cn } from "@/lib/utils";
 import { DemoStill, InShell } from "./primitives";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /*
  * The Connect desktop app around a feature demo: the dark nav rail, the section's own

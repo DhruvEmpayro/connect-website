@@ -1,5 +1,6 @@
 /**
- * Contact Us options — identical values to the main empayro.com form
+ * Contact Us options — the same values as the main empayro.com form. The role, the decision-making,
+ * and the products are optional here, as they are for the API
  * (Empayro-Home-Page/frontend/src/features/contact/ContactForm.jsx), because
  * POST /api/v1/website/contact maps them onto Sales lead fields.
  */
@@ -16,6 +17,31 @@ export const COMPANY_SIZES: Option[] = [
   { label: "501–1,000 employees", value: "501-1000" },
   { label: "1,000+ employees", value: "1000+" },
 ];
+
+export const INDUSTRIES: Option[] = [
+  { label: "Professional Services", value: "professional_services" },
+  { label: "IT & Software Services", value: "it_software_services" },
+  { label: "Healthcare & Pharmaceuticals", value: "healthcare_pharmaceuticals" },
+  { label: "Education and Training", value: "education_training" },
+  { label: "Retail and E-commerce", value: "retail_ecommerce" },
+  { label: "Hospitality / Hotels", value: "hospitality_hotels" },
+  { label: "Food & Beverages", value: "food_beverages" },
+  { label: "Logistics & Supply Chain", value: "logistics_supply_chain" },
+  { label: "Manufacturing & Engineering", value: "manufacturing_engineering" },
+  { label: "Real Estate & Construction", value: "real_estate_construction" },
+  { label: "Energy", value: "energy" },
+  { label: "Others", value: "others" },
+];
+
+/** 30-minute slots offered for a demo call. */
+export const MEETING_SLOTS: Option[] = Array.from({ length: 21 }, (_, i) => {
+  const minutes = 9 * 60 + i * 30; // 09:00 → 19:00
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  const value = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+  const label = `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+  return { label, value };
+});
 
 export const DESIGNATIONS: Option[] = [
   { label: "Founder / Co-Founder", value: "founder_co_founder" },
@@ -40,37 +66,12 @@ export const MANAGE_REQUIREMENTS: Option[] = [
   { label: "Document Management", value: "document_management" },
 ];
 
-export const INDUSTRIES: Option[] = [
-  { label: "Professional Services", value: "professional_services" },
-  { label: "IT & Software Services", value: "it_software_services" },
-  { label: "Healthcare & Pharmaceuticals", value: "healthcare_pharmaceuticals" },
-  { label: "Education and Training", value: "education_training" },
-  { label: "Retail and E-commerce", value: "retail_ecommerce" },
-  { label: "Hospitality / Hotels", value: "hospitality_hotels" },
-  { label: "Food & Beverages", value: "food_beverages" },
-  { label: "Logistics & Supply Chain", value: "logistics_supply_chain" },
-  { label: "Manufacturing & Engineering", value: "manufacturing_engineering" },
-  { label: "Real Estate & Construction", value: "real_estate_construction" },
-  { label: "Energy", value: "energy" },
-  { label: "Others", value: "others" },
-];
-
 export const DECISION_ROLES: Option[] = [
   { label: "I’m the decision-maker", value: "decision_maker" },
   { label: "I’m part of the decision-making team", value: "part_of_team" },
   { label: "I’m researching options", value: "researching_options" },
   { label: "I’m gathering information for someone else", value: "gathering_info_for_someone_else" },
 ];
-
-/** 30-minute slots offered for a demo call. */
-export const MEETING_SLOTS: Option[] = Array.from({ length: 21 }, (_, i) => {
-  const minutes = 9 * 60 + i * 30; // 09:00 → 19:00
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  const value = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
-  const label = `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
-  return { label, value };
-});
 
 export type ContactFields = {
   fullName: string;
@@ -81,9 +82,9 @@ export type ContactFields = {
   companyName: string;
   companySize: string;
   designation: string;
-  manageRequirement: string[];
   industry: string;
   decisionRole: string;
+  manageRequirement: string[];
   meetingDate: string;
   meetingTime: string;
   message: string;
@@ -97,9 +98,9 @@ export const EMPTY_CONTACT: ContactFields = {
   companyName: "",
   companySize: "",
   designation: "",
-  manageRequirement: ["connect_chat"],
   industry: "",
   decisionRole: "",
+  manageRequirement: ["connect_chat"],
   meetingDate: "",
   meetingTime: "",
   message: "",
@@ -143,10 +144,7 @@ export function validateContact(f: ContactFields): ContactErrors {
   else if (company.length < 2) e.companyName = "Company name must be at least 2 characters.";
   else if (company.length > 120) e.companyName = "Company name is too long.";
   if (!f.companySize) e.companySize = "Please select company size.";
-  if (!f.designation) e.designation = "Please select your designation / role.";
-  if (!f.manageRequirement.length) e.manageRequirement = "Please select what you would like to manage.";
   if (!f.industry) e.industry = "Please select your industry.";
-  if (!f.decisionRole) e.decisionRole = "Please select your involvement in the decision-making process.";
   if (f.meetingDate && f.meetingDate < localDateValue()) e.meetingDate = "Please choose today or a future date.";
   if (f.meetingTime && !f.meetingDate) e.meetingDate = "Pick a date for this time slot.";
   if (isPastSlot(f.meetingDate, f.meetingTime)) e.meetingTime = "Please choose a future meeting time.";

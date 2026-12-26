@@ -1,5 +1,6 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /** A price tag tied to the billing switch. It swings when yearly billing is chosen, and is pale without it. */
 export function SavingTag({ percent, on }: { percent: number; on: boolean }) {

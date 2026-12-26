@@ -84,7 +84,7 @@ function SafeguardText({ index }: { index: number }) {
       <h3 className="flex items-center justify-center gap-2 text-lg font-semibold text-navy lg:justify-start lg:max-xl:text-base">
         <Icon className="h-5 w-5 shrink-0 text-[#17607f]" /> {title}
       </h3>
-      <p className="mt-1.5 text-sm leading-relaxed text-muted lg:max-xl:text-[13px] lg:max-xl:leading-snug">{text}</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-muted lg:max-xl:leading-snug">{text}</p>
     </>
   );
 }

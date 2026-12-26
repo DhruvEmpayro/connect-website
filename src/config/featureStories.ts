@@ -48,7 +48,7 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
       { title: "Improve with AI", text: "Write it rough, then let AI make it clearer or more professional. Your @mentions and emoji stay as they are.", demo: "ai", bullets: ["Clearer or Professional", "Keeps mentions & emoji", "Ctrl+Z to undo"] },
       { title: "Find any message", text: "Search by person, group, or date, and open the chat right at that message. Or jump to any day in a long chat.", demo: "search", bullets: ["Search by person, group & date", "Jump to any date", "Pins and files in their own tabs"] },
       { title: "A chat list in order", text: "Pin the chats you need, mute the busy ones, and archive the old ones. One tap shows only the unread.", demo: "chatlist", bullets: ["Pin & favorite chats", "Mute or archive", "All, unread, or read"] },
-      { title: "One inbox for all activity", text: "Mentions, thread replies, reactions, and group adds in one list. Open any item right at its message.", demo: "activity", bullets: ["Filter by type", "All / Unread view", "Mark all as read"] },
+      { title: "One inbox for all activity", text: "Messages, mentions, thread replies, and reactions in one list. Open a mention, reply, or reaction right at its message.", demo: "activity", bullets: ["Filter by type", "All / Unread view", "Mark all as read"] },
     ],
     flowTitle: "From first message to final decision.",
     flow: [
@@ -60,11 +60,11 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
   },
   "voice-video": {
     eyebrow: "Voice & Video",
-    headline: ["From chat to face-to-face", "in one click."],
+    headline: ["From chat to face-to-face", "in two clicks."],
     lead: "One-to-one voice and video calls with screen sharing, drawing, noise suppression, background effects, and call history.",
     heroDemo: "screenshare1to1",
     facts: [
-      { value: "1-click", label: "call from any conversation" },
+      { value: "2 clicks", label: "to call from any conversation" },
       { value: "Always on", label: "noise suppression" },
       { value: "Blur", label: "+ virtual backgrounds" },
       { value: "Live", label: "network quality indicator" },
@@ -77,7 +77,7 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
     ],
     capabilities: [
       { title: "Check before you call", text: "See your camera, pick your mic, and test your speaker first, so the call starts right.", demo: "prejoin", bullets: ["Camera preview", "Mic & speaker picker", "Start with camera on or off"] },
-      { title: "One-to-one voice & video", text: "Call anyone straight from your chat with them. Start with voice, and turn your camera on whenever you like.", demo: "call", bullets: ["1 click from the chat", "Voice or video", "Live call timer"] },
+      { title: "One-to-one voice & video", text: "Call anyone straight from your chat with them. Start with voice, and turn your camera on whenever you like.", demo: "call", bullets: ["Starts from the chat", "Voice or video", "Live call timer"] },
       { title: "Rings on every device", text: "A call rings on desktop, web, and phone. Answer on one, and the others stop. If the person you call is busy, you know at once.", demo: "incoming", bullets: ["Desktop, web & phone", "Accept or decline", "Missed-call notification"] },
       { title: "Share your screen and draw on it", text: "Show your screen or one window, and draw on it to point at exactly what you mean.", demo: "annotate", bullets: ["Screen or window", "Draw while you talk", "Both of you can draw"] },
       { title: "React and chat in the call", text: "Send a reaction, raise a hand, or drop a link or file in the call chat without breaking the conversation.", demo: "incall", bullets: ["Floating reactions", "Raise hand", "Chat & files in the call"] },
@@ -87,7 +87,7 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
       { title: "Background effects", text: "Blur your room a little or a lot, choose a virtual background, or use your own image.", demo: "background", bullets: ["Background blur", "Virtual backgrounds", "Your own image"] },
       { title: "Reconnects by itself", text: "Signal bars show your connection, and if it drops, Connect brings you back into the same call.", demo: "reconnect", bullets: ["Live signal bars", "Automatic reconnect", "No need to rejoin"] },
       { title: "The call stays in the chat", text: "When you hang up, a call card stays in the chat. Open it to find the links and files you shared.", demo: "callcard", bullets: ["How long you talked", "Links & files kept", "Opens in one click"] },
-      { title: "Call history", text: "Every call with its time, length, and type. Search by name, filter by type or date, and call back in one click.", demo: "history", bullets: ["All, missed, incoming, outgoing", "One-click call back", "Delete your own history"] },
+      { title: "Call history", text: "Every call with its time, length, and type. Search by name, filter by type or date, and call back from the list.", demo: "history", bullets: ["All, missed, incoming, outgoing", "Call back from the list", "Delete your own history"] },
     ],
     flowTitle: "From chat to call, and back again.",
     flow: [
@@ -162,14 +162,14 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
       { title: "Safe entry for guests", text: "A guest confirms a code sent to their email, checks the camera and mic, and waits in the lobby until the host starts.", demo: "guest", bullets: ["One-time email code", "Camera & mic check", "Waiting lobby"] },
       { title: "All your call tools", text: "Share your screen, raise a hand, react, and chat, for teammates and guests alike. Teammates can also draw on the shared screen.", demo: "screenshare", bullets: ["Screen sharing", "Raise hand & reactions", "Meeting chat"] },
       { title: "Add time while it is live", text: "Connect warns the host five minutes before the end. They can add time, up to 60 minutes in all, and nobody has to leave.", demo: "meetingtime", bullets: ["Add time while live", "Warning before the end", "5 to 30 more minutes"] },
-      { title: "Change it or hand it over", text: "Edit a meeting before it starts, cancel it, or make a teammate the host. Everyone invited is told when a meeting is cancelled.", demo: "meetinghost", bullets: ["Edit or cancel", "Hand over the host role", "Cancel notice to everyone"] },
+      { title: "Change it or hand it over", text: "Edit a meeting before it starts, cancel it, or make a teammate the host. Everyone who has not declined is told when a meeting is cancelled.", demo: "meetinghost", bullets: ["Edit or cancel", "Hand over the host role", "Cancellation notice"] },
       { title: "Read its chat later", text: "Open a meeting that is over to see when it really ran, and read what was written in its chat.", demo: "meetingchat", bullets: ["Chat kept with the meeting", "Files and links shared", "Start and end time"] },
     ],
     flowTitle: "From an idea to a finished meeting.",
     flow: [
       { title: "Add the details", text: "Write a title and agenda. Pick the date, time, and length, up to 60 minutes." },
       { title: "Add people", text: "Choose teammates, and add outside guests by email. Then review and schedule." },
-      { title: "See who is coming", text: "People accept or decline, and you see each answer. A reminder comes 10 minutes before." },
+      { title: "See who is coming", text: "Teammates accept or decline, and you see each answer. A reminder comes 10 minutes before." },
       { title: "Guests check in", text: "Guests enter a code from their email and wait in the waiting room." },
       { title: "Start the meeting", text: "The host starts it and guests come in. Need longer? Add time, up to 60 minutes in all." },
       { title: "Read it later", text: "Open the past meeting to read its chat again." },
@@ -182,7 +182,7 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
     heroDemo: "upload",
     facts: [
       { value: "5 files", label: "and 1 GB in one message" },
-      { value: "In-app", label: "image, video & Office previews" },
+      { value: "In-app", label: "photo, video, PDF, Excel & Word previews" },
       { value: ".zip", label: "download all in one click" },
       { value: "6", label: "smart search filters" },
     ],
@@ -254,8 +254,8 @@ export const featureStories: Record<FeatureDetailSlug, Story> = {
     facts: [
       { value: "6", label: "one-tap status presets with auto-expiry" },
       { value: "0–80%", label: "wallpaper dimming with your own image" },
-      { value: "3", label: "platform policies: EMPAYRO & Connect, Connect only, EMPAYRO only" },
-      { value: "2FA + PIN", label: "6-digit sign-in PIN on top of your password" },
+      { value: "3", label: "platforms to allow or block: web, desktop, and mobile" },
+      { value: "2FA + PIN", label: "a code from your phone, and a 6-digit PIN for the desktop app" },
     ],
     problems: [
       { issue: "“Are you free?” messages all day", impact: "Focus time gets broken by people checking in.", fix: "Status presets like “Focusing · 2 hrs” plus Do Not Disturb on every device." },

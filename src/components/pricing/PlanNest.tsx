@@ -1,7 +1,7 @@
 "use client";
 
 import { createElement, useRef } from "react";
-import { motion, useReducedMotion, useTransform, type MotionValue } from "framer-motion";
+import { motion, useInView, useTransform, type MotionValue } from "framer-motion";
 import { Layers2, MessageSquare } from "lucide-react";
 import { between } from "@/components/features/overview/tourTimeline";
 import { Container } from "@/components/ui/Container";
@@ -13,6 +13,7 @@ import { PLAN_ICONS } from "@/lib/planIcons";
 import { cn } from "@/lib/utils";
 import { FeatureTile } from "./FeatureTile";
 import { featureIcon } from "./featureKinds";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /** White for the smallest plan, and a deeper blue for each bigger one, however many there are. */
 const colourOf = (index: number, count: number) => `color-mix(in srgb, #74bbdf ${Math.round(index * Math.min(33, 100 / Math.max(1, count - 1)))}%, #ffffff)`;
@@ -38,6 +39,7 @@ export function PlanNest({ plans }: { plans: PlanView[] }) {
 
 function Zoom({ plans }: { plans: PlanView[] }) {
   const ref = useRef<HTMLElement>(null);
+  const seen = useInView(ref);
   const p = usePinnedProgress(ref);
   // Rests on every plan, then pulls back to the next.
   const level = useTransform(p, (v) => {
@@ -47,7 +49,7 @@ function Zoom({ plans }: { plans: PlanView[] }) {
   });
   return (
     <section ref={ref} className="relative border-t border-line" style={{ height: `${plans.length * 85 + 40}svh` }}>
-      <div className="sticky top-0 flex h-svh flex-col items-center gap-6 overflow-hidden px-6 pt-[6.25rem] pb-8">
+      <div className={cn("sticky top-0 flex h-svh flex-col items-center gap-6 overflow-hidden px-6 pt-[6.25rem] pb-8", !seen && "is-away")}>
         <Heading />
         <div className="relative w-full max-w-6xl flex-1">
           {/* The biggest box is painted first, the smaller ones lie on top. */}
@@ -80,7 +82,7 @@ function Box({ plan, index, level, count }: { plan: PlanView; index: number; lev
             <Icon className={index ? "h-5 w-5" : "h-8 w-8"} />
           </span>
           {plan.name}
-          {index ? <span className="text-lg font-semibold text-[#17607f] xl:text-xl">adds</span> : null}
+          {index ? <span className="text-lg font-semibold text-[#17607f]">adds</span> : null}
         </h3>
         <ul className={cn("flex justify-center", index ? "gap-3" : "gap-5", many && "flex-wrap")}>
           {features.slice(0, room).map((feature) => (
@@ -108,7 +110,7 @@ function Nested({ plans, index }: { plans: PlanView[]; index: number }) {
   const plan = plans[index];
   return (
     <div className="rounded-[1.75rem] border border-[#17607f]/25 p-3 sm:p-6" style={{ background: colourOf(index, plans.length) }}>
-      <h3 className="heading-display text-xl font-bold text-[#12222c]">{plan.name}</h3>
+      <h3 className="heading-display text-lg font-bold text-[#12222c]">{plan.name}</h3>
       <ul className="mt-3 space-y-2">
         {plan.featureGroups.flatMap((g) => g.items).map((feature) => (
           <li key={feature} className="flex items-center gap-3 rounded-2xl bg-[#fffdf8] p-2.5 font-semibold text-[#12222c]">

@@ -1,12 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { CircleCheckBig, Eye, FileText, MessageCircle, Phone, Target, Video, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { EASE } from "@/components/motion/tokens";
 import { Container } from "@/components/ui/Container";
 import { MISSION, VISION } from "@/config/about";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 type Mark = { icon: LucideIcon; colour: string; label: string };
 /** The mission: four things in one place. */
@@ -46,7 +47,7 @@ function Statement({ icon: Icon, title, text, delay = 0, className, children }: 
         <h2 className="flex items-center gap-2.5 text-base font-bold text-[#17607f]">
           <Icon className="h-5 w-5" aria-hidden /> {title}
         </h2>
-        <p className="heading-display mt-3 mb-7 text-xl leading-snug font-bold text-pretty text-navy lg:text-2xl">{text}</p>
+        <p className="heading-display mt-3 mb-7 text-lg leading-snug font-bold text-pretty text-navy lg:text-2xl">{text}</p>
         <div className="mt-auto">{children}</div>
       </Reveal>
     </div>
@@ -80,7 +81,7 @@ function Marks({ marks, joined = false }: { marks: Mark[]; joined?: boolean }) {
           >
             <Icon className="h-5 w-5" />
           </motion.span>
-          <span className="text-[13px] font-semibold text-navy">{label}</span>
+          <span className="text-sm font-semibold text-navy">{label}</span>
         </span>
       ))}
     </div>

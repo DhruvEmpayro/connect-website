@@ -8,8 +8,8 @@ describe("buildMetadata", () => {
       path: "/pricing",
     });
 
-    expect(metadata.title).toBe("Pricing | EMPAYRO Connect");
+    expect(metadata.title).toBe("Pricing | Empayro Connect");
     expect(metadata.alternates?.canonical).toContain("/pricing");
-    expect(metadata.openGraph?.title).toBe("Pricing | EMPAYRO Connect");
+    expect(metadata.openGraph?.title).toBe("Pricing | Empayro Connect");
   });
 });

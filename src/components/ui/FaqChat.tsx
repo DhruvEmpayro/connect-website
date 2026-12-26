@@ -2,13 +2,14 @@
 
 import { createElement, useId, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, MessageCircleQuestion, Plus } from "lucide-react";
 import type { AccordionItem } from "@/components/ui/Accordion";
 import { EASE } from "@/components/motion/tokens";
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { faqIconFor } from "./faqIcons";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /**
  * FAQ: a stack of cards that fold up into place one by one. The open question turns into a dark,
@@ -88,7 +89,7 @@ function Question({ item, id, on, still, onToggle }: { item: AccordionItem; id: 
           <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-2xl transition-all duration-500 sm:h-12 sm:w-12", on ? "scale-105 -rotate-6 bg-[#8fcbe8] text-[#12222c]" : "bg-[#e3f0f7] text-[#17607f] group-hover:-rotate-6")}>
             {createElement(faqIconFor(item.question), { className: "h-5 w-5 sm:h-6 sm:w-6", strokeWidth: 1.9, "aria-hidden": true })}
           </span>
-          <span className={cn("flex-1 text-[15px] leading-snug font-semibold transition-colors duration-500 sm:text-lg", on ? "text-[#fff]" : "text-navy")}>{item.question}</span>
+          <span className={cn("flex-1 text-base leading-snug font-semibold transition-colors duration-500 sm:text-lg", on ? "text-[#fff]" : "text-navy")}>{item.question}</span>
           <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-full transition-all duration-500", on ? "rotate-[135deg] bg-[#fff]/15 text-[#fff]" : "bg-ink/5 text-navy group-hover:bg-[#e3f0f7]")} aria-hidden>
             <Plus className="h-5 w-5" />
           </span>
@@ -105,7 +106,7 @@ function Question({ item, id, on, still, onToggle }: { item: AccordionItem; id: 
         animate={{ height: on ? "auto" : 0, opacity: on ? 1 : 0 }}
         transition={{ duration: still ? 0 : 0.5, ease: EASE }}
       >
-        <p className="px-5 pb-5 text-sm leading-relaxed text-[#fff]/85 sm:pr-20 sm:pb-6 sm:pl-[5.5rem] sm:text-[15px]">{item.answer}</p>
+        <p className="px-5 pb-5 text-sm leading-relaxed text-[#fff]/85 sm:pr-20 sm:pb-6 sm:pl-[5.5rem] sm:text-base">{item.answer}</p>
       </motion.div>
     </div>
   );

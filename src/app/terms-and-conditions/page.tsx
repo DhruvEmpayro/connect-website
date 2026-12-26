@@ -17,7 +17,7 @@ export default function TermsPage() {
       <LegalPage
         title="Terms & Conditions"
         path="/terms-and-conditions"
-        effectiveDate="24 December 2026"
+        effectiveDate="26 December 2026"
         intro="The rules for using Connect, for companies, their teams, and meeting guests. The marked line in each section is the short version."
         sections={termsSections}
       />

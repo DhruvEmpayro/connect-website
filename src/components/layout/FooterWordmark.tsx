@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /** The Connect logo in its own units: the mark is 1200 × 614, and the letters are as high as the mark. */
 const MARK = "M 507 186 A 229 229 0 1 0 486 450 L 714 164 A 229 229 0 1 1 693 428";

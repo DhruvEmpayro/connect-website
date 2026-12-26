@@ -12,7 +12,7 @@ const TEAM = "Launch team";
 const HOT = "bg-[#e1f0fc]";
 const SPRING = { type: "spring", stiffness: 240, damping: 26 } as const;
 
-const MAY = [["Add members", "Add people to this group"], ["Remove members", "Remove normal members"], ["Change group info", "Change the name and description"], ["Delete members' messages", "Delete any message in the group"], ["Create polls", "Create polls in this group"]];
+const MAY = [["Add members", "Add people to this group"], ["Remove members", "Remove normal members (never other admins)"], ["Change group info", "Change the group name and description"], ["Delete members' messages", "Delete any message in the group"], ["Create polls", "Create polls in this group"]];
 const GIVEN = [0, 2, 4];
 export const CREW_TIMES = [1900, 2700, 2000, 1900, 2900, 3000] as const;
 /** The group's own window: an admin with chosen rights, a group where only the host writes, and a new admin. */
@@ -28,7 +28,7 @@ export function CrewScreen({ step }: BoardProps) {
         <div className="relative m-5 flex w-[600px] shrink-0 flex-col overflow-hidden rounded-2xl bg-[#fff] shadow-lg">
           <span className="flex items-center gap-3 px-6 pt-4 text-[20px] font-bold"><GroupMark size={42} /> {TEAM}</span>
           <span className="mt-2 flex gap-8 border-b border-slate-200 px-6 text-[16.5px] font-semibold">
-            {["About", "Members (4)", "Settings"].map((tab, i) => (
+            {["About", "Members (8)", "Settings"].map((tab, i) => (
               <span key={tab} className={cn("relative -mb-px border-b-[3px] py-2.5", i === (settings ? 2 : 1) ? "border-[#0078d4] text-[#0068b8]" : "border-transparent text-slate-600")}>
                 {tab}
                 <Hand on={step === 2 && i === 2} />
@@ -40,7 +40,7 @@ export function CrewScreen({ step }: BoardProps) {
               <span className={cn("flex items-center gap-5 rounded-2xl border-2 p-5 transition-colors duration-300", quiet ? "border-[#0078d4] bg-[#f0f8ff]" : "border-gray-200")}>
                 <span className="leading-snug">
                   <span className="block text-[18px] font-bold">Only host can message</span>
-                  <span className="block text-[15.5px] text-slate-600">When on, only the group admin can message. Turn off to allow everyone again.</span>
+                  <span className="block text-[15.5px] text-slate-600">When on, only the group admin can message. Super Admin stays active. Turn off to allow everyone again.</span>
                 </span>
                 <span className="relative ml-auto">
                   <Switch on={quiet} />
@@ -49,10 +49,10 @@ export function CrewScreen({ step }: BoardProps) {
               </span>
               <span className={cn("flex items-center gap-4 rounded-2xl border-2 p-5 transition-colors duration-300", passed ? "border-[#0078d4] bg-[#f0f8ff]" : "border-gray-200")}>
                 <span className="leading-snug">
-                  <span className="block text-[18px] font-bold">Transfer group admin</span>
-                  <span className="block text-[15.5px] text-slate-600">Give the group to someone else.</span>
+                  <span className="block text-[18px] font-bold">Leave the group</span>
+                  <span className="block text-[15.5px] text-slate-600">First, choose who takes it over.</span>
                 </span>
-                <span className="ml-auto text-[#0068b8]"><Ic i="mdi:account-switch-outline" size={32} /></span>
+                <span className="ml-auto text-[#0068b8]"><Ic i="mdi:logout" size={32} /></span>
               </span>
               <Pop on={passed} from="below" className="flex items-center justify-center gap-4 pt-1">
                 <Face who={arjun} size={84} />
@@ -61,7 +61,7 @@ export function CrewScreen({ step }: BoardProps) {
                   <Face who={priya} size={98} />
                   <Pop on={passed} delay={0.8} className="absolute -top-7 left-1/2 -ml-6 text-[44px] leading-none">👑</Pop>
                 </span>
-                <span className="text-[18px] font-bold">Priya runs it now</span>
+                <span className="text-[18px] font-bold">Priya accepts, and runs it now</span>
               </Pop>
             </motion.div>
           ) : (

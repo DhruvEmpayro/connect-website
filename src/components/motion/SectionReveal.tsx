@@ -1,14 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function SectionReveal({
   children,

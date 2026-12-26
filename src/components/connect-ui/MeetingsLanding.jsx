@@ -131,7 +131,7 @@ export function MeetingsLanding({ scheduled, pressing, showToast, onSchedule }) 
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-[17px] font-semibold tracking-tight text-slate-900">Meetings</p>
-            <p className="mt-0.5 text-[12px] text-slate-500">Schedule, join and look back on your meetings.</p>
+            <p className="mt-0.5 text-[12px] text-slate-500">Plan Connect meetings and manage invitations.</p>
           </div>
           <span className="flex items-center gap-2">
             <span className="flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-[12px] font-semibold text-slate-600">

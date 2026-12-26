@@ -2,11 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { animate, motion, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { animate, motion, useMotionValue, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { Mail } from "lucide-react";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { between, clamp } from "@/components/features/overview/tourTimeline";
 import { smoothScrollTo } from "@/components/motion/ScrollChrome";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /** How much of the letter looks out of the envelope, and how tall the envelope is. */
 const PEEK = 150;

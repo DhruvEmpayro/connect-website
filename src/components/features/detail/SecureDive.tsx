@@ -113,7 +113,7 @@ export function SecureDive({ onUnsupported }: { onUnsupported: () => void }) {
                 transition={{ duration: 0.4, ease: EASE }}
               >
                 <p className="heading-display text-2xl font-bold sm:text-3xl">{SECURE_STEPS[step].title}</p>
-                <p className={cn("mt-1 text-[15px] leading-snug", dark ? "text-[#fff]/75" : "text-muted")}>{SECURE_STEPS[step].text}</p>
+                <p className={cn("mt-1 text-base leading-snug", dark ? "text-[#fff]/75" : "text-muted")}>{SECURE_STEPS[step].text}</p>
               </motion.div>
             </AnimatePresence>
           </motion.div>
@@ -226,7 +226,7 @@ function LockLabels({ p, box, middle }: { p: MotionValue<number>; box: Size; mid
         {(aspect > 1 ? OTHERS.wide : OTHERS.narrow).map((other) => {
           const { x, y } = under(other);
           return (
-            <span key={`${other.x}`} className="absolute -translate-x-1/2 text-[13px] font-medium whitespace-nowrap text-[#fff]/60" style={{ left: x * half, top: y * half + 8 }}>
+            <span key={`${other.x}`} className="absolute -translate-x-1/2 text-sm font-medium whitespace-nowrap text-[#fff]/60" style={{ left: x * half, top: y * half + 8 }}>
               Another company
             </span>
           );

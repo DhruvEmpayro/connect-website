@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 const LINES = [
   { words: ["Unite", "your", "team."], className: "text-ink" },
-  { words: ["One", "connected", "workspace."], className: "mt-1 text-ink/45" },
+  { words: ["One", "connected", "workspace."], className: "mt-1 text-ink/55" },
 ];
 
 /** Where letter `k` starts, and when it leaves. `.hero-letter` in globals.css flies it home once the splash lifts. */
@@ -20,7 +20,7 @@ export function HeroHeadline() {
   const words = LINES.flatMap((line) => line.words);
   const lettersBefore = (word: string) => words.slice(0, words.indexOf(word)).join("").length;
   return (
-    <h1 className="heading-display text-4xl leading-[1.08] font-bold sm:text-6xl lg:text-7xl xl:text-[5.5rem] lg:[@media(max-height:740px)]:text-6xl">
+    <h1 className="heading-display text-4xl leading-[1.08] font-bold sm:text-6xl lg:text-7xl lg:[@media(max-height:740px)]:text-6xl">
       <span className="sr-only">Unite your team. One connected workspace.</span>
       <span aria-hidden className="block">
         {LINES.map(({ words: line, className }) => (

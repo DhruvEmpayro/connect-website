@@ -50,7 +50,7 @@ export function SearchInside({ modules }: InsideProps) {
             </button>
           ) : null}
         </motion.div>
-        <p aria-live="polite" className="mt-3 h-6 text-center text-[15px] text-muted">
+        <p aria-live="polite" className="mt-3 h-6 text-center text-base text-muted">
           {wanted ? (found ? `${found} found` : "Nothing found. Try another word.") : null}
         </p>
       </div>

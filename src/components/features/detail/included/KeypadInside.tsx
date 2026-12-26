@@ -45,7 +45,7 @@ function Keypad({ module }: { module: InsideModule }) {
               {down ? <motion.span key={pressed} aria-hidden className="absolute inset-0 rounded-[1.75rem] border-2 border-[#fff]" initial={{ scale: 1, opacity: 0.8 }} animate={{ scale: 1.18, opacity: 0 }} transition={{ duration: 0.9, ease: "easeOut" }} /> : null}
               <span className={cn("flex h-full min-h-36 flex-col items-center justify-center gap-3 rounded-[1.75rem] px-3 py-4 text-center transition-[background-color,color,transform] duration-300", down ? "scale-95 bg-[#fff] text-navy" : "bg-[#fff]/14 hover:bg-[#fff]/24")}>
                 <span className={cn("grid h-14 w-14 shrink-0 place-items-center rounded-full transition-colors duration-300", down ? "bg-[#17607f] text-[#fff]" : "bg-[#fff] text-[#17607f]")}>{createElement(iconFor(point), { className: "h-6 w-6", "aria-hidden": true })}</span>
-                <span className="text-[15px] leading-tight font-semibold text-balance sm:text-base">{point}</span>
+                <span className="text-base leading-tight font-semibold text-balance">{point}</span>
               </span>
             </motion.li>
           );
@@ -67,7 +67,7 @@ function Recents({ module }: { module: InsideModule }) {
       <Title module={module} />
       <ul className="mt-5 flex flex-1 flex-col justify-around divide-y divide-line">
         {module.points.map((point, i) => (
-          <motion.li key={point} initial={{ opacity: 0, x: 80 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.6 }} transition={{ ...BOUNCE, delay: 0.1 + i * 0.06 }} className="group flex items-center gap-4 py-3.5 text-[17px] font-semibold text-navy">
+          <motion.li key={point} initial={{ opacity: 0, x: 80 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.6 }} transition={{ ...BOUNCE, delay: 0.1 + i * 0.06 }} className="group flex items-center gap-4 py-3.5 text-lg font-semibold text-navy">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#17607f]/12 text-[#17607f] transition-colors duration-300 group-hover:bg-[#17607f] group-hover:text-[#fff]">{createElement(iconFor(point), { className: "h-5 w-5", "aria-hidden": true })}</span>
             {point}
           </motion.li>

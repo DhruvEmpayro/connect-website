@@ -9,7 +9,7 @@ import { Caption, GREEN, Key, LIGHT, MINT, Mouse, RED, ROSE, SHEET, STAGE, Statu
 
 const { arjun, priya, neha, kabir, rahul, meera } = PEOPLE;
 
-const CHANGE_LINES = ["Plans change. That is fine", "A new time? Press Edit", "The meeting moves to 4:00 PM", "Away that day? Hand it over", "Now Priya is the host", "Not needed any more? Cancel it", "Everyone invited is told"];
+const CHANGE_LINES = ["Plans change. That is fine", "A new time? Press Edit", "The meeting moves to 4:00 PM", "Away that day? Hand it over", "Now Priya is the host", "Not needed any more? Cancel it", "The others are told"];
 const CHANGE_MOUSE = [undefined, [150, 322], undefined, [380, 322], undefined, [250, 616], undefined] as const;
 export const CHANGE_TIMES = [1300, 1500, 1900, 1500, 2300, 1500, 3800] as const;
 /** Two meetings: one gets a new time and a new host, the other is cancelled. The right side shows who notices. */

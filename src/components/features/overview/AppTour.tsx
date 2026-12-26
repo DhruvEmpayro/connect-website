@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useInView, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
 import { StackedTour } from "@/components/features/overview/StackedTour";
 import { DOCK_STEP, DockIcon, LaunchedPoints, LaunchedScreen, LaunchedText } from "@/components/features/overview/TourParts";
 import { tourPages } from "@/components/features/overview/tourPages";
 import { between, COUNT, featureAt, REST, START, TOTAL } from "@/components/features/overview/tourTimeline";
 import { smoothScrollTo } from "@/components/motion/ScrollChrome";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /** The seven features. Wide screens get the pinned dock; phones and reduced motion get a plain list. */
 export function AppTour() {

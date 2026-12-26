@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
       <LegalPage
         title="Privacy Policy"
         path="/privacy-policy"
-        effectiveDate="24 December 2026"
+        effectiveDate="26 December 2026"
         intro="What we collect, why, who sees it, and how to make us stop. The marked line in each section is the short version."
         sections={privacySections}
       />

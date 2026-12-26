@@ -80,7 +80,7 @@ function Stage({ progress, step, className }: { progress: MotionValue<number>; s
             key={title}
             className={cn(
               "col-start-1 row-start-1 flex items-start gap-3.5 rounded-3xl border border-border bg-white p-4 shadow-[var(--shadow-lift)] transition duration-500 lg:col-start-auto lg:row-start-auto",
-              i === step ? "lg:-translate-y-2" : "opacity-0 lg:opacity-70",
+              i === step ? "lg:-translate-y-2" : "opacity-0 lg:bg-paper-2 lg:opacity-100",
             )}
           >
             <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-[#fff] transition-colors duration-500", i <= step ? "bg-emerald-600" : "bg-[#7c8f98]")}>

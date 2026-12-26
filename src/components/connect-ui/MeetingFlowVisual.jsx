@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { DetailsStep, PeopleStep, ReviewStep } from "./MeetingFlowSteps";
 import { MeetingsLanding } from "./MeetingsLanding";
 import { STAGE_MS, STEPS, TICK_MS } from "./meetingFlowData";
 import { HF_EASE } from "./tokens";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /*
  * Schedule a meeting, start to finish: Meetings → Schedule Meeting → Details → Participants → Review →

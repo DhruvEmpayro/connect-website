@@ -185,7 +185,7 @@ export function MeetCard({ meeting: { title, kind = "scheduled", time, min, left
           {people ? (
             <>
               <span className="mt-2 mb-1.5 flex justify-between text-[13px]">
-                Participants <span>{people.length} invited</span>
+                Participants <span>{people.length} members</span>
               </span>
               <span className="flex flex-wrap gap-1.5">
                 {people.map(([name, answer, me]) => (

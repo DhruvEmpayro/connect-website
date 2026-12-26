@@ -118,8 +118,8 @@ export const termsSections: LegalSection[] = [
     short: "Guests confirm their email with a one-time code and follow the host’s rules.",
     content: (
       <p>
-        A company can invite people from outside to a scheduled meeting. Guests enter a code sent to their email, and the host
-        lets them in. The host can remove a guest at any time. These terms also apply to guests during the meeting.
+        A company can invite people from outside to a scheduled meeting. Guests enter a code sent to their email, and join
+        once the host has started the meeting. The host can remove a guest at any time. These terms also apply to guests during the meeting.
       </p>
     ),
   },

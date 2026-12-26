@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { EASE, OFFSETS, type MotionDirection } from "@/components/motion/tokens";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 type RevealProps = {
   children: React.ReactNode;

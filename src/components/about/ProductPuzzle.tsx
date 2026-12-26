@@ -2,7 +2,7 @@
 
 import { createElement, useRef, type CSSProperties } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion, useTransform, type MotionValue } from "framer-motion";
+import { motion, useTransform, type MotionValue } from "framer-motion";
 import { Layers } from "lucide-react";
 import { between } from "@/components/features/overview/tourTimeline";
 import { Container } from "@/components/ui/Container";
@@ -11,6 +11,7 @@ import { PRODUCTS, type Product } from "@/config/about";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { usePinnedProgress } from "@/hooks/usePinnedProgress";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const EMPAYRO_URL = "https://empayro.com";
 const CONNECT: Product = { name: "Connect", text: "Chat, calls, meetings, and files", path: "/chat", logo: "/images/connect-mark.webp" };
@@ -136,7 +137,7 @@ function PuzzlePiece({ piece, index, p }: { piece: Piece; index: number; p: Moti
           <ProductMark product={product} big={connect} />
           <span>
             <span className={cn("heading-display block font-bold", connect ? "text-3xl" : "mt-2.5 text-lg text-navy")}>{product.name}</span>
-            <span className={cn("mt-0.5 block leading-snug", connect ? "text-base text-[#fff]/85" : "text-[13px] text-muted")}>{product.text}</span>
+            <span className={cn("mt-0.5 block leading-snug", connect ? "text-base text-[#fff]/85" : "text-sm text-muted")}>{product.text}</span>
           </span>
         </span>
       </ProductLink>

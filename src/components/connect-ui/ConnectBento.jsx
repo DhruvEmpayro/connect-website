@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 import { HF_EASE } from "./tokens";
 import { MeetingListCards } from "./MeetingListCards";
 import { avatarInitial } from "@/lib/avatar";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /*
  * Connect bento (03): what comes with every chat. Each tile is a feature of the Empayro Connect

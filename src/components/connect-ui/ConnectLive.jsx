@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from "react";
 import { Icon } from "@iconify/react";
 import {
   AnimatePresence,
@@ -8,7 +8,6 @@ import {
   MotionConfig,
   motion,
   useInView,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -16,6 +15,7 @@ import {
 import { HF_EASE } from "./tokens";
 import { avatarInitial } from "@/lib/avatar";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /*
  * "Try Connect right here." The Connect page's signature (02): a working mini Empayro Connect
@@ -2596,13 +2596,14 @@ function TryChip({ item, done, onClick }) {
 
 /* ------------------------------ section ------------------------------ */
 
+const noSubscribe = () => () => {};
+
 export function ConnectLive({ reveal = true, frame = "card" } = {}) {
   const app = frame === "app";
   const reduce = useReducedMotion();
   const isMd = useIsDesktop(768);
   // Hold the chat view until the breakpoint is resolved, so refresh never flashes the phone layout.
-  const [layoutReady, setLayoutReady] = useState(false);
-  useEffect(() => setLayoutReady(true), []);
+  const layoutReady = useSyncExternalStore(noSubscribe, () => true, () => false);
   const sectionRef = useRef(null);
   const frameRef = useRef(null);
   const searchRef = useRef(null);
@@ -2731,7 +2732,7 @@ export function ConnectLive({ reveal = true, frame = "card" } = {}) {
         typeAt + typeFor,
       );
     },
-    [cancelPending, later, mark, nextTime, queue],
+    [cancelPending, dispatch, later, mark, nextTime, queue, setAnnounce],
   );
 
   /* The page comes alive once: Priya is already typing when the window opens. */
@@ -2778,7 +2779,7 @@ export function ConnectLive({ reveal = true, frame = "card" } = {}) {
         setTimeout(() => frameRef.current?.querySelector("[data-cl-back]")?.focus({ preventScroll: true }), 60);
       }
     },
-    [isMd, state.active],
+    [dispatch, isMd, state.active],
   );
 
   const back = useCallback(() => {
@@ -2793,7 +2794,7 @@ export function ConnectLive({ reveal = true, frame = "card" } = {}) {
       mark("react");
       if (!fromChip) setPicker(null);
     },
-    [mark, state.active],
+    [dispatch, mark, state.active],
   );
 
   const pin = useCallback(
@@ -2801,7 +2802,7 @@ export function ConnectLive({ reveal = true, frame = "card" } = {}) {
       dispatch({ type: "pin", id: state.active, msgId });
       setAnnounce(pinned ? "Message pinned." : "Message unpinned.");
     },
-    [state.active],
+    [dispatch, setAnnounce, state.active],
   );
 
   const schedule = useCallback(
@@ -2813,7 +2814,7 @@ export function ConnectLive({ reveal = true, frame = "card" } = {}) {
       setAnnounce(`Message scheduled for ${when}.`);
       composerRef.current?.focus({ preventScroll: true });
     },
-    [mark, state.active],
+    [dispatch, mark, setAnnounce, state.active],
   );
 
   const onSearchDone = useCallback(

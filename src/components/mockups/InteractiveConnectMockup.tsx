@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   FileText,
   Hash,
@@ -22,6 +22,7 @@ import {
 } from "@/components/mockups/connectMockupData";
 import { avatarInitial } from "@/lib/avatar";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function InteractiveConnectMockup() {
   const reduce = useReducedMotion();
@@ -39,8 +40,8 @@ export function InteractiveConnectMockup() {
   useEffect(() => {
     const threadMessages = active.messages;
     if (reduce) {
-      setMessages([...threadMessages]);
-      return;
+      const show = window.setTimeout(() => setMessages([...threadMessages]), 0);
+      return () => window.clearTimeout(show);
     }
 
     let cancelled = false;

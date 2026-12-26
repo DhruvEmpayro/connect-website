@@ -157,7 +157,7 @@ export function ThreadScreen({ step }: BoardProps) {
                   <Tick on={step >= 4} />
                   <Hand on={step === 4} />
                 </span>
-                Also send to {TEAM}
+                Also send to #{TEAM}
               </span>
             </div>
           </div>

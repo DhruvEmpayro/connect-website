@@ -90,7 +90,7 @@ const PUFFS = [
 ];
 function Smoke({ progress }: Part) {
   return (
-    <div className="absolute right-[calc(3%+1.1rem)] bottom-full sm:right-[calc(3%+2rem)]">
+    <div className="absolute right-[calc(3%+1.1rem)] bottom-full sm:right-8">
       {PUFFS.map((puff) => (
         <Puff key={puff.x} puff={puff} progress={progress} />
       ))}
@@ -207,7 +207,7 @@ function Rule({ label, index, progress }: Part & { label: string; index: number 
   const on = useTransform(progress, (p) => ruleAt(p, index));
   const knob = useTransform(progress, (p) => `translateX(${ruleAt(p, index) * 100}%)`);
   return (
-    <div className="relative flex h-6 shrink-0 items-center justify-center gap-2.5 bg-[#48606b] text-[11px] font-semibold text-[#fff] sm:h-8 sm:text-sm lg:[@media(max-height:740px)]:h-6 lg:[@media(max-height:740px)]:text-xs">
+    <div className="relative flex h-6 shrink-0 items-center justify-center gap-2.5 bg-[#48606b] text-xs font-semibold text-[#fff] sm:h-8 sm:text-sm lg:[@media(max-height:740px)]:h-6 lg:[@media(max-height:740px)]:text-xs">
       <motion.div className="absolute inset-0 bg-[#17607f] shadow-[0_0_24px_rgba(61,147,194,0.8)]" style={{ opacity: on }} />
       <span className="relative">{label}</span>
       <span className="relative h-4 w-8 rounded-full bg-[#1c2c34] p-0.5 sm:h-5 sm:w-10">
@@ -248,7 +248,7 @@ function Launch({ progress }: Part) {
   const transform = useTransform(progress, (p) => `translateY(${rocketAt(p) * -110}svh)`);
   const flame = useTransform(progress, (p) => `scaleY(${clamp(rocketAt(p) * 12)})`);
   return (
-    <motion.div className="absolute right-[3%] bottom-full w-9 sm:w-16 lg:[@media(max-height:740px)]:w-9" style={{ transform }}>
+    <motion.div className="absolute right-[3%] bottom-full w-9 sm:right-0 sm:w-16 sm:[@media(max-height:800px)]:w-9" style={{ transform }}>
       <svg viewBox="0 0 60 100" className="relative block w-full">
         <path d="M14 58 2 82l14-6zM46 58l12 24-14-6z" fill="#c23f1c" />
         <path d="M30 2c14 14 18 32 16 54l-5 26H19l-5-26C12 34 16 16 30 2z" fill="#f7f9fa" />

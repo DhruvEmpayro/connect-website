@@ -177,8 +177,8 @@ export function Invited({ count, review = false }: { count: number; review?: boo
   return (
     <Box className="h-[104px]">
       <span className="flex items-center gap-2 text-[15.5px] font-semibold">
-        Invited <span className="rounded-full bg-[#eaf5fe] px-2 text-[13.5px] text-[#0068b8]">{count} / 100</span>
-        <span className="text-[14px] font-normal text-slate-600">{team} from your team · {count - team} {count - team === 1 ? "guest" : "guests"} · you are the host</span>
+        Invited <span className="rounded-full bg-[#eaf5fe] px-2 text-[13.5px] text-[#0068b8]">{count} / 99</span>
+        <span className="text-[14px] font-normal text-slate-600">{team} team · {count - team} {count - team === 1 ? "guest" : "guests"} · you are the host</span>
         {review ? <span className="ml-auto"><Change /></span> : null}
       </span>
       {count ? (

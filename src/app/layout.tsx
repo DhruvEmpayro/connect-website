@@ -93,6 +93,9 @@ export default function RootLayout({
       <body
         className={`${plusJakarta.variable} ${manrope.variable} ${poppins.variable} flex min-h-full flex-col antialiased`}
       >
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <PaperBackdrop />
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
@@ -122,7 +125,7 @@ export default function RootLayout({
         <ScrollToTopOnNavigate />
         <ScrollProgress />
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">{children}</main>
         <Footer />
         <BackToTop />
       </body>

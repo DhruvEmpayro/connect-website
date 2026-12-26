@@ -9,6 +9,8 @@ const CLOUDS = [
   { left: 68, top: 17, width: 240, drift: 9 },
   { left: 84, top: 42, width: 150, drift: 22 },
 ];
+/** The heading is white at sunset, so the white clouds stay below it. */
+const UNDER_HEADING = "13.5rem";
 const STARS = Array.from({ length: 70 }, (_, i) => ({ x: (i * 61.8) % 100, y: (i * 37.3) % 62, r: 0.6 + ((i * 13) % 7) * 0.13 }));
 const BURSTS = [
   { x: 14, y: 38, colour: "#ff6a3d", size: 210 },
@@ -64,7 +66,7 @@ function Cloud({ cloud, progress }: { cloud: (typeof CLOUDS)[number]; progress: 
   const transform = useTransform(progress, (p) => `translateX(${((p - 0.3) * cloud.drift * -1.6).toFixed(2)}vw)`);
   const opacity = useTransform(progress, (p) => 0.9 - nightAt(p) * 0.82);
   return (
-    <motion.svg viewBox="0 0 200 90" className="absolute" style={{ left: `${cloud.left}%`, top: `${cloud.top}%`, width: cloud.width, transform, opacity }}>
+    <motion.svg viewBox="0 0 200 90" className="absolute" style={{ left: `${cloud.left}%`, top: `max(${cloud.top}%, ${UNDER_HEADING})`, width: cloud.width, transform, opacity }}>
       <path d="M36 82a26 26 0 0 1 0-52 40 40 0 0 1 74-8 30 30 0 0 1 46 18 21 21 0 0 1 8 42z" fill="#fff" />
     </motion.svg>
   );

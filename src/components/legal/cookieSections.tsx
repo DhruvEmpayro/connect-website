@@ -35,7 +35,8 @@ export const cookieSections: LegalSection[] = [
           here.
         </p>
         <p>
-          Some pictures load from our file storage on Amazon Web Services, which receives your IP address in order to send them.
+          Some pictures load from our file storage on Amazon Web Services, and some icons from Iconify. Both receive your IP address
+          in order to send them.
           If you open a link to another site, such as an app store, that site’s own cookie policy applies.
         </p>
       </>
@@ -50,8 +51,8 @@ export const cookieSections: LegalSection[] = [
         <Table
           head={["Cookie", "What it does", "How long it stays"]}
           rows={[
-            ["connectToken", "Keeps you signed in to Connect.", "Until you sign out or close the browser"],
-            ["userToken", "Keeps you signed in to EMPAYRO, if your company’s plan includes it.", "Until you sign out or close the browser"],
+            ["connectToken", "Keeps you signed in to Connect.", "Until you sign out, close the browser, or the sign-in expires"],
+            ["userToken", "Keeps you signed in to EMPAYRO, if your company’s plan includes it.", "Until you sign out, close the browser, or the sign-in expires"],
             ["empDeviceId", "A random ID that recognizes this browser, for device limits and your list of signed-in devices.", "2 years"],
             ["mfaChallengeToken", "Holds your place while you enter a two-factor code.", "5 minutes"],
             ["mfaTrustedDevice", "Skips the two-factor code on a device you chose to trust.", "30 days, unless your company sets another time"],
@@ -74,7 +75,6 @@ export const cookieSections: LegalSection[] = [
             ["Look and layout", "Remembers your theme, sidebar, panel widths, and list or grid view."],
             ["Notifications and calls", "Remembers your notification sound and video background, and lets you return to a call after a reload."],
             ["Sign-in help", "Remembers your email and company ID if you choose Remember me. Your password is never stored."],
-            ["Unsent drafts", "Keeps a message you have started but not sent."],
           ]}
         />
         <H3>Services that load in the app</H3>

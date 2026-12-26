@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
+import { securityHeaders } from "./security-headers";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Don't tell visitors which framework runs the site.
+  poweredByHeader: false,
+  headers: async () => [{ source: "/(.*)", headers: securityHeaders(process.env.NODE_ENV === "development") }],
   cacheComponents: true,
   partialPrefetching: true,
   images: {

@@ -1,7 +1,7 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
 import { useMediaQuery } from "./useMediaQuery";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /**
  * True when a section should show its plain layout instead of the one pinned to the screen while scrolling:

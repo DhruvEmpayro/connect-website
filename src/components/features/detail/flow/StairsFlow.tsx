@@ -56,8 +56,8 @@ function Stair({ step, index, u, on, live, end, onPick }: { step: FlowStep; inde
               {index + 1}
             </span>
           </span>
-          <span className="heading-display mt-4 text-2xl leading-tight font-bold text-balance [@media(max-height:760px)]:mt-2.5 [@media(max-height:760px)]:text-[1.05rem] [@media(max-width:1500px)]:text-xl">{step.title}</span>
-          <span className={cn("mt-2 text-lg leading-snug text-pretty [@media(max-width:1500px)]:text-base [@media(max-height:760px)]:mt-1 [@media(max-height:760px)]:text-[13px]", on && "text-[#fff]/90")}>{step.text}</span>
+          <span className="heading-display mt-4 text-2xl leading-tight font-bold text-balance [@media(max-height:760px)]:mt-2.5 [@media(max-height:760px)]:text-base [@media(max-width:1500px)]:text-lg">{step.title}</span>
+          <span className={cn("mt-2 text-lg leading-snug text-pretty [@media(max-width:1500px)]:text-base [@media(max-height:760px)]:mt-1 [@media(max-height:760px)]:text-sm", on && "text-[#fff]/90")}>{step.text}</span>
         </span>
       </button>
     </li>

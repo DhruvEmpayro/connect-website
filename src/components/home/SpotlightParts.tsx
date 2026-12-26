@@ -113,7 +113,7 @@ function Point({ index, u, settled, accent, text, j }: RideProps & { text: strin
       <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full text-[#fff] lg:h-7 lg:w-7" style={{ background: accent }}>
         <Check className="h-3 w-3 lg:h-4 lg:w-4" strokeWidth={3} />
       </span>
-      <span className="text-[13px] leading-snug font-semibold text-navy lg:text-base">{text}</span>
+      <span className="text-sm leading-snug font-semibold text-navy lg:text-base">{text}</span>
     </motion.li>
   );
 }

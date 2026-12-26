@@ -16,7 +16,7 @@ const GAP = 10;
 const GUEST = 4;
 const SPEAKER = [0, 0, 1, 2, 2, GUEST, GUEST];
 const HERE = [1, 2, 4, 6, 6, 6, 6];
-const PARTY = ["👏", "🎉", "❤️", "👏", "🔥"];
+const PARTY = ["👏", "🎉", "❤️", "👏", "😂"];
 export const ROOM_TIMES = [900, 1000, 1200, 1500, 1700, 2300, 3200] as const;
 
 type Rect = { left: number; top: number; width: number; height: number };

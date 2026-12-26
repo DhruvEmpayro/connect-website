@@ -65,7 +65,7 @@ export function FlowHeading({ title, dark = false, className }: { title: string;
       <Eyebrow icon={Route} dark={dark}>
         How it works
       </Eyebrow>
-      <h2 className={cn("heading-display mt-3 text-5xl leading-[1.08] font-bold text-balance [@media(max-height:760px)]:mt-2 [@media(max-height:760px)]:text-[2.1rem]", dark ? "text-[#fff]" : "text-navy")}>{title}</h2>
+      <h2 className={cn("heading-display mt-3 text-5xl leading-[1.08] font-bold text-balance [@media(max-height:760px)]:mt-2 [@media(max-height:760px)]:text-3xl", dark ? "text-[#fff]" : "text-navy")}>{title}</h2>
     </div>
   );
 }
@@ -86,10 +86,10 @@ export function StepWords({ steps, at, dark = false, className }: { steps: FlowS
             <p className={cn("text-xs font-bold tracking-[0.16em] uppercase", dark ? "text-[#a9dbf0]" : "text-orange-500")} style={come(0)}>
               Step {i + 1} of {steps.length}
             </p>
-            <h3 className={cn("heading-display mt-1.5 text-5xl leading-[1.1] font-bold text-balance [@media(max-height:760px)]:text-[1.75rem]", dark ? "text-[#fff]" : "text-navy")} style={come(1)}>
+            <h3 className={cn("heading-display mt-1.5 text-5xl leading-[1.1] font-bold text-balance [@media(max-height:760px)]:text-3xl", dark ? "text-[#fff]" : "text-navy")} style={come(1)}>
               {step.title}
             </h3>
-            <p className={cn("mt-3 text-[1.4rem] leading-snug text-pretty [@media(max-height:760px)]:mt-1.5 [@media(max-height:760px)]:text-base", dark ? "text-[#fff]/85" : "text-ink-2")} style={come(2)}>
+            <p className={cn("mt-3 text-2xl leading-snug text-pretty [@media(max-height:760px)]:mt-1.5 [@media(max-height:760px)]:text-base", dark ? "text-[#fff]/85" : "text-ink-2")} style={come(2)}>
               {step.text}
             </p>
           </li>

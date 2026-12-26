@@ -78,7 +78,7 @@ function Pillar({ feature, index, count, state, u, onOpen }: { feature: Included
         className={cn("focus-ring absolute inset-0 flex cursor-pointer flex-col items-center gap-5 pt-6 text-zinc-300 transition-opacity duration-300 hover:text-white", open && "pointer-events-none opacity-0")}
       >
         {createElement(MODULE_ICONS[feature.id], { className: "h-8 w-8 text-[#8fcbe8]", strokeWidth: 1.8, "aria-hidden": true })}
-        <span className="heading-display text-xl font-bold whitespace-nowrap [writing-mode:vertical-rl]">{feature.shortTitle}</span>
+        <span className="heading-display text-lg font-bold whitespace-nowrap [writing-mode:vertical-rl]">{feature.shortTitle}</span>
       </button>
 
       {open ? <OpenPillar feature={feature} /> : null}
@@ -95,7 +95,7 @@ function OpenPillar({ feature }: { feature: IncludedFeature }) {
         </span>
         <div>
           <h3 className="heading-display text-2xl font-bold xl:text-3xl">{feature.title}</h3>
-          <p className="mt-1 text-[15px] text-zinc-300">{feature.summary}</p>
+          <p className="mt-1 text-base text-zinc-300">{feature.summary}</p>
         </div>
       </motion.div>
       {/* One full-width row each, so any number of capabilities fills the pillar evenly */}

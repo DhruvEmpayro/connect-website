@@ -52,7 +52,7 @@ export function MobileMenu({ open, pathname, onClose }: { open: boolean; pathnam
             {mainNav.map((item) =>
               item.type === "dropdown" ? (
                 <section key={item.label}>
-                  <p className="mb-2.5 text-[11px] font-bold tracking-[0.18em] text-muted uppercase">{item.label}</p>
+                  <p className="mb-2.5 text-xs font-bold tracking-[0.18em] text-muted uppercase">{item.label}</p>
                   <ul className="grid grid-cols-2 gap-2 [perspective:900px] sm:gap-3">
                     {item.items.map(({ href, label, description, icon: Icon }, i) => {
                       const active = isNavItemActive(pathname, href);
@@ -70,8 +70,8 @@ export function MobileMenu({ open, pathname, onClose }: { open: boolean; pathnam
                               </span>
                             ) : null}
                             <span className="min-w-0">
-                              <span className="block text-[13px] leading-tight font-semibold text-navy sm:text-base">{label}</span>
-                              <span className="mt-0.5 hidden text-[13px] leading-snug text-muted sm:block">{description}</span>
+                              <span className="block text-sm leading-tight font-semibold text-navy sm:text-base">{label}</span>
+                              <span className="mt-0.5 hidden text-sm leading-snug text-muted sm:block">{description}</span>
                             </span>
                           </Link>
                         </motion.li>

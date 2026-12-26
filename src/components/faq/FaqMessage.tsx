@@ -42,7 +42,7 @@ export function FaqMessage({ item, icon: Icon, open, sent, still, onToggle }: { 
           aria-controls={`${id}-a`}
           onClick={onToggle}
           className={cn(
-            "focus-ring flex min-h-14 cursor-pointer items-center gap-3 rounded-3xl border px-5 py-3 text-left text-[15px] leading-snug font-semibold transition-colors duration-500 sm:text-lg",
+            "focus-ring flex min-h-14 cursor-pointer items-center gap-3 rounded-3xl border px-5 py-3 text-left text-base leading-snug font-semibold transition-colors duration-500 sm:text-lg",
             sent ? "rounded-br-md border-transparent bg-[#17607f] text-[#fff]" : "rounded-bl-md border-border bg-[#fff] text-navy hover:border-[#17607f]/50 hover:text-[#17607f]",
           )}
         >
@@ -67,7 +67,7 @@ export function FaqMessage({ item, icon: Icon, open, sent, still, onToggle }: { 
             <Image src="/images/connect-mark.webp" alt="" width={52} height={27} className="h-auto w-6" />
           </motion.span>
           <motion.div initial={false} animate={{ opacity: sent ? 1 : 0 }} transition={show(0.2, 0.35)} className="relative min-w-0">
-            <motion.p className="min-h-12 bg-[#dcebf2] px-5 py-4 text-[15px] leading-relaxed text-navy sm:px-6 sm:text-base" initial={false} animate={{ clipPath: answered ? FULL : DOTS }} transition={show(0.7)}>
+            <motion.p className="min-h-12 bg-[#dcebf2] px-5 py-4 text-base leading-relaxed text-navy sm:px-6" initial={false} animate={{ clipPath: answered ? FULL : DOTS }} transition={show(0.7)}>
               <motion.span initial={false} animate={{ opacity: answered ? 1 : 0 }} transition={show(0.4, answered ? 0.15 : 0)}>
                 {item.answer}
               </motion.span>

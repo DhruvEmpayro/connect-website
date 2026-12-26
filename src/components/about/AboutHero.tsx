@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { BadgeCheck, Info, MapPin } from "lucide-react";
 import { Aurora } from "@/components/motion/Aurora";
 import { EASE } from "@/components/motion/tokens";
@@ -8,6 +8,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { siteConfig } from "@/config/site";
 import { WorkdayFan } from "./WorkdayFan";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const TITLE = ["Building", "better", "ways", "to", "work", "together."];
 const BADGES = ["DPIIT recognized", "ISO 9001:2015", "ISO 27001"];

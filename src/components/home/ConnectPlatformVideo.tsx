@@ -107,6 +107,7 @@ function Film({ active }: { active: boolean }) {
       <video
         ref={videoRef}
         src="/videos/Connect.mp4"
+        poster="/videos/Connect-poster.jpg"
         loop
         muted
         playsInline

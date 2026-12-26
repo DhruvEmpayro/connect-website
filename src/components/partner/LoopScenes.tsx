@@ -61,7 +61,7 @@ export const ApprovedScene = ({ on }: SceneProps) => (
   <Frame className="p-6 sm:p-8">
     <div className="flex items-center gap-4">
       <span className="grid h-16 w-16 place-items-center rounded-full bg-[#17607f] text-2xl font-bold text-[#fff]">A</span>
-      <p className="text-xl leading-tight font-bold sm:text-2xl">
+      <p className="text-lg leading-tight font-bold sm:text-2xl">
         Asha Mehta
         <span className="block text-base font-medium text-[#4d5b63]">Mehta Consulting</span>
       </p>
@@ -164,7 +164,7 @@ export const EarnScene = ({ on }: SceneProps) => (
       <span className="grid h-13 w-13 shrink-0 place-items-center rounded-xl bg-[#04795a] text-[#fff]">
         <Landmark className="h-7 w-7" />
       </span>
-      <span className="text-lg leading-tight font-bold sm:text-xl">
+      <span className="text-lg leading-tight font-bold">
         Commission received
         <span className="block text-base font-medium text-[#4d5b63]">By bank transfer</span>
       </span>

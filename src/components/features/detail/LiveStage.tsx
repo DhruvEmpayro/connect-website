@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ComponentType } from "react";
-import { motion, motionValue, useInView, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { motion, motionValue, useInView, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { Radio } from "lucide-react";
 import type { DemoKey } from "@/components/features/demos";
 import { CallingBoard } from "@/components/features/detail/action/calling/CallingBoard";
@@ -17,6 +17,7 @@ import { ButtonJumper } from "@/components/ui/ButtonJumper";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { FeatureDetailSlug } from "@/config/features";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 type BoardProps = { id: DemoKey; playing: boolean; still?: boolean };
 const SettingsBoard = ({ id, playing }: BoardProps) => <FittedDemo id={id} still={!playing} aspect={ASPECT} />;
@@ -66,7 +67,7 @@ export function LiveStage({ slug, title, description }: { slug: FeatureDetailSlu
               Live demo
             </Eyebrow>
           </div>
-          <h2 className="heading-display mx-auto mt-4 max-w-4xl text-3xl leading-[1.1] font-bold text-balance sm:text-[2.6rem] [@media(max-height:760px)]:sm:mt-0 [@media(max-height:760px)]:sm:text-4xl">
+          <h2 className="heading-display mx-auto mt-4 max-w-4xl text-3xl leading-[1.1] font-bold text-balance sm:text-4xl [@media(max-height:760px)]:sm:mt-0 [@media(max-height:760px)]:sm:text-4xl">
             {title.split(" ").map((word, i) => (
               <span key={i}>
                 <span className="inline-block overflow-hidden pb-[0.14em] align-bottom">

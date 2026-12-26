@@ -84,8 +84,8 @@ export const privacySections: LegalSection[] = [
         <ul className={legalText.list}>
           <li>
             <strong className={legalText.strong}>Contact Us &amp; demo requests:</strong> full name, work email, phone number,
-            company name, company size, designation or role, the modules you want to manage, industry, your role in
-            the buying decision, an optional preferred meeting date and time, and your message.
+            company name, company size, industry, your role, your part in the decision, and the products you want (all three
+            optional), an optional preferred meeting date and time, and an optional message.
           </li>
           <li>
             <strong className={legalText.strong}>Partner Program applications:</strong> full name, company name, email, phone
@@ -282,6 +282,12 @@ export const privacySections: LegalSection[] = [
               "Global provider networks",
             ],
             [
+              "Iconify",
+              "Delivers some of the icons on this website.",
+              "Your IP address and browser type",
+              "Global provider networks",
+            ],
+            [
               "Transactional email (SMTP)",
               "Sends form confirmations, meeting invitations, and guest OTP codes.",
               "Name, email address, and message content",
@@ -306,7 +312,7 @@ export const privacySections: LegalSection[] = [
           <li>Connections between the apps and Connect use TLS, and calls use encrypted WebRTC media.</li>
           <li>Message text and shared links are stored encrypted with AES-256-GCM.</li>
           <li>Every company’s data is in its own database, and every session is tied to one company.</li>
-          <li>Accounts can use two-factor authentication, a desktop sign-in PIN, device limits, and remote sign-out.</li>
+          <li>Companies can turn on two-factor authentication and device limits. People can use a desktop sign-in PIN and remote sign-out.</li>
           <li>On iOS and Android, private chats can be locked behind your device PIN or biometrics.</li>
         </ul>
         <p>
@@ -336,9 +342,10 @@ export const privacySections: LegalSection[] = [
         <ul className={legalText.list}>
           <li>Add, suspend, or remove members, and choose which platforms (web, desktop, mobile) each member may use.</li>
           <li>Set how many devices a member may be signed in on for each platform.</li>
-          <li>Set message edit and delete windows (from 30 minutes to 24 hours) for direct and group chats.</li>
+          <li>Set message edit and delete windows (from 30 minutes to 24 hours, or no limit) for direct and group chats.</li>
           <li>Set the read-receipt policy for direct and group chats.</li>
           <li>Allow or restrict group creation, group deletion, and inviting external meeting guests.</li>
+          <li>Open the company’s group chats and their files without joining them. Only a Super Admin can do this.</li>
         </ul>
         <p>
           Because your company controls these settings, requests about workspace content (for example, deleting a

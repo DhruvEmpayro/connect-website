@@ -133,7 +133,7 @@ export function TeamGlobe({ progress, dive }: { progress: MotionValue<number>; d
           <div className="flex items-center gap-2 rounded-2xl border border-border bg-white py-2 pr-3.5 pl-2 whitespace-nowrap shadow-[var(--shadow-lift)]">
             <Face name={name} />
             <div>
-              <p className="text-[13px] leading-tight font-semibold text-navy sm:text-sm">
+              <p className="text-sm leading-tight font-semibold text-navy">
                 {name}, {city}
               </p>
               <p className="flex items-center gap-1 text-xs text-muted">

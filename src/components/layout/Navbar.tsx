@@ -14,7 +14,7 @@ import { mainNav } from "@/config/navigation";
 import { useScrolled } from "@/hooks/useScrolled";
 import { cn } from "@/lib/utils";
 
-const LINK = "focus-ring relative inline-flex items-center rounded-full px-3.5 py-2.5 text-[11.5px] font-semibold tracking-[0.18em] uppercase transition-colors duration-300 xl:px-5 xl:text-xs";
+const LINK = "focus-ring relative inline-flex items-center rounded-full px-3.5 py-2.5 text-xs font-semibold tracking-[0.18em] uppercase transition-colors duration-300 xl:px-5";
 
 /** Floating bar: wide at the top of a page, and drawn in to a compact pill once the page scrolls. */
 export function Navbar() {
@@ -84,7 +84,7 @@ export function Navbar() {
             {mainNav.map((item) => {
               const isOpen = openLabel === item.label;
               const active = item.type === "link" ? isNavItemActive(pathname, item.href) : item.items.some((sub) => isNavItemActive(pathname, sub.href));
-              const className = cn(LINK, active || isOpen ? "text-ink" : "text-ink/60 hover:text-ink");
+              const className = cn(LINK, active || isOpen ? "text-ink" : "text-ink/75 hover:text-ink");
               const face = (
                 <LinkFace label={item.label} lit={(pointed ?? openLabel) === item.label} active={active}>
                   {item.type === "dropdown" ? <ChevronDown className={cn("ml-1 h-3.5 w-3.5 transition-transform duration-300", isOpen && "rotate-180")} /> : null}

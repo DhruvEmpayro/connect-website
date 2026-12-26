@@ -1,13 +1,14 @@
 "use client";
 
 import { useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 import { Icon } from "@iconify/react";
 import { cn } from "@/lib/utils";
 import { Av, Bubble, ChatHeader, GroupAv, type Who } from "./chatKit";
 import { DemoStill, useLoop } from "./primitives";
 import { PillTabs } from "@/components/connect-ui/SecurityParts";
 import { FillPage } from "./shell";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /*
  * Pages drawn after Connect-Frontend:

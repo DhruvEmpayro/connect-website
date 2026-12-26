@@ -17,7 +17,7 @@ export default function CookiePolicyPage() {
       <LegalPage
         title="Cookie Policy"
         path="/cookie-policy"
-        effectiveDate="24 December 2026"
+        effectiveDate="26 December 2026"
         intro="Which cookies we use, what each one does, and how long it stays. The marked line in each section is the short version."
         sections={cookieSections}
       />

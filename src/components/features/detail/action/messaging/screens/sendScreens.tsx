@@ -224,7 +224,7 @@ export function AiScreen({ step }: BoardProps) {
         <div className="relative">
           <motion.span initial={false} animate={{ opacity: step === 2 ? 1 : 0 }} className="pointer-events-none absolute inset-x-3 top-2 bottom-2 z-20 rounded-2xl border-[3px] border-[#7c5cf0] bg-[#ece8ff]/60">
             <span className="flex h-full items-center justify-center gap-3 text-[20px] font-bold text-[#4b32b8]">
-              <Ic i="mdi:creation" size={34} className="animate-pulse" /> Making it better...
+              <Ic i="mdi:creation" size={34} className="animate-pulse" /> Improving with AI…
             </span>
           </motion.span>
           <Writer
@@ -311,7 +311,7 @@ export function CastScreen({ step }: BoardProps) {
               </Bubble>
             </Come>
           </Talk>
-          <Writer without={["at", "mic", "poll", "ai"]} press={step === 1 ? "send" : undefined} hint="Message everyone on the list...">
+          <Writer without={["at", "mic", "poll", "ai"]} press={step === 1 ? "send" : undefined} hint="Message Customers in Pune">
             {step === 1 ? <Typing text={NEWS} speed={24} /> : undefined}
           </Writer>
         </div>

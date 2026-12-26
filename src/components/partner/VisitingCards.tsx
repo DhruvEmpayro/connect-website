@@ -1,9 +1,10 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Banknote, Fingerprint, type LucideIcon, Presentation, Store, UserSearch, UsersRound } from "lucide-react";
 import { EASE } from "@/components/motion/tokens";
 import { PARTNER_TYPES, type PartnerType } from "@/config/partner";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const ICONS: Record<PartnerType["id"], { icon: LucideIcon; colour: string }> = {
   hr: { icon: UsersRound, colour: "#0078D4" },

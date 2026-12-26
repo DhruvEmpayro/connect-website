@@ -87,9 +87,9 @@ export type ContactPayload = {
   companySize: string;
   employeeSize: string;
   designation: string;
-  manageRequirement: string[];
   industry: string;
   decisionRole: string;
+  manageRequirement: string[];
   meetingDate: string;
   meetingTime: string;
   meetingDateTime: string;

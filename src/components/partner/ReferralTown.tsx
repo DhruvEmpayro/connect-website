@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 import { BadgeIndianRupee, UserRound } from "lucide-react";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,7 @@ import { PaperPlane } from "./PaperPlane";
 import { ProductTile } from "./ProductTile";
 import { heightOf, TownBuilding } from "./TownBuilding";
 import { BUSINESSES, NARROW, WIDE } from "./townMap";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /** One referral: you ask, the plane flies, the business wakes up, the coin flies back, it lands. */
 const STAY = [1500, 1000, 2000, 900, 1100];

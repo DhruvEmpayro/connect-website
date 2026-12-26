@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type ComponentType } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useInView } from "framer-motion";
 import type { FeatureDetailSlug } from "@/config/features";
 import { useStory, type BoardProps } from "../action/messaging/boardKit";
 import { CALL_TIMES, CallHero } from "./ui/CallHero";
@@ -11,6 +11,7 @@ import { MESSAGING_TIMES, MessagingHero } from "./ui/MessagingHero";
 import { ROOM_TIMES, RoomHero } from "./ui/RoomHero";
 import { RULES_TIMES, RulesHero } from "./ui/RulesHero";
 import { TASK_TIMES, TaskHero } from "./ui/TaskHero";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /** What each page is for, played out in the app itself. Every story ends on its finished picture. */
 const STORIES: Record<FeatureDetailSlug, { View: ComponentType<BoardProps>; times: readonly number[] }> = {
