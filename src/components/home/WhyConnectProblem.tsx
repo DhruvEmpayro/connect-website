@@ -142,7 +142,7 @@ function StillStory() {
     <section className="section-shell">
       <Container>
         <Heading />
-        <div className="mt-10 grid gap-10 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2">
           {CHAPTERS.map(({ id, issue, before, fix, After }) => (
             <article key={id}>
               <h3 className="heading-display text-2xl font-bold text-rose-700">{issue}</h3>

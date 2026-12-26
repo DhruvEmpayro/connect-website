@@ -47,7 +47,7 @@ export function BackToTop() {
       type="button"
       aria-label="Back to top"
       className={cn(
-        "focus-ring fixed right-5 bottom-5 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 hover:scale-105",
+        "focus-ring fixed right-5 bottom-5 max-[374px]:right-3 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 hover:scale-105",
         overFooter
           ? "bg-white text-navy shadow-[0_8px_28px_rgba(255,255,255,0.18)] hover:bg-orange-500 hover:text-white"
           : "bg-navy text-white shadow-lg hover:bg-orange-500",
