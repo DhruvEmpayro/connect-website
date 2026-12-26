@@ -1,10 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { ArrowUp } from "lucide-react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useScrolled } from "@/hooks/useScrolled";
 import { smoothScrollTo } from "@/components/motion/ScrollChrome";
 import { cn } from "@/lib/utils";
+
+// Only downloaded when someone goes up.
+const RocketRide = dynamic(() => import("@/components/layout/RocketRide").then((file) => file.RocketRide), { ssr: false });
 
 /** Distance from the viewport bottom to the button's centre (bottom-5 + half of h-11). */
 const BUTTON_CENTER_FROM_BOTTOM = 20 + 22;
@@ -38,7 +43,7 @@ function useOverFooter() {
   return overFooter;
 }
 
-export function BackToTop() {
+function UpButton({ onUp }: { onUp: () => void }) {
   const visible = useScrolled(480);
   const overFooter = useOverFooter();
 
@@ -55,9 +60,25 @@ export function BackToTop() {
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-3 opacity-0",
       )}
-      onClick={() => smoothScrollTo(0)}
+      onClick={onUp}
     >
       <ArrowUp className="h-5 w-5" />
     </button>
+  );
+}
+
+/** Goes to the top of the page, with the small person in a rocket next to it. */
+export function BackToTop() {
+  const reduce = useReducedMotion();
+  const [flying, setFlying] = useState(false);
+  const up = () => {
+    smoothScrollTo(0);
+    if (!reduce) setFlying(true);
+  };
+  return (
+    <>
+      <UpButton onUp={up} />
+      {flying ? <RocketRide onDone={() => setFlying(false)} /> : null}
+    </>
   );
 }

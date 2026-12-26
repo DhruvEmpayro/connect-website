@@ -9,6 +9,9 @@ import { faqTopics } from "@/config/faq";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { cn } from "@/lib/utils";
 import { FaqMessage } from "./FaqMessage";
+import { FaqThinker } from "./FaqThinker";
+import type { PerformerHandle } from "@/components/ui/Performer";
+import { idea } from "@/components/ui/jumperTurns";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const ICONS: Record<string, LucideIcon> = {
@@ -55,11 +58,18 @@ export function FaqExplorer() {
     const section = document.getElementById(id);
     if (section) smoothScrollTo(section);
   };
-  const toggle = (id: string) => setOpen((now) => (now.includes(id) ? now.filter((other) => other !== id) : [...now, id]));
+  // One beside the topics on large screens, one on the search field on small ones. Only one is ever on the screen.
+  const beside = useRef<PerformerHandle>(null);
+  const above = useRef<PerformerHandle>(null);
+  const toggle = (id: string) => {
+    setOpen((now) => (now.includes(id) ? now.filter((other) => other !== id) : [...now, id]));
+    if (!open.includes(id)) for (const person of [beside, above]) person.current?.play(idea());
+  };
 
   return (
     <div>
-      <div className="relative mx-auto max-w-2xl">
+      <div className="relative mx-auto max-w-2xl max-lg:mt-28">
+        <FaqThinker ref={above} className="right-8 bottom-full -mb-0.5 h-24 w-24 lg:hidden" />
         <Search className="pointer-events-none absolute top-1/2 left-6 h-5 w-5 -translate-y-1/2 text-[#17607f]" aria-hidden />
         <input
           type="search"
@@ -95,6 +105,10 @@ export function FaqExplorer() {
                 </button>
               );
             })}
+          </div>
+          {/* Below the topics, where the screen is tall enough for both. */}
+          <div className="relative mt-6 hidden h-32 border-b-2 border-[#17607f]/25 lg:[@media(min-height:760px)]:block">
+            <FaqThinker ref={beside} className="bottom-0 left-4 h-32 w-32" />
           </div>
         </nav>
 

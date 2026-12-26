@@ -131,6 +131,7 @@ export default function SecurityPage() {
         title="Have security questions for your rollout?"
         description="Contact our team to discuss how Empayro Connect fits your organization’s communication and governance requirements."
         action={{ label: "Talk to our team", href: "/contact" }}
+        scene="lock"
       />
     </>
   );

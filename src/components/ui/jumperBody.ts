@@ -26,6 +26,10 @@ export type Pose = {
   lids?: number;
   /** How far the mouth is open while speaking, 0 to 1. */
   speak?: number;
+  /** What they wear, when it is not the usual. */
+  look?: Look;
+  /** Things in their hands, placed from the two palms. */
+  hold?: (palms: [Vec, Vec]) => Piece[];
 };
 
 /** One smooth piece: a ball stretched from its place upwards, with its own width at both ends. */
@@ -48,11 +52,11 @@ export type Piece = {
 export type Look = { top: Vec; trim: Vec; hair: Vec; skin: Vec; long?: boolean; headset?: boolean; /** Only from the hips up, as on a video call. */ bust?: boolean };
 
 export const add = (a: Vec, b: Vec): Vec => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-const times = (a: Vec, k: number): Vec => [a[0] * k, a[1] * k, a[2] * k];
-const minus = (a: Vec, b: Vec): Vec => add(a, times(b, -1));
+export const times = (a: Vec, k: number): Vec => [a[0] * k, a[1] * k, a[2] * k];
+export const minus = (a: Vec, b: Vec): Vec => add(a, times(b, -1));
 const dot = (a: Vec, b: Vec) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a: Vec, b: Vec): Vec => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const unit = (a: Vec) => times(a, 1 / (Math.hypot(...a) || 1));
+export const cross = (a: Vec, b: Vec): Vec => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+export const unit = (a: Vec) => times(a, 1 / (Math.hypot(...a) || 1));
 
 export type Axes = Piece["axes"];
 
@@ -102,7 +106,20 @@ function reach(from: Vec, goal: Vec, bone: number, pole: Vec): [Vec, Vec] {
   return [joint, add(from, times(along, length))];
 }
 
-export function bodyOf(pose: Pose, look = LOOK): Piece[] {
+/** The value for `pose.hands[i]` that puts the palm on `target`, a place measured from between the feet. */
+export function aim(pose: Pick<Pose, "yaw" | "hips" | "chest">, i: 0 | 1, target: Vec): Vec {
+  const side = i ? 1 : -1;
+  const root = turned(ROOM, [0, pose.yaw, 0]);
+  const chest = turned(root, pose.chest);
+  const shoulder = add(out(root, add([0, 41, 0], pose.hips)), out(chest, [side * 11.4, 23.4, 0]));
+  const way = minus(target, shoulder);
+  const far = Math.hypot(...way) || 1;
+  // The palm lies a little past the wrist.
+  const goal = times(way, Math.max(0, far - 6) / far);
+  return [side * dot(goal, chest[0]), dot(goal, chest[1]), dot(goal, chest[2])];
+}
+
+export function bodyOf(pose: Pose, look = pose.look ?? LOOK): Piece[] {
   const { top: TOP, trim: TRIM, hair: HAIR, skin: SKIN } = look;
   const pieces: Piece[] = [];
   const root = turned(ROOM, [0, pose.yaw, 0]);
@@ -120,6 +137,7 @@ export function bodyOf(pose: Pose, look = LOOK): Piece[] {
   pieces.push(ball(onChest([0, 27, 1.5]), chest, [7.6, 3, 6.6], TRIM));
   for (const side of [-1, 1]) pieces.push(bar(onChest([side * 2.6, 24.6, 8]), onChest([side * 3, 17.5, 9.4]), 0.75, 0.75, WHITE));
 
+  const palms: Vec[] = [];
   [-1, 1].forEach((side, i) => {
     // Arm.
     const [hx, hy, hz] = pose.hands[i];
@@ -130,6 +148,7 @@ export function bodyOf(pose: Pose, look = LOOK): Piece[] {
     const forearm = unit(minus(wrist, elbow));
     pieces.push(bar(add(wrist, times(forearm, -1)), add(wrist, times(forearm, 0.8)), 4.1, 4.1, TRIM));
     const palm = add(wrist, times(forearm, 5));
+    palms.push(palm);
     pieces.push(bar(palm, add(palm, times(forearm, 1.6)), 3.7, 3.3, SKIN));
     const thumb = unit(add(out(chest, [-side * 0.6, 0, 0.8]), times(forearm, 0.5)));
     pieces.push(bar(palm, add(palm, times(thumb, 4)), 1.6, 1.3, SKIN));
@@ -199,5 +218,6 @@ export function bodyOf(pose: Pose, look = LOOK): Piece[] {
     pieces.push(ball(face([0, -7, 10]), head, [4.6, 3 * open, 1.6], MOUTH));
     pieces.push(ball(face([0, -6, 10.7]), head, [3.3, 0.9 * open, 1.1], WHITE));
   }
+  if (pose.hold) pieces.push(...pose.hold([palms[0], palms[1]]));
   return pieces;
 }

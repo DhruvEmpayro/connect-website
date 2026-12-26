@@ -29,6 +29,7 @@ export default function AboutPage() {
       <CTABox
         title="Build clearer communication with Connect"
         description="Book a demo to see how Empayro Connect supports your team's messaging, meetings, and collaboration."
+        scene="team"
       />
     </>
   );

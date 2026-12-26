@@ -6,6 +6,8 @@ import { BadgeCheck, ClipboardPen, Gift, MessagesSquare, type LucideIcon } from 
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
+import { EDGE, Performer } from "@/components/ui/Performer";
+import { showFree } from "@/components/ui/jumperTurns";
 import { CALENDAR_PAGES, daysLeft, isOfferOpen, lastDays, LAUNCH_OFFER, offerDeadlineLine } from "@/config/offer";
 import { useNow } from "@/hooks/useOffer";
 import { cn } from "@/lib/utils";
@@ -17,15 +19,19 @@ const STEPS: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: MessagesSquare, title: "Start using Connect", text: `Pay nothing until ${LAUNCH_OFFER.freeUntilLabel}.` },
 ];
 
+/** Room for the board above the head. */
+const BOARD = { ...EDGE, height: 158 };
+
 /** The launch offer from empayro.com. It disappears by itself when registration closes. */
 export function LaunchOffer() {
   const now = useNow();
   if (now !== null && !isOfferOpen(now)) return null;
 
   return (
-    <section id="launch-offer" aria-labelledby="launch-offer-title" className="scroll-mt-28 pt-4 pb-16 sm:pb-24">
+    <section id="launch-offer" aria-labelledby="launch-offer-title" className="scroll-mt-28 pt-28 pb-16 sm:pb-24">
       <Container className="max-w-6xl">
-        <Reveal>
+        <Reveal className="relative">
+          <Performer first={showFree} view={BOARD} delay={400} className="right-[6%] bottom-full -mb-0.5 h-28 w-32 sm:right-[9%] sm:h-32 sm:w-36" />
           <div className="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#0f445a,#17607f_60%,#1f6f92)] p-5 text-[#fff] shadow-[0_50px_90px_-50px_rgba(15,68,90,0.9)] sm:p-10 lg:p-14">
             <div aria-hidden className="stage-grid absolute inset-0" />
             <div className="relative grid gap-9 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14">

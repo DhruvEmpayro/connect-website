@@ -27,6 +27,8 @@ export function PlanCard({ plan, index, cycle, showPricing, offerOpen, showAll, 
 
   return (
     <motion.li
+      data-plan
+      data-popular={plan.popular || undefined}
       initial={reduce ? false : { opacity: 0, transform: "perspective(1400px) rotateX(-70deg)" }}
       animate={{ opacity: 1, transform: "perspective(1400px) rotateX(0deg)", transitionEnd: { transform: "none" } }}
       transition={{ duration: 0.9, delay: 0.15 + index * 0.13, ease: EASE }}
