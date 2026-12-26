@@ -71,7 +71,7 @@ export function FooterWordmark() {
           </g>
           {DOTS.map((x, i) => (
             <motion.g key={x} initial={{ opacity: 0 }} animate={{ opacity: come ? 1 : 0 }} transition={time(0.5, DRAW - 0.2 + i * 0.12)}>
-              <motion.circle cx={x} cy={307} r={21} fill="#4db4ea" animate={live ? { y: [0, -26, 0] } : { y: 0 }} transition={live ? { duration: 0.6, delay: LIGHT_AT + 0.9 + i * 0.13, repeat: Infinity, repeatDelay: LIGHT.duration + LIGHT.repeatDelay - 0.6, ease: "easeInOut" } : { duration: 0.2 }} />
+              <motion.circle cx={x} cy={307} r={21} fill="#329fd9" animate={live ? { y: [0, -26, 0] } : { y: 0 }} transition={live ? { duration: 0.6, delay: LIGHT_AT + 0.9 + i * 0.13, repeat: Infinity, repeatDelay: LIGHT.duration + LIGHT.repeatDelay - 0.6, ease: "easeInOut" } : { duration: 0.2 }} />
             </motion.g>
           ))}
 

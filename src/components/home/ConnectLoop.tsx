@@ -5,7 +5,7 @@ import type { MotionValue } from "framer-motion";
 import { burstAt, clamp, drawAt, liftAt } from "@/components/home/finalCtaTimeline";
 
 /** The logo's own colours, from its red end to its blue end. */
-const COLOURS = ["#ea0404", "#ff6600", "#f2d20f", "#3adf1e", "#5cd8fd", "#0d6be0"];
+const COLOURS = ["#f73f29", "#f05c1b", "#f1ce11", "#71d411", "#1bb7f3", "#159ff4"];
 const SPARKS = Array.from({ length: 90 }, (_, i) => ({ angle: i * 2.39996, reach: 0.35 + ((i * 37) % 65) / 100, size: 1 + (i % 4) * 0.7 }));
 
 /*
@@ -16,7 +16,7 @@ const RIBBON = "M-.115 -.173L-.148 -.211C-.235 -.312 -.350 -.382 -.489 -.382A.38
 /** A little wider than the ribbon, so its edges come from the logo and not from this line. */
 const REVEAL = 0.3;
 /** The typing dots inside the right ring. */
-const DOTS = { x: [0.385, 0.495, 0.605], r: 0.035, colour: "#339edb" };
+const DOTS = { x: [0.385, 0.495, 0.605], r: 0.035, colour: "#329fd9" };
 /** The glow picture is the logo with a quarter of its width added on every side. */
 const GLOW = { w: 3, h: 2.023 };
 
