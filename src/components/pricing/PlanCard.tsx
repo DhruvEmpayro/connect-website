@@ -81,7 +81,7 @@ export function PlanCard({ plan, index, cycle, showPricing, offerOpen, showAll, 
           </button>
         ) : null}
       </div>
-      <Link href="/contact" className={cn("focus-ring flex justify-center rounded-2xl py-4 font-semibold transition", plan.popular ? "bg-[#17607f] text-[#fff] hover:brightness-110" : "border border-border bg-[#fff] text-navy hover:border-[#17607f] hover:bg-[#17607f] hover:text-[#fff]")}>
+      <Link href="/contact" className={cn("focus-ring flex justify-center rounded-full py-4 font-semibold transition", plan.popular ? "bg-[#17607f] text-[#fff] hover:brightness-110" : "border border-border bg-[#fff] text-navy hover:border-[#17607f] hover:bg-[#17607f] hover:text-[#fff]")}>
         {canClaim ? "Claim a free spot" : "Book a demo"}
         <span className="sr-only"> for {plan.name}</span>
       </Link>

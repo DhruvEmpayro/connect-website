@@ -24,7 +24,7 @@ export function FeatureHero({ slug }: { slug: FeatureDetailSlug }) {
           {/* The eyebrow (the feature's name) is part of the h1, so the main heading names the topic. */}
           <h1>
             <Eyebrow icon={icon}>{title}</Eyebrow>
-            <span className="heading-display mt-5 block text-4xl leading-[1.1] font-extrabold text-balance text-navy sm:text-5xl lg:text-4xl xl:text-5xl lg:[@media(max-height:760px)]:text-4xl">
+            <span className="heading-display mt-5 block text-4xl leading-[1.1] font-bold text-balance text-navy sm:text-5xl lg:text-4xl xl:text-5xl lg:[@media(max-height:760px)]:text-4xl">
               {/* "face-to-face" stays on one line. */}
               {story.headline
                 .join(" ")

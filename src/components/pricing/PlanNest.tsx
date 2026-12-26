@@ -82,13 +82,13 @@ function Box({ plan, index, level, count }: { plan: PlanView; index: number; lev
             <Icon className={index ? "h-5 w-5" : "h-8 w-8"} />
           </span>
           {plan.name}
-          {index ? <span className="text-lg font-semibold text-[#17607f]">adds</span> : null}
+          {index ? <span className="text-lg font-semibold text-[#0f445a]">adds</span> : null}
         </h3>
         <ul className={cn("flex justify-center", index ? "gap-3" : "gap-5", many && "flex-wrap")}>
           {features.slice(0, room).map((feature) => (
             <FeatureTile key={feature} feature={feature} icons={plan.icons} shape={many ? "line" : index ? "wide" : "tall"} />
           ))}
-          {hidden ? <li className="self-center px-3 text-lg font-bold text-[#17607f]">+{hidden} more</li> : null}
+          {hidden ? <li className="self-center px-3 text-lg font-bold text-[#0f445a]">+{hidden} more</li> : null}
         </ul>
       </motion.div>
     </motion.div>

@@ -26,7 +26,7 @@ export function AboutHero() {
         <motion.div {...enter(0)}>
           <Eyebrow icon={Info}>About Empayro Connect</Eyebrow>
         </motion.div>
-        <h1 className="heading-display mx-auto mt-4 max-w-5xl text-4xl leading-[1.08] font-extrabold text-balance text-navy sm:text-6xl xl:text-7xl lg:[@media(max-height:900px)]:text-6xl">
+        <h1 className="heading-display mx-auto mt-4 max-w-5xl text-4xl leading-[1.08] font-bold text-balance text-navy sm:text-6xl xl:text-7xl lg:[@media(max-height:900px)]:text-6xl">
           {TITLE.map((word, i) => (
             // Bottom padding keeps the tails of g and y inside the mask.
             <span key={word} className="-mb-[0.16em] inline-block overflow-hidden align-bottom">

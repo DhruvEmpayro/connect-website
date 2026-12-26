@@ -25,7 +25,7 @@ export function CalendarScene(props: SceneProps) {
     <div className="absolute inset-0 flex items-center justify-center gap-12 pt-[5.5rem] pb-3 [--strip:4.5rem] [--w:min(calc(100vw-29rem),calc((100svh-13rem)*1.6),66rem)]">
       <div className="relative z-30 w-[21rem] shrink-0">
         <Team front={front} />
-        <Copy caps={caps} accent={accent} front={front} className={cn("relative z-10 rounded-[1.75rem] bg-[#fff] p-6 [&_h3]:text-[1.7rem] [@media(max-height:700px)]:p-5 [@media(max-height:700px)]:[&_h3]:text-2xl", SHADOW)} />
+        <Copy caps={caps} accent={accent} front={front} className={cn("relative z-10 rounded-[1.75rem] bg-[#fff] p-6 [&_h3]:text-2xl [@media(max-height:700px)]:p-5", SHADOW)} />
       </div>
       <div className="relative w-(--w) shrink-0">
         <Dates {...props} />
@@ -61,7 +61,7 @@ function Dates({ caps, front, accent, pos, goTo }: SceneProps) {
           {caps.map((cap, i) => (
             <li key={cap.title} className="group relative flex-1">
               <button type="button" onClick={() => goTo(i)} aria-label={`Show ${cap.title}`} aria-current={i === front ? "step" : undefined} className="focus-ring flex h-11 w-full cursor-pointer flex-col items-center justify-center rounded-xl leading-none transition-colors duration-300" style={{ color: i === front ? accent : "#fff" }}>
-                <span className="text-[11px] font-semibold">{DAYS[i % DAYS.length]}</span>
+                <span className="text-xs font-semibold">{DAYS[i % DAYS.length]}</span>
                 <span className="mt-1 grid h-[18px] place-items-center text-lg leading-none font-bold tabular-nums">{i < front ? <Check aria-hidden className="h-[18px] w-[18px]" strokeWidth={3} /> : i + 1}</span>
               </button>
               <span aria-hidden className="pointer-events-none absolute top-[calc(100%+0.75rem)] left-1/2 -translate-x-1/2 rounded-lg bg-[#0c3344] px-3 py-1.5 text-sm font-semibold whitespace-nowrap opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100">{cap.title}</span>
@@ -112,7 +112,7 @@ function Team({ front }: { front: number }) {
           <motion.div key={look.top} initial={false} animate={{ y: on ? "6%" : "26%" }} transition={{ type: "spring", stiffness: 190, damping: 15 }} className="relative h-24 w-24 [@media(max-height:700px)]:h-20 [@media(max-height:700px)]:w-20">
             <Buddy look={look} talking={on} className="block h-full w-full" />
             {on ? (
-              <motion.span key={front} initial={{ opacity: 0, scale: 0.4, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 0.25, type: "spring", stiffness: 300, damping: 16 }} className={cn("absolute bottom-full rounded-2xl bg-[#fff] px-3.5 py-1.5 text-[15px] font-bold whitespace-nowrap text-navy shadow-[0_14px_28px_-12px_rgba(5,35,48,0.5)]", ["left-0 origin-bottom-left", "left-1/2 -ml-20 origin-bottom", "right-0 origin-bottom-right"][i])}>
+              <motion.span key={front} initial={{ opacity: 0, scale: 0.4, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 0.25, type: "spring", stiffness: 300, damping: 16 }} className={cn("absolute bottom-full rounded-2xl bg-[#fff] px-3.5 py-1.5 text-base font-bold whitespace-nowrap text-navy shadow-[0_14px_28px_-12px_rgba(5,35,48,0.5)]", ["left-0 origin-bottom-left", "left-1/2 -ml-20 origin-bottom", "right-0 origin-bottom-right"][i])}>
                 {SAYS[front % SAYS.length]}
               </motion.span>
             ) : null}

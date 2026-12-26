@@ -14,7 +14,7 @@ export function FeaturesHero() {
       <Container className="relative max-w-5xl text-center">
         <Reveal>
           <Eyebrow icon={LayoutGrid}>All features</Eyebrow>
-          <h1 className="heading-display mt-5 text-4xl leading-[1.12] font-extrabold text-navy sm:text-6xl lg:text-7xl">
+          <h1 className="heading-display mt-5 text-4xl leading-[1.12] font-bold text-navy sm:text-6xl lg:text-7xl">
             Everything your team needs. <span className="sm:block">Nothing it doesn&apos;t.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-balance text-muted">

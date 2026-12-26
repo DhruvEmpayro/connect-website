@@ -52,7 +52,7 @@ function Door({ caps, index, pos, front, accent, playing, goTo }: SceneProps & {
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full transition-colors duration-500" style={live ? { background: "#fff", color: accent } : { background: "rgba(255,255,255,0.16)" }}>
           <CapIcon cap={cap} className="h-5 w-5" />
         </span>
-        <span className={cn("rotate-180 text-[17px] font-semibold whitespace-nowrap transition-opacity duration-500 [writing-mode:vertical-rl] [@media(max-width:1500px)]:text-[15px]", live ? "" : "opacity-80")}>{cap.title}</span>
+        <span className={cn("rotate-180 text-base font-semibold whitespace-nowrap transition-opacity duration-500 [writing-mode:vertical-rl]", live ? "" : "opacity-80")}>{cap.title}</span>
       </button>
       <div className="relative min-w-0 flex-1 overflow-hidden" style={{ background: `color-mix(in srgb, ${accent} 11%, #fff)` }}>
         <motion.div inert={!live} className="absolute inset-0 flex flex-col items-center justify-center will-change-transform" style={{ transform: inside, visibility }}>

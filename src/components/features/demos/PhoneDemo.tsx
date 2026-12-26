@@ -39,7 +39,7 @@ export function PhoneDemo({ id, children }: { id: DemoKey; children?: ReactNode 
           {children ?? <Demo id={id} />}
         </div>
       </div>
-      <p className="flex items-center justify-center gap-1.5 text-[13px] font-medium text-muted sm:hidden">
+      <p className="flex items-center justify-center gap-1.5 text-sm font-medium text-muted sm:hidden">
         <MoveHorizontal aria-hidden className="h-4 w-4" /> Swipe to see the whole screen
       </p>
     </>

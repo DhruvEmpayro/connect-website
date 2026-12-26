@@ -32,7 +32,7 @@ export default function PartnerPage() {
         <Container className="relative">
           <Reveal className="text-center">
             <Eyebrow icon={Handshake}>Partner Program</Eyebrow>
-            <h1 className="heading-display mt-4 text-4xl font-bold text-balance text-navy sm:text-5xl">Refer a business. Earn a commission.</h1>
+            <h1 className="heading-display mt-4 text-4xl font-bold text-balance text-navy sm:text-6xl">Refer a business. Earn a commission.</h1>
             <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-balance text-muted">
               Know a business that needs better HR, payroll, projects, or team chat? Introduce them to EMPAYRO, and earn when they become a client.
             </p>

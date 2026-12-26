@@ -75,10 +75,10 @@ function Words({ caps, index, front, goTo }: SceneProps & { index: number }) {
       <span className="mb-5 grid h-20 w-20 place-items-center rounded-3xl shadow-[0_18px_34px_-16px_rgba(3,20,28,0.6)] [@media(max-height:760px)]:mb-3 [@media(max-height:760px)]:h-14 [@media(max-height:760px)]:w-14 [@media(max-height:760px)]:rounded-2xl" style={{ ...come(0), background: on ? "#fff" : SWITCH_TONE, color: on ? SWITCH_TONE : "#fff" }}>
         <CapIcon cap={cap} className="h-1/2 w-1/2" />
       </span>
-      <h3 className="heading-display text-[2.6rem] leading-[1.1] font-bold text-balance [@media(max-height:760px)]:text-3xl" style={come(1)}>
+      <h3 className="heading-display text-4xl leading-[1.1] font-bold text-balance [@media(max-height:760px)]:text-3xl" style={come(1)}>
         {cap.title}
       </h3>
-      <p className={cn("mt-3 max-w-md text-lg leading-snug text-pretty [@media(max-height:760px)]:mt-2 [@media(max-height:760px)]:text-[15px]", on ? "text-[#fff]/90" : "text-ink-2")} style={come(2)}>
+      <p className={cn("mt-3 max-w-md text-lg leading-snug text-pretty [@media(max-height:760px)]:mt-2 [@media(max-height:760px)]:text-sm", on ? "text-[#fff]/90" : "text-ink-2")} style={come(2)}>
         {cap.text}
       </p>
       <div className="mt-5 [&_li]:bg-[#fff]! [@media(max-height:760px)]:mt-3 [@media(max-height:760px)]:[&_ul]:gap-1" style={come(3)}>

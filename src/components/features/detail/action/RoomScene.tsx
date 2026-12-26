@@ -19,7 +19,7 @@ export function RoomScene(props: SceneProps) {
         accent={GROUP_TONE}
         front={front}
         row
-        className="w-[min(60rem,calc(100vw-4rem))] shrink-0 [&_h3]:text-[1.75rem] [&_p]:mt-1 [@media(max-height:760px)]:[&_div:has(>ul)]:hidden [@media(max-height:760px)]:[&_h3]:text-2xl [@media(max-height:760px)]:[&_p]:mt-0 [@media(max-height:760px)]:[&_p]:text-sm"
+        className="w-[min(60rem,calc(100vw-4rem))] shrink-0 [&_h3]:text-2xl [&_p]:mt-1 [@media(max-height:760px)]:[&_div:has(>ul)]:hidden [@media(max-height:760px)]:[&_p]:mt-0 [@media(max-height:760px)]:[&_p]:text-sm"
       />
       <div className="relative w-(--w) shrink-0" style={{ aspectRatio: ASPECT, perspective: 1800 }}>
         {caps.map((cap, i) => (
