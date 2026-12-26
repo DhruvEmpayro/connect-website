@@ -12,7 +12,7 @@ export const moreFeatures: { group: string; items: { title: string; text: string
       { title: "View-once media", text: "Send a photo, video, or audio clip that can be opened only once." },
       { title: "Image editor", text: "Crop, rotate, and draw on images before sending." },
       { title: "Rich text", text: "Bold, italic, strikethrough, lists, quotes, and code blocks." },
-      { title: "Text notes & code snippets", text: "Share long text or code of up to 1 MB as a tidy note, with automatic language detection." },
+      { title: "Text notes & code snippets", text: "Share long text or code of up to 0.5 MB as a tidy note, with automatic language detection." },
       { title: "Forward & bulk actions", text: "Select up to 50 messages at once, or forward to as many as 5 chats." },
       { title: "Link previews", text: "Shared links unfurl into readable preview cards." },
       { title: "Jump to date", text: "Leap to any day in a long conversation instantly." },
