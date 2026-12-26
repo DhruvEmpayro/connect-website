@@ -8,16 +8,18 @@ import { StageScaler } from "@/components/connect-ui/ConnectStoryScenes";
 import { between } from "@/components/features/overview/tourTimeline";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { cn } from "@/lib/utils";
 import { LAPTOP_H, LAPTOP_W, LaptopDevice, Packet, PHONE_H, PHONE_W, PhoneDevice, Rack, RACK_H, RACK_W } from "./SecureDevices";
 import { SECURE_COPY, SECURE_STEPS } from "./secureStory";
 
-export function SecureHeading() {
+/** `pinned`: a small phone has no room for the text above the picture; the steps at the bottom say the same. */
+export function SecureHeading({ pinned = false }: { pinned?: boolean }) {
   return (
     <div className="relative text-center">
       <Eyebrow icon={Lock}>{SECURE_COPY.eyebrow}</Eyebrow>
       <h2 className="heading-display mt-2.5 text-3xl font-bold text-navy sm:text-4xl xl:text-5xl lg:[@media(max-height:800px)]:text-4xl">{SECURE_COPY.title}</h2>
       <p className="mx-auto mt-2 max-w-4xl text-[15px] leading-relaxed text-balance text-muted">
-        {SECURE_COPY.text}{" "}
+        <span className={cn(pinned && "max-sm:[@media(max-height:800px)]:hidden")}>{SECURE_COPY.text} </span>
         <Link href="/security" className="focus-ring inline-flex items-center gap-1 font-semibold text-orange-600 underline-offset-4 hover:underline">
           Explore security <ArrowRight className="h-3.5 w-3.5" />
         </Link>

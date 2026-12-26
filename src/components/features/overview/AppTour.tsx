@@ -98,7 +98,7 @@ function DockTour() {
           ))}
         </div>
 
-        <motion.nav aria-label="Features" className="absolute inset-x-0 bottom-3 mx-auto flex w-max gap-2 px-5 py-2" style={{ transform: dock }}>
+        <motion.nav aria-label="Features" className="absolute inset-x-0 bottom-3 mx-auto flex w-max gap-2 px-5 py-2 max-[1179px]:[zoom:0.88]" style={{ transform: dock }}>
           <motion.div aria-hidden className="absolute inset-0 rounded-3xl border border-border bg-[#fff]/90 shadow-[0_24px_50px_-24px_rgba(31,29,26,0.45)]" style={{ opacity: boxOpacity }}>
             <motion.div className="absolute inset-y-2 left-5 w-[7.75rem] rounded-2xl bg-navy/[0.07]" style={{ transform: marker }} />
           </motion.div>

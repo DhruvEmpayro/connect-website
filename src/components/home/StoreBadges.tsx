@@ -5,7 +5,7 @@ import { useIsApplePlatform } from "@/hooks/useIsApplePlatform";
 import { cn } from "@/lib/utils";
 
 const storeBtnClass =
-  "group flex h-[48px] w-full cursor-pointer items-center gap-2.5 rounded-xl border border-border bg-white px-3.5 py-2 text-navy shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300/80 hover:shadow-[0_14px_30px_-14px_rgba(31,29,26,0.35)] active:translate-y-0 active:scale-[0.98] sm:h-[52px]";
+  "group flex h-[48px] w-full cursor-pointer items-center gap-2.5 rounded-xl border border-border bg-white px-3.5 py-2 max-[374px]:gap-2 max-[374px]:px-2.5 text-navy shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300/80 hover:shadow-[0_14px_30px_-14px_rgba(31,29,26,0.35)] active:translate-y-0 active:scale-[0.98] sm:h-[52px]";
 
 function GooglePlayIcon({ className }: { className?: string }) {
   return (
@@ -70,7 +70,7 @@ function StoreBadge({
         {icon}
       </span>
       <span className="min-w-0 text-left leading-tight">
-        <span className="block text-[9px] font-medium tracking-[0.05em] text-muted uppercase sm:text-[10px]">
+        <span className="block text-[9px] font-medium tracking-[0.05em] whitespace-nowrap text-muted uppercase max-[374px]:text-[8px] max-[374px]:tracking-normal sm:text-[10px]">
           {sublabel}
         </span>
         <span className="mt-0.5 block text-[13px] font-semibold tracking-tight text-navy sm:text-[15px]">
@@ -80,7 +80,7 @@ function StoreBadge({
     </span>
   );
 
-  const wrapClass = "min-w-[160px] flex-1 sm:w-[186px] sm:flex-none sm:min-w-0";
+  const wrapClass = "min-w-[136px] flex-1 sm:w-[186px] sm:flex-none sm:min-w-0";
 
   if (disabledNote) {
     return (
@@ -121,7 +121,7 @@ export function StoreBadges() {
   const isApple = useIsApplePlatform();
 
   return (
-    <div className="flex flex-wrap items-stretch justify-center gap-2.5 sm:gap-3">
+    <div className="flex flex-wrap items-stretch justify-center gap-2.5 max-[374px]:gap-2 sm:gap-3">
       <StoreBadge
         href={stores.googlePlay}
         sublabel="GET IT ON"

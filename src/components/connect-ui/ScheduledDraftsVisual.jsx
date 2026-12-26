@@ -51,7 +51,7 @@ function ItemRow({ item, draft, index, show, reduce, compact }) {
         <span className="block truncate text-[11.5px] font-semibold text-slate-800">{item.to}</span>
         <span className="block truncate text-[10.5px] text-slate-500">{item.text}</span>
       </span>
-      <span className={`flex shrink-0 ${compact ? "items-center gap-2" : "flex-col items-end gap-1.5"}`}>
+      <span className={`flex shrink-0 ${compact ? "flex-col items-end gap-1 @min-[26rem]:flex-row @min-[26rem]:items-center @min-[26rem]:gap-2" : "flex-col items-end gap-1.5"}`}>
         <span
           className={`inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-[9.5px] font-semibold ${
             draft ? "border-amber-200 bg-amber-50 text-amber-800" : "border-sky-200 bg-sky-50 text-[#005a9e]"
@@ -77,7 +77,7 @@ function ItemRow({ item, draft, index, show, reduce, compact }) {
   );
 }
 
-/** The home tour tile is shorter: two of each, with the buttons on the same line as the time. */
+/** The home tour tile is shorter: two of each, with the buttons on the same line as the time when there is room. */
 const COMPACT_TABS = TABS.map((t) => ({ ...t, items: t.items.slice(0, 2) }));
 
 export function ScheduledVisual({ compact = false }) {
@@ -117,7 +117,7 @@ export function ScheduledVisual({ compact = false }) {
         </span>
       </div>
 
-      <ul key={tab} className="space-y-1.5">
+      <ul key={tab} className="@container space-y-1.5">
         {current.items.map((item, i) => (
           <ItemRow key={item.to} item={item} draft={tab === "drafts"} index={i} show={show} reduce={reduce} compact={compact} />
         ))}

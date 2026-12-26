@@ -122,7 +122,10 @@ export function ContactForm() {
   const setPhone = (phone: string, phoneCountry: CountryCode) => {
     const next = { ...fields, phone, phoneCountry };
     setFields(next);
-    if (touched.phone) setErrors((e) => ({ ...e, phone: validateContact(next).phone }));
+    // Another country for a number that is already there: say at once when it does not fit.
+    const moved = phoneCountry !== fields.phoneCountry && !!phone && phone.replace(/\D/g, "") === fields.phone.replace(/\D/g, "");
+    if (moved) setTouched((t) => ({ ...t, phone: true }));
+    if (touched.phone || moved) setErrors((e) => ({ ...e, phone: validateContact(next).phone }));
   };
 
   const blur = (key: Key) => {
@@ -196,7 +199,7 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
-      <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
         <Field label="Full Name" icon={<User className="h-4 w-4" />} error={err("fullName")} htmlFor={id("fullName")}>
           <input id={id("fullName")} name="fullName" autoComplete="name" placeholder="Enter your name"
             value={fields.fullName} onChange={(e) => set("fullName", e.target.value)} onBlur={() => blur("fullName")}
@@ -269,7 +272,7 @@ export function ContactForm() {
         ) : null}
       </fieldset>
 
-      <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
         <Field label="Preferred meeting date" required={false} icon={<CalendarDays className="h-4 w-4" />} error={err("meetingDate")} htmlFor={id("meetingDate")}>
           <DatePicker id={id("meetingDate")} value={fields.meetingDate}
             onChange={(v) => set("meetingDate", v)} onClose={() => blur("meetingDate")}

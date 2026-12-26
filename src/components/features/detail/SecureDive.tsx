@@ -80,7 +80,7 @@ export function SecureDive({ onUnsupported }: { onUnsupported: () => void }) {
         <motion.div aria-hidden className="absolute inset-0 bg-[radial-gradient(70%_70%_at_50%_46%,#0e4257,#07222e_48%,#030f16)]" style={{ opacity: night }} />
 
         <motion.div ref={heading} className="absolute inset-x-0 top-[6.25rem] z-10 px-5" style={{ opacity: headOpacity, transform: headTransform, visibility: headVisible }}>
-          <SecureHeading />
+          <SecureHeading pinned />
         </motion.div>
 
         <div aria-hidden className="absolute inset-0">

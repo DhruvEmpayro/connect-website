@@ -94,7 +94,7 @@ export function Footer() {
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">{siteConfig.description}</p>
 
               {/* Certifications */}
-              <div className="mt-6 flex w-full max-w-md flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/95 px-5 py-3">
+              <div className="mt-6 flex w-full max-w-md flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/95 px-5 py-3 max-[374px]:gap-2 max-[374px]:px-3.5 md:max-lg:gap-2 md:max-lg:px-4">
                 {certificationLogos.map((cert) => (
                   <Image
                     key={cert.src}
@@ -102,7 +102,7 @@ export function Footer() {
                     alt={cert.alt}
                     width={120}
                     height={44}
-                    className="h-8 w-auto max-w-[100px] object-contain sm:h-10 sm:max-w-[120px]"
+                    className="h-8 w-auto max-w-[100px] max-[374px]:h-6 object-contain sm:h-10 sm:max-w-[120px] md:max-lg:h-8"
                   />
                 ))}
               </div>
@@ -141,7 +141,7 @@ export function Footer() {
 
         {/* ── Bottom bar ── */}
         <div className="relative border-t border-white/10 bg-black/25 backdrop-blur">
-          <Container className="flex flex-col items-center justify-between gap-4 py-5 text-sm text-zinc-400 sm:flex-row">
+          <Container className="flex flex-col items-center justify-between gap-4 py-5 text-sm text-zinc-400 max-[374px]:pb-20 sm:flex-row sm:pr-20 min-[1760px]:pr-0">
             <p>
               © {siteConfig.copyrightYear} {siteConfig.brand}. All rights reserved.
             </p>

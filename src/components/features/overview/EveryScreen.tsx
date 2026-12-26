@@ -69,11 +69,11 @@ function Still() {
 
 function Stage({ screen, pick, className }: { screen: number; pick: (i: number) => void; className?: string }) {
   return (
-    <div className={cn("relative flex h-svh flex-col items-center overflow-hidden px-4 pt-[5.5rem] pb-5 [--room:max(15rem,calc(100svh-26.5rem))] [@media(max-height:700px)]:[--room:max(15rem,calc(100svh-24rem))] sm:pt-[6.75rem] sm:[--room:max(15rem,calc(100svh-23rem))]", className)}>
+    <div className={cn("relative flex h-svh flex-col items-center overflow-hidden px-4 pt-[5.5rem] pb-5 [--room:max(15rem,calc(100svh-26.5rem))] [@media(max-height:700px)]:[--room:max(15rem,calc(100svh-24rem))] sm:pt-[6.75rem] sm:[--room:max(15rem,calc(100svh-23rem))] [@media(max-height:500px)]:h-auto! [@media(max-height:500px)]:[--room:17rem]!", className)}>
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(50rem_55%_at_50%_58%,rgba(23,96,127,0.2),transparent)]" />
       <div className="relative text-center">
         <Eyebrow icon={MonitorSmartphone} className="[@media(max-height:700px)]:hidden">Apps</Eyebrow>
-        <h2 className="heading-display mt-2 text-3xl leading-[1.08] font-bold text-balance text-navy sm:text-5xl">
+        <h2 className="heading-display mt-2 text-3xl leading-[1.08] font-bold text-balance text-navy max-[374px]:text-[1.6rem] sm:text-5xl">
           One chat. <span className="text-orange-500">Every screen.</span>
         </h2>
       </div>
@@ -84,7 +84,7 @@ function Stage({ screen, pick, className }: { screen: number; pick: (i: number) 
 
       <div className="relative mt-4 flex w-full max-w-xl justify-center gap-1 rounded-2xl border border-border bg-[#fff] p-1">
         {SCREENS.map(({ icon: Icon, name, note }, i) => (
-          <button key={name} type="button" onClick={() => pick(i)} aria-pressed={i === screen} className={cn("focus-ring relative flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-2 py-2 text-left transition-colors duration-300", i === screen ? "text-[#fff]" : "text-navy hover:bg-navy/5")}>
+          <button key={name} type="button" onClick={() => pick(i)} aria-pressed={i === screen} className={cn("focus-ring relative flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-2 py-2 text-left max-[374px]:gap-1.5 max-[374px]:px-1 transition-colors duration-300", i === screen ? "text-[#fff]" : "text-navy hover:bg-navy/5")}>
             {i === screen ? <motion.span layoutId="every-screen" className="absolute inset-0 rounded-xl bg-[#17607f]" transition={{ type: "spring", stiffness: 380, damping: 32 }} /> : null}
             <Icon className="relative h-5 w-5 shrink-0" aria-hidden />
             <span className="relative">

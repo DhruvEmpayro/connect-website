@@ -5,12 +5,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Icon } from "@iconify/react";
 import { Check, ChevronDown, Search } from "lucide-react";
 import { fieldBase } from "@/components/forms/Field";
-import { COUNTRIES, countryName, dialCode, examplePhone, formatPhone, phoneError, readFullNumber, type CountryCode } from "@/lib/phone";
+import { COUNTRIES, countryName, cutPhone, dialCode, dropCode, examplePhone, formatPhone, isTooLong, phoneError, readFullNumber, type CountryCode } from "@/lib/phone";
 import { cn } from "@/lib/utils";
+
+const count = (text: string) => text.replace(/\D/g, "").length;
 
 const Flag = ({ country }: { country: CountryCode }) => <Icon icon={`circle-flags:${country.toLowerCase()}`} className="h-5 w-5 shrink-0 rounded-full bg-ink/10" aria-hidden />;
 
-/** Phone number with its country code. The number is formatted for the chosen country; a pasted "+44 …" picks the country itself. */
+/** Phone number with its country code. It takes no more digits than a number has in the chosen country. The number is formatted for the chosen country; a pasted "+44 …" picks the country itself. */
 export function PhoneInput({ id, value, country, invalid, onChange, onBlur }: { id: string; value: string; country: CountryCode; invalid: boolean; onChange: (phone: string, country: CountryCode) => void; onBlur: () => void }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -28,11 +30,18 @@ export function PhoneInput({ id, value, country, invalid, onChange, onBlur }: { 
   }, [open]);
 
   const type = (raw: string, atEnd: boolean) => {
-    const text = raw.replace(/[^\d\s+()-]/g, "");
+    let text = raw.replace(/[^\d\s+()-]/g, "");
+    // Indian mobiles never start with 0; people only dial it in front.
+    if (country === "IN") text = text.replace(/^[\s()-]*0+/, "");
     const full = readFullNumber(text);
-    if (full) onChange(full.phone, full.country);
+    if (full) return onChange(full.phone, full.country);
+    if (count(text) >= count(value) && isTooLong(text, country)) {
+      // One more key on a full number does nothing, also in the middle. A pasted text is cut.
+      if (isTooLong(`${value}0`, country) && count(text) === count(value) + 1) return;
+      text = cutPhone(dropCode(text, country), country);
+    }
     // Only while adding at the end: reformatting an edit in the middle would move the cursor.
-    else onChange(atEnd && text.length > value.length ? formatPhone(text, country) : text, country);
+    onChange(atEnd && text.length > value.length ? formatPhone(text, country) : text, country);
   };
 
   return (
@@ -58,7 +67,7 @@ export function PhoneInput({ id, value, country, invalid, onChange, onBlur }: { 
           type="tel"
           inputMode="tel"
           autoComplete="tel"
-          maxLength={24}
+          maxLength={32}
           placeholder={examplePhone(country)}
           value={value}
           onChange={(e) => type(e.target.value, e.target.selectionStart === e.target.value.length)}
@@ -73,7 +82,7 @@ export function PhoneInput({ id, value, country, invalid, onChange, onBlur }: { 
           <CountryList
             country={country}
             onPick={(next) => {
-              onChange(value, next);
+              onChange(value.startsWith("+") ? value : formatPhone(value.replace(/\D/g, ""), next), next);
               setOpen(false);
               inputRef.current?.focus();
             }}
@@ -97,7 +106,10 @@ function CountryList({ country, onPick, onClose }: { country: CountryCode; onPic
     const q = query.trim().toLowerCase();
     if (!q) return COUNTRIES;
     const digits = q.replace(/^\+/, "");
-    return COUNTRIES.filter((c) => c.name.toLowerCase().includes(q) || c.code.toLowerCase() === q || c.dial.slice(1).startsWith(digits));
+    const matches = COUNTRIES.filter((c) => c.name.toLowerCase().includes(q) || c.code.toLowerCase() === q || c.dial.slice(1).startsWith(digits));
+    // The closest first: "India" before "British Indian Ocean Territory", and "+91" or "IN" before longer ones.
+    const closeness = (c: (typeof COUNTRIES)[number]) => (c.name.toLowerCase() === q || c.code.toLowerCase() === q || c.dial.slice(1) === digits ? 0 : c.name.toLowerCase().startsWith(q) ? 1 : 2);
+    return matches.sort((a, b) => closeness(a) - closeness(b));
   }, [query]);
 
   // Scrolls the list only, never the page.

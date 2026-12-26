@@ -25,11 +25,11 @@ export function CompareTable({ plans, rows }: { plans: PlanView[]; rows: Compari
           <table className="w-full border-collapse">
             <thead>
               <tr className="bg-[#17607f] text-[#fff]">
-                <th scope="col" className="sticky left-0 bg-[#17607f] px-4 py-5 text-left text-sm font-semibold sm:px-8 sm:text-lg">
+                <th scope="col" className="sticky left-0 bg-[#17607f] px-4 py-5 text-left text-sm font-semibold max-[374px]:px-3 max-[374px]:text-xs sm:px-8 sm:text-lg">
                   Feature
                 </th>
                 {plans.map((p) => (
-                  <th key={p.key} scope="col" className="px-2 py-5 text-center text-sm font-bold sm:min-w-32 sm:px-4 sm:text-lg">
+                  <th key={p.key} scope="col" className="px-2 py-5 text-center text-sm font-bold max-[374px]:px-1 max-[374px]:text-xs sm:min-w-32 sm:px-4 sm:text-lg">
                     {p.name}
                   </th>
                 ))}
@@ -46,11 +46,11 @@ export function CompareTable({ plans, rows }: { plans: PlanView[]; rows: Compari
                     </tr>
                   ) : null}
                   <tr className="border-t border-line transition-colors hover:bg-[#e3f0f7]/50">
-                    <th scope="row" className="sticky left-0 bg-[#fffdf8] px-4 py-4 text-left text-sm font-medium text-navy sm:px-8 sm:text-lg">
+                    <th scope="row" className="sticky left-0 bg-[#fffdf8] px-4 py-4 text-left text-sm font-medium max-[374px]:px-3 max-[374px]:text-[13px] text-navy sm:px-8 sm:text-lg">
                       {row.feature}
                     </th>
                     {row.included.map((included, i) => (
-                      <td key={plans[i].key} className="px-2 py-4 text-center">
+                      <td key={plans[i].key} className="px-2 py-4 text-center max-[374px]:px-1">
                         <Stamp included={included} delay={i * 0.12} />
                       </td>
                     ))}
