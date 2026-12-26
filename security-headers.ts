@@ -1,8 +1,8 @@
 import { API_BASE } from "./src/lib/api";
 
 const ASSETS = "https://empayro-assets.s3.ap-south-1.amazonaws.com";
-/** Where @iconify/react downloads its icons: the main server, then its two backups. */
-const ICONS = ["https://api.iconify.design", "https://api.simplesvg.com", "https://api.unisvg.com"];
+/** Where @iconify/react downloads its icons: the main server, then its backup. */
+const ICONS = ["https://api.iconify.design", "https://api2.iconify.design"];
 
 /**
  * What the pages may load, and from where. Anything new from another server (analytics,

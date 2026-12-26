@@ -1,3 +1,4 @@
+import { readFileSync } from "fs";
 import { API_BASE } from "@/lib/api";
 import { contentSecurityPolicy, securityHeaders } from "../security-headers";
 
@@ -17,6 +18,13 @@ describe("security headers", () => {
 
   it("lets the forms reach the EMPAYRO API", () => {
     expect(directive(contentSecurityPolicy(false), "connect-src")).toContain(new URL(API_BASE).origin);
+  });
+
+  it("lets the icon library reach its server and its backup", () => {
+    const library = readFileSync("node_modules/@iconify/react/dist/iconify.cjs", "utf8");
+    const hosts = /createAPIConfig\(\{ resources: \[([^\]]+)\]/.exec(library)?.[1].match(/https:[^"]+/g) ?? [];
+    expect(hosts.length).toBeGreaterThan(1);
+    for (const host of hosts) expect(directive(contentSecurityPolicy(false), "connect-src")).toContain(host);
   });
 
   it("allows eval in development only", () => {

@@ -8,6 +8,7 @@ export function SavingTag({ percent, on }: { percent: number; on: boolean }) {
   return (
     <motion.div
       key={String(on)}
+      data-saving
       className="mt-3 flex origin-left items-center sm:absolute sm:top-1/2 sm:left-full sm:mt-0 sm:-translate-y-1/2"
       initial={false}
       animate={reduce ? undefined : { rotate: on ? [0, 16, -11, 7, -4, 2, 0] : [0, 5, -3, 0] }}

@@ -14,6 +14,7 @@ import { FittedDemo } from "@/components/features/detail/FittedDemo";
 import { between } from "@/components/features/overview/tourTimeline";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { ButtonJumper } from "@/components/ui/ButtonJumper";
+import { ACTS } from "@/components/ui/jumperActs";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { FeatureDetailSlug } from "@/config/features";
 import { cn } from "@/lib/utils";
@@ -40,7 +41,7 @@ const SCREENS: Record<FeatureDetailSlug, { Board: ComponentType<BoardProps>; ids
 const DONE = motionValue(1);
 const WORD = { type: "spring", stiffness: 170, damping: 20 } as const;
 
-/** The end of a feature page: a stage that opens, with the real app rising on it. The small person stands on the app and jumps for the buttons. */
+/** The end of a feature page: a stage that opens, with the real app rising on it. The small person stands on the app, plays a scene about the page, and jumps for the buttons. */
 export function LiveStage({ slug, title, description }: { slug: FeatureDetailSlug; title: string; description: string }) {
   const ref = useRef<HTMLElement>(null);
   const near = useInView(ref, { once: true, margin: "80% 0px" });
@@ -87,7 +88,7 @@ export function LiveStage({ slug, title, description }: { slug: FeatureDetailSlu
               Email sales
             </MagneticButton>
           </div>
-          <ButtonJumper />
+          <ButtonJumper stage={ACTS[slug]} />
         </div>
 
         {/* Only the upper part of the app is on the stage. Its top edge is the floor for the small person, so it never moves. */}

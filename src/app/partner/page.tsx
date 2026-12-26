@@ -81,6 +81,7 @@ export default function PartnerPage() {
         description="Apply in under five minutes. Our partner team replies within two working days and sends your referral link."
         action={{ label: "Become a partner", href: "#partner-form" }}
         emailSales={false}
+        scene="partner"
       />
     </>
   );

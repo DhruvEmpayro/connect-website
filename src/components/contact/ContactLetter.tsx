@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { animate, motion, useMotionValue, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { Mail } from "lucide-react";
+import { FormHelper, type HelperHandle } from "@/components/contact/FormHelper";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { between, clamp } from "@/components/features/overview/tourTimeline";
 import { smoothScrollTo } from "@/components/motion/ScrollChrome";
@@ -19,6 +20,7 @@ const DROP = 460;
 export function ContactLetter() {
   const reduce = useReducedMotion();
   const cardRef = useRef<HTMLDivElement>(null);
+  const helper = useRef<HelperHandle>(null);
   const intro = useMotionValue(0);
   // Goes to 1 when someone starts filling in the form before scrolling, so the envelope never hides a field in use.
   const inUse = useMotionValue(0);
@@ -43,23 +45,36 @@ export function ContactLetter() {
     return `perspective(1400px) translateY(${(hidden * (1 - gone.get())).toFixed(1)}px) rotateX(${(inside * 14).toFixed(2)}deg) scale(${(1 - inside * 0.1).toFixed(4)})`;
   });
   // The rest of the letter is inside the envelope, so nothing of it may show below.
-  const clipPath = useTransform(() => (gone.get() === 1 ? "none" : `inset(-80px -80px calc(100% - ${(top.get() + ENVELOPE - 30).toFixed(0)}px) -80px)`));
+  const clipPath = useTransform(() => (gone.get() === 1 ? "none" : `inset(-130px -80px calc(100% - ${(top.get() + ENVELOPE - 30).toFixed(0)}px) -80px)`));
+
+  /** Tells the small person which field is in use, and on which side of the card it is. */
+  const watch = (event: React.SyntheticEvent) => {
+    if (!cardRef.current || !(event.target instanceof Element)) return;
+    const [field, area] = [event.target.getBoundingClientRect(), cardRef.current.getBoundingClientRect()];
+    helper.current?.cue({ kind: "read", at: clamp((field.left + field.width / 2 - area.left) / area.width) * 2 - 1, typed: event.type === "input" });
+  };
+  const onStage = (stage: "error" | "sent") => {
+    helper.current?.cue({ kind: stage });
+    // The thank-you is much shorter than the form, so it can end up above the screen.
+    if (stage === "sent") requestAnimationFrame(() => cardRef.current && smoothScrollTo(cardRef.current));
+  };
 
   const card = (
-    <div ref={cardRef} className="relative rounded-[2rem] border border-border bg-[#fffefc] shadow-[0_50px_100px_-50px_rgba(31,29,26,0.55)]">
+    <div ref={cardRef} className="relative scroll-mt-48 rounded-[2rem] border border-border bg-[#fffefc] shadow-[0_50px_100px_-50px_rgba(31,29,26,0.55)]">
+      <FormHelper ref={helper} />
       <AirmailEdge />
-      <div className="p-6 pt-8 sm:p-10">
+      <div className="p-6 pt-8 sm:p-10" onFocusCapture={watch} onInputCapture={watch}>
         <h2 className="heading-display text-2xl font-bold text-navy sm:text-3xl">Book a demo or ask us anything</h2>
         <p className="mt-1.5 mb-7 text-sm text-muted">Fields marked * are required.</p>
-        <ContactForm />
+        <ContactForm onStage={onStage} />
       </div>
     </div>
   );
-  if (reduce) return <div className="mx-auto mt-10 max-w-4xl">{card}</div>;
+  if (reduce) return <div className="mx-auto mt-24 max-w-4xl">{card}</div>;
 
   const layer = { transform: y, visibility };
   return (
-    <div className="relative mx-auto mt-16 max-w-4xl" onFocusCapture={() => animate(inUse, 1, { duration: 0.7 })}>
+    <div className="relative mx-auto mt-24 max-w-4xl" onFocusCapture={() => animate(inUse, 1, { duration: 0.7 })}>
       <motion.div aria-hidden className="absolute -inset-x-3 top-0 rounded-b-[1.5rem] bg-[#144f69] sm:-inset-x-12" style={{ ...layer, height: ENVELOPE }} />
       <Flap intro={intro} layer={layer} />
       <motion.div className="relative z-10 origin-top" style={{ transform: letter, clipPath }}>

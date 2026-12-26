@@ -2,6 +2,8 @@ import { MagneticButton } from "@/components/motion/MagneticButton";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonJumper } from "@/components/ui/ButtonJumper";
 import { Container } from "@/components/ui/Container";
+import type { SceneName } from "@/components/ui/jumperScenes";
+import { SceneJumper } from "@/components/ui/SceneJumper";
 
 type Props = {
   title: string;
@@ -9,15 +11,17 @@ type Props = {
   action?: { label: string; href: string };
   /** The second button, an email to sales. */
   emailSales?: boolean;
+  /** What the small person plays before the jumps for the buttons. */
+  scene?: SceneName;
 };
 
 /** Small enough on phones for both buttons to share one row. */
 const BUTTON = "max-sm:h-11 max-sm:px-4 max-sm:text-sm";
 
 /** The closing box of the plain pages. The home page ends with CTASection, and the feature pages with LiveStage. */
-export function CTABox({ title, description, action = { label: "Book a demo", href: "/contact" }, emailSales = true }: Props) {
+export function CTABox({ title, description, action = { label: "Book a demo", href: "/contact" }, emailSales = true, scene }: Props) {
   return (
-    <section className="py-12 sm:py-16">
+    <section className="overflow-x-clip py-12 sm:py-16">
       <Container>
         <Reveal>
           <div className="relative flex flex-col gap-7 rounded-[1.75rem] border border-[#17607f]/20 bg-[#e6f0f4] px-7 pt-12 pb-40 sm:px-12 sm:pt-16 lg:py-16 xl:px-16 lg:min-h-[23.5rem] lg:flex-row lg:items-center lg:justify-between lg:gap-12">
@@ -35,7 +39,7 @@ export function CTABox({ title, description, action = { label: "Book a demo", hr
                 </MagneticButton>
               ) : null}
             </div>
-            <ButtonJumper />
+            {scene ? <SceneJumper scene={scene} /> : <ButtonJumper />}
           </div>
         </Reveal>
       </Container>

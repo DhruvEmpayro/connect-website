@@ -102,7 +102,8 @@ export function SuccessState({
   );
 }
 
-export function ContactForm() {
+/** `onStage` hears when a field turns out wrong and when the form was sent. */
+export function ContactForm({ onStage }: { onStage?: (stage: "error" | "sent") => void }) {
   const [fields, setFields] = useState<ContactFields>(EMPTY_CONTACT);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [touched, setTouched] = useState<Partial<Record<Key, boolean>>>({});
@@ -140,7 +141,9 @@ export function ContactForm() {
 
   const blur = (key: Key) => {
     setTouched((t) => ({ ...t, [key]: true }));
-    setErrors((e) => ({ ...e, [key]: validateContact(fields)[key] }));
+    const found = validateContact(fields)[key];
+    setErrors((e) => ({ ...e, [key]: found }));
+    if (found) onStage?.("error");
   };
 
   const err = (k: Key) => (touched[k] ? errors[k] : undefined);
@@ -162,6 +165,7 @@ export function ContactForm() {
     if (Object.keys(v).some((k) => v[k as Key])) {
       setSubmitError("Please fix the highlighted fields.");
       focusFirst(v);
+      onStage?.("error");
       return;
     }
 
@@ -182,7 +186,9 @@ export function ContactForm() {
         meetingDateTime: toMeetingISOString(fields.meetingDate, fields.meetingTime),
       });
       setSuccess(result.message);
+      onStage?.("sent");
     } catch (error) {
+      onStage?.("error");
       if (error instanceof ApiError) {
         const fieldErrors = { ...error.fields } as Record<string, string>;
         if (fieldErrors.employeeSize) fieldErrors.companySize = fieldErrors.employeeSize;

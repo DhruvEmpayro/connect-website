@@ -6,7 +6,7 @@ export type Spot = { demo: number; sales: number | null; gap: number; scale: num
 /** Something the person does. `poseAt` keeps the last pose, or keeps dancing, after `total`. */
 export type Script = { total: number; poseAt: (time: number) => Pose };
 
-type Step = { time: number; pose: (k: number) => Partial<Pose> };
+export type Step = { time: number; pose: (k: number) => Partial<Pose> };
 
 /** How high the raised hand is while the feet are on the floor. */
 export const REACH = 106;
@@ -48,11 +48,15 @@ export function blend(a: Pose, b: Pose, k: number): Pose {
     hands: [mixVec(a.hands[0], b.hands[0], e), mixVec(a.hands[1], b.hands[1], e)],
     feet: [mixVec(a.feet[0], b.feet[0], e), mixVec(a.feet[1], b.feet[1], e)],
     mood: mix(a.mood, b.mood, e),
+    lids: mix(a.lids ?? 0, b.lids ?? 0, e),
+    speak: mix(a.speak ?? 0, b.speak ?? 0, e),
+    look: b.look,
+    hold: b.hold,
   };
 }
 
 /** Plays the steps one after another, each flowing into the next, then holds `rest`. */
-function script(steps: Step[], rest: Pick<Pose, "x"> & Partial<Pose>): Script {
+export function script(steps: Step[], rest: Pick<Pose, "x"> & Partial<Pose>): Script {
   const full = (part: Partial<Pose>): Pose => ({ ...REST, x: rest.x, ...part });
   return {
     total: steps.reduce((sum, step) => sum + step.time, 0) + 0.25,
@@ -71,7 +75,7 @@ function script(steps: Step[], rest: Pick<Pose, "x"> & Partial<Pose>): Script {
   };
 }
 
-const walk = (from: number, to: number, time: number, scale: number): Step => ({
+export const walk = (from: number, to: number, time: number, scale: number): Step => ({
   time,
   pose: (k) => {
     const phase = ((Math.abs(to - from) * k) / scale / 50) * TURN;
@@ -90,7 +94,7 @@ const walk = (from: number, to: number, time: number, scale: number): Step => ({
 });
 
 /** Stands and looks up at the button (plus `look`) or down at the floor (minus). */
-const wait = (x: number, time: number, look: number, mood = 0.25): Step => ({
+export const wait = (x: number, time: number, look: number, mood = 0.25): Step => ({
   time,
   pose: (k) => ({
     x,
@@ -104,7 +108,7 @@ const wait = (x: number, time: number, look: number, mood = 0.25): Step => ({
 const AIR = [0.34, 0.8] as const;
 
 /** Bends, jumps with one hand up, and lands. */
-const jump = (x: number, height: number, time: number): Step => ({
+export const jump = (x: number, height: number, time: number): Step => ({
   time,
   pose: (k) => {
     const air = clamp((k - AIR[0]) / (AIR[1] - AIR[0]));
@@ -128,7 +132,7 @@ const jump = (x: number, height: number, time: number): Step => ({
 });
 
 /** Both fists up and two hops. */
-const cheer = (x: number): Step => ({
+export const cheer = (x: number): Step => ({
   time: 1.4,
   pose: (k) => {
     const up = ramp(k, 0, 0.12) - ramp(k, 0.84, 1);
@@ -187,7 +191,7 @@ const hopAt = (beat: number) => Math.abs(Math.sin(beat * Math.PI));
 const byTurns = (beat: number, busy: Vec, calm: Vec): [Vec, Vec] => (Math.floor(beat) % 2 ? [calm, busy] : [busy, calm]);
 
 /** The dance, eight beats a move. Arms stay clear of the body so that every move reads at a small size. */
-const MOVES: ((beat: number) => Partial<Pose>)[] = [
+export const MOVES: ((beat: number) => Partial<Pose>)[] = [
   // Bhangra: arms high, hopping from foot to foot with the other knee up.
   (b) => {
     const hop = hopAt(b);
@@ -287,3 +291,68 @@ export const sadStory = (x: number): Script => {
 };
 
 export const cheerStory = (x: number): Script => script([cheer(x)], { x, yaw: 0.1, mood: 0.7 });
+
+/** Between two small gestures, and how long one takes, in seconds. */
+const PAUSE = 1.7;
+const GESTURE = 2.1;
+
+/** What someone does who has nothing to do. `k` runs from 0 to 1, `e` comes and goes with it. */
+const GESTURES: ((rest: Pose, k: number, e: number) => Partial<Pose>)[] = [
+  // Looks to one side, then to the other.
+  (rest, k, e) => ({ yaw: rest.yaw + 0.35 * Math.sin(k * TURN) * e, head: [rest.head[0] - 0.06 * e, rest.head[1] + 0.6 * Math.sin(k * TURN) * e, rest.head[2]] }),
+  // Waves with the hand that is never in use.
+  (rest, k, e) => ({ yaw: mix(rest.yaw, 0, e), head: [rest.head[0], rest.head[1], rest.head[2] - 0.1 * e], hands: [mixVec(rest.hands[0], [15 + 7 * Math.sin(k * 30), 25, 5], e), rest.hands[1]], mood: mix(rest.mood, 0.8, e) }),
+  // A few steps to the side and back.
+  (rest, k, e) => {
+    const phase = k * TURN * 3;
+    const way = 1 - 2 * ramp(k, 0.42, 0.58);
+    const foot = (turn: number): Vec => [-1.5 * e, Math.max(0, -Math.sin(phase + turn)) * 7 * e, Math.cos(phase + turn) * 11 * e];
+    const swing = 10 * Math.cos(phase) * e;
+    // Turns round in the middle, where they stand still for a moment.
+    const turn = 1.1 * (ramp(k, 0, 0.12) - 2 * ramp(k, 0.44, 0.56) + ramp(k, 0.88, 1));
+    return {
+      x: rest.x + 24 * (ramp(k, 0.05, 0.48) - ramp(k, 0.52, 0.95)),
+      yaw: rest.yaw * (1 - e) + turn,
+      head: [rest.head[0] * (1 - e), rest.head[1] * (1 - e), rest.head[2]],
+      hands: [[rest.hands[0][0], rest.hands[0][1], rest.hands[0][2] - swing * way], rest.hold ? rest.hands[1] : [rest.hands[1][0], rest.hands[1][1], rest.hands[1][2] + swing * way]],
+      feet: [foot(0), foot(Math.PI)],
+      mood: mix(rest.mood, 0.6, e),
+    };
+  },
+  // Two happy hops.
+  (rest, k, e) => {
+    const hop = Math.abs(Math.sin(k * TURN)) * e;
+    return { lift: rest.lift + 9 * hop, hips: [rest.hips[0], rest.hips[1] - 4 * (e - hop), rest.hips[2]], feet: [[1.5 * hop, 3 * hop, -3 * hop], [1.5 * hop, 3 * hop, -3 * hop]], mood: mix(rest.mood, 0.8, e) };
+  },
+  // Stretches.
+  (rest, k, e) => {
+    const lean = 0.16 * Math.sin(k * TURN) * e;
+    const up: Vec = [6, 31, -2];
+    return { chest: [rest.chest[0] - 0.12 * e, rest.chest[1], rest.chest[2] + lean], head: [rest.head[0] - 0.25 * e, rest.head[1], rest.head[2] + lean], hands: [mixVec(rest.hands[0], up, e), rest.hold ? rest.hands[1] : mixVec(rest.hands[1], up, e)], lids: Math.max(rest.lids ?? 0, 0.9 * e) };
+  },
+];
+
+/**
+ * Keeps someone alive who has finished what they were doing, `time` seconds ago: they breathe, blink and shift their weight.
+ * With `gestures` they also do something small every few seconds. At 0 it is exactly the pose they ended in.
+ */
+export function idle(rest: Pose, time: number, gestures = true): Pose {
+  const on = ramp(time, 0, 0.8);
+  const breath = Math.sin(time * 2.3) * on;
+  const sway = Math.sin(time * 1.3) * on;
+  const round = time % (PAUSE + GESTURE);
+  const k = (round - PAUSE) / GESTURE;
+  const busy = gestures && k > 0;
+  const base = busy ? { ...rest, ...GESTURES[Math.floor(time / (PAUSE + GESTURE)) % GESTURES.length](rest, k, ramp(k, 0, 0.18) - ramp(k, 0.82, 1)) } : rest;
+  const blink = Math.max(0, 1 - Math.abs((time % 2.9) - 2.7) / 0.09);
+  const [left, right] = base.hands;
+  return {
+    ...base,
+    hips: add3(base.hips, [3 * sway, -0.8 * on + 0.8 * breath, 0]),
+    chest: add3(base.chest, [0.035 * breath, 0.08 * sway, 0.07 * sway]),
+    head: add3(base.head, [-0.02 * breath, 0.22 * Math.sin(time * 0.7) * on, -0.07 * sway]),
+    hands: [add3(left, [0.8 * breath, 0.5 * breath, 1.6 * sway]), add3(right, [0.8 * breath, 0.5 * breath, -1.6 * sway])],
+    lids: Math.max(base.lids ?? 0, blink),
+  };
+}
+const add3 = (a: Vec, b: Vec): Vec => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];

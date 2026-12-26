@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -8,6 +9,9 @@ import { isNavItemActive } from "@/components/layout/navActive";
 import { Button } from "@/components/ui/Button";
 import { mainNav } from "@/config/navigation";
 import { cn } from "@/lib/utils";
+
+// Only downloaded when the menu is opened.
+const MenuPeek = dynamic(() => import("@/components/layout/MenuPeek").then((file) => file.MenuPeek), { ssr: false });
 
 /** Where the menu opens from: the button in the top right corner. */
 const CLOSED = "circle(0% at calc(100% - 2.5rem) 2.5rem)";
@@ -100,7 +104,8 @@ export function MobileMenu({ open, pathname, onClose }: { open: boolean; pathnam
               )}
             </ul>
 
-            <motion.div {...flip(12)} className="mt-auto" onClick={onClose}>
+            <motion.div {...flip(12)} className="relative mt-auto [@media(min-height:740px)]:pt-10" onClick={onClose}>
+              <MenuPeek />
               <Button href="/contact" size="lg" className="w-full">
                 Contact Us
               </Button>

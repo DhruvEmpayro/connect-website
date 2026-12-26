@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { CompareTable } from "./CompareTable";
 import { EnterpriseFold } from "./EnterpriseFold";
 import { PlanCard } from "./PlanCard";
+import { PlanGuide } from "./PlanGuide";
 import { PlanNest } from "./PlanNest";
 import { PricingTerms } from "./PricingTerms";
 import { SavingTag } from "./SavingTag";
@@ -56,20 +57,23 @@ export function PricingPlans({ pricing, offerOpen = false, children }: { pricing
             </div>
           ) : null}
           <PricingTerms className="mt-5" />
-          <ul
-            className={cn(
-              "mx-auto mt-12 grid gap-6",
-              plans.length === 1 && "max-w-xl",
-              plans.length === 2 && "max-w-5xl md:grid-cols-2",
-              plans.length === 3 && "lg:grid-cols-3",
-              plans.length === 4 && "md:grid-cols-2 xl:grid-cols-4",
-              plans.length > 4 && "md:grid-cols-2 xl:grid-cols-3",
-            )}
-          >
-            {plans.map((plan, i) => (
-              <PlanCard key={plan.key} plan={plan} index={i} cycle={cycle} showPricing={showPricing} offerOpen={offerOpen} showAll={showAll} onToggleShowAll={() => setShowAll((v) => !v)} />
-            ))}
-          </ul>
+          <div className="relative mt-26 sm:mt-28">
+            <PlanGuide cycle={cycle} popular={plans.findIndex((plan) => plan.popular)} />
+            <ul
+              className={cn(
+                "mx-auto grid gap-6",
+                plans.length === 1 && "max-w-xl",
+                plans.length === 2 && "max-w-5xl md:grid-cols-2",
+                plans.length === 3 && "lg:grid-cols-3",
+                plans.length === 4 && "md:grid-cols-2 xl:grid-cols-4",
+                plans.length > 4 && "md:grid-cols-2 xl:grid-cols-3",
+              )}
+            >
+              {plans.map((plan, i) => (
+                <PlanCard key={plan.key} plan={plan} index={i} cycle={cycle} showPricing={showPricing} offerOpen={offerOpen} showAll={showAll} onToggleShowAll={() => setShowAll((v) => !v)} />
+              ))}
+            </ul>
+          </div>
         </Container>
       </section>
       {/* Only true, and only shown, when every plan says "Everything in …". */}
