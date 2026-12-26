@@ -92,7 +92,7 @@ export function ActionStage({ caps, accent, Scene }: { caps: Cap[]; accent: stri
     <section className="relative">
       <div className="px-6 pt-16 text-center">
         <Eyebrow icon={MonitorPlay}>See it in action</Eyebrow>
-        <h2 className="heading-display mt-3 text-[2.6rem] leading-tight font-bold text-navy">Every capability, live.</h2>
+        <h2 className="heading-display mt-3 text-4xl leading-tight font-bold text-navy">Every capability, live.</h2>
       </div>
       <div ref={track} className="relative" style={{ height: `${100 + total * (count >= MANY ? SHORT_STEP : STEP)}svh` }}>
         <div className={cn("sticky top-0 h-svh overflow-hidden", !seen && "is-away")}>
@@ -167,7 +167,7 @@ export function Points({ bullets, accent, live, row = false }: { bullets: string
         const [icon, move] = pointIcon(bullet);
         const on = live && i === lit;
         return (
-          <li key={bullet} className="flex items-center gap-2 rounded-full py-1 pr-3.5 pl-1 text-[13px] font-semibold text-navy transition-colors duration-500" style={{ background: on ? `${accent}30` : `${accent}12` }}>
+          <li key={bullet} className="flex items-center gap-2 rounded-full py-1 pr-3.5 pl-1 text-sm font-semibold text-navy transition-colors duration-500" style={{ background: on ? `${accent}30` : `${accent}12` }}>
             <span className="grid h-6 w-6 shrink-0 place-items-center overflow-hidden rounded-full text-[#fff]" style={{ background: accent }}>
               <motion.span key={String(on)} animate={on ? MOVES[move] : undefined} transition={{ duration: 0.8, ease: "easeInOut" }}>
                 {createElement(icon, { className: "h-3.5 w-3.5", "aria-hidden": true })}

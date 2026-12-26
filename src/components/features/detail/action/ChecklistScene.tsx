@@ -44,14 +44,14 @@ function Todo({ caps, index, pos, front, accent, goTo }: SceneProps & { index: n
             <motion.path d="M5 12.5 10 17.5 19.5 7" style={{ pathLength: tick, opacity: tick }} />
           </svg>
         </span>
-        <h3 className={cn("heading-display relative text-xl leading-snug font-bold transition-colors duration-500", live ? "text-navy" : "text-muted")}>
+        <h3 className={cn("heading-display relative text-lg leading-snug font-bold transition-colors duration-500", live ? "text-navy" : "text-muted")}>
           {cap.title}
           <motion.span aria-hidden className="absolute top-1/2 -right-1 -left-1 h-[3px] origin-left rounded-full" style={{ transform: strike, background: accent }} />
         </h3>
       </button>
       <div inert={!live} className={cn("grid transition-[grid-template-rows,opacity] duration-700 ease-(--ease-out)", live ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
         <div className="overflow-hidden">
-          <p className="pt-3 text-[15px] text-pretty text-muted">{cap.text}</p>
+          <p className="pt-3 text-base text-pretty text-muted">{cap.text}</p>
           <div className="mt-3">
             <Points bullets={cap.bullets} accent={accent} live={live} />
           </div>

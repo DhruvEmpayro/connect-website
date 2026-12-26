@@ -12,7 +12,7 @@ export default function Error({
   return (
     <section className="section-shell">
       <Container className="max-w-xl text-center">
-        <h1 className="heading-display text-3xl font-bold text-navy">
+        <h1 className="heading-display text-4xl font-bold text-navy">
           Something went wrong
         </h1>
         <p className="mt-3 text-muted">

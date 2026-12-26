@@ -72,10 +72,10 @@ function Message({ cap, side, live, accent }: { cap: SceneProps["caps"][number];
   return (
     <div inert={!live} className={cn("absolute bottom-[calc(clamp(8.5rem,25svh,13rem)+1rem)] flex w-(--side) flex-col gap-2.5", side ? "right-0 items-end" : "left-0 items-start")}>
       <motion.div {...pop(0)} className={cn("rounded-3xl px-5 py-3 text-[#fff]", origin, side ? "rounded-br-md" : "rounded-bl-md")} style={{ background: accent }}>
-        <h3 className="heading-display text-xl leading-snug font-bold text-balance">{cap.title}</h3>
+        <h3 className="heading-display text-lg leading-snug font-bold text-balance">{cap.title}</h3>
         <DoubleTick className="mt-0.5 ml-auto h-4 w-[1.35rem] opacity-90" />
       </motion.div>
-      <motion.p {...pop(1)} className={cn("rounded-3xl bg-[#fff] px-5 py-3.5 text-[15px] leading-relaxed text-navy shadow-[var(--shadow-soft)]", origin, side ? "rounded-br-md" : "rounded-bl-md")}>
+      <motion.p {...pop(1)} className={cn("rounded-3xl bg-[#fff] px-5 py-3.5 text-base leading-relaxed text-navy shadow-[var(--shadow-soft)]", origin, side ? "rounded-br-md" : "rounded-bl-md")}>
         {cap.text}
       </motion.p>
       <motion.div {...pop(2)} className={cn(origin, side ? "[&_ul]:items-end" : "")}>

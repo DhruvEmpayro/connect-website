@@ -23,7 +23,7 @@ function Heading() {
   return (
     <div className="text-center">
       <Eyebrow icon={Lightbulb} className="[@media(max-height:740px)]:hidden">Why Connect</Eyebrow>
-      <h2 className="heading-display mt-2 text-lg font-bold tracking-tight text-navy sm:text-4xl">
+      <h2 className="heading-display mt-2 text-2xl font-bold tracking-tight text-balance text-navy sm:text-4xl max-sm:[@media(max-height:700px)]:text-lg">
         Manual talking{" "}
         <span className="bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent">slows teams down.</span>
       </h2>

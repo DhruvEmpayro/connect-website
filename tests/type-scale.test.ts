@@ -4,7 +4,7 @@ import { join } from "node:path";
 const SRC = join(__dirname, "../src");
 
 /** Pictures of the Connect app: they copy its screens at a smaller scale, with their own text sizes. */
-const APP_PICTURES = /connect-ui|mockups|demos|detail\/action|detail\/hero\/ui|SecureFlowVisual/;
+const APP_PICTURES = /connect-ui|mockups|demos\/(?!PhoneDemo)|detail\/action\/(?!\w+Scene\.tsx|ActionStage)|detail\/hero\/ui|SecureFlowVisual/;
 
 const files = (readdirSync(SRC, { recursive: true }) as string[]).map((file) => file.replace(/\\/g, "/")).filter((file) => file.endsWith(".tsx") && !APP_PICTURES.test(file));
 

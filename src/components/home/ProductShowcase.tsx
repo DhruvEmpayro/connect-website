@@ -161,7 +161,7 @@ function StillSpotlight() {
   return (
     <section className="section-shell">
       <Container>
-        <h2 className="heading-display text-center text-4xl font-bold text-navy sm:text-5xl">Built for how your team actually works</h2>
+        <h2 className="heading-display text-center text-3xl font-bold text-navy sm:text-5xl">Built for how your team actually works</h2>
         <div className="mx-auto mt-14 max-w-3xl space-y-20">
           {spotlightFeatures.map((f, i) => (
             <article key={f.id}>

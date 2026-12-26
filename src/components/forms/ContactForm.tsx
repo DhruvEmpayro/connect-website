@@ -340,7 +340,7 @@ export function ContactForm({ onStage }: { onStage?: (stage: "error" | "sent") =
       <button
         type="submit"
         disabled={loading}
-        className="group focus-ring relative inline-flex h-13 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-orange-500 via-amber-700 to-orange-500 bg-[length:200%_100%] py-3.5 text-base font-semibold text-white shadow-[0_18px_40px_-16px_rgba(31,29,26,0.9)] transition-all duration-500 hover:bg-[position:100%_0] disabled:cursor-wait disabled:opacity-80"
+        className="group focus-ring relative inline-flex h-13 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-orange-500 via-amber-700 to-orange-500 bg-[length:200%_100%] py-3.5 text-base font-semibold text-white shadow-[0_18px_40px_-16px_rgba(31,29,26,0.9)] transition-all duration-500 hover:bg-[position:100%_0] disabled:cursor-wait disabled:opacity-80"
       >
         {loading ? (
           <>
